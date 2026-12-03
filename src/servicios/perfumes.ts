@@ -367,7 +367,10 @@ async function borrarFichaSiHuerfana(fichaId: string): Promise<void> {
 /* ----------------------------------------------------------------- frasco */
 
 /** Reescribe las tres tablas personales de un frasco. Siempre a la vez. */
-async function sincronizarFrasco(perfumeId: string, datos: DatosPerfume): Promise<void> {
+async function sincronizarFrasco(
+  perfumeId: string,
+  datos: Pick<DatosPerfume, 'contextoIds' | 'estaciones' | 'momentos'>,
+): Promise<void> {
   const db = crearDb();
   await Promise.all([
     db.delete(schema.perfumeContexto).where(eq(schema.perfumeContexto.perfumeId, perfumeId)),
@@ -620,4 +623,58 @@ export async function cambiarConcentracion(
       .where(eq(schema.perfume.id, perfumeId));
     await borrarFichaSiHuerfana(fichaId);
   }
+}
+
+/* -------------------------------------------- actualizacion desde CSV */
+
+/** Lo que una fila de CSV puede cambiar de un frasco que ya existe. */
+export interface CambiosFrascoImportado {
+  contextoIds: string[];
+  estaciones: Estacion[];
+  momentos: Momento[];
+  /** Solo se tocan los que vengan: `undefined` deja lo que hubiera. */
+  estado?: EstadoPerfume;
+  volumenMl?: number;
+  fechaCompra?: string;
+  valoracion?: number;
+  notasPersonales?: string;
+  /** La ficha solo se completa: lo que ya tenga no se pisa. */
+  ficha: DatosFicha;
+}
+
+/**
+ * Recategoriza un frasco propio con lo que trae una fila de CSV.
+ *
+ * Contextos, estaciones y momentos se reescriben, que es para lo que existe:
+ * corregir la categorizacion de muchos frascos de una vez. Del resto del
+ * frasco solo cambia lo que venga relleno, y la ficha, que es de todos, solo
+ * se completa con lo que le falte, como en un alta por CSV.
+ */
+export async function actualizarFrascoImportado(
+  userId: string,
+  perfumeId: string,
+  cambios: CambiosFrascoImportado,
+): Promise<void> {
+  if (cambios.contextoIds.length === 0) throw new ErrorValidacion('Marca al menos un contexto.');
+  if (cambios.estaciones.length === 0) throw new ErrorValidacion('Marca al menos una estación.');
+  if (cambios.momentos.length === 0) throw new ErrorValidacion('Marca al menos un momento del día.');
+  await comprobarContextos(userId, cambios.contextoIds);
+
+  const db = crearDb();
+  const [frasco] = await db
+    .update(schema.perfume)
+    .set({
+      estado: cambios.estado,
+      volumenMl: cambios.volumenMl,
+      fechaCompra: cambios.fechaCompra,
+      valoracion: cambios.valoracion,
+      notasPersonales: cambios.notasPersonales,
+      actualizadoEn: new Date(),
+    })
+    .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)))
+    .returning({ fichaId: schema.perfume.fichaId });
+  if (!frasco) throw new ErrorValidacion('Perfume no encontrado.');
+
+  await sincronizarFrasco(perfumeId, cambios);
+  await completarFicha(frasco.fichaId, cambios.ficha);
 }

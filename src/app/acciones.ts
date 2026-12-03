@@ -7,6 +7,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { esModoDuplicados, type ModoDuplicados } from '@/dominio/csv';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
 import { esquemaParecido, MAXIMO_PARECIDOS } from '@/dominio/parecidos';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
@@ -675,11 +676,13 @@ export async function accionPrevisualizarImportacion(
 
 export async function accionImportar(
   texto: string,
-  omitirDuplicados: boolean,
+  modo: ModoDuplicados,
 ): Promise<ResultadoImportacionFinal> {
   const userId = await exigirUsuario();
+  // Llega del cliente: un valor raro se queda en lo que no toca nada.
+  const modoSeguro = esModoDuplicados(modo) ? modo : 'omitir';
   const previa = await previsualizarImportacion(userId, texto);
-  const resultado = await importarColeccion(userId, previa.filas, { omitirDuplicados });
+  const resultado = await importarColeccion(userId, previa.filas, { modo: modoSeguro });
   revalidatePath('/coleccion');
   revalidatePath('/estadisticas');
   return resultado;
