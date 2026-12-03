@@ -37,8 +37,8 @@ export interface PerfumeBreve {
   nombre: string;
   marca: string;
   spraysHabituales?: number | null;
-  /** Probado con una muestra, un decant o un probador: no es de la coleccion. */
-  muestra?: boolean;
+  /** Un decant (o muestra, o probador): al registrarlo, pregunta si se ha acabado. */
+  decant?: boolean;
 }
 
 /** Un frasco de la coleccion con su clave de busqueda ya normalizada. */
@@ -147,7 +147,7 @@ export function FormularioRegistro({
   toque?: string;
   /**
    * Perfume a dejar elegido al abrir, con el formulario completo: al volver de
-   * guardar una muestra, para decir el momento y el contexto antes de registrar.
+   * guardar un decant nuevo, para decir el momento y el contexto antes de registrar.
    */
   elegir?: string;
   /**
@@ -649,13 +649,13 @@ export function FormularioRegistro({
               onChange={(e) => setConsulta(e.target.value)}
               className="mt-1"
             />
-            {/* Lo que no es de la coleccion: un decant, una muestra, el probador del aeropuerto. */}
+            {/* Lo que aun no esta guardado: un decant, una muestra, el probador del aeropuerto. */}
             <Link
-              href={fechaFija ? `/muestra?fecha=${fechaFija}` : '/muestra'}
+              href={fechaFija ? `/decant?fecha=${fechaFija}` : '/decant'}
               className="boton-fantasma mt-2 w-full justify-between px-1 text-sm"
             >
               <span>
-                <span aria-hidden="true">🧪 </span>Muestra, decant o probador
+                <span aria-hidden="true">🧪 </span>Decant nuevo
               </span>
               <span aria-hidden="true">›</span>
             </Link>
@@ -669,7 +669,7 @@ export function FormularioRegistro({
                     <button type="button" onClick={() => elegir(p)} className="fila-toque">
                       <span className="nombre-perfume">{p.nombre}</span>
                       <span className="text-sm text-texto-tenue">{p.marca}</span>
-                      {p.muestra ? <span className="etiqueta text-xs">muestra</span> : null}
+                      {p.decant ? <span className="etiqueta text-xs">decant</span> : null}
                       {marca(p.id)}
                     </button>
                   </li>
@@ -695,10 +695,10 @@ export function FormularioRegistro({
                   Desde Fragrantica
                 </Link>
                 <Link
-                  href={fechaFija ? `/muestra?fecha=${fechaFija}` : '/muestra'}
+                  href={fechaFija ? `/decant?fecha=${fechaFija}` : '/decant'}
                   className="boton-fantasma px-3 text-sm"
                 >
-                  Es una muestra
+                  Es un decant
                 </Link>
               </div>
             </div>
@@ -816,7 +816,7 @@ export function FormularioRegistro({
                 <p className="nombre-perfume text-xl">{elegido.nombre}</p>
                 <p className="text-sm text-texto-tenue">
                   {elegido.marca}
-                  {elegido.muestra ? ' · muestra' : ''}
+                  {elegido.decant ? ' · decant' : ''}
                 </p>
               </div>
               {editando ? null : (

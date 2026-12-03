@@ -18,7 +18,7 @@ import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import type { ParecidosLeidos } from '@/dominio/parecidos';
 import { claveBusqueda, normalizar } from '@/dominio/texto';
-import type { Estacion, EstadoPerfume, Momento } from '@/dominio/tipos';
+import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
 
 export interface NotaDeEntrada {
   nombre: string;
@@ -367,7 +367,10 @@ async function borrarFichaSiHuerfana(fichaId: string): Promise<void> {
 /* ----------------------------------------------------------------- frasco */
 
 /** Reescribe las tres tablas personales de un frasco. Siempre a la vez. */
-async function sincronizarFrasco(perfumeId: string, datos: DatosPerfume): Promise<void> {
+async function sincronizarFrasco(
+  perfumeId: string,
+  datos: Pick<DatosPerfume, 'contextoIds' | 'estaciones' | 'momentos'>,
+): Promise<void> {
   const db = crearDb();
   await Promise.all([
     db.delete(schema.perfumeContexto).where(eq(schema.perfumeContexto.perfumeId, perfumeId)),
@@ -409,12 +412,12 @@ async function frascoPropioIgual(
   const fichaId = datos.fichaId ?? (await fichaConLaMismaClave(datos));
   if (!fichaId) return null;
   const db = crearDb();
-  // Un frasco de verdad antes que una muestra: es el que importa para avisar.
+  // Un frasco de verdad antes que un decant: es el que importa para avisar.
   const [fila] = await db
     .select({ id: schema.perfume.id, estado: schema.perfume.estado })
     .from(schema.perfume)
     .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.fichaId, fichaId)))
-    .orderBy(sql`${schema.perfume.estado} = 'MUESTRA'`, schema.perfume.creadoEn)
+    .orderBy(sql`${schema.perfume.estado} in ('DECANT', 'DECANT_GASTADO')`, schema.perfume.creadoEn)
     .limit(1);
   return fila ?? null;
 }
@@ -426,12 +429,20 @@ export async function crearPerfume(userId: string, datos: DatosPerfume): Promise
   // sin avisar: el aviso de «Ya lo tienes» solo existia en el paso 1.
   const existente = await frascoPropioIgual(userId, datos);
   if (existente) {
-    // Una muestra de algo que ya esta guardado (en la coleccion o como otra
-    // muestra) no es un perfume nuevo: se registra el uso con el que hay.
-    if (datos.estado === 'MUESTRA') return existente.id;
-    // Comprar lo que se probo como muestra la convierte en el frasco, con su
+    // Del mismo perfume se tiene el frasco o el decant, nunca los dos: cada
+    // alta reutiliza el que hay, con su historial de usos.
+    if (esDecant(datos.estado)) {
+      // Un decant de lo que ya esta en uso (el frasco o el mismo decant) no es
+      // nada nuevo: se registra el uso con el que hay.
+      if (existente.estado === 'LO_TENGO' || existente.estado === 'DECANT') return existente.id;
+      // Un decant nuevo de lo que se tuvo, o de uno que se gasto: vuelve a
+      // estar en uso, como decant.
+      await actualizarPerfume(userId, existente.id, datos);
+      return existente.id;
+    }
+    // Comprar lo que se tenia en decant lo convierte en el frasco, con su
     // historial de usos: no quedan dos perfumes iguales, uno de ellos huerfano.
-    if (existente.estado === 'MUESTRA') {
+    if (esDecant(existente.estado)) {
       await actualizarPerfume(userId, existente.id, datos);
       return existente.id;
     }
@@ -526,18 +537,50 @@ export async function archivarPerfume(
 
 /**
  * Marcar LO_TUVE saca de recomendaciones pero no toca el historico (4.2).
- * Una muestra que se compra pasa a LO_TENGO por aqui, con sus usos.
+ * Solo entre frascos: un decant se mueve con `marcarDecantGastado`, y pasa a
+ * frasco al editarlo desde «Lo he comprado».
  */
 export async function cambiarEstado(
   userId: string,
   perfumeId: string,
-  estado: EstadoPerfume,
+  estado: 'LO_TENGO' | 'LO_TUVE',
 ): Promise<void> {
   const db = crearDb();
   await db
     .update(schema.perfume)
     .set({ estado, actualizadoEn: new Date() })
-    .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)));
+    .where(
+      and(
+        eq(schema.perfume.userId, userId),
+        eq(schema.perfume.id, perfumeId),
+        inArray(schema.perfume.estado, ['LO_TENGO', 'LO_TUVE']),
+      ),
+    );
+}
+
+/**
+ * «¿Se ha acabado?»: un decant pasa a gastado (sale de las sugerencias y
+ * conserva sus usos) o vuelve a estar en uso. Solo mueve decants: un frasco
+ * no se convierte en decant por esta via. Devuelve si habia un decant que mover.
+ */
+export async function marcarDecantGastado(
+  userId: string,
+  perfumeId: string,
+  gastado: boolean,
+): Promise<boolean> {
+  const db = crearDb();
+  const filas = await db
+    .update(schema.perfume)
+    .set({ estado: gastado ? 'DECANT_GASTADO' : 'DECANT', actualizadoEn: new Date() })
+    .where(
+      and(
+        eq(schema.perfume.userId, userId),
+        eq(schema.perfume.id, perfumeId),
+        inArray(schema.perfume.estado, ['DECANT', 'DECANT_GASTADO']),
+      ),
+    )
+    .returning({ id: schema.perfume.id });
+  return filas.length > 0;
 }
 
 /**
@@ -580,4 +623,58 @@ export async function cambiarConcentracion(
       .where(eq(schema.perfume.id, perfumeId));
     await borrarFichaSiHuerfana(fichaId);
   }
+}
+
+/* -------------------------------------------- actualizacion desde CSV */
+
+/** Lo que una fila de CSV puede cambiar de un frasco que ya existe. */
+export interface CambiosFrascoImportado {
+  contextoIds: string[];
+  estaciones: Estacion[];
+  momentos: Momento[];
+  /** Solo se tocan los que vengan: `undefined` deja lo que hubiera. */
+  estado?: EstadoPerfume;
+  volumenMl?: number;
+  fechaCompra?: string;
+  valoracion?: number;
+  notasPersonales?: string;
+  /** La ficha solo se completa: lo que ya tenga no se pisa. */
+  ficha: DatosFicha;
+}
+
+/**
+ * Recategoriza un frasco propio con lo que trae una fila de CSV.
+ *
+ * Contextos, estaciones y momentos se reescriben, que es para lo que existe:
+ * corregir la categorizacion de muchos frascos de una vez. Del resto del
+ * frasco solo cambia lo que venga relleno, y la ficha, que es de todos, solo
+ * se completa con lo que le falte, como en un alta por CSV.
+ */
+export async function actualizarFrascoImportado(
+  userId: string,
+  perfumeId: string,
+  cambios: CambiosFrascoImportado,
+): Promise<void> {
+  if (cambios.contextoIds.length === 0) throw new ErrorValidacion('Marca al menos un contexto.');
+  if (cambios.estaciones.length === 0) throw new ErrorValidacion('Marca al menos una estación.');
+  if (cambios.momentos.length === 0) throw new ErrorValidacion('Marca al menos un momento del día.');
+  await comprobarContextos(userId, cambios.contextoIds);
+
+  const db = crearDb();
+  const [frasco] = await db
+    .update(schema.perfume)
+    .set({
+      estado: cambios.estado,
+      volumenMl: cambios.volumenMl,
+      fechaCompra: cambios.fechaCompra,
+      valoracion: cambios.valoracion,
+      notasPersonales: cambios.notasPersonales,
+      actualizadoEn: new Date(),
+    })
+    .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)))
+    .returning({ fichaId: schema.perfume.fichaId });
+  if (!frasco) throw new ErrorValidacion('Perfume no encontrado.');
+
+  await sincronizarFrasco(perfumeId, cambios);
+  await completarFicha(frasco.fichaId, cambios.ficha);
 }

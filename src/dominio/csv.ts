@@ -12,7 +12,7 @@
  * dentro del campo y CRLF. Nada mas.
  */
 
-import type { EstadoPerfume } from './tipos';
+import { esEstadoPerfume, type EstadoPerfume } from './tipos';
 
 export type FilaCsv = string[];
 
@@ -126,6 +126,11 @@ export interface FilaColeccion {
   volumenMl: number | null;
   fechaCompra: string | null;
   estado: EstadoPerfume;
+  /**
+   * Si el fichero traia el estado. Sin el, una fila nueva entra como LO_TENGO,
+   * pero al actualizar un frasco que ya existe no se le cambia.
+   */
+  estadoIndicado: boolean;
   valoracion: number | null;
   notasSalida: string[];
   notasCorazon: string[];
@@ -231,10 +236,13 @@ export function analizarCsvColeccion(texto: string): ResultadoImportacion {
       return;
     }
 
-    const estadoBruto = campo('estado').toUpperCase() || 'LO_TENGO';
-    // MUESTRA tambien: la exportacion la escribe, y su propio CSV tiene que volver a entrar.
-    if (estadoBruto !== 'LO_TENGO' && estadoBruto !== 'LO_TUVE' && estadoBruto !== 'MUESTRA') {
-      errores.push({ linea, motivo: `Estado desconocido: «${estadoBruto}».` });
+    // Los decants tambien: la exportacion los escribe, y su propio CSV tiene
+    // que volver a entrar. MUESTRA es como se llamaban antes los decants, y
+    // sigue llegando en los ficheros exportados entonces.
+    const leido = campo('estado').toUpperCase() || 'LO_TENGO';
+    const estadoBruto = leido === 'MUESTRA' ? 'DECANT' : leido;
+    if (!esEstadoPerfume(estadoBruto)) {
+      errores.push({ linea, motivo: `Estado desconocido: «${leido}».` });
       return;
     }
 
@@ -286,6 +294,7 @@ export function analizarCsvColeccion(texto: string): ResultadoImportacion {
       volumenMl: entero(campo('volumen_ml')),
       fechaCompra: fechaCompra || null,
       estado: estadoBruto,
+      estadoIndicado: campo('estado') !== '',
       valoracion,
       notasSalida: lista(campo('notas_salida')),
       notasCorazon: lista(campo('notas_corazon')),
@@ -300,4 +309,79 @@ export function analizarCsvColeccion(texto: string): ResultadoImportacion {
   });
 
   return { filas: validas, errores, cabecerasDesconocidas };
+}
+
+/* ------------------------------------------ filas que ya estan en la coleccion */
+
+/**
+ * Que hacer con una fila cuyo perfume ya esta en la coleccion:
+ *  - `omitir`: no se toca nada.
+ *  - `actualizar`: se reescriben sus contextos, estaciones y momentos con los
+ *    del fichero, y los demas datos del frasco que vengan rellenos.
+ *  - `duplicar`: se da de alta otro frasco, como antes de existir esta opcion.
+ */
+export const MODOS_DUPLICADOS = ['omitir', 'actualizar', 'duplicar'] as const;
+export type ModoDuplicados = (typeof MODOS_DUPLICADOS)[number];
+
+export const esModoDuplicados = (valor: unknown): valor is ModoDuplicados =>
+  (MODOS_DUPLICADOS as readonly unknown[]).includes(valor);
+
+/** Lo minimo de un frasco existente para casarlo con una fila. */
+export interface FrascoExistente {
+  id: string;
+  concentracion: string | null;
+}
+
+/**
+ * Los frascos propios a los que se refiere una fila, de entre los que tienen
+ * su mismo nombre y marca. Si la fila trae concentracion y alguno la tiene,
+ * solo esos: un EDT y un EDP del mismo nombre son perfumes distintos. Si
+ * ninguno la tiene, todos: mejor corregir el frasco que hay que crear otro.
+ */
+export function frascosQueCasan<T extends FrascoExistente>(
+  fila: Pick<FilaColeccion, 'concentracion'>,
+  mismosNombreYMarca: T[],
+): T[] {
+  if (fila.concentracion) {
+    const misma = mismosNombreYMarca.filter((f) => f.concentracion === fila.concentracion);
+    if (misma.length > 0) return misma;
+  }
+  return mismosNombreYMarca;
+}
+
+export interface Categorizacion {
+  contextos: string[];
+  estaciones: string[];
+  momentos: string[];
+}
+
+export interface DiferenciaLista {
+  quitar: string[];
+  anadir: string[];
+}
+
+export type CambiosCategorizacion = Record<keyof Categorizacion, DiferenciaLista>;
+
+function diferencia(antes: string[], despues: string[]): DiferenciaLista {
+  return {
+    quitar: antes.filter((v) => !despues.includes(v)),
+    anadir: [...new Set(despues)].filter((v) => !antes.includes(v)),
+  };
+}
+
+/**
+ * Lo que cambiaria en la categorizacion de un frasco, o `null` si nada. Los
+ * contextos tienen que llegar ya con el nombre con el que estan guardados.
+ */
+export function compararCategorizacion(
+  antes: Categorizacion,
+  despues: Categorizacion,
+): CambiosCategorizacion | null {
+  const cambios: CambiosCategorizacion = {
+    contextos: diferencia(antes.contextos, despues.contextos),
+    estaciones: diferencia(antes.estaciones, despues.estaciones),
+    momentos: diferencia(antes.momentos, despues.momentos),
+  };
+  const hayAlgo = Object.values(cambios).some((d) => d.quitar.length > 0 || d.anadir.length > 0);
+  return hayAlgo ? cambios : null;
 }

@@ -336,6 +336,7 @@ export async function usosDelDia(userId: string, fecha: string) {
       idoneidadPct: schema.uso.idoneidadPct,
       idoneidadDetalle: schema.uso.idoneidadDetalle,
       estacionEfectiva: schema.uso.estacionEfectiva,
+      estadoPerfume: schema.perfume.estado,
     })
     .from(schema.uso)
     .innerJoin(schema.perfume, eq(schema.perfume.id, schema.uso.perfumeId))

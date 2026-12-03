@@ -1,4 +1,9 @@
-/** Seccion 4.4 — Listado, buscador y filtros combinables. */
+/**
+ * Seccion 4.4 — Listado, buscador y filtros combinables.
+ *
+ * Dos pestañas que nunca se mezclan: los frascos (lo que tengo y lo que tuve)
+ * y los decants (en uso y gastados). Los filtros y el orden son los mismos.
+ */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { usuarioActual } from '@/servicios/auth';
@@ -14,6 +19,7 @@ import { formatearFecha } from '@/componentes/BloquePromedios';
 import { tonoDeFamilia } from '@/componentes/tono-familia';
 import { Filtros } from './Filtros';
 import { uuidOVacio } from '@/dominio/navegacion';
+import { esDecant, ESTADOS_PERFUME } from '@/dominio/tipos';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Colección' };
@@ -31,9 +37,11 @@ export default async function PaginaColeccion({
   if (!userId) redirect('/login');
 
   const p = await searchParams;
+  const decants = p.tipo === 'decants';
   const filtros: FiltrosColeccion = {
     texto: p.q,
-    estado: (['LO_TENGO', 'LO_TUVE', 'MUESTRA'] as const).find((e) => e === p.estado),
+    tipo: decants ? 'decants' : 'frascos',
+    estado: ESTADOS_PERFUME.find((e) => e === p.estado && esDecant(e) === decants),
     marca: p.marca,
     familiaId: uuidOVacio(p.familia),
     notaId: uuidOVacio(p.nota),
@@ -81,17 +89,56 @@ export default async function PaginaColeccion({
   const familiaActiva = filtros.familiaId
     ? familias.find((f) => f.id === filtros.familiaId)
     : undefined;
+  const altaNueva = decants ? '/coleccion/nuevo?tipo=decant' : '/coleccion/nuevo';
+  const pestanaDecants = decants ? '?tipo=decants' : '';
+  /** Cambiar de pestaña conserva la busqueda y el orden, no el estado. */
+  const enlacePestana = (aDecants: boolean) => {
+    const q = new URLSearchParams(
+      Object.entries(p).filter(
+        (par): par is [string, string] =>
+          typeof par[1] === 'string' && !['tipo', 'estado'].includes(par[0]),
+      ),
+    );
+    if (aDecants) q.set('tipo', 'decants');
+    return `/coleccion${q.size ? `?${q}` : ''}`;
+  };
+  const cuantos = perfumes.length;
+  const nombreLista = decants
+    ? cuantos === 1
+      ? 'decant'
+      : 'decants'
+    : cuantos === 1
+      ? 'perfume'
+      : 'perfumes';
 
   return (
     <div className="space-y-5">
       <header className="flex items-center justify-between gap-3">
         <h1 className="titulo">Colección</h1>
-        <Link href="/coleccion/nuevo" className="boton-primario px-4 text-sm">
+        <Link href={altaNueva} className="boton-primario px-4 text-sm">
           + Añadir
         </Link>
       </header>
 
+      <nav aria-label="Frascos o decants" className="flex gap-2">
+        {[
+          { aDecants: false, texto: 'Frascos' },
+          { aDecants: true, texto: 'Decants' },
+        ].map(({ aDecants, texto }) => (
+          <Link
+            key={texto}
+            href={enlacePestana(aDecants)}
+            aria-current={aDecants === decants ? 'page' : undefined}
+            data-activo={aDecants === decants}
+            className="chip flex-1 justify-center"
+          >
+            {texto}
+          </Link>
+        ))}
+      </nav>
+
       <Filtros
+        decants={decants}
         marcas={marcas}
         familias={familias.map((f) => ({ id: f.id, nombre: f.nombre }))}
         contextos={contextos.map((c) => ({
@@ -104,15 +151,14 @@ export default async function PaginaColeccion({
       />
 
       <p className="text-sm text-texto-tenue">
-        {perfumes.length} {perfumes.length === 1 ? 'perfume' : 'perfumes'}
+        {cuantos} {nombreLista}
         {notaActiva ? ` con ${notaActiva.nombre}` : ''}
         {familiaActiva ? ` de la familia ${familiaActiva.nombre}` : ''}
-        {filtros.estado === 'MUESTRA' ? ' probados con muestra' : ''}
       </p>
-      {filtros.estado === 'MUESTRA' ? (
+      {decants ? (
         <p className="text-xs text-texto-tenue">
-          Las muestras, decants y probadores que has registrado. No cuentan como colección: si
-          compras uno, ábrelo y pulsa «Lo he comprado».
+          Decants, muestras y probadores. Entran en las sugerencias hasta que se acaban; si compras
+          el frasco de uno, ábrelo y pulsa «Lo he comprado».
         </p>
       ) : null}
 
@@ -155,7 +201,9 @@ export default async function PaginaColeccion({
                     </span>
                   ) : null}
                   {perfume.estado === 'LO_TUVE' ? <span className="etiqueta">lo tuve</span> : null}
-                  {perfume.estado === 'MUESTRA' ? <span className="etiqueta">muestra</span> : null}
+                  {perfume.estado === 'DECANT_GASTADO' ? (
+                    <span className="etiqueta">gastado</span>
+                  ) : null}
                   {perfume.archivado ? <span className="etiqueta">archivado</span> : null}
                 </div>
               </Link>
@@ -171,7 +219,9 @@ export default async function PaginaColeccion({
               ? `No tienes nada que se llame «${filtros.texto}».`
               : hayFiltros
                 ? 'Ningún perfume cumple todos estos filtros a la vez.'
-                : 'Todavía no hay perfumes en la colección.'}
+                : decants
+                  ? 'Todavía no tienes decants.'
+                  : 'Todavía no hay perfumes en la colección.'}
             {archivadosQueCoinciden > 0
               ? ` ${archivadosQueCoinciden === 1 ? 'Hay 1 archivado que coincide' : `Hay ${archivadosQueCoinciden} archivados que coinciden`}.`
               : ''}
@@ -184,7 +234,11 @@ export default async function PaginaColeccion({
             ) : null}
             {hayFiltros ? (
               <Link
-                href={filtros.texto ? `/coleccion?q=${encodeURIComponent(filtros.texto)}` : '/coleccion'}
+                href={
+                  filtros.texto
+                    ? `/coleccion?${decants ? 'tipo=decants&' : ''}q=${encodeURIComponent(filtros.texto)}`
+                    : `/coleccion${pestanaDecants}`
+                }
                 className="boton-secundario px-4 text-sm"
               >
                 Quitar filtros
@@ -193,12 +247,12 @@ export default async function PaginaColeccion({
               <Link
                 href={
                   filtros.texto
-                    ? `/coleccion/nuevo?nombre=${encodeURIComponent(filtros.texto)}`
-                    : '/coleccion/nuevo'
+                    ? `/coleccion/nuevo?${decants ? 'tipo=decant&' : ''}nombre=${encodeURIComponent(filtros.texto)}`
+                    : altaNueva
                 }
                 className="boton-secundario px-4 text-sm"
               >
-                {filtros.texto ? 'Añadirlo' : 'Añadir un perfume'}
+                {filtros.texto ? 'Añadirlo' : decants ? 'Añadir un decant' : 'Añadir un perfume'}
               </Link>
             )}
           </div>

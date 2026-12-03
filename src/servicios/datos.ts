@@ -13,12 +13,18 @@ import {
   CABECERAS_COLECCION,
   serializarCsv,
   SEPARADOR_LISTA,
+  compararCategorizacion,
+  frascosQueCasan,
+  type CambiosCategorizacion,
+  type Categorizacion,
   type ErrorFila,
   type FilaColeccion,
+  type FrascoExistente,
+  type ModoDuplicados,
 } from '@/dominio/csv';
 import { parecidosValidos } from '@/dominio/parecidos';
 import { claveBusqueda, normalizar } from '@/dominio/texto';
-import { crearPerfume, resolverFicha } from './perfumes';
+import { actualizarFrascoImportado, crearPerfume, resolverFicha } from './perfumes';
 import { documentoParaIa, type PerfumeExportable } from '@/dominio/exportacion-ia';
 import type { DuracionPercibida, Estacion, Momento } from '@/dominio/tipos';
 
@@ -276,6 +282,77 @@ export interface PrevisualizacionImportacion {
   familiasDesconocidas: string[];
   /** Nombres que ya estan en la coleccion, para avisar del duplicado. */
   duplicados: string[];
+  /**
+   * Lo que cambiaria en cada fila que ya esta en la coleccion si se elige
+   * actualizar. `cambios` es `null` cuando la categorizacion ya es la misma.
+   */
+  actualizaciones: ActualizacionPrevista[];
+}
+
+export interface ActualizacionPrevista {
+  linea: number;
+  nombre: string;
+  marca: string;
+  /** Cuantos frascos propios se tocarian (mas de uno si estaba repetido). */
+  frascos: number;
+  cambios: CambiosCategorizacion | null;
+}
+
+interface FrascoParaImportar extends FrascoExistente, Categorizacion {}
+
+/**
+ * Mis frascos agrupados por la clave de busqueda de su ficha, con su
+ * categorizacion actual. Los contextos van con el nombre guardado.
+ */
+async function frascosPorClave(db: Db, userId: string): Promise<Map<string, FrascoParaImportar[]>> {
+  const perfumes = await db
+    .select({
+      id: schema.perfume.id,
+      clave: schema.ficha.busquedaNormalizada,
+      concentracion: schema.ficha.concentracion,
+    })
+    .from(schema.perfume)
+    .innerJoin(schema.ficha, eq(schema.ficha.id, schema.perfume.fichaId))
+    .where(eq(schema.perfume.userId, userId))
+    .orderBy(asc(schema.perfume.creadoEn));
+
+  const porClave = new Map<string, FrascoParaImportar[]>();
+  if (perfumes.length === 0) return porClave;
+  const ids = perfumes.map((p) => p.id);
+
+  const [contextos, estaciones, momentos] = await Promise.all([
+    db
+      .select({ perfumeId: schema.perfumeContexto.perfumeId, valor: schema.contexto.nombre })
+      .from(schema.perfumeContexto)
+      .innerJoin(schema.contexto, eq(schema.contexto.id, schema.perfumeContexto.contextoId))
+      .where(inArray(schema.perfumeContexto.perfumeId, ids)),
+    db
+      .select({ perfumeId: schema.perfumeEstacion.perfumeId, valor: schema.perfumeEstacion.estacion })
+      .from(schema.perfumeEstacion)
+      .where(inArray(schema.perfumeEstacion.perfumeId, ids)),
+    db
+      .select({ perfumeId: schema.perfumeMomento.perfumeId, valor: schema.perfumeMomento.momento })
+      .from(schema.perfumeMomento)
+      .where(inArray(schema.perfumeMomento.perfumeId, ids)),
+  ]);
+  const agrupar = (filas: { perfumeId: string; valor: string }[]) => {
+    const mapa = new Map<string, string[]>();
+    for (const f of filas) mapa.set(f.perfumeId, [...(mapa.get(f.perfumeId) ?? []), f.valor]);
+    return mapa;
+  };
+  const [ctx, est, mom] = [agrupar(contextos), agrupar(estaciones), agrupar(momentos)];
+
+  for (const p of perfumes) {
+    const frasco: FrascoParaImportar = {
+      id: p.id,
+      concentracion: p.concentracion,
+      contextos: ctx.get(p.id) ?? [],
+      estaciones: est.get(p.id) ?? [],
+      momentos: mom.get(p.id) ?? [],
+    };
+    porClave.set(p.clave, [...(porClave.get(p.clave) ?? []), frasco]);
+  }
+  return porClave;
 }
 
 export async function previsualizarImportacion(
@@ -285,30 +362,33 @@ export async function previsualizarImportacion(
   const analisis = analizarCsvColeccion(texto);
   const db = crearDb();
 
-  const [contextos, familias, existentes] = await Promise.all([
+  const [contextos, familias, porClave] = await Promise.all([
     db.select().from(schema.contexto).where(eq(schema.contexto.userId, userId)),
     db.select().from(schema.familia),
-    db
-      .select({ clave: schema.ficha.busquedaNormalizada })
-      .from(schema.perfume)
-      .innerJoin(schema.ficha, eq(schema.ficha.id, schema.perfume.fichaId))
-      .where(eq(schema.perfume.userId, userId)),
+    frascosPorClave(db, userId),
   ]);
 
-  const nombresContexto = new Set(contextos.flatMap((c) => [normalizar(c.nombre), c.slug]));
+  // El nombre guardado de cada contexto, por su nombre normalizado y su slug.
+  const nombreContexto = new Map<string, string>();
+  for (const c of contextos) {
+    nombreContexto.set(normalizar(c.nombre), c.nombre);
+    nombreContexto.set(c.slug, c.nombre);
+  }
   const nombresFamilia = new Set(familias.flatMap((f) => [normalizar(f.nombre), f.slug]));
-  const clavesExistentes = new Set(existentes.map((e) => e.clave));
 
   const contextosDesconocidos = new Set<string>();
   const familiasDesconocidas = new Set<string>();
   const duplicados: string[] = [];
+  const actualizaciones: ActualizacionPrevista[] = [];
   const errores = [...analisis.errores];
   const importables: typeof analisis.filas = [];
 
   for (const fila of analisis.filas) {
-    const resueltos = fila.contextos.filter((c) => nombresContexto.has(normalizar(c)));
+    const resueltos = fila.contextos
+      .map((c) => nombreContexto.get(normalizar(c)))
+      .filter((c): c is string => Boolean(c));
     for (const c of fila.contextos) {
-      if (!nombresContexto.has(normalizar(c))) contextosDesconocidos.add(c);
+      if (!nombreContexto.has(normalizar(c))) contextosDesconocidos.add(c);
     }
     for (const f of fila.familias) {
       if (!nombresFamilia.has(normalizar(f))) familiasDesconocidas.add(f);
@@ -324,8 +404,19 @@ export async function previsualizarImportacion(
       continue;
     }
 
-    if (clavesExistentes.has(normalizar(`${fila.nombre} ${fila.marca}`))) {
+    const frascos = frascosQueCasan(fila, porClave.get(claveBusqueda(fila.nombre, fila.marca)) ?? []);
+    if (frascos.length > 0) {
       duplicados.push(`${fila.nombre} · ${fila.marca}`);
+      const nueva = { contextos: resueltos, estaciones: fila.estaciones, momentos: fila.momentos };
+      const cambios =
+        frascos.map((f) => compararCategorizacion(f, nueva)).find((c) => c !== null) ?? null;
+      actualizaciones.push({
+        linea: fila.linea,
+        nombre: fila.nombre,
+        marca: fila.marca,
+        frascos: frascos.length,
+        cambios,
+      });
     }
     importables.push(fila);
   }
@@ -337,11 +428,14 @@ export async function previsualizarImportacion(
     contextosDesconocidos: [...contextosDesconocidos],
     familiasDesconocidas: [...familiasDesconocidas],
     duplicados,
+    actualizaciones,
   };
 }
 
 export interface ResultadoImportacionFinal {
   creados: number;
+  /** Filas que han actualizado uno o mas frascos que ya estaban. */
+  actualizados: number;
   omitidos: number;
   errores: string[];
 }
@@ -352,21 +446,20 @@ export interface ResultadoImportacionFinal {
  * Exige lo mismo que el alta manual: al menos un contexto, una estacion y un
  * momento. Las filas que no llegan se rechazan en la previsualizacion, con su
  * numero de linea y el motivo, antes de tocar la base de datos.
+ *
+ * Las filas cuyo perfume ya esta en la coleccion siguen `modo`: se omiten, se
+ * usan para recategorizar el frasco que hay, o se dan de alta otra vez.
  */
 export async function importarColeccion(
   userId: string,
   filas: FilaColeccion[],
-  opciones: { omitirDuplicados: boolean },
+  opciones: { modo: ModoDuplicados },
 ): Promise<ResultadoImportacionFinal> {
   const db = crearDb();
-  const [contextos, familias, existentes] = await Promise.all([
+  const [contextos, familias, porClave] = await Promise.all([
     db.select().from(schema.contexto).where(eq(schema.contexto.userId, userId)),
     db.select().from(schema.familia),
-    db
-      .select({ clave: schema.ficha.busquedaNormalizada })
-      .from(schema.perfume)
-      .innerJoin(schema.ficha, eq(schema.ficha.id, schema.perfume.fichaId))
-      .where(eq(schema.perfume.userId, userId)),
+    frascosPorClave(db, userId),
   ]);
 
   const idContexto = new Map<string, string>();
@@ -379,18 +472,73 @@ export async function importarColeccion(
     idFamilia.set(normalizar(f.nombre), f.id);
     idFamilia.set(f.slug, f.id);
   }
-  const clavesExistentes = new Set(existentes.map((e) => e.clave));
+  // Las claves dadas de alta en esta misma importacion, para no repetirlas.
+  const creadasAhora = new Set<string>();
 
-  const resultado: ResultadoImportacionFinal = { creados: 0, omitidos: 0, errores: [] };
+  const resultado: ResultadoImportacionFinal = {
+    creados: 0,
+    actualizados: 0,
+    omitidos: 0,
+    errores: [],
+  };
 
   for (const fila of filas) {
-    const clave = normalizar(`${fila.nombre} ${fila.marca}`);
-    if (opciones.omitirDuplicados && clavesExistentes.has(clave)) {
-      resultado.omitidos += 1;
-      continue;
-    }
+    const clave = claveBusqueda(fila.nombre, fila.marca);
+    const notas = [
+      ...fila.notasSalida.map((nombre) => ({ nombre, nivel: 'SALIDA' as const })),
+      ...fila.notasCorazon.map((nombre) => ({ nombre, nivel: 'CORAZON' as const })),
+      ...fila.notasFondo.map((nombre) => ({ nombre, nivel: 'FONDO' as const })),
+    ];
+    const familiaIds = fila.familias
+      .map((f) => idFamilia.get(normalizar(f)))
+      .filter((id): id is string => Boolean(id));
+    const contextoIds = [
+      ...new Set(
+        fila.contextos
+          .map((c) => idContexto.get(normalizar(c)))
+          .filter((id): id is string => Boolean(id)),
+      ),
+    ];
+    const frascos = frascosQueCasan(fila, porClave.get(clave) ?? []);
+    const yaEsta = frascos.length > 0 || creadasAhora.has(clave);
 
     try {
+      if (yaEsta && opciones.modo === 'omitir') {
+        resultado.omitidos += 1;
+        continue;
+      }
+
+      if (yaEsta && opciones.modo === 'actualizar') {
+        // Repetida dentro del mismo fichero y dada de alta hace un momento.
+        if (frascos.length === 0) {
+          resultado.omitidos += 1;
+          continue;
+        }
+        for (const frasco of frascos) {
+          await actualizarFrascoImportado(userId, frasco.id, {
+            contextoIds,
+            estaciones: fila.estaciones as Estacion[],
+            momentos: fila.momentos as Momento[],
+            estado: fila.estadoIndicado ? fila.estado : undefined,
+            volumenMl: fila.volumenMl ?? undefined,
+            fechaCompra: fila.fechaCompra ?? undefined,
+            valoracion: fila.valoracion ?? undefined,
+            notasPersonales: fila.notasPersonales ?? undefined,
+            ficha: {
+              nombre: fila.nombre,
+              marca: fila.marca,
+              concentracion: fila.concentracion as never,
+              anioLanzamiento: fila.anioLanzamiento,
+              fragranticaUrl: fila.fragranticaUrl,
+              notas,
+              familiaIds,
+            },
+          });
+        }
+        resultado.actualizados += 1;
+        continue;
+      }
+
       await crearPerfume(userId, {
         nombre: fila.nombre,
         marca: fila.marca,
@@ -402,23 +550,15 @@ export async function importarColeccion(
         valoracion: fila.valoracion,
         notasPersonales: fila.notasPersonales,
         fragranticaUrl: fila.fragranticaUrl,
-        // La importacion decide los duplicados con su propia casilla.
+        // La importacion decide los duplicados con su propio modo.
         confirmarDuplicado: true,
-        notas: [
-          ...fila.notasSalida.map((nombre) => ({ nombre, nivel: 'SALIDA' as const })),
-          ...fila.notasCorazon.map((nombre) => ({ nombre, nivel: 'CORAZON' as const })),
-          ...fila.notasFondo.map((nombre) => ({ nombre, nivel: 'FONDO' as const })),
-        ],
-        familiaIds: fila.familias
-          .map((f) => idFamilia.get(normalizar(f)))
-          .filter((id): id is string => Boolean(id)),
-        contextoIds: fila.contextos
-          .map((c) => idContexto.get(normalizar(c)))
-          .filter((id): id is string => Boolean(id)),
+        notas,
+        familiaIds,
+        contextoIds,
         estaciones: fila.estaciones as Estacion[],
         momentos: fila.momentos as Momento[],
       });
-      clavesExistentes.add(clave);
+      creadasAhora.add(clave);
       resultado.creados += 1;
     } catch (error) {
       resultado.errores.push(
@@ -733,7 +873,10 @@ function conFechas(copia: Copia): Copia {
 
   return {
     ...copia,
-    perfumes: revivir(copia.perfumes, 'perfumes'),
+    // Las copias de cuando los decants se llamaban muestras dicen MUESTRA.
+    perfumes: revivir(copia.perfumes, 'perfumes').map((p) =>
+      (p.estado as string) === 'MUESTRA' ? { ...p, estado: 'DECANT' as const } : p,
+    ),
     fichas: revivir(copia.fichas, 'fichas'),
     contextos: revivir(copia.contextos, 'contextos'),
     usos: revivir(copia.usos, 'usos'),

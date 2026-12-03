@@ -12,6 +12,7 @@
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { parsearCsv } from '@/dominio/csv';
 import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const hayBaseDeDatos = Boolean(process.env.DATABASE_URL);
@@ -75,7 +76,7 @@ cuando('importación y exportación de la colección (sección 9)', () => {
     const csv = csvDePrueba(40);
     const previa = await servicios.previsualizarImportacion(USUARIO, csv);
     const resultado = await servicios.importarColeccion(USUARIO, previa.filas, {
-      omitirDuplicados: true,
+      modo: 'omitir',
     });
 
     expect(resultado.creados).toBe(40);
@@ -96,10 +97,75 @@ cuando('importación y exportación de la colección (sección 9)', () => {
     expect(previa.duplicados).toHaveLength(40);
 
     const resultado = await servicios.importarColeccion(USUARIO, previa.filas, {
-      omitirDuplicados: true,
+      modo: 'omitir',
     });
     expect(resultado.creados).toBe(0);
     expect(resultado.omitidos).toBe(40);
+  });
+
+  describe('actualizar los que ya están', () => {
+    const marca = `${marcaDeLaCorrida}-Recat`;
+    const cabecera = 'nombre,marca,concentracion,valoracion,notas_fondo,contextos,estaciones,momentos';
+    const original = `${cabecera}\nRecategorizado,${marca},EDP,4,,Gimnasio;Amigos,PRIMAVERA;VERANO,DIA`;
+    // Sin valoración ni estado: lo que no viene no se toca.
+    const corregido = `${cabecera}\nRecategorizado,${marca},EDP,,Vainilla,Cita;Amigos,PRIMAVERA;VERANO;OTONO,DIA;NOCHE`;
+
+    async function filasExportadas() {
+      const [cab, ...filas] = parsearCsv(await servicios.exportarColeccionCsv(USUARIO));
+      return filas
+        .map((f) => Object.fromEntries(cab!.map((c, i) => [c, f[i] ?? ''])))
+        .filter((f) => f.marca === marca);
+    }
+    const ordenada = (lista: string) => lista.split(';').sort();
+
+    it('dos frascos del mismo perfume, uno de ellos dado de alta como duplicado', async () => {
+      const previa = await servicios.previsualizarImportacion(USUARIO, original);
+      await servicios.importarColeccion(USUARIO, previa.filas, { modo: 'omitir' });
+      const otra = await servicios.previsualizarImportacion(USUARIO, original);
+      const resultado = await servicios.importarColeccion(USUARIO, otra.filas, { modo: 'duplicar' });
+      expect(resultado.creados).toBe(1);
+      expect(await filasExportadas()).toHaveLength(2);
+    });
+
+    it('la previsualización enseña qué cambia en cada eje', async () => {
+      const previa = await servicios.previsualizarImportacion(USUARIO, corregido);
+      expect(previa.actualizaciones).toEqual([
+        expect.objectContaining({
+          nombre: 'Recategorizado',
+          frascos: 2,
+          cambios: {
+            contextos: { quitar: ['Gimnasio'], anadir: ['Cita'] },
+            estaciones: { quitar: [], anadir: ['OTONO'] },
+            momentos: { quitar: [], anadir: ['NOCHE'] },
+          },
+        }),
+      ]);
+    });
+
+    it('reescribe la categorización de los dos frascos y no crea ninguno', async () => {
+      const previa = await servicios.previsualizarImportacion(USUARIO, corregido);
+      const resultado = await servicios.importarColeccion(USUARIO, previa.filas, {
+        modo: 'actualizar',
+      });
+      expect(resultado).toEqual({ creados: 0, actualizados: 1, omitidos: 0, errores: [] });
+
+      const filas = await filasExportadas();
+      expect(filas).toHaveLength(2);
+      for (const f of filas) {
+        expect(ordenada(f.contextos!)).toEqual(['Amigos', 'Cita']);
+        expect(ordenada(f.estaciones!)).toEqual(['OTONO', 'PRIMAVERA', 'VERANO']);
+        expect(ordenada(f.momentos!)).toEqual(['DIA', 'NOCHE']);
+        // La valoración no venía: se conserva. La ficha no tenía notas: se completa.
+        expect(f.valoracion).toBe('4');
+        expect(f.estado).toBe('LO_TENGO');
+        expect(f.notas_fondo).toBe('Vainilla');
+      }
+    });
+
+    it('volver a previsualizar el mismo fichero ya no ve cambios', async () => {
+      const previa = await servicios.previsualizarImportacion(USUARIO, corregido);
+      expect(previa.actualizaciones).toEqual([expect.objectContaining({ cambios: null })]);
+    });
   });
 
   it('la importación deduplica las notas por nombre normalizado', async () => {

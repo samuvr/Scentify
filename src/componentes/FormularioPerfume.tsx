@@ -27,7 +27,7 @@ import {
   type RespuestaPerfume,
 } from '@/app/acciones';
 import { ResultadoEvaluacion } from '@/componentes/ResultadoEvaluacion';
-import type { Estacion, Momento } from '@/dominio/tipos';
+import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
 import { familiasDeAcordes } from '@/dominio/familias';
 import { urlDeFichaEn, type FichaFragrantica, type VotoEje } from '@/dominio/fragrantica';
 import { masVotadas } from '@/dominio/votos';
@@ -167,20 +167,20 @@ export function FormularioPerfume({
   yaLoTengo = false,
   deseoId,
   evaluar = false,
-  muestra = false,
-  fechaMuestra,
+  decantParaRegistrar = false,
+  fechaUso,
   recienComprado = false,
 }: {
   perfumeId?: string;
   /**
-   * Una muestra, un decant o un probador: los mismos pasos que el alta, sin
-   * inventario, y al guardar se va a registrar el uso. Se guarda con estado
-   * MUESTRA, fuera de la coleccion.
+   * «Decant nuevo» desde Hoy o el calendario: los mismos pasos que el alta,
+   * sin inventario, y al guardar se va a registrar el uso. Se guarda como
+   * DECANT, en la pestaña de decants.
    */
-  muestra?: boolean;
-  /** La muestra es de un dia concreto del calendario, no de hoy. */
-  fechaMuestra?: string;
-  /** Al editar desde «Lo he comprado» de una muestra: abre el inventario. */
+  decantParaRegistrar?: boolean;
+  /** El uso es de un dia concreto del calendario, no de hoy. */
+  fechaUso?: string;
+  /** Al editar desde «Lo he comprado» de un decant: abre el inventario. */
   recienComprado?: boolean;
   /**
    * «¿Merece la pena?»: los mismos pasos que el alta, pero sin inventario y
@@ -387,8 +387,10 @@ export function FormularioPerfume({
     setErrorEnlace(null);
     const parametros = new URLSearchParams({ url });
     if (deseoId) parametros.set('deseo', deseoId);
-    if (muestra && fechaMuestra) parametros.set('fecha', fechaMuestra);
-    const ruta = evaluar ? '/evaluar' : muestra ? '/muestra' : '/coleccion/nuevo';
+    if (decantParaRegistrar && fechaUso) parametros.set('fecha', fechaUso);
+    // El tipo elegido no se pierde al leer la ficha.
+    if (!evaluar && !decantParaRegistrar && esDecant(v.estado)) parametros.set('tipo', 'decant');
+    const ruta = evaluar ? '/evaluar' : decantParaRegistrar ? '/decant' : '/coleccion/nuevo';
     abrirConTransicion(() => router.push(`${ruta}?${parametros}`));
   }
 
@@ -554,11 +556,11 @@ export function FormularioPerfume({
 
     if (respuesta.ok) {
       sinCambios.current = true;
-      // Guardada la muestra, lo que queda es registrar el uso: a Hoy (o al dia
-      // del calendario) con ella ya elegida.
-      if (muestra && !perfumeId) {
+      // Guardado el decant, lo que queda es registrar el uso: a Hoy (o al dia
+      // del calendario) con el ya elegido.
+      if (decantParaRegistrar && !perfumeId) {
         const elegir = `elegir=${respuesta.id}`;
-        router.push(fechaMuestra ? `/mas/calendario/${fechaMuestra}?${elegir}` : `/?${elegir}`);
+        router.push(fechaUso ? `/mas/calendario/${fechaUso}?${elegir}` : `/?${elegir}`);
         return;
       }
       // Al editar se sustituye el editor en el historial: «atrás» desde la
@@ -649,8 +651,8 @@ export function FormularioPerfume({
     irAPaso(0);
   }
 
-  /** Evaluando o con una muestra, el inventario sobra: se acaba en los contextos. */
-  const sinInventario = soloEvaluar || (muestra && !perfumeId);
+  /** Evaluando o con un decant para registrar, el inventario sobra: se acaba en los contextos. */
+  const sinInventario = soloEvaluar || (decantParaRegistrar && !perfumeId);
   const ultimoPaso = sinInventario ? PASOS.length - 2 : PASOS.length - 1;
 
   const puedeAvanzar = [
@@ -1018,18 +1020,52 @@ export function FormularioPerfume({
       </section>
   );
 
-  // «Muestra» solo se ofrece a lo que ya lo era: lo comprado no vuelve atras
-  // sin querer, pero se puede deshacer un «Lo he comprado» pulsado por error.
-  const estadosPosibles =
-    iniciales?.estado === 'MUESTRA'
-      ? (['LO_TENGO', 'LO_TUVE', 'MUESTRA'] as const)
-      : (['LO_TENGO', 'LO_TUVE'] as const);
+  // Cada tipo tiene sus dos estados: el frasco se tiene o se tuvo; el decant
+  // esta en uso o se ha acabado. Frasco o decant se elige arriba.
+  const estadosPosibles = esDecant(v.estado)
+    ? (['DECANT', 'DECANT_GASTADO'] as const)
+    : (['LO_TENGO', 'LO_TUVE'] as const);
+  const TEXTO_ESTADO: Record<EstadoPerfume, string> = {
+    LO_TENGO: 'Lo tengo',
+    LO_TUVE: 'Lo tuve',
+    DECANT: 'En uso',
+    DECANT_GASTADO: 'Se ha acabado',
+  };
+  /**
+   * Frasco o decant: en el alta (tambien al compartir desde Fragrantica), y al
+   * editar un decant, para deshacer un «Lo he comprado» pulsado por error. No
+   * al evaluar ni en el «Decant nuevo» de Hoy, que ya lo es.
+   */
+  const elegirTipo =
+    !soloEvaluar &&
+    !decantParaRegistrar &&
+    (!perfumeId || (iniciales ? esDecant(iniciales.estado) : false));
+  const selectorTipo = () => (
+    <div role="group" aria-label="Frasco o decant" className="grid grid-cols-2 gap-2">
+      {[
+        { decant: false, texto: 'Frasco' },
+        { decant: true, texto: 'Decant' },
+      ].map(({ decant, texto }) => (
+        <button
+          key={texto}
+          type="button"
+          aria-pressed={esDecant(v.estado) === decant}
+          onClick={() => {
+            if (esDecant(v.estado) !== decant) cambiar({ estado: decant ? 'DECANT' : 'LO_TENGO' });
+          }}
+          className="opcion"
+        >
+          {texto}
+        </button>
+      ))}
+    </div>
+  );
 
   const seccionInventario = () => (
       <section className="space-y-4">
         <div>
           <span className="block text-sm font-medium text-texto-tenue">Estado</span>
-          <div className={`mt-1 grid gap-2 ${estadosPosibles.length > 2 ? 'grid-cols-3' : 'grid-cols-2'}`}>
+          <div className="mt-1 grid grid-cols-2 gap-2">
             {estadosPosibles.map((e) => (
               <button
                 key={e}
@@ -1038,7 +1074,7 @@ export function FormularioPerfume({
                 onClick={() => cambiar({ estado: e })}
                 className="opcion"
               >
-                {e === 'LO_TENGO' ? 'Lo tengo' : e === 'LO_TUVE' ? 'Lo tuve' : 'Muestra'}
+                {TEXTO_ESTADO[e]}
               </button>
             ))}
           </div>
@@ -1287,9 +1323,11 @@ export function FormularioPerfume({
       ? 'Guardando…'
       : perfumeId
         ? 'Guardar cambios'
-        : muestra
+        : decantParaRegistrar
           ? 'Guardar y registrar el uso'
-          : 'Añadir a la colección';
+          : esDecant(v.estado)
+            ? 'Añadir a mis decants'
+            : 'Añadir a la colección';
   const accionFinal = () => void (soloEvaluar ? evaluarCompra() : guardar());
   const ocupado = soloEvaluar ? evaluando : guardando;
 
@@ -1300,6 +1338,7 @@ export function FormularioPerfume({
           Enhorabuena. Revisa lo marcado, añade el volumen o la valoración si quieres, y guárdalo.
         </p>
       ) : null}
+      {elegirTipo ? selectorTipo() : null}
       {modo === 'pasos' ? (
         <div className="space-y-2">
           <p className="text-sm text-texto-tenue">

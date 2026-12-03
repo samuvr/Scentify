@@ -12,10 +12,40 @@ export type Estacion = 'PRIMAVERA' | 'VERANO' | 'OTONO' | 'INVIERNO';
 export type Momento = 'DIA' | 'NOCHE';
 
 /**
- * MUESTRA: probado sin tenerlo (muestra, decant, probador). Se registran sus
- * usos, pero no es de la coleccion.
+ * LO_TENGO y LO_TUVE son frascos. DECANT es lo que se tiene en pequeño (un
+ * decant, una muestra, el probador de una tienda): se recomienda como un
+ * frasco, pero vive en su propia pestaña de la coleccion. Al acabarse pasa a
+ * DECANT_GASTADO, que sale de las sugerencias y conserva su historial.
  */
-export type EstadoPerfume = 'LO_TENGO' | 'LO_TUVE' | 'MUESTRA';
+export type EstadoPerfume = 'LO_TENGO' | 'LO_TUVE' | 'DECANT' | 'DECANT_GASTADO';
+
+export const ESTADOS_PERFUME: readonly EstadoPerfume[] = [
+  'LO_TENGO',
+  'LO_TUVE',
+  'DECANT',
+  'DECANT_GASTADO',
+];
+
+export const esEstadoPerfume = (valor: string): valor is EstadoPerfume =>
+  (ESTADOS_PERFUME as readonly string[]).includes(valor);
+
+/** Un decant, gastado o no: va en la pestaña Decants y no en la de frascos. */
+export const esDecant = (estado: EstadoPerfume): boolean =>
+  estado === 'DECANT' || estado === 'DECANT_GASTADO';
+
+/**
+ * Lo que se tiene y se puede poner hoy: el frasco que tengo y el decant que
+ * no se ha acabado. Es el filtro duro de las sugerencias.
+ */
+export const loTengoParaPonerme = (estado: EstadoPerfume): boolean =>
+  estado === 'LO_TENGO' || estado === 'DECANT';
+
+export const ESTADO_LEGIBLE: Record<EstadoPerfume, string> = {
+  LO_TENGO: 'Lo tengo',
+  LO_TUVE: 'Lo tuve',
+  DECANT: 'Decant',
+  DECANT_GASTADO: 'Decant gastado',
+};
 
 export type DuracionPercibida = 'MENOS_2H' | 'DE_2_4H' | 'DE_4_6H' | 'DE_6_8H' | 'MAS_8H';
 

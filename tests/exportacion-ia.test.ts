@@ -120,13 +120,18 @@ describe('documento para IA', () => {
     expect(doc).not.toHaveProperty('ya_no_tengo');
   });
 
-  it('separa lo probado con muestra de la colección', () => {
+  it('separa los decants, y los gastados, de la colección', () => {
     const doc = documentoParaIa({
       ...BASE,
-      perfumes: [perfume(), perfume({ nombre: 'Aventus', marca: 'Creed', estado: 'MUESTRA' })],
+      perfumes: [
+        perfume(),
+        perfume({ nombre: 'Aventus', marca: 'Creed', estado: 'DECANT' }),
+        perfume({ nombre: 'Erba Pura', marca: 'Xerjoff', estado: 'DECANT_GASTADO' }),
+      ],
     });
     expect(doc.coleccion.map((p) => p.nombre)).toEqual(['Khamrah']);
     expect(doc.resumen.perfumes).toBe(1);
-    expect(doc.probados_con_muestra?.map((p) => p.nombre)).toEqual(['Aventus']);
+    expect(doc.decants?.map((p) => p.nombre)).toEqual(['Aventus']);
+    expect(doc.decants_gastados?.map((p) => p.nombre)).toEqual(['Erba Pura']);
   });
 });

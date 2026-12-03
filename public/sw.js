@@ -40,7 +40,7 @@
  * v11: tampoco se guarda el editor con ?fragrantica=1, que vuelve a leer la
  *     ficha al abrirse: una copia vieja lo hacia con el codigo anterior.
  */
-const VERSION = 'v11';
+const VERSION = 'v12';
 const CACHE_ARMAZON = `scentify-armazon-${VERSION}`;
 const CACHE_DATOS = `scentify-datos-${VERSION}`;
 const ETIQUETA_SYNC = 'sincronizar-usos';
@@ -189,10 +189,11 @@ self.addEventListener('fetch', (evento) => {
 
   // El alta con lo que llega de Fragrantica es de un solo uso: lo que trae
   // depende del catalogo de ese momento, y una copia vieja lo enseñaria mal.
-  // Igual con la muestra.
+  // Igual con el decant nuevo.
   if (
     request.mode === 'navigate' &&
     (url.pathname === '/coleccion/nuevo' ||
+      url.pathname === '/decant' ||
       url.pathname === '/muestra' ||
       /^\/coleccion\/[^/]+\/editar$/.test(url.pathname)) &&
     url.search !== ''

@@ -3,6 +3,10 @@ import { describe, expect, it } from 'vitest';
 import {
   analizarCsvColeccion,
   CABECERAS_COLECCION,
+  compararCategorizacion,
+  esModoDuplicados,
+  frascosQueCasan,
+  MODOS_DUPLICADOS,
   parsearCsv,
   serializarCsv,
 } from '@/dominio/csv';
@@ -107,10 +111,21 @@ describe('importación de colección', () => {
     expect(resultado.filas[0]).toMatchObject({ nombre: 'Asad', estado: 'LO_TENGO' });
   });
 
-  it('acepta las muestras que escribe la propia exportación', () => {
+  it('acepta los decants que escribe la propia exportación', () => {
+    const csv = [
+      `${minima},estado`,
+      'Aventus,Creed,Oficina,VERANO,DIA,DECANT',
+      'Erba Pura,Xerjoff,Oficina,VERANO,DIA,DECANT_GASTADO',
+    ].join('\n');
+    const resultado = analizarCsvColeccion(csv);
+    expect(resultado.errores).toEqual([]);
+    expect(resultado.filas.map((f) => f.estado)).toEqual(['DECANT', 'DECANT_GASTADO']);
+  });
+
+  it('lee como decant el estado MUESTRA de las exportaciones antiguas', () => {
     const resultado = analizarCsvColeccion(`${minima},estado\nAventus,Creed,Oficina,VERANO,DIA,MUESTRA`);
     expect(resultado.errores).toEqual([]);
-    expect(resultado.filas[0]).toMatchObject({ nombre: 'Aventus', estado: 'MUESTRA' });
+    expect(resultado.filas[0]).toMatchObject({ nombre: 'Aventus', estado: 'DECANT' });
   });
 
   it('avisa fila a fila sin descartar el resto del fichero', () => {
@@ -193,5 +208,57 @@ describe('importación de colección', () => {
 
   it('un fichero vacío no revienta', () => {
     expect(analizarCsvColeccion('').errores[0]?.motivo).toContain('vacío');
+  });
+});
+
+describe('filas que ya están en la colección', () => {
+  const minima = 'nombre,marca,contextos,estaciones,momentos';
+
+  it('recuerda si el fichero traía el estado', () => {
+    const sin = analizarCsvColeccion(`${minima}\nAsad,Lattafa,Cita,OTONO,NOCHE`);
+    expect(sin.filas[0]).toMatchObject({ estado: 'LO_TENGO', estadoIndicado: false });
+    const con = analizarCsvColeccion(`${minima},estado\nAsad,Lattafa,Cita,OTONO,NOCHE,LO_TUVE`);
+    expect(con.filas[0]).toMatchObject({ estado: 'LO_TUVE', estadoIndicado: true });
+  });
+
+  it('casa por concentración si la fila la trae y algún frasco la tiene', () => {
+    const edt = { id: 'a', concentracion: 'EDT' };
+    const edp = { id: 'b', concentracion: 'EDP' };
+    expect(frascosQueCasan({ concentracion: 'EDP' }, [edt, edp])).toEqual([edp]);
+    // Sin concentración en la fila, o sin ninguno que la tenga: todos.
+    expect(frascosQueCasan({ concentracion: null }, [edt, edp])).toEqual([edt, edp]);
+    expect(frascosQueCasan({ concentracion: 'PARFUM' }, [edt, edp])).toEqual([edt, edp]);
+    expect(frascosQueCasan({ concentracion: 'EDP' }, [])).toEqual([]);
+  });
+
+  it('describe lo que se quita y lo que se añade en cada eje', () => {
+    const antes = {
+      contextos: ['Cita', 'Amigos', 'Gimnasio'],
+      estaciones: ['PRIMAVERA', 'VERANO'],
+      momentos: ['DIA', 'NOCHE'],
+    };
+    const despues = {
+      contextos: ['Cita', 'Amigos'],
+      estaciones: ['PRIMAVERA', 'VERANO', 'OTONO'],
+      momentos: ['NOCHE', 'DIA'],
+    };
+    expect(compararCategorizacion(antes, despues)).toEqual({
+      contextos: { quitar: ['Gimnasio'], anadir: [] },
+      estaciones: { quitar: [], anadir: ['OTONO'] },
+      momentos: { quitar: [], anadir: [] },
+    });
+  });
+
+  it('sin cambios devuelve null, aunque cambie el orden', () => {
+    const c = { contextos: ['Cita'], estaciones: ['OTONO', 'INVIERNO'], momentos: ['NOCHE'] };
+    expect(
+      compararCategorizacion(c, { ...c, estaciones: ['INVIERNO', 'OTONO'] }),
+    ).toBeNull();
+  });
+
+  it('reconoce los tres modos y nada más', () => {
+    expect(MODOS_DUPLICADOS.every(esModoDuplicados)).toBe(true);
+    expect(esModoDuplicados('borrar')).toBe(false);
+    expect(esModoDuplicados(true)).toBe(false);
   });
 });

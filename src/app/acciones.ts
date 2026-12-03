@@ -7,6 +7,7 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
+import { esModoDuplicados, type ModoDuplicados } from '@/dominio/csv';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
 import { esquemaParecido, MAXIMO_PARECIDOS } from '@/dominio/parecidos';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
@@ -17,6 +18,7 @@ import {
   crearPerfume,
   ErrorDuplicado,
   ErrorValidacion,
+  marcarDecantGastado,
   type DatosPerfume,
 } from '@/servicios/perfumes';
 import {
@@ -394,7 +396,7 @@ const esquemaPerfume = z.object({
   anioLanzamiento: z.coerce.number().int().min(1700).max(2200).nullable().optional(),
   volumenMl: z.coerce.number().int().positive().nullable().optional(),
   fechaCompra: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
-  estado: z.enum(['LO_TENGO', 'LO_TUVE', 'MUESTRA']),
+  estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
   valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
   notasPersonales: z.string().max(4000).nullable().optional(),
   fragranticaUrl: z.string().url().max(500).nullable().optional(),
@@ -482,6 +484,22 @@ export async function accionCambiarEstado(datos: FormData) {
   if (perfumeId) await cambiarEstado(userId, perfumeId, estado);
   revalidatePath('/coleccion');
   revalidatePath(`/coleccion/${perfumeId}`);
+}
+
+/**
+ * «¿Se ha acabado?» de un decant: desde la ficha, o justo despues de
+ * registrar su uso. `gastado=0` lo deshace (o lo reactiva).
+ */
+export async function accionMarcarDecant(datos: FormData): Promise<void> {
+  const userId = await exigirUsuario();
+  const perfumeId = String(datos.get('perfumeId') ?? '');
+  if (!esUuid(perfumeId)) return;
+  await marcarDecantGastado(userId, perfumeId, datos.get('gastado') === '1');
+  revalidatePath('/coleccion');
+  revalidatePath(`/coleccion/${perfumeId}`);
+  revalidatePath('/recomendacion');
+  revalidatePath('/estadisticas');
+  revalidatePath('/');
 }
 
 /* ------------------------------------------------------ recategorizacion */
@@ -658,11 +676,13 @@ export async function accionPrevisualizarImportacion(
 
 export async function accionImportar(
   texto: string,
-  omitirDuplicados: boolean,
+  modo: ModoDuplicados,
 ): Promise<ResultadoImportacionFinal> {
   const userId = await exigirUsuario();
+  // Llega del cliente: un valor raro se queda en lo que no toca nada.
+  const modoSeguro = esModoDuplicados(modo) ? modo : 'omitir';
   const previa = await previsualizarImportacion(userId, texto);
-  const resultado = await importarColeccion(userId, previa.filas, { omitirDuplicados });
+  const resultado = await importarColeccion(userId, previa.filas, { modo: modoSeguro });
   revalidatePath('/coleccion');
   revalidatePath('/estadisticas');
   return resultado;
