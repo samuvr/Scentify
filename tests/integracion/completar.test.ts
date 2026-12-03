@@ -2,8 +2,8 @@
  * Completar un uso por la noche (seccion 6.1), contra PostgreSQL. Se salta
  * solo si no hay `DATABASE_URL`.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
-import { usuarioDePruebas } from './usuario';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 
@@ -15,8 +15,10 @@ cuando('completar los detalles de un uso', () => {
   let orm: typeof import('drizzle-orm');
   let usoId: string;
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('completar');
     usos = await import('@/servicios/usos');
     esquema = await import('@/db/schema');
     orm = await import('drizzle-orm');

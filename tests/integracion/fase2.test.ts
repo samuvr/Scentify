@@ -2,9 +2,9 @@
  * Fase 2 contra PostgreSQL: lo que la logica pura no puede demostrar.
  * Se saltan solos si no hay `DATABASE_URL`.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { usuarioDePruebas } from './usuario';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 let USUARIO: string;
@@ -15,8 +15,10 @@ cuando('solapamiento de la wishlist (10.2)', () => {
   let consultas: typeof import('@/servicios/consultas');
   const sufijo = Date.now();
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('fase2');
     wishlist = await import('@/servicios/wishlist');
     perfumes = await import('@/servicios/perfumes');
     consultas = await import('@/servicios/consultas');
@@ -99,8 +101,10 @@ cuando('recordatorio diario (10.4)', () => {
   let recordatorio: typeof import('@/servicios/recordatorio');
   let ajustes: typeof import('@/servicios/ajustes');
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('fase2');
     recordatorio = await import('@/servicios/recordatorio');
     ajustes = await import('@/servicios/ajustes');
 

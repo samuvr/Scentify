@@ -1,24 +1,54 @@
 /**
- * El usuario contra el que corren los tests de integracion.
+ * Cuentas desechables para los tests de integracion.
  *
- * Se busca en la tabla en vez de fijar un UUID: la semilla solo usa
- * `SCENTIFY_USER_ID` si se le pasa, y si no genera uno aleatorio. Fijarlo aqui
- * hacia que los tests fallaran contra cualquier base sembrada sin esa variable,
- * con errores que no apuntaban a la causa.
+ * Antes todos compartian el primer usuario sembrado, y cada corrida le dejaba
+ * perfumes, usos y contextos de mas. Los tests que cuentan cosas («la copia
+ * trae seis contextos», «lo de siempre es el mas usado») fallaban a partir de
+ * la segunda corrida contra la misma base. Ahora cada bloque crea su propia
+ * cuenta, sembrada igual que una real con `sembrar_usuario()`, y la borra al
+ * terminar: se puede lanzar la suite tantas veces como haga falta.
  */
+import { randomUUID } from 'node:crypto';
+import { and, eq, notExists, sql } from 'drizzle-orm';
+
 import { crearDb, schema } from '@/db';
 
-export async function usuarioDePruebas(): Promise<string> {
-  const [usuario] = await crearDb()
-    .select({ id: schema.usuario.id })
-    .from(schema.usuario)
-    .orderBy(schema.usuario.creadoEn)
-    .limit(1);
+/** Crea una cuenta nueva con sus seis contextos y sus umbrales por defecto. */
+export async function crearUsuarioDePruebas(etiqueta = 'pruebas'): Promise<string> {
+  const db = crearDb();
+  const [usuario] = await db
+    .insert(schema.usuario)
+    .values({ email: `${etiqueta}-${randomUUID()}@ejemplo.com`, passwordHash: '!' })
+    .returning({ id: schema.usuario.id });
+  await db.execute(sql`select sembrar_usuario(${usuario!.id}::uuid)`);
+  return usuario!.id;
+}
 
-  if (!usuario) {
-    throw new Error(
-      'No hay ningún usuario en la base de datos. Ejecuta `npm run db:seed` antes de los tests.',
+/**
+ * Borra la cuenta y todo lo suyo, incluidas las fichas que dio de alta y que ya
+ * no usa nadie (las fichas sobreviven a las cuentas, asi que no caen solas).
+ *
+ * El orden importa: los usos apuntan a perfumes y los perfumes a contextos con
+ * `restrict`, asi que se quitan a mano antes de dejar que la cascada haga el
+ * resto.
+ */
+export async function borrarUsuarioDePruebas(id: string | undefined): Promise<void> {
+  if (!id) return;
+  const db = crearDb();
+  await db.delete(schema.uso).where(eq(schema.uso.userId, id));
+  await db.delete(schema.perfume).where(eq(schema.perfume.userId, id));
+  await db
+    .delete(schema.ficha)
+    .where(
+      and(
+        eq(schema.ficha.creadaPor, id),
+        notExists(
+          db
+            .select({ uno: sql`1` })
+            .from(schema.perfume)
+            .where(eq(schema.perfume.fichaId, schema.ficha.id)),
+        ),
+      ),
     );
-  }
-  return usuario.id;
+  await db.delete(schema.usuario).where(eq(schema.usuario.id, id));
 }

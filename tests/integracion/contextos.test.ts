@@ -3,9 +3,9 @@
  * mismo. Los usos van a un contexto propio (archivado, para no aparecer en las
  * pantallas ni en otros tests) y a fechas que no pisa nadie.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { usuarioDePruebas } from './usuario';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 let USUARIO: string;
@@ -14,8 +14,10 @@ cuando('contextos: frecuencia real y configuración', () => {
   const sufijo = Date.now();
   let contextoId: string;
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('contextos');
     const { crearDb, schema } = await import('@/db');
     const perfumes = await import('@/servicios/perfumes');
     const usos = await import('@/servicios/usos');

@@ -5,9 +5,9 @@
  * no puede demostrar, porque quien las hace cumplir es el esquema.
  * Se saltan solos si no hay `DATABASE_URL`.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { usuarioDePruebas } from './usuario';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 
@@ -25,8 +25,10 @@ cuando('reglas duras', () => {
   let contextoId: string;
   let perfumeId: string;
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('reglas-duras');
     const modulo = await import('@/db');
     esquema = await import('@/db/schema');
     perfumes = await import('@/servicios/perfumes');
