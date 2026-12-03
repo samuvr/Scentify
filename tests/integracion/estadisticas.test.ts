@@ -4,9 +4,9 @@
  * propio (archivado, para no aparecer en las pantallas ni en otros tests), asi
  * que se cuentan exactos aunque otros tests registren usos a la vez.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { usuarioDePruebas } from './usuario';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 let USUARIO: string;
@@ -17,8 +17,10 @@ cuando('desglose de la tasa de acierto y usos por combinación', () => {
   let contextoId: string;
   let perfumeId: string;
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('estadisticas');
     const { crearDb, schema } = await import('@/db');
     const perfumes = await import('@/servicios/perfumes');
     const usos = await import('@/servicios/usos');

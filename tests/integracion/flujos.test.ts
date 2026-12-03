@@ -2,8 +2,8 @@
  * Flujos que antes se cortaban a un paso del final, y la recategorizacion,
  * contra PostgreSQL. Se salta solo si no hay `DATABASE_URL`.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
-import { usuarioDePruebas } from './usuario';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 
@@ -28,8 +28,10 @@ cuando('flujos cerrados y recategorizacion', () => {
     ...extra,
   });
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('flujos');
     perfumes = await import('@/servicios/perfumes');
     usos = await import('@/servicios/usos');
     consultas = await import('@/servicios/consultas');

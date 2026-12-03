@@ -10,9 +10,9 @@
  * Cubren lo que los tests de dominio no pueden ver: que el esquema aguanta las
  * reglas duras y que la importacion y la exportacion cierran el circulo.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
-import { usuarioDePruebas } from './usuario';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const hayBaseDeDatos = Boolean(process.env.DATABASE_URL);
 const cuando = hayBaseDeDatos ? describe : describe.skip;
@@ -29,8 +29,10 @@ cuando('importación y exportación de la colección (sección 9)', () => {
    */
   const marcaDeLaCorrida = `Prueba-${Date.now()}`;
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('datos');
     servicios = await import('@/servicios/datos');
     consultas = await import('@/servicios/consultas');
   });

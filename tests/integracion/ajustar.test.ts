@@ -2,8 +2,8 @@
  * «Ajustar» un registro y buscar por palabras, contra PostgreSQL. Se salta
  * solo si no hay `DATABASE_URL`.
  */
-import { beforeAll, describe, expect, it } from 'vitest';
-import { usuarioDePruebas } from './usuario';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 
@@ -18,8 +18,10 @@ cuando('ajustar un registro sin perderlo', () => {
   let contextos: string[];
   const sufijo = crypto.randomUUID().slice(0, 8);
 
+  afterAll(() => borrarUsuarioDePruebas(USUARIO));
+
   beforeAll(async () => {
-    USUARIO = await usuarioDePruebas();
+    USUARIO = await crearUsuarioDePruebas('ajustar');
     usos = await import('@/servicios/usos');
     consultas = await import('@/servicios/consultas');
     esquema = await import('@/db/schema');
