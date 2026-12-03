@@ -12,6 +12,8 @@
  * dentro del campo y CRLF. Nada mas.
  */
 
+import { idDeFichaFragrantica } from './fragrantica';
+import { claveBusqueda } from './texto';
 import { esEstadoPerfume, type EstadoPerfume } from './tipos';
 
 export type FilaCsv = string[];
@@ -329,24 +331,39 @@ export const esModoDuplicados = (valor: unknown): valor is ModoDuplicados =>
 /** Lo minimo de un frasco existente para casarlo con una fila. */
 export interface FrascoExistente {
   id: string;
+  /** `claveBusqueda` de su ficha: nombre y marca normalizados. */
+  clave: string;
   concentracion: string | null;
+  /** El numero de la URL de Fragrantica de su ficha, si la tiene. */
+  idFragrantica: string | null;
 }
 
 /**
- * Los frascos propios a los que se refiere una fila, de entre los que tienen
- * su mismo nombre y marca. Si la fila trae concentracion y alguno la tiene,
- * solo esos: un EDT y un EDP del mismo nombre son perfumes distintos. Si
- * ninguno la tiene, todos: mejor corregir el frasco que hay que crear otro.
+ * Los frascos propios a los que se refiere una fila.
+ *
+ * Primero por la URL de Fragrantica: el numero de la ficha no depende de como
+ * se escribiera la marca al darla de alta («Lattafa» o «Lattafa Perfumes»).
+ * Si la fila no trae URL o ningun frasco la tiene, por nombre y marca; y si
+ * ademas trae concentracion y algun frasco la tiene, solo esos, que un EDT y
+ * un EDP del mismo nombre son perfumes distintos.
  */
 export function frascosQueCasan<T extends FrascoExistente>(
-  fila: Pick<FilaColeccion, 'concentracion'>,
-  mismosNombreYMarca: T[],
+  fila: Pick<FilaColeccion, 'nombre' | 'marca' | 'concentracion' | 'fragranticaUrl'>,
+  frascos: T[],
 ): T[] {
+  const id = fila.fragranticaUrl ? idDeFichaFragrantica(fila.fragranticaUrl) : null;
+  if (id) {
+    const porUrl = frascos.filter((f) => f.idFragrantica === id);
+    if (porUrl.length > 0) return porUrl;
+  }
+
+  const clave = claveBusqueda(fila.nombre, fila.marca);
+  const mismos = frascos.filter((f) => f.clave === clave);
   if (fila.concentracion) {
-    const misma = mismosNombreYMarca.filter((f) => f.concentracion === fila.concentracion);
+    const misma = mismos.filter((f) => f.concentracion === fila.concentracion);
     if (misma.length > 0) return misma;
   }
-  return mismosNombreYMarca;
+  return mismos;
 }
 
 export interface Categorizacion {

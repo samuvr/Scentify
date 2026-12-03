@@ -162,6 +162,22 @@ cuando('importación y exportación de la colección (sección 9)', () => {
       }
     });
 
+    it('reconoce por la URL de Fragrantica aunque la marca guardada sea otra', async () => {
+      const url = `https://www.fragrantica.es/perfume/X/Por-Url-${Date.now()}.html`;
+      const cab = 'nombre,marca,contextos,estaciones,momentos,fragrantica_url';
+      const alta = `${cab}\nPor URL,${marca} Perfumes,Gimnasio,VERANO,DIA,${url}`;
+      const previaAlta = await servicios.previsualizarImportacion(USUARIO, alta);
+      await servicios.importarColeccion(USUARIO, previaAlta.filas, { modo: 'omitir' });
+
+      const corto = `${cab}\nPor URL,${marca},Oficina,VERANO,DIA,${url}`;
+      const previa = await servicios.previsualizarImportacion(USUARIO, corto);
+      expect(previa.duplicados).toEqual([`Por URL · ${marca}`]);
+      const resultado = await servicios.importarColeccion(USUARIO, previa.filas, {
+        modo: 'actualizar',
+      });
+      expect(resultado).toMatchObject({ creados: 0, actualizados: 1 });
+    });
+
     it('volver a previsualizar el mismo fichero ya no ve cambios', async () => {
       const previa = await servicios.previsualizarImportacion(USUARIO, corregido);
       expect(previa.actualizaciones).toEqual([expect.objectContaining({ cambios: null })]);

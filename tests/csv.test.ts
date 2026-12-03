@@ -221,14 +221,45 @@ describe('filas que ya están en la colección', () => {
     expect(con.filas[0]).toMatchObject({ estado: 'LO_TUVE', estadoIndicado: true });
   });
 
+  const fila = (extra: Partial<Parameters<typeof frascosQueCasan>[0]> = {}) => ({
+    nombre: 'Atlas',
+    marca: 'Lattafa',
+    concentracion: null,
+    fragranticaUrl: null,
+    ...extra,
+  });
+  const frasco = (id: string, extra: Partial<Parameters<typeof frascosQueCasan>[1][number]> = {}) => ({
+    id,
+    clave: 'atlas lattafa',
+    concentracion: null,
+    idFragrantica: null,
+    ...extra,
+  });
+
   it('casa por concentración si la fila la trae y algún frasco la tiene', () => {
-    const edt = { id: 'a', concentracion: 'EDT' };
-    const edp = { id: 'b', concentracion: 'EDP' };
-    expect(frascosQueCasan({ concentracion: 'EDP' }, [edt, edp])).toEqual([edp]);
-    // Sin concentración en la fila, o sin ninguno que la tenga: todos.
-    expect(frascosQueCasan({ concentracion: null }, [edt, edp])).toEqual([edt, edp]);
-    expect(frascosQueCasan({ concentracion: 'PARFUM' }, [edt, edp])).toEqual([edt, edp]);
-    expect(frascosQueCasan({ concentracion: 'EDP' }, [])).toEqual([]);
+    const edt = frasco('a', { concentracion: 'EDT' });
+    const edp = frasco('b', { concentracion: 'EDP' });
+    const otro = frasco('c', { clave: 'asad lattafa' });
+    expect(frascosQueCasan(fila({ concentracion: 'EDP' }), [edt, edp, otro])).toEqual([edp]);
+    // Sin concentración en la fila, o sin ninguno que la tenga: todos los del nombre.
+    expect(frascosQueCasan(fila(), [edt, edp, otro])).toEqual([edt, edp]);
+    expect(frascosQueCasan(fila({ concentracion: 'PARFUM' }), [edt, edp, otro])).toEqual([edt, edp]);
+    expect(frascosQueCasan(fila(), [otro])).toEqual([]);
+  });
+
+  it('casa por la URL de Fragrantica aunque la marca guardada sea otra', () => {
+    // Dado de alta desde Fragrantica: la ficha dice «Lattafa Perfumes».
+    const guardado = frasco('a', { clave: 'atlas lattafa perfumes', idFragrantica: '89765' });
+    const url = 'https://www.fragrantica.com/perfume/Lattafa-Perfumes/Atlas-89765.html';
+    expect(frascosQueCasan(fila({ fragranticaUrl: url }), [guardado])).toEqual([guardado]);
+    // Sin URL, por nombre y marca no lo encuentra.
+    expect(frascosQueCasan(fila(), [guardado])).toEqual([]);
+    // Una URL que no es de ninguno vuelve a nombre y marca.
+    const otraUrl = 'https://www.fragrantica.es/perfume/Lattafa-Perfumes/Asad-1.html';
+    const porNombre = frasco('b');
+    expect(frascosQueCasan(fila({ fragranticaUrl: otraUrl }), [guardado, porNombre])).toEqual([
+      porNombre,
+    ]);
   });
 
   it('describe lo que se quita y lo que se añade en cada eje', () => {

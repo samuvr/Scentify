@@ -22,6 +22,7 @@ import {
   type FrascoExistente,
   type ModoDuplicados,
 } from '@/dominio/csv';
+import { idDeFichaFragrantica } from '@/dominio/fragrantica';
 import { parecidosValidos } from '@/dominio/parecidos';
 import { claveBusqueda, normalizar } from '@/dominio/texto';
 import { actualizarFrascoImportado, crearPerfume, resolverFicha } from './perfumes';
@@ -301,23 +302,23 @@ export interface ActualizacionPrevista {
 interface FrascoParaImportar extends FrascoExistente, Categorizacion {}
 
 /**
- * Mis frascos agrupados por la clave de busqueda de su ficha, con su
+ * Mis frascos, con lo que hace falta para casarlos con una fila y su
  * categorizacion actual. Los contextos van con el nombre guardado.
  */
-async function frascosPorClave(db: Db, userId: string): Promise<Map<string, FrascoParaImportar[]>> {
+async function leerFrascos(db: Db, userId: string): Promise<FrascoParaImportar[]> {
   const perfumes = await db
     .select({
       id: schema.perfume.id,
       clave: schema.ficha.busquedaNormalizada,
       concentracion: schema.ficha.concentracion,
+      fragranticaUrl: schema.ficha.fragranticaUrl,
     })
     .from(schema.perfume)
     .innerJoin(schema.ficha, eq(schema.ficha.id, schema.perfume.fichaId))
     .where(eq(schema.perfume.userId, userId))
     .orderBy(asc(schema.perfume.creadoEn));
 
-  const porClave = new Map<string, FrascoParaImportar[]>();
-  if (perfumes.length === 0) return porClave;
+  if (perfumes.length === 0) return [];
   const ids = perfumes.map((p) => p.id);
 
   const [contextos, estaciones, momentos] = await Promise.all([
@@ -342,17 +343,15 @@ async function frascosPorClave(db: Db, userId: string): Promise<Map<string, Fras
   };
   const [ctx, est, mom] = [agrupar(contextos), agrupar(estaciones), agrupar(momentos)];
 
-  for (const p of perfumes) {
-    const frasco: FrascoParaImportar = {
-      id: p.id,
-      concentracion: p.concentracion,
-      contextos: ctx.get(p.id) ?? [],
-      estaciones: est.get(p.id) ?? [],
-      momentos: mom.get(p.id) ?? [],
-    };
-    porClave.set(p.clave, [...(porClave.get(p.clave) ?? []), frasco]);
-  }
-  return porClave;
+  return perfumes.map((p) => ({
+    id: p.id,
+    clave: p.clave,
+    concentracion: p.concentracion,
+    idFragrantica: p.fragranticaUrl ? idDeFichaFragrantica(p.fragranticaUrl) : null,
+    contextos: ctx.get(p.id) ?? [],
+    estaciones: est.get(p.id) ?? [],
+    momentos: mom.get(p.id) ?? [],
+  }));
 }
 
 export async function previsualizarImportacion(
@@ -362,10 +361,10 @@ export async function previsualizarImportacion(
   const analisis = analizarCsvColeccion(texto);
   const db = crearDb();
 
-  const [contextos, familias, porClave] = await Promise.all([
+  const [contextos, familias, misFrascos] = await Promise.all([
     db.select().from(schema.contexto).where(eq(schema.contexto.userId, userId)),
     db.select().from(schema.familia),
-    frascosPorClave(db, userId),
+    leerFrascos(db, userId),
   ]);
 
   // El nombre guardado de cada contexto, por su nombre normalizado y su slug.
@@ -404,7 +403,7 @@ export async function previsualizarImportacion(
       continue;
     }
 
-    const frascos = frascosQueCasan(fila, porClave.get(claveBusqueda(fila.nombre, fila.marca)) ?? []);
+    const frascos = frascosQueCasan(fila, misFrascos);
     if (frascos.length > 0) {
       duplicados.push(`${fila.nombre} · ${fila.marca}`);
       const nueva = { contextos: resueltos, estaciones: fila.estaciones, momentos: fila.momentos };
@@ -456,10 +455,10 @@ export async function importarColeccion(
   opciones: { modo: ModoDuplicados },
 ): Promise<ResultadoImportacionFinal> {
   const db = crearDb();
-  const [contextos, familias, porClave] = await Promise.all([
+  const [contextos, familias, misFrascos] = await Promise.all([
     db.select().from(schema.contexto).where(eq(schema.contexto.userId, userId)),
     db.select().from(schema.familia),
-    frascosPorClave(db, userId),
+    leerFrascos(db, userId),
   ]);
 
   const idContexto = new Map<string, string>();
@@ -499,7 +498,7 @@ export async function importarColeccion(
           .filter((id): id is string => Boolean(id)),
       ),
     ];
-    const frascos = frascosQueCasan(fila, porClave.get(clave) ?? []);
+    const frascos = frascosQueCasan(fila, misFrascos);
     const yaEsta = frascos.length > 0 || creadasAhora.has(clave);
 
     try {
