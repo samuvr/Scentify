@@ -1,4 +1,8 @@
-/** Seccion 4.1 — Alta de perfume. */
+/**
+ * Seccion 4.1 — Alta de perfume: un frasco o un decant, segun se elija arriba
+ * del formulario. Desde la pestaña Decants (o con `tipo=decant`) empieza en
+ * Decant.
+ */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
@@ -31,6 +35,7 @@ export default async function PaginaNuevoPerfume({
     compartido?: string;
     ficha?: string;
     deseo?: string;
+    tipo?: string;
   }>;
 }) {
   const userId = await usuarioActual();
@@ -50,10 +55,11 @@ export default async function PaginaNuevoPerfume({
     : [null, null];
   // El enlace pegado en el alta llega solo: el nombre y la marca, de el.
   const desdeUrl = previos.url ? datosDeUrlFragrantica(previos.url) : null;
+  const decant = previos.tipo === 'decant';
 
   return (
     <div className="space-y-5">
-      <h1 className="titulo">Añadir perfume</h1>
+      <h1 className="titulo">{decant ? 'Añadir decant' : 'Añadir perfume'}</h1>
       {miFrasco ? (
         <p className="aviso-atencion">
           Este perfume ya está en tu colección.{' '}
@@ -66,7 +72,7 @@ export default async function PaginaNuevoPerfume({
         Llegando con una ficha (compartida desde Fragrantica, o pegada al
         empezar) puede que aun no se haya comprado: se ofrece valorarla antes.
       */}
-      {!miFrasco && !previos.deseo && (previos.url || previos.ficha) ? (
+      {!miFrasco && !decant && !previos.deseo && (previos.url || previos.ficha) ? (
         <Link
           href={`/evaluar?${new URLSearchParams(
             Object.entries({
@@ -97,6 +103,7 @@ export default async function PaginaNuevoPerfume({
         // Prerrellenado al convertir un deseo de la wishlist (4.5).
         iniciales={{
           ...VALORES_VACIOS,
+          estado: decant ? 'DECANT' : 'LO_TENGO',
           nombre: previos.nombre || desdeUrl?.nombre || '',
           marca: previos.marca || desdeUrl?.marca || '',
           fragranticaUrl: previos.url ?? '',

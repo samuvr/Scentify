@@ -50,12 +50,18 @@ export const concentracionEnum = pgEnum('concentracion', [
 ]);
 
 /**
- * MUESTRA: un perfume probado sin tenerlo (una muestra, un decant, el
- * probador del aeropuerto). Tiene ficha y marcas propias para poder registrar
- * sus usos y calcular su idoneidad, pero no es de la coleccion: no sale en
- * ella, ni en la recomendacion, ni en los huecos.
+ * DECANT: lo que se tiene en pequeño (un decant, una muestra, el probador del
+ * aeropuerto). Tiene ficha y marcas como un frasco y entra en las sugerencias,
+ * pero va en su propia pestaña de la coleccion y no cuenta en huecos, reparto,
+ * viaje ni evaluacion de compra. DECANT_GASTADO: se acabo; sale de las
+ * sugerencias y conserva su historial.
  */
-export const estadoPerfumeEnum = pgEnum('estado_perfume', ['LO_TENGO', 'LO_TUVE', 'MUESTRA']);
+export const estadoPerfumeEnum = pgEnum('estado_perfume', [
+  'LO_TENGO',
+  'LO_TUVE',
+  'DECANT',
+  'DECANT_GASTADO',
+]);
 
 export const nivelPiramideEnum = pgEnum('nivel_piramide', ['SALIDA', 'CORAZON', 'FONDO']);
 

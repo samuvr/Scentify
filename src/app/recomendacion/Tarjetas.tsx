@@ -49,6 +49,11 @@ function AvisoParcial({ recomendacion }: { recomendacion: Recomendacion }) {
   );
 }
 
+/** Frascos y decants van en la misma lista: esto dice cual es cual. */
+function EtiquetaDecant() {
+  return <span className="etiqueta ml-2 align-middle text-xs">decant</span>;
+}
+
 /** La primera sugerencia, en grande. */
 export function TarjetaPrincipal({
   recomendacion,
@@ -66,7 +71,10 @@ export function TarjetaPrincipal({
           <InsigniaIdoneidad pct={idoneidad.pct} />
         </div>
         <h2 className="nombre-perfume text-3xl">{perfume.nombre}</h2>
-        <p className="text-texto-tenue">{perfume.marca}</p>
+        <p className="text-texto-tenue">
+          {perfume.marca}
+          {perfume.estado === 'DECANT' ? <EtiquetaDecant /> : null}
+        </p>
       </div>
 
       <AvisoParcial recomendacion={recomendacion} />
@@ -95,7 +103,10 @@ export function FilaRecomendacion({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="nombre-perfume text-lg">{perfume.nombre}</p>
-          <p className="text-sm text-texto-tenue">{perfume.marca}</p>
+          <p className="text-sm text-texto-tenue">
+            {perfume.marca}
+            {perfume.estado === 'DECANT' ? <EtiquetaDecant /> : null}
+          </p>
         </div>
         <InsigniaIdoneidad pct={idoneidad.pct} />
       </div>

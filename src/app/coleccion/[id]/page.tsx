@@ -5,7 +5,7 @@ import { usuarioActual } from '@/servicios/auth';
 import { fichaDePerfume, listarContextos, nombreDePerfume } from '@/servicios/consultas';
 import { BloquePromedios, DURACION_LEGIBLE, formatearFecha } from '@/componentes/BloquePromedios';
 import { DesgloseIdoneidad, InsigniaIdoneidad } from '@/componentes/Idoneidad';
-import { accionArchivar, accionCambiarEstado } from '@/app/acciones';
+import { accionArchivar, accionCambiarEstado, accionMarcarDecant } from '@/app/acciones';
 import { CompletarUso } from '@/componentes/CompletarUso';
 import { ParecidosFragrantica } from '@/componentes/ParecidosFragrantica';
 import { PropuestasMarcas } from '@/componentes/PropuestasMarcas';
@@ -13,7 +13,7 @@ import { VolverAColeccion } from '@/componentes/VolverAColeccion';
 import { propuestasDeLaColeccion } from '@/servicios/recategorizacion';
 import { hoyIso } from '@/servicios/usos';
 import { zonaDelUsuario } from '@/servicios/zona';
-import type { Estacion } from '@/dominio/tipos';
+import { esDecant, ESTADO_LEGIBLE, loTengoParaPonerme, type Estacion } from '@/dominio/tipos';
 import { esUuid } from '@/dominio/navegacion';
 import { fechaEnZona } from '@/dominio/zona';
 import type { Metadata } from 'next';
@@ -66,9 +66,10 @@ export default async function PaginaFicha({
   const { perfume, notas, familias, parecidos, promedios, historial } = ficha;
   const todoElHistorial = verHistorial === 'todo';
   const usosVisibles = todoElHistorial ? historial : historial.slice(0, USOS_A_LA_VISTA);
-  // Una muestra tambien se registra desde aqui: un decant dura varios dias.
-  const disponible = perfume.estado !== 'LO_TUVE' && !perfume.archivado;
-  const muestra = perfume.estado === 'MUESTRA';
+  // Lo que se tiene y se puede poner: el frasco o el decant sin gastar.
+  const disponible = loTengoParaPonerme(perfume.estado) && !perfume.archivado;
+  const decant = esDecant(perfume.estado);
+  const gastado = perfume.estado === 'DECANT_GASTADO';
   const nombreContexto = (contextoId: string) =>
     contextos.find((c) => c.id === contextoId)?.nombre ?? '—';
 
@@ -106,22 +107,22 @@ export default async function PaginaFicha({
         </div>
         <div className="flex flex-wrap gap-2 text-sm">
           <span className="etiqueta">
-            {muestra ? 'Muestra' : perfume.estado === 'LO_TENGO' ? 'Lo tengo' : 'Lo tuve'}
+            {ESTADO_LEGIBLE[perfume.estado]}
           </span>
           {perfume.volumenMl ? <span className="etiqueta">{perfume.volumenMl} ml</span> : null}
           {perfume.valoracion ? <span className="etiqueta">{perfume.valoracion}/5</span> : null}
           {perfume.archivado ? <span className="etiqueta text-texto-tenue">Archivado</span> : null}
         </div>
         {/* Registrar desde la ficha: el mismo toque de Hoy, con su Deshacer. */}
-        {muestra ? (
+        {gastado ? (
           <p className="text-sm text-texto-tenue">
-            Lo has probado con una muestra, un decant o un probador: no está en tu colección ni
-            entra en las sugerencias.
+            Este decant se ha acabado: ya no entra en las sugerencias. Su historial sigue contando
+            en las estadísticas.
           </p>
         ) : null}
         {disponible ? (
           <Link
-            href={muestra ? `/?elegir=${perfume.id}` : `/?toque=${perfume.id}`}
+            href={`/?toque=${perfume.id}`}
             className="boton-primario w-full"
           >
             Me lo pongo hoy
@@ -297,11 +298,23 @@ export default async function PaginaFicha({
       <section className="space-y-2 border-t border-borde pt-4">
         <h2 className="subtitulo">Acciones</h2>
         <div className="flex flex-wrap gap-2">
-          {muestra ? (
-            // Pasa a la coleccion con sus usos; el volumen y la compra, al editar.
-            <Link href={`/coleccion/${perfume.id}/editar?comprado=1`} className="boton-primario text-sm">
-              Lo he comprado
-            </Link>
+          {decant ? (
+            <>
+              <form action={accionMarcarDecant}>
+                <input type="hidden" name="perfumeId" value={perfume.id} />
+                <input type="hidden" name="gastado" value={gastado ? '0' : '1'} />
+                <button type="submit" className="boton-secundario text-sm">
+                  {gastado ? 'Reactivar: vuelvo a tenerlo' : 'Se ha acabado'}
+                </button>
+              </form>
+              {/* Pasa a frascos con sus usos; el volumen y la compra, al editar. */}
+              <Link
+                href={`/coleccion/${perfume.id}/editar?comprado=1`}
+                className="boton-secundario text-sm"
+              >
+                Lo he comprado
+              </Link>
+            </>
           ) : (
             <form action={accionCambiarEstado}>
               <input type="hidden" name="perfumeId" value={perfume.id} />

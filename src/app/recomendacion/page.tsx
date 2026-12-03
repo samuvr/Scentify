@@ -237,8 +237,8 @@ function EstadoVacio({
     return (
       <div className="tarjeta space-y-3 text-sm">
         <p>
-          No te queda ningún perfume disponible: los archivados y los que marcaste como «lo tuve» no
-          se recomiendan.
+          No te queda ningún perfume disponible: los archivados, los que marcaste como «lo tuve» y
+          los decants que se han acabado no se recomiendan.
         </p>
         <Link href="/coleccion" className="boton-secundario px-4 text-sm">
           Ir a la colección

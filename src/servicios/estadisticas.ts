@@ -3,10 +3,11 @@
  *
  * Los perfumes LO_TUVE cuentan aqui con su historial completo, aunque esten
  * fuera de las recomendaciones (regla 4.2). El unico filtro por estado es el
- * de "sin usar en el periodo", donde solo tiene sentido mirar lo que tengo.
+ * de "sin usar en el periodo" (y el total de la rotacion), donde solo tiene
+ * sentido mirar lo que tengo: los frascos LO_TENGO y los decants sin gastar.
  */
 import 'server-only';
-import { and, asc, desc, eq, gte, lte, sql, type SQL } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, inArray, lte, sql, type SQL } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import {
   compararIndicadores,
@@ -17,7 +18,10 @@ import {
   type Indicadores,
   type RangoFechas,
 } from '@/dominio/estadisticas';
-import type { DuracionPercibida, Estacion, Momento } from '@/dominio/tipos';
+import type { DuracionPercibida, EstadoPerfume, Estacion, Momento } from '@/dominio/tipos';
+
+/** Lo que se tiene hoy: los frascos y los decants que no se han acabado. */
+const LO_QUE_TENGO: EstadoPerfume[] = ['LO_TENGO', 'DECANT'];
 
 export interface FiltrosEstadisticas {
   momento?: Momento;
@@ -101,7 +105,7 @@ export async function calcularEstadisticas(
   const [conteo] = await db
     .select({ total: sql<number>`count(*)::int` })
     .from(p)
-    .where(and(eq(p.userId, userId), eq(p.estado, 'LO_TENGO'), eq(p.archivado, false)));
+    .where(and(eq(p.userId, userId), inArray(p.estado, LO_QUE_TENGO), eq(p.archivado, false)));
   const totalColeccion = conteo?.total ?? 0;
 
   const anterior = periodoAnterior(rango);
@@ -248,7 +252,7 @@ export async function calcularEstadisticas(
     .where(
       and(
         eq(p.userId, userId),
-        eq(p.estado, 'LO_TENGO'),
+        inArray(p.estado, LO_QUE_TENGO),
         eq(p.archivado, false),
         sql`not exists (
           select 1 from ${u}

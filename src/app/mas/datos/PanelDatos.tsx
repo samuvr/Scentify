@@ -12,6 +12,7 @@ import {
   accionRestaurarCopia,
 } from '@/app/acciones';
 import type { PrevisualizacionImportacion } from '@/servicios/datos';
+import { ESTADO_LEGIBLE } from '@/dominio/tipos';
 
 export function PanelDatos() {
   const router = useRouter();
@@ -141,7 +142,7 @@ export function PanelDatos() {
                       <tr key={`${f.nombre}-${f.marca}`} className="border-t border-borde">
                         <td className="py-1 pr-3">{f.nombre}</td>
                         <td className="py-1 pr-3">{f.marca}</td>
-                        <td className="py-1 pr-3">{f.estado === 'LO_TENGO' ? 'Lo tengo' : f.estado === 'LO_TUVE' ? 'Lo tuve' : 'Muestra'}</td>
+                        <td className="py-1 pr-3">{ESTADO_LEGIBLE[f.estado]}</td>
                         <td className="py-1">{f.contextos.join(', ') || '—'}</td>
                       </tr>
                     ))}

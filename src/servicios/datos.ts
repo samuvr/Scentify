@@ -733,7 +733,10 @@ function conFechas(copia: Copia): Copia {
 
   return {
     ...copia,
-    perfumes: revivir(copia.perfumes, 'perfumes'),
+    // Las copias de cuando los decants se llamaban muestras dicen MUESTRA.
+    perfumes: revivir(copia.perfumes, 'perfumes').map((p) =>
+      (p.estado as string) === 'MUESTRA' ? { ...p, estado: 'DECANT' as const } : p,
+    ),
     fichas: revivir(copia.fichas, 'fichas'),
     contextos: revivir(copia.contextos, 'contextos'),
     usos: revivir(copia.usos, 'usos'),

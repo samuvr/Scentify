@@ -5,8 +5,10 @@
  * un contexto atemporal (el gimnasio) ni el momento ni la estacion cuentan:
  * entra todo lo marcado para el contexto.
  *
- * Filtros duros: estado = LO_TENGO y no archivado. Un perfume marcado LO_TUVE
+ * Filtros duros: lo que se tiene (un frasco LO_TENGO o un DECANT sin gastar)
+ * y no archivado. Un perfume marcado LO_TUVE, o un decant que se ha acabado,
  * desaparece de aqui pero no se toca ni un dato de las estadisticas (criterio 9).
+ * Frascos y decants van en la misma lista; la tarjeta marca cual es decant.
  *
  * Una sola lista: de lo que hace mas tiempo que no te pones a lo mas reciente.
  * Los perfumes sin ningun registro entran en ella como los que mas tiempo
@@ -16,6 +18,7 @@
  * Funcion pura: recibe la coleccion ya cargada y no la muta.
  */
 import { calcularIdoneidad, type Idoneidad } from './idoneidad';
+import { loTengoParaPonerme } from './tipos';
 import type {
   DuracionPercibida,
   Estacion,
@@ -212,7 +215,7 @@ export function recomendar(peticion: PeticionRecomendacion): ResultadoRecomendac
   const limite = peticion.limite ?? LIMITE_POR_DEFECTO;
 
   const disponibles = peticion.coleccion.filter(
-    (p) => p.estado === 'LO_TENGO' && !p.archivado && !descartados.has(p.id),
+    (p) => loTengoParaPonerme(p.estado) && !p.archivado && !descartados.has(p.id),
   );
 
   const evaluar = (perfume: PerfumeCandidato): Recomendacion => {
@@ -277,7 +280,9 @@ export function porQueNoHayRecomendacion(
     | 'descartados'
   >,
 ): SinRecomendacion {
-  const enColeccion = peticion.coleccion.filter((p) => p.estado === 'LO_TENGO' && !p.archivado);
+  const enColeccion = peticion.coleccion.filter(
+    (p) => loTengoParaPonerme(p.estado) && !p.archivado,
+  );
   if (enColeccion.length === 0) return { causa: 'SIN_PERFUMES' };
 
   const descartados = new Set(peticion.descartados ?? []);

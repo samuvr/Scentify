@@ -9,14 +9,16 @@
  * cada boton guarda al tocarlo, sin boton Guardar. Lo demas (sprays,
  * comentario, borrar) sigue en «Más detalles».
  *
- * Se usa en Hoy y en el dia del calendario.
+ * Se usa en Hoy y en el dia del calendario. Si el perfume es un decant,
+ * pregunta ademas si se ha acabado.
  */
 import Link from 'next/link';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { accionValorarUso } from '@/app/acciones';
 import { CompletarUso } from './CompletarUso';
 import { DesgloseIdoneidad, InsigniaIdoneidad } from './Idoneidad';
-import type { DuracionPercibida, EjesIdoneidad } from '@/dominio/tipos';
+import { PreguntaDecant } from './PreguntaDecant';
+import type { DuracionPercibida, EjesIdoneidad, EstadoPerfume } from '@/dominio/tipos';
 
 const DURACIONES: { valor: DuracionPercibida; texto: string }[] = [
   { valor: 'MENOS_2H', texto: '<2 h' },
@@ -39,6 +41,8 @@ export interface UsoParaTarjeta {
   comentario: string | null;
   idoneidadPct: number;
   idoneidadDetalle: EjesIdoneidad;
+  /** El estado del perfume hoy: si es un decant, se pregunta si se ha acabado. */
+  estadoPerfume?: EstadoPerfume;
 }
 
 export function TarjetaUso({
@@ -114,6 +118,9 @@ export function TarjetaUso({
       </div>
       {/* El desglose solo cuando algo no encaja: es lo que hay que ver. */}
       {uso.idoneidadPct < 100 ? <DesgloseIdoneidad detalle={uso.idoneidadDetalle} /> : null}
+      {uso.estadoPerfume ? (
+        <PreguntaDecant usoId={uso.id} perfumeId={uso.perfumeId} estado={uso.estadoPerfume} />
+      ) : null}
 
       {abierto ? (
         <div className="space-y-3 border-t border-borde/70 pt-3">

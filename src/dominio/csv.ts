@@ -12,7 +12,7 @@
  * dentro del campo y CRLF. Nada mas.
  */
 
-import type { EstadoPerfume } from './tipos';
+import { esEstadoPerfume, type EstadoPerfume } from './tipos';
 
 export type FilaCsv = string[];
 
@@ -231,10 +231,13 @@ export function analizarCsvColeccion(texto: string): ResultadoImportacion {
       return;
     }
 
-    const estadoBruto = campo('estado').toUpperCase() || 'LO_TENGO';
-    // MUESTRA tambien: la exportacion la escribe, y su propio CSV tiene que volver a entrar.
-    if (estadoBruto !== 'LO_TENGO' && estadoBruto !== 'LO_TUVE' && estadoBruto !== 'MUESTRA') {
-      errores.push({ linea, motivo: `Estado desconocido: «${estadoBruto}».` });
+    // Los decants tambien: la exportacion los escribe, y su propio CSV tiene
+    // que volver a entrar. MUESTRA es como se llamaban antes los decants, y
+    // sigue llegando en los ficheros exportados entonces.
+    const leido = campo('estado').toUpperCase() || 'LO_TENGO';
+    const estadoBruto = leido === 'MUESTRA' ? 'DECANT' : leido;
+    if (!esEstadoPerfume(estadoBruto)) {
+      errores.push({ linea, motivo: `Estado desconocido: «${leido}».` });
       return;
     }
 
