@@ -17,6 +17,7 @@ import {
   crearPerfume,
   ErrorDuplicado,
   ErrorValidacion,
+  marcarDecantGastado,
   type DatosPerfume,
 } from '@/servicios/perfumes';
 import {
@@ -394,7 +395,7 @@ const esquemaPerfume = z.object({
   anioLanzamiento: z.coerce.number().int().min(1700).max(2200).nullable().optional(),
   volumenMl: z.coerce.number().int().positive().nullable().optional(),
   fechaCompra: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
-  estado: z.enum(['LO_TENGO', 'LO_TUVE', 'MUESTRA']),
+  estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
   valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
   notasPersonales: z.string().max(4000).nullable().optional(),
   fragranticaUrl: z.string().url().max(500).nullable().optional(),
@@ -482,6 +483,22 @@ export async function accionCambiarEstado(datos: FormData) {
   if (perfumeId) await cambiarEstado(userId, perfumeId, estado);
   revalidatePath('/coleccion');
   revalidatePath(`/coleccion/${perfumeId}`);
+}
+
+/**
+ * «¿Se ha acabado?» de un decant: desde la ficha, o justo despues de
+ * registrar su uso. `gastado=0` lo deshace (o lo reactiva).
+ */
+export async function accionMarcarDecant(datos: FormData): Promise<void> {
+  const userId = await exigirUsuario();
+  const perfumeId = String(datos.get('perfumeId') ?? '');
+  if (!esUuid(perfumeId)) return;
+  await marcarDecantGastado(userId, perfumeId, datos.get('gastado') === '1');
+  revalidatePath('/coleccion');
+  revalidatePath(`/coleccion/${perfumeId}`);
+  revalidatePath('/recomendacion');
+  revalidatePath('/estadisticas');
+  revalidatePath('/');
 }
 
 /* ------------------------------------------------------ recategorizacion */

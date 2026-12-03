@@ -16,11 +16,14 @@ import { sentidoPorDefecto, type OrdenColeccion } from '@/dominio/orden-coleccio
 const ESPERA_MS = 250;
 
 export function Filtros({
+  decants,
   marcas,
   familias,
   contextos,
   notas,
 }: {
+  /** La pestaña de decants: sus estados son otros. */
+  decants: boolean;
   marcas: string[];
   familias: { id: string; nombre: string }[];
   /** Con sus momentos: la oficina de noche no se ofrece. */
@@ -103,7 +106,7 @@ export function Filtros({
   const contextoElegido = contextos.find((c) => c.id === parametros.get('contexto'));
   const momentoElegido = (['DIA', 'NOCHE'] as const).find((m) => m === parametros.get('momento'));
 
-  const activos = [...parametros.keys()].filter((k) => !['q', 'orden', 'dir'].includes(k)).length;
+  const activos = [...parametros.keys()].filter((k) => !['q', 'orden', 'dir', 'tipo'].includes(k)).length;
 
   const selector = (clave: string, etiqueta: string, opciones: { valor: string; texto: string }[]) => (
     <div>
@@ -187,11 +190,19 @@ export function Filtros({
 
       {abierto ? (
         <div className="tarjeta space-y-3">
-          {selector('estado', 'Estado', [
-            { valor: 'LO_TENGO', texto: 'Lo tengo' },
-            { valor: 'LO_TUVE', texto: 'Lo tuve' },
-            { valor: 'MUESTRA', texto: 'Muestras probadas' },
-          ])}
+          {selector(
+            'estado',
+            'Estado',
+            decants
+              ? [
+                  { valor: 'DECANT', texto: 'En uso' },
+                  { valor: 'DECANT_GASTADO', texto: 'Gastados' },
+                ]
+              : [
+                  { valor: 'LO_TENGO', texto: 'Lo tengo' },
+                  { valor: 'LO_TUVE', texto: 'Lo tuve' },
+                ],
+          )}
           {selector(
             'marca',
             'Marca',
@@ -246,7 +257,8 @@ export function Filtros({
             onClick={() => {
               ultimaBuscada.current = '';
               setTexto('');
-              router.push('/coleccion');
+              // Limpiar no cambia de pestaña.
+              router.push(decants ? '/coleccion?tipo=decants' : '/coleccion');
             }}
             className="boton-fantasma w-full text-sm"
           >

@@ -1,7 +1,7 @@
 /**
  * Seccion 7.2 — Motor de recomendacion.
  *
- * Filtros duros: estado = LO_TENGO y no archivado.
+ * Filtros duros: lo que se tiene (LO_TENGO, o un DECANT sin gastar) y no archivado.
  *   1. Candidatos con idoneidad 100.
  *   2. Orden por dias desde el ultimo uso, de mas a menos.
  *   3. Los tres primeros.
@@ -78,6 +78,28 @@ describe('filtros duros', () => {
   it('deja fuera los archivados', () => {
     const resultado = recomendar(
       peticion([usadoHace('Khamrah', 40), usadoHace('Asad', 50, { archivado: true })]),
+    );
+    expect(nombres(resultado.recomendaciones)).toEqual(['Khamrah']);
+  });
+
+  it('los decants entran en la misma lista que los frascos, por tiempo sin usar', () => {
+    const resultado = recomendar(
+      peticion([
+        usadoHace('Khamrah', 10),
+        usadoHace('Aventus', 40, { estado: 'DECANT' }),
+        usadoHace('Asad', 20),
+      ]),
+    );
+    expect(nombres(resultado.recomendaciones)).toEqual(['Aventus', 'Asad', 'Khamrah']);
+    expect(resultado.recomendaciones[0]!.perfume.estado).toBe('DECANT');
+  });
+
+  it('deja fuera los decants que se han acabado', () => {
+    const resultado = recomendar(
+      peticion([
+        usadoHace('Khamrah', 10),
+        usadoHace('Aventus', 40, { estado: 'DECANT_GASTADO' }),
+      ]),
     );
     expect(nombres(resultado.recomendaciones)).toEqual(['Khamrah']);
   });
@@ -392,6 +414,16 @@ describe('por qué no hay recomendación', () => {
       peticion([candidato('Vendido', { estado: 'LO_TUVE' }), candidato('Guardado', { archivado: true })]),
     );
     expect(causa).toEqual({ causa: 'SIN_PERFUMES' });
+  });
+
+  it('con solo decants sin gastar no dice que no hay perfumes', () => {
+    const causa = porQueNoHayRecomendacion(
+      peticion([candidato('Aventus', { estado: 'DECANT', contextos: [CASA] })]),
+    );
+    expect(causa).toMatchObject({ causa: 'NINGUNO_ENCAJA', disponibles: 1 });
+    expect(
+      porQueNoHayRecomendacion(peticion([candidato('Aventus', { estado: 'DECANT_GASTADO' })])),
+    ).toEqual({ causa: 'SIN_PERFUMES' });
   });
 
   it('distingue cuando todo se ha descartado con «Otro»', () => {

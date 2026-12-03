@@ -107,10 +107,21 @@ describe('importación de colección', () => {
     expect(resultado.filas[0]).toMatchObject({ nombre: 'Asad', estado: 'LO_TENGO' });
   });
 
-  it('acepta las muestras que escribe la propia exportación', () => {
+  it('acepta los decants que escribe la propia exportación', () => {
+    const csv = [
+      `${minima},estado`,
+      'Aventus,Creed,Oficina,VERANO,DIA,DECANT',
+      'Erba Pura,Xerjoff,Oficina,VERANO,DIA,DECANT_GASTADO',
+    ].join('\n');
+    const resultado = analizarCsvColeccion(csv);
+    expect(resultado.errores).toEqual([]);
+    expect(resultado.filas.map((f) => f.estado)).toEqual(['DECANT', 'DECANT_GASTADO']);
+  });
+
+  it('lee como decant el estado MUESTRA de las exportaciones antiguas', () => {
     const resultado = analizarCsvColeccion(`${minima},estado\nAventus,Creed,Oficina,VERANO,DIA,MUESTRA`);
     expect(resultado.errores).toEqual([]);
-    expect(resultado.filas[0]).toMatchObject({ nombre: 'Aventus', estado: 'MUESTRA' });
+    expect(resultado.filas[0]).toMatchObject({ nombre: 'Aventus', estado: 'DECANT' });
   });
 
   it('avisa fila a fila sin descartar el resto del fichero', () => {

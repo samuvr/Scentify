@@ -20,13 +20,14 @@ import {
 } from '@/dominio/contextos';
 import type { PerfumeConNotas } from '@/dominio/parecido-notas';
 import type { PerfumeCandidato } from '@/dominio/recomendacion';
-import type {
-  DuracionPercibida,
-  Estacion,
-  EstadoPerfume,
-  Momento,
-  PerfumeIdoneidad,
-  PromediosPerfume,
+import {
+  esDecant,
+  type DuracionPercibida,
+  type Estacion,
+  type EstadoPerfume,
+  type Momento,
+  type PerfumeIdoneidad,
+  type PromediosPerfume,
 } from '@/dominio/tipos';
 import {
   claveBusqueda,
@@ -304,8 +305,8 @@ export async function coleccionParaRegistro(userId: string) {
       nombre: schema.ficha.nombre,
       marca: schema.ficha.marca,
       clave: schema.ficha.busquedaNormalizada,
-      // Las muestras tambien se buscan: un decant se usa mas de un dia.
-      muestra: sql<boolean>`${schema.perfume.estado} = 'MUESTRA'`,
+      // Los decants tambien se buscan: se registran igual que un frasco.
+      decant: sql<boolean>`${schema.perfume.estado} in ('DECANT', 'DECANT_GASTADO')`,
       spraysHabituales: sql<number | null>`(
         select round(avg(${u.sprays}))::int from ${u}
         where ${u.perfumeId} = ${schema.perfume.id} and ${u.userId} = ${userId}
@@ -363,7 +364,7 @@ export async function perfumeHabitual(userId: string, desde: string) {
       and(
         eq(u.userId, userId),
         gte(u.fecha, desde),
-        eq(schema.perfume.estado, 'LO_TENGO'),
+        inArray(schema.perfume.estado, ['LO_TENGO', 'DECANT']),
         eq(schema.perfume.archivado, false),
       ),
     )
@@ -443,7 +444,12 @@ export async function yaRegistradoEse(
 
 export interface FiltrosColeccion {
   texto?: string;
-  /** Sin estado, la coleccion: lo que tengo y lo que tuve, nunca las muestras. */
+  /**
+   * La pestaña: los frascos (lo que tengo y lo que tuve) o los decants (en
+   * uso y gastados). Nunca se mezclan. Por defecto, los frascos.
+   */
+  tipo?: 'frascos' | 'decants';
+  /** Un estado concreto dentro de la pestaña. */
   estado?: EstadoPerfume;
   marca?: string;
   familiaId?: string;
@@ -466,7 +472,13 @@ export async function listarColeccion(userId: string, filtros: FiltrosColeccion 
 
   const condiciones = [eq(p.userId, userId)];
   if (!filtros.incluirArchivados) condiciones.push(eq(p.archivado, false));
-  condiciones.push(filtros.estado ? eq(p.estado, filtros.estado) : ne(p.estado, 'MUESTRA'));
+  const deLaPestana: EstadoPerfume[] =
+    filtros.tipo === 'decants' ? ['DECANT', 'DECANT_GASTADO'] : ['LO_TENGO', 'LO_TUVE'];
+  condiciones.push(
+    filtros.estado && deLaPestana.includes(filtros.estado)
+      ? eq(p.estado, filtros.estado)
+      : inArray(p.estado, deLaPestana),
+  );
   if (filtros.marca) condiciones.push(eq(f.marca, filtros.marca));
   if (filtros.valoracionMinima) condiciones.push(gte(p.valoracion, filtros.valoracionMinima));
   if (filtros.texto && normalizar(filtros.texto).length > 0) {
@@ -828,12 +840,12 @@ export async function buscarEnCatalogo(userId: string, texto: string, limite = 6
       // Calificado a mano: sin joins, Drizzle escribe las columnas sin tabla y
       // dentro de la subconsulta "id" seria el del perfume, no el de la ficha.
       /**
-       * El frasco propio con esta ficha, si ya lo tengo. Una muestra no
-       * cuenta: darlo de alta la convierte en el frasco.
+       * El frasco propio con esta ficha, si ya lo tengo. Un decant no
+       * cuenta: darlo de alta como frasco lo convierte en el frasco.
        */
       miPerfumeId: sql<string | null>`(
         select fr.id from ${p} fr
-        where fr.ficha_id = ${f}.id and fr.user_id = ${userId} and fr.estado <> 'MUESTRA'
+        where fr.ficha_id = ${f}.id and fr.user_id = ${userId} and fr.estado not in ('DECANT', 'DECANT_GASTADO')
         order by fr.creado_en limit 1
       )`,
       personas: sql<number>`(
@@ -923,20 +935,20 @@ export async function parecidosPendientes(userId: string) {
     })
     .from(p)
     .innerJoin(f, eq(f.id, p.fichaId))
-    .where(and(eq(p.userId, userId), eq(p.archivado, false), ne(p.estado, 'MUESTRA')))
+    .where(and(eq(p.userId, userId), eq(p.archivado, false), ne(p.estado, 'DECANT_GASTADO')))
     .orderBy(asc(f.nombre), asc(f.marca));
   return { total: filas.length, pendientes: filas.filter((fila) => !fila.tiene) };
 }
 
-/** Mi frasco de esa ficha, si ya lo tengo. Las muestras no cuentan. */
+/** Mi frasco de esa ficha, si ya lo tengo. Los decants no cuentan. */
 export async function miFrascoDeFicha(userId: string, fichaId: string) {
   const fila = await loQueTengoDeFicha(userId, fichaId);
-  return fila && fila.estado !== 'MUESTRA' ? fila.id : null;
+  return fila && !esDecant(fila.estado) ? fila.id : null;
 }
 
 /**
- * Lo que tengo guardado de esa ficha: el frasco si lo hay y, si no, la
- * muestra. Para no crear dos veces lo mismo al registrar otra muestra.
+ * Lo que tengo guardado de esa ficha: el frasco si lo hay y, si no, el
+ * decant. Del mismo perfume se tiene uno u otro, nunca los dos.
  */
 export async function loQueTengoDeFicha(
   userId: string,
@@ -947,7 +959,10 @@ export async function loQueTengoDeFicha(
     .select({ id: schema.perfume.id, estado: schema.perfume.estado })
     .from(schema.perfume)
     .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.fichaId, fichaId)))
-    .orderBy(sql`${schema.perfume.estado} = 'MUESTRA'`, asc(schema.perfume.creadoEn))
+    .orderBy(
+      sql`${schema.perfume.estado} in ('DECANT', 'DECANT_GASTADO')`,
+      asc(schema.perfume.creadoEn),
+    )
     .limit(1);
   return fila ?? null;
 }

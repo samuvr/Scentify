@@ -14,6 +14,7 @@ import {
   nombreDePerfume,
 } from '@/servicios/consultas';
 import { esUuid } from '@/dominio/navegacion';
+import { esDecant } from '@/dominio/tipos';
 import { hoyIso } from '@/servicios/usos';
 import { zonaDelUsuario } from '@/servicios/zona';
 import type { Metadata } from 'next';
@@ -51,16 +52,17 @@ export default async function PaginaEditar({
     listarNotas(),
   ]);
   if (!ficha) notFound();
-  // «Lo he comprado» desde una muestra: pasa a la coleccion al guardar, con la
-  // compra fechada hoy y el inventario abierto para el volumen.
-  const recienComprado = comprado === '1' && ficha.perfume.estado === 'MUESTRA';
+  // «Lo he comprado» desde un decant: pasa a frascos al guardar, con la compra
+  // fechada hoy y el inventario abierto para el volumen (los ml del decant no
+  // son los del frasco).
+  const recienComprado = comprado === '1' && esDecant(ficha.perfume.estado);
 
   const iniciales: ValoresPerfume = {
     nombre: ficha.perfume.nombre,
     marca: ficha.perfume.marca,
     concentracion: ficha.perfume.concentracion ?? '',
     anioLanzamiento: ficha.perfume.anioLanzamiento?.toString() ?? '',
-    volumenMl: ficha.perfume.volumenMl?.toString() ?? '',
+    volumenMl: recienComprado ? '' : (ficha.perfume.volumenMl?.toString() ?? ''),
     fechaCompra: ficha.perfume.fechaCompra ?? (recienComprado ? hoyIso(await zonaDelUsuario()) : ''),
     estado: recienComprado ? 'LO_TENGO' : ficha.perfume.estado,
     valoracion: ficha.perfume.valoracion?.toString() ?? '',
