@@ -11,13 +11,37 @@ import {
   accionPrevisualizarImportacion,
   accionRestaurarCopia,
 } from '@/app/acciones';
+import type { CambiosCategorizacion, ModoDuplicados } from '@/dominio/csv';
 import type { PrevisualizacionImportacion } from '@/servicios/datos';
+
+const OPCIONES_DUPLICADOS: { modo: ModoDuplicados; texto: string }[] = [
+  { modo: 'omitir', texto: 'Omitirlos, no tocar nada' },
+  { modo: 'actualizar', texto: 'Actualizar sus contextos, estaciones y momentos' },
+  { modo: 'duplicar', texto: 'Darlos de alta otra vez como otro frasco' },
+];
+
+const EJES: { clave: keyof CambiosCategorizacion; titulo: string }[] = [
+  { clave: 'estaciones', titulo: 'Estaciones' },
+  { clave: 'momentos', titulo: 'Momentos' },
+  { clave: 'contextos', titulo: 'Contextos' },
+];
+
+/** «Estaciones: −VERANO +INVIERNO · Contextos: +Oficina», o nada si no cambia. */
+function describirCambios(cambios: CambiosCategorizacion): string {
+  return EJES.map(({ clave, titulo }) => {
+    const { quitar, anadir } = cambios[clave];
+    const partes = [...quitar.map((v) => `−${v}`), ...anadir.map((v) => `+${v}`)];
+    return partes.length ? `${titulo}: ${partes.join(' ')}` : null;
+  })
+    .filter(Boolean)
+    .join(' · ');
+}
 
 export function PanelDatos() {
   const router = useRouter();
   const [csv, setCsv] = useState('');
   const [previa, setPrevia] = useState<PrevisualizacionImportacion | null>(null);
-  const [omitirDuplicados, setOmitirDuplicados] = useState(true);
+  const [modo, setModo] = useState<ModoDuplicados>('omitir');
   const [resumen, setResumen] = useState<string | null>(null);
   const [trabajando, setTrabajando] = useState(false);
 
@@ -38,12 +62,13 @@ export function PanelDatos() {
 
   async function confirmarImportacion() {
     setTrabajando(true);
-    const resultado = await accionImportar(csv, omitirDuplicados);
+    const resultado = await accionImportar(csv, modo);
     setTrabajando(false);
     setPrevia(null);
     setCsv('');
     setResumen(
-      `Importados ${resultado.creados}. Omitidos por duplicado: ${resultado.omitidos}.` +
+      `Importados ${resultado.creados}. Actualizados: ${resultado.actualizados}. ` +
+        `Omitidos por duplicado: ${resultado.omitidos}.` +
         (resultado.errores.length ? ` Con error: ${resultado.errores.length}.` : ''),
     );
     router.refresh();
@@ -155,23 +180,67 @@ export function PanelDatos() {
               </div>
             ) : null}
 
-            <label className="flex items-center gap-3 text-sm">
-              <input
-                type="checkbox"
-                checked={omitirDuplicados}
-                onChange={(e) => setOmitirDuplicados(e.target.checked)}
-                className="h-5 w-5"
-              />
-              Omitir los que ya estén en la colección
-            </label>
+            {previa.duplicados.length > 0 ? (
+              <fieldset className="space-y-2">
+                <legend className="text-sm font-medium">
+                  Los {previa.duplicados.length} que ya están en la colección:
+                </legend>
+                {OPCIONES_DUPLICADOS.map((o) => (
+                  <label key={o.modo} className="flex items-center gap-3 text-sm">
+                    <input
+                      type="radio"
+                      name="modo-duplicados"
+                      value={o.modo}
+                      checked={modo === o.modo}
+                      onChange={() => setModo(o.modo)}
+                      className="h-5 w-5"
+                    />
+                    {o.texto}
+                  </label>
+                ))}
+              </fieldset>
+            ) : null}
+
+            {modo === 'actualizar' && previa.actualizaciones.length > 0 ? (
+              <div className="space-y-1 text-sm">
+                <p className="text-texto-tenue">
+                  Con cambios: {previa.actualizaciones.filter((a) => a.cambios).length} · sin
+                  cambios: {previa.actualizaciones.filter((a) => !a.cambios).length}. Del resto del
+                  frasco solo cambia lo que venga relleno, y a la ficha solo se le añade lo que le
+                  falte.
+                </p>
+                <ul className="space-y-1">
+                  {previa.actualizaciones
+                    .filter((a) => a.cambios)
+                    .map((a) => (
+                      <li key={a.linea} className="border-t border-borde pt-1">
+                        <strong>{a.nombre}</strong> · {a.marca}
+                        {a.frascos > 1 ? ` (${a.frascos} frascos)` : ''}
+                        <br />
+                        <span className="text-texto-tenue">
+                          {a.cambios ? describirCambios(a.cambios) : ''}
+                        </span>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ) : null}
 
             <button
               type="button"
-              disabled={previa.filas.length === 0 || trabajando}
+              disabled={
+                previa.filas.length === 0 ||
+                trabajando ||
+                (modo === 'omitir' && previa.filas.length === previa.duplicados.length)
+              }
               onClick={confirmarImportacion}
               className="boton-primario w-full"
             >
-              Importar {previa.filas.length} perfumes
+              {modo === 'omitir' && previa.duplicados.length > 0
+                ? `Importar ${previa.filas.length - previa.duplicados.length} perfumes nuevos`
+                : modo === 'actualizar' && previa.duplicados.length > 0
+                  ? `Importar ${previa.filas.length - previa.duplicados.length} y actualizar ${previa.duplicados.length}`
+                  : `Importar ${previa.filas.length} perfumes`}
             </button>
           </div>
         ) : null}
