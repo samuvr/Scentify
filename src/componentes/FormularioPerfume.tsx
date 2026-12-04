@@ -1033,13 +1033,11 @@ export function FormularioPerfume({
   };
   /**
    * Frasco o decant: en el alta (tambien al compartir desde Fragrantica), y al
-   * editar un decant, para deshacer un «Lo he comprado» pulsado por error. No
-   * al evaluar ni en el «Decant nuevo» de Hoy, que ya lo es.
+   * editar, para corregir lo guardado con el tipo equivocado (un frasco que
+   * era un decant, o un «Lo he comprado» pulsado por error). No al evaluar ni
+   * en el «Decant nuevo» de Hoy, que ya lo es.
    */
-  const elegirTipo =
-    !soloEvaluar &&
-    !decantParaRegistrar &&
-    (!perfumeId || (iniciales ? esDecant(iniciales.estado) : false));
+  const elegirTipo = !soloEvaluar && !decantParaRegistrar;
   const selectorTipo = () => (
     <div role="group" aria-label="Frasco o decant" className="grid grid-cols-2 gap-2">
       {[
