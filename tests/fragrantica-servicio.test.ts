@@ -6,7 +6,12 @@
  */
 import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { consultarFicha, mensajeDeFallo, type ResultadoConsulta } from '@/servicios/fragrantica';
+import {
+  consultarFicha,
+  mensajeDeFallo,
+  olvidarEsperasRechazadas,
+  type ResultadoConsulta,
+} from '@/servicios/fragrantica';
 
 const FICHA = 'https://www.fragrantica.es/perfume/Armaf/Club-De-Nuit-Urban-Elixir-77860.html';
 const HTML = readFileSync(new URL('./fixtures/fragrantica-popular.html', import.meta.url), 'utf8');
@@ -38,6 +43,7 @@ let avisosDelLog: ReturnType<typeof vi.spyOn>;
 let trazasDelLog: ReturnType<typeof vi.spyOn>;
 
 beforeEach(() => {
+  olvidarEsperasRechazadas();
   delete process.env.ZENROWS_API_KEY;
   avisosDelLog = vi.spyOn(console, 'warn').mockImplementation(() => {});
   trazasDelLog = vi.spyOn(console, 'info').mockImplementation(() => {});
@@ -103,7 +109,7 @@ describe('con clave de ZenRows', () => {
     ]);
   });
 
-  it('si ZenRows rechaza la espera con un 400, repite sin ella antes de rendirse', async () => {
+  it('si ZenRows rechaza la espera con un 400, repite con el wait_for de primer nivel', async () => {
     const espia = responder(error(400, 'REQS004'), pagina);
     const resultado = await consultarFicha(FICHA);
 
@@ -112,7 +118,50 @@ describe('con clave de ZenRows', () => {
     const segunda = destino(espia, 1);
     expect(segunda.origin).toBe('https://api.zenrows.com');
     expect(segunda.searchParams.has('js_instructions')).toBe(false);
-    expect(segunda.searchParams.get('wait')).toBe('2000');
+    expect(segunda.searchParams.get('wait_for')).toBe('div[index] span.tabular-nums');
+  });
+
+  it('si el plan no incluye las instrucciones (402 AUTH010), espera los votos con el wait_for', async () => {
+    const espia = responder(error(402, 'AUTH010'), pagina);
+    const resultado = await consultarFicha(FICHA);
+
+    expect(resultado.ok).toBe(true);
+    expect(espia).toHaveBeenCalledTimes(2);
+    expect(destino(espia, 1).searchParams.get('wait_for')).toBe('div[index] span.tabular-nums');
+    expect(destino(espia, 1).searchParams.get('js_render')).toBe('true');
+    expect(destino(espia, 1).searchParams.get('premium_proxy')).toBe('true');
+  });
+
+  it('si tampoco salen los votos con el wait_for (422), se trae la ficha con una espera fija', async () => {
+    const espia = responder(error(402, 'AUTH010'), error(422, 'RESP001'), pagina);
+    const resultado = await consultarFicha(FICHA);
+
+    expect(resultado.ok).toBe(true);
+    expect(espia).toHaveBeenCalledTimes(3);
+    const tercera = destino(espia, 2);
+    expect(tercera.searchParams.has('wait_for')).toBe(false);
+    expect(tercera.searchParams.has('js_instructions')).toBe(false);
+    expect(tercera.searchParams.get('wait')).toBe('10000');
+  });
+
+  it('lo que el plan rechaza no se vuelve a pedir en las lecturas siguientes', async () => {
+    responder(error(402, 'AUTH010'), pagina);
+    await consultarFicha(FICHA);
+
+    const espia = responder(pagina);
+    expect((await consultarFicha(FICHA)).ok).toBe(true);
+    expect(espia).toHaveBeenCalledTimes(1);
+    expect(destino(espia, 0).searchParams.has('js_instructions')).toBe(false);
+    expect(destino(espia, 0).searchParams.get('wait_for')).toBe('div[index] span.tabular-nums');
+  });
+
+  it('un 402 que no es del plan (sin creditos) no se reintenta', async () => {
+    const espia = responder(error(402, 'AUTH004'), () => new Response('', { status: 403 }));
+    const resultado = await consultarFicha(FICHA);
+
+    expect(resultado).toMatchObject({ ok: false, motivo: 'lector-rechazado', detalle: 'ZenRows 402 AUTH004' });
+    // La segunda peticion es la directa de respaldo, no otra a ZenRows.
+    expect(destino(espia, 1).href).toBe(FICHA);
   });
 
   it('deja en el log una linea por lectura, con lo que ha sacado y sin la clave', async () => {

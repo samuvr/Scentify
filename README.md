@@ -570,9 +570,13 @@ página desde el móvil (Android) entra por el mismo camino.
   como el `wait_for` de primer nivel a propósito: si el selector no aparece (una
   ficha sin votos todavía), el de primer nivel acaba en un 422 y se pierde la página
   entera, notas incluidas; dentro de las instrucciones, ZenRows da ese paso por
-  fallido a los 10 s y devuelve la página igual. Si ZenRows rechazara las
-  instrucciones (un 400), se repite una vez sin ellas: mejor la ficha sin votos que
-  sin nada. No suma créditos.
+  fallido a los 10 s y devuelve la página igual. No suma créditos.
+- **Si el plan no admite las instrucciones.** Desde diciembre de 2026 el plan Free de
+  ZenRows las rechaza con `402 AUTH010` («feature not available in your plan»), y
+  esas peticiones ni aparecen en su registro de actividad. Ante eso (o un 400) se
+  repite con el `wait_for` de primer nivel; si los votos no salen (422), con
+  `wait=10000` a ciegas: mejor la ficha sin votos que sin nada. Lo rechazado se
+  recuerda mientras dure la instancia, para no gastar un viaje en cada lectura.
 - **Tarda.** Abrir la página en un navegador y esperar a los votos lleva sus buenos
   segundos. La consulta entera tiene un plazo de 100 s, la ruta `maxDuration = 120`
   (como el asistente) y la pantalla avisa de que puede tardar. Si se agota con

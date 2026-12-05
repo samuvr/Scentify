@@ -80,7 +80,7 @@ export type ResultadoConsulta = { ok: true; ficha: FichaFragrantica } | Fallo;
 
 type Descarga =
   | { ok: true; html: string; ms: number; traza: string }
-  | { ok: false; motivo: MotivoFallo; detalle?: string; estado?: number; agotado?: boolean };
+  | { ok: false; motivo: MotivoFallo; detalle?: string; estado?: number; codigo?: string; agotado?: boolean };
 
 function claveLector(): string | null {
   return process.env.ZENROWS_API_KEY?.trim() || null;
@@ -149,15 +149,68 @@ async function descargarDirecto(url: string, quedan: Plazo): Promise<Descarga> {
 }
 
 /**
- * La ficha, pedida a traves de ZenRows y esperando a los votos. Si ZenRows
- * rechaza la peticion por sus parametros (un 400, antes de abrir la pagina),
- * se repite una vez sin la espera: mejor la ficha sin votos que sin nada.
+ * Las formas de esperar a los votos, de mejor a peor:
+ *
+ *  - `instrucciones`: `wait_for` dentro de `js_instructions`. Si la ficha no
+ *    tiene votos, ZenRows da el paso por fallido y devuelve la pagina igual.
+ *    El plan gratuito de ZenRows dejo de incluirlas en diciembre de 2026
+ *    (402 AUTH010, «feature not available in your plan»).
+ *  - `selector`: el `wait_for` de primer nivel. Espera lo mismo, pero si los
+ *    votos no aparecen acaba en 422 y no devuelve la pagina.
+ *  - `fija`: unos segundos a ciegas, que casi siempre bastan para que Vue
+ *    pinte los votos. Con 2 s no bastaban; con 10 s, si.
+ */
+type Espera = 'instrucciones' | 'selector' | 'fija';
+const ESPERAS: Espera[] = ['instrucciones', 'selector', 'fija'];
+const ESPERA_FIJA_MS = '10000';
+
+/**
+ * La primera espera que probar. Si el plan rechaza una, las siguientes
+ * lecturas de esta instancia empiezan por la de despues, sin gastar un viaje
+ * en lo que ya se sabe rechazado. Al arrancar otra instancia se vuelve a
+ * probar desde el principio, por si el plan lo vuelve a incluir.
+ */
+let primeraEspera = 0;
+
+/** Solo para los tests: cada uno empieza como una instancia recien arrancada. */
+export function olvidarEsperasRechazadas(): void {
+  primeraEspera = 0;
+}
+
+/**
+ * Si un fallo con esta espera es motivo para probar la siguiente: ZenRows
+ * rechaza el parametro (400) o el plan no lo incluye (402 AUTH010). Con el
+ * `wait_for` de primer nivel, ademas, el 422 de una ficha sin votos.
+ */
+function probarLaSiguiente(espera: Espera, fallo: Extract<Descarga, { ok: false }>): boolean {
+  if (fallo.estado === 400) return true;
+  if (fallo.estado === 402 && fallo.codigo === 'AUTH010') return true;
+  return espera === 'selector' && fallo.estado === 422;
+}
+
+/**
+ * La ficha, pedida a traves de ZenRows y esperando a los votos de la mejor
+ * forma que admita el plan: mejor la ficha sin votos que sin nada.
  */
 async function descargarConLector(url: string, clave: string, quedan: Plazo): Promise<Descarga> {
-  const primera = await pedirAlLector(url, clave, true, quedan);
-  if (primera.ok || primera.estado !== 400 || quedan() < MINIMO_PARA_DIRECTA_MS) return primera;
-  console.warn('[fragrantica] ZenRows ha rechazado la espera de los votos:', primera.detalle);
-  return pedirAlLector(url, clave, false, quedan);
+  let descarga: Descarga | null = null;
+  for (let i = primeraEspera; i < ESPERAS.length; i++) {
+    const espera = ESPERAS[i]!;
+    descarga = await pedirAlLector(url, clave, espera, quedan);
+    if (descarga.ok || !probarLaSiguiente(espera, descarga)) return descarga;
+    if (i + 1 >= ESPERAS.length || quedan() < MINIMO_PARA_DIRECTA_MS) return descarga;
+    console.warn(`[fragrantica] ZenRows no admite la espera «${espera}»:`, descarga.detalle);
+    // El 422 del selector es de esta ficha, no del plan: la siguiente vuelve
+    // a empezar por el.
+    if (descarga.estado !== 422) primeraEspera = i + 1;
+  }
+  return descarga!;
+}
+
+function parametrosDeEspera(espera: Espera): Record<string, string> {
+  if (espera === 'instrucciones') return { js_instructions: ESPERAR_VOTOS };
+  if (espera === 'selector') return { wait_for: SELECTOR_VOTOS };
+  return { wait: ESPERA_FIJA_MS };
 }
 
 /**
@@ -169,7 +222,7 @@ async function descargarConLector(url: string, clave: string, quedan: Plazo): Pr
 async function pedirAlLector(
   url: string,
   clave: string,
-  esperarVotos: boolean,
+  espera: Espera,
   quedan: Plazo,
 ): Promise<Descarga> {
   const peticion = new URL(ZENROWS);
@@ -178,7 +231,7 @@ async function pedirAlLector(
     url,
     js_render: 'true',
     premium_proxy: 'true',
-    ...(esperarVotos ? { js_instructions: ESPERAR_VOTOS } : { wait: '2000' }),
+    ...parametrosDeEspera(espera),
   }).toString();
 
   const inicio = Date.now();
@@ -195,11 +248,12 @@ async function pedirAlLector(
       // AUTH009 es la cuenta sin verificar; BLK0001, en cambio, es un
       // bloqueo temporal por demasiados errores, que se pasa solo.
       if (estado === 401 || estado === 402 || (estado === 403 && codigo !== 'BLK0001')) {
-        return { ok: false, motivo: 'lector-rechazado', detalle, estado };
+        return { ok: false, motivo: 'lector-rechazado', detalle, estado, codigo };
       }
-      // 422 es que ni con todo ha conseguido la pagina.
-      if (estado === 422) return { ok: false, motivo: 'bloqueado', detalle, estado };
-      return { ok: false, motivo: 'sin-respuesta', detalle, estado };
+      // 422 es que ni con todo ha conseguido la pagina (o, con el `wait_for`
+      // de primer nivel, que los votos no han aparecido).
+      if (estado === 422) return { ok: false, motivo: 'bloqueado', detalle, estado, codigo };
+      return { ok: false, motivo: 'sin-respuesta', detalle, estado, codigo };
     }
 
     const html = (await respuesta.text()).slice(0, MAX_BYTES);
@@ -209,7 +263,7 @@ async function pedirAlLector(
       .map((cabecera) => respuesta.headers.get(cabecera) ?? '-')
       .join(' ')
       .slice(0, 300);
-    return { ok: true, html, ms: Date.now() - inicio, traza: `${esperarVotos ? 'votos' : 'sin-espera'} ${traza}` };
+    return { ok: true, html, ms: Date.now() - inicio, traza: `${espera} ${traza}` };
   } catch (error) {
     const agotado = error instanceof Error && error.name === 'TimeoutError';
     return {
