@@ -64,11 +64,21 @@ describe('leerLote', () => {
   });
 });
 
+describe('notaBase', () => {
+  it('guarda las variantes de origen como la nota base, sin fusionar notas distintas', () => {
+    const r = leerLote(
+      lote({ ...BASE, notas: { salida: ['Bergamota de Calabria', 'Bergamota'], corazon: ['Rosa de mayo', 'Rosa de Taif'], fondo: ['Vainilla Bourbon'] } }),
+    );
+    if (!r.ok) throw new Error(r.errores.join());
+    expect(r.fichas[0]!.notas.map((n) => n.nombre)).toEqual(['Bergamota', 'Rosa', 'Rosa de Taif', 'Vainilla']);
+  });
+});
+
 describe('notasNuevas', () => {
   it('lista las que no estan en el vocabulario, sin acentos de por medio', () => {
-    const r = leerLote(lote({ ...BASE, notas: { salida: ['Bergamota', 'Tonka'], corazon: ['iris'], fondo: [] } }));
+    const r = leerLote(lote({ ...BASE, notas: { salida: ['Bergamota', 'Mahonia'], corazon: ['iris'], fondo: [] } }));
     if (!r.ok) throw new Error(r.errores.join());
-    expect(notasNuevas(r.fichas, ['Bergamota', 'Íris'])).toEqual(['Tonka']);
+    expect(notasNuevas(r.fichas, ['Bergamota', 'Íris'])).toEqual(['Mahonia']);
   });
 });
 

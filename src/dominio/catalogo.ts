@@ -70,6 +70,50 @@ export type LecturaLote =
   | { ok: true; fichas: FichaCatalogo[] }
   | { ok: false; errores: string[] };
 
+/**
+ * Variantes de origen o de calidad que se guardan como la nota base, para que
+ * el parecido por notas y la estadistica no se partan («Bergamota de Calabria»
+ * y «Bergamota» son la misma nota). Clave normalizada → nombre base. Una nota
+ * que huele distinto («Rosa de Taif», «Almizcle blanco») no entra aqui.
+ */
+const NOTA_BASE: Record<string, string> = Object.fromEntries(
+  Object.entries({
+    Bergamota: ['Bergamota de Calabria', 'Bergamota italiana', 'Bergamota de Italia', 'Esencia de bergamota'],
+    Limón: ['Limón de Italia', 'Limón de Sicilia', 'Limón de Amalfi', 'Limón italiano', 'Limón siciliano'],
+    Mandarina: ['Mandarina verde', 'Mandarina sanguina', 'Mandarina roja', 'Mandarina italiana', 'Mandarina de Italia'],
+    Naranja: ['Naranja dulce', 'Naranja de Sicilia'],
+    Jazmín: ['Jazmín sambac', 'Jazmín grandiflorum', 'Jazmín de Grasse', 'Jazmín de la India', 'Absoluto de jazmín', 'Jazmín egipcio'],
+    Rosa: ['Rosa de Damasco', 'Rosa de mayo', 'Rosa centifolia', 'Rosa búlgara', 'Rosa de Bulgaria', 'Rosa turca', 'Absoluto de rosa', 'Esencia de rosa'],
+    Pachulí: ['Pachulí de Indonesia', 'Pachulí indonesio', 'Esencia de pachulí', 'Corazón de pachulí'],
+    Sándalo: ['Sándalo de Nueva Caledonia', 'Sándalo australiano', 'Sándalo de Mysore', 'Madera de sándalo'],
+    Vainilla: ['Vainilla Bourbon', 'Vainilla de Madagascar', 'Vainilla negra', 'Absoluto de vainilla', 'Vainilla de Tahití', 'Vaina de vainilla'],
+    Cedro: ['Cedro de Virginia', 'Cedro del Atlas', 'Madera de cedro', 'Cedro blanco'],
+    Vetiver: ['Vetiver de Haití', 'Vetiver haitiano', 'Vetiver de Java'],
+    Lavanda: ['Lavanda francesa', 'Esencia de lavanda', 'Absoluto de lavanda', 'Lavandín'],
+    Iris: ['Iris pallida', 'Mantequilla de iris', 'Raíz de iris', 'Orris'],
+    'Pimienta negra': ['Pimienta'],
+    'Haba tonka': ['Tonka', 'Haba de tonka', 'Haba tonka de Venezuela'],
+    Neroli: ['Neroli de Túnez', 'Esencia de neroli'],
+    Azahar: ['Flor de azahar', 'Absoluto de azahar', 'Flor de naranjo'],
+    Labdanum: ['Cisto', 'Ládano', 'Jara'],
+    Tabaco: ['Hoja de tabaco', 'Hojas de tabaco', 'Absoluto de tabaco'],
+    Manzana: ['Manzana confitada', 'Manzana verde', 'Manzana roja'],
+    'Notas cítricas': ['Acorde cítrico', 'Cítricos'],
+    Oud: ['Madera de oud', 'Agarwood', 'Madera de agar', 'Aoud'],
+    Cardamomo: ['Cardamomo de Guatemala'],
+    Incienso: ['Acorde de incienso'],
+    Almizcle: ['Almizcles', 'Notas almizcladas'],
+    Ambroxán: ['Ambroxan', 'Ambrox'],
+    Pomelo: ['Toronja'],
+    Geranio: ['Geranio Bourbon', 'Hoja de geranio'],
+  }).flatMap(([base, variantes]) => variantes.map((v) => [normalizar(v), base])),
+);
+
+/** La nota tal como se guarda: su base si es una variante conocida. */
+export function notaBase(nombre: string): string {
+  return NOTA_BASE[normalizar(nombre)] ?? nombre;
+}
+
 /** Lo minimo para que una ficha del catalogo sirva sin que nadie la complete. */
 const MINIMO_NOTAS = 3;
 
@@ -128,9 +172,10 @@ export function leerLote(texto: string): LecturaLote {
     // respeta, como en el alta.
     const notas: FichaCatalogo['notas'] = [];
     for (const n of f.notas) {
-      const normalizado = normalizar(n.nombre);
+      const nombre = notaBase(n.nombre);
+      const normalizado = normalizar(nombre);
       if (notas.some((o) => o.normalizado === normalizado && o.nivel === n.nivel)) continue;
-      notas.push({ nombre: n.nombre, normalizado, nivel: n.nivel });
+      notas.push({ nombre, normalizado, nivel: n.nivel });
     }
 
     fichas.push({
