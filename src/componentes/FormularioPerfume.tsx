@@ -35,6 +35,12 @@ import type { FichaParaAlta } from '@/servicios/consultas';
 import { promptSugerencia } from '@/dominio/sugerencia-contextos';
 import { VALORES_VACIOS, type Nivel, type ValoresPerfume } from '@/componentes/valores-perfume';
 import { ParecidosFragrantica } from '@/componentes/ParecidosFragrantica';
+import { AltaPorPrompt } from '@/componentes/AltaPorPrompt';
+import {
+  leerRespuestaFicha,
+  promptFichaManual,
+  type FichaDePrompt,
+} from '@/dominio/ficha-por-prompt';
 
 const NIVELES: { clave: Nivel; titulo: string }[] = [
   { clave: 'SALIDA', titulo: 'Salida' },
@@ -265,6 +271,8 @@ export function FormularioPerfume({
   const [duplicadoDe, setDuplicadoDe] = useState<string | null>(null);
   /** El prompt para la app de Claude, mientras se enseña. */
   const [prompt, setPrompt] = useState<string | null>(null);
+  /** La ficha que ha devuelto el agente de IA, en un alta mediante prompt. */
+  const [fichaPrompt, setFichaPrompt] = useState<FichaDePrompt | null>(null);
   /** El resultado de «¿Merece la pena?», mientras se enseña. */
   const [evaluacion, setEvaluacion] = useState<Extract<RespuestaEvaluacion, { ok: true }> | null>(
     null,
@@ -510,6 +518,46 @@ export function FormularioPerfume({
       ),
     );
   }
+
+  /**
+   * Alta mediante prompt: lo pegado lo ha pedido el usuario a proposito, asi
+   * que sustituye lo que hubiera (salvo nombre y marca, que ya ha escrito el).
+   * Acaba en la revision, donde se corrige lo que haga falta.
+   */
+  function aplicarFichaDePrompt(f: FichaDePrompt) {
+    setFichaPrompt(f);
+    setPendientes({ SALIDA: '', CORAZON: '', FONDO: '' });
+    setV((previo) => ({
+      ...previo,
+      nombre: previo.nombre.trim() || f.nombre || '',
+      marca: previo.marca.trim() || f.marca || '',
+      concentracion: f.concentracion ?? previo.concentracion,
+      anioLanzamiento: f.anio ? String(f.anio) : previo.anioLanzamiento,
+      notas: f.notas.length > 0 ? f.notas : previo.notas,
+      familiaIds: f.familiaIds.length > 0 ? f.familiaIds : previo.familiaIds,
+      estaciones: f.estaciones.length > 0 ? f.estaciones : previo.estaciones,
+      momentos: f.momentos.length > 0 ? f.momentos : previo.momentos,
+      contextoIds: f.contextoIds.length > 0 ? f.contextoIds : previo.contextoIds,
+    }));
+    setModo('revision');
+    window.scrollTo({ top: 0 });
+  }
+
+  const altaPorPrompt = () =>
+    perfumeId || fichaId ? null : (
+      <AltaPorPrompt
+        listo={v.nombre.trim() !== '' && v.marca.trim() !== ''}
+        generar={() =>
+          promptFichaManual(
+            { nombre: v.nombre, marca: v.marca, concentracion: v.concentracion || undefined },
+            familias,
+            contextos.map((c) => c.nombre),
+          )
+        }
+        leer={(texto) => leerRespuestaFicha(texto, familias, contextos)}
+        aplicar={aplicarFichaDePrompt}
+      />
+    );
 
   async function guardar(confirmarDuplicado = false) {
     setGuardando(true);
@@ -760,6 +808,7 @@ export function FormularioPerfume({
             </p>
           </div>
         ) : null}
+        {altaPorPrompt()}
       </section>
   );
 
@@ -861,6 +910,7 @@ export function FormularioPerfume({
             </button>
           </div>
         ) : null}
+        {ficha ? null : altaPorPrompt()}
       </section>
   );
 
@@ -1166,7 +1216,8 @@ export function FormularioPerfume({
     v.contextoIds.length === 0 ? 'un contexto' : null,
   ].filter((f): f is string => f !== null);
 
-  const puedeRevisar = Boolean(perfumeId) || Boolean(ficha) || Boolean(fichaId);
+  const puedeRevisar =
+    Boolean(perfumeId) || Boolean(ficha) || Boolean(fichaId) || Boolean(fichaPrompt);
 
   /** Salta a un paso para corregirlo; desde alli se vuelve a la revision. */
   const irAPaso = (n: number) => {
@@ -1231,6 +1282,7 @@ export function FormularioPerfume({
               Editar
             </button>
           </div>
+          {fichaPrompt ? <ResumenDePrompt ficha={fichaPrompt} /> : null}
           {/* Recien leido: se guarda en la ficha con sus votos. */}
           {ficha && ficha.parecidos.length > 0 ? (
             <p className="text-sm">
@@ -1564,6 +1616,35 @@ function PromptDeContextos({
       <p className="text-xs text-texto-tenue">
         Si cambias las notas o las familias, ciérralo y vuelve a pulsar para regenerarlo.
       </p>
+    </div>
+  );
+}
+
+/**
+ * En la revision de un alta mediante prompt: lo que cuenta el agente, de
+ * donde lo ha sacado y lo que no se ha podido usar, para revisarlo con ojo.
+ */
+function ResumenDePrompt({ ficha }: { ficha: FichaDePrompt }) {
+  return (
+    <div className="space-y-1 border-t border-borde pt-3 text-xs text-texto-tenue">
+      <p>Rellenado con la respuesta de tu agente de IA: revísalo antes de guardar.</p>
+      {ficha.resumen ? <p className="text-texto">{ficha.resumen}</p> : null}
+      {ficha.fuentes.length > 0 ? (
+        <p>
+          Fuentes:{' '}
+          {ficha.fuentes.map((url, i) => (
+            <span key={url}>
+              {i > 0 ? ', ' : ''}
+              <a href={url} target="_blank" rel="noopener noreferrer" className="underline">
+                {new URL(url).hostname.replace(/^www\./, '')}
+              </a>
+            </span>
+          ))}
+        </p>
+      ) : null}
+      {ficha.descartado.length > 0 ? (
+        <p>No se ha usado: {ficha.descartado.join(', ')}.</p>
+      ) : null}
     </div>
   );
 }

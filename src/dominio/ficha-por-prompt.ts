@@ -1,0 +1,326 @@
+/**
+ * Alta mediante prompt: para los perfumes que no estan en Fragrantica.
+ *
+ * Igual que la sugerencia de contextos, no llama a ninguna API. Arma un prompt
+ * que se copia a cualquier agente de IA con busqueda en internet (Claude,
+ * ChatGPT, Gemini, Perplexity…). El agente busca el perfume y contesta con un
+ * bloque JSON de forma fija; ese texto se pega de vuelta en el alta y rellena
+ * el formulario de golpe: año, concentracion, notas por nivel, familias,
+ * estaciones, momento y contextos.
+ *
+ * La respuesta la escribe un modelo, asi que se lee con manga ancha: se busca
+ * el JSON dentro de lo que venga (con o sin ```), se aceptan claves de mas, y
+ * cada campo que no encaje se descarta en vez de tirar la respuesta entera.
+ * Las familias y los contextos solo valen si son de las listas que se le dan.
+ *
+ * Funcion pura: las listas del usuario entran por parametro.
+ */
+import { familiasDeAcordes, type FamiliaConocida } from './familias';
+import { normalizar } from './texto';
+import type { Estacion, Momento } from './tipos';
+
+export const CONCENTRACIONES = ['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'] as const;
+export type Concentracion = (typeof CONCENTRACIONES)[number];
+
+export interface PerfumeParaPrompt {
+  nombre: string;
+  marca: string;
+  concentracion?: string;
+  /** Una web de la marca o de una tienda, si se tiene: le ahorra buscar. */
+  pista?: string;
+}
+
+/** Lo que se saca de la respuesta, ya traducido a lo que entiende el formulario. */
+export interface FichaDePrompt {
+  nombre: string | null;
+  marca: string | null;
+  concentracion: Concentracion | null;
+  anio: number | null;
+  notas: { nombre: string; nivel: 'SALIDA' | 'CORAZON' | 'FONDO' }[];
+  familiaIds: string[];
+  acordes: string[];
+  estaciones: Estacion[];
+  momentos: Momento[];
+  contextoIds: string[];
+  /** Lo que el agente cuenta del perfume, para enseñarlo y que se vea de donde sale. */
+  resumen: string | null;
+  fuentes: string[];
+  /** Lo que no se ha podido usar: familias o contextos que no son de la lista, etc. */
+  descartado: string[];
+}
+
+export type LecturaRespuesta = { ok: true; ficha: FichaDePrompt } | { ok: false; mensaje: string };
+
+const EJEMPLO = `{
+  "nombre": "Nombre oficial del perfume",
+  "marca": "Marca",
+  "concentracion": "EDP",
+  "anio": 2021,
+  "notas": {
+    "salida": ["Bergamota", "Pimienta rosa"],
+    "corazon": ["Iris", "Lavanda"],
+    "fondo": ["Vainilla", "Pachulí"]
+  },
+  "acordes": ["amaderado", "atalcado", "dulce"],
+  "familias": ["amaderado", "atalcado"],
+  "estaciones": ["OTONO", "INVIERNO"],
+  "momentos": ["NOCHE"],
+  "contextos": ["Cita"],
+  "resumen": "Dos o tres frases sobre su carácter, proyección y duración según las reseñas.",
+  "fuentes": ["https://…"]
+}`;
+
+/** El prompt entero, listo para pegar en una conversacion nueva del agente. */
+export function promptFichaManual(
+  perfume: PerfumeParaPrompt,
+  familias: FamiliaConocida[],
+  contextos: string[],
+): string {
+  const concentracion = perfume.concentracion?.trim();
+  const pista = perfume.pista?.trim();
+  return [
+    'Eres un experto en perfumería con acceso a internet. Necesito la ficha completa de un perfume para mi colección personal, y no está en Fragrantica.',
+    '',
+    '## El perfume',
+    `${perfume.nombre.trim()} de ${perfume.marca.trim()}${concentracion ? ` (${concentracion})` : ''}`,
+    pista ? `Pista: ${pista}` : null,
+    '',
+    '## Qué tienes que hacer',
+    '1. Busca en internet información fiable sobre ESTE perfume concreto (no otra versión ni un flanker): la web oficial de la marca, tiendas especializadas, Parfumo, Basenotes, blogs y reseñas, Reddit o vídeos.',
+    '2. Saca su pirámide olfativa (salida, corazón y fondo), el año de lanzamiento y la concentración.',
+    '3. Decide sus acordes principales y, a partir de ellos, sus familias olfativas.',
+    '4. Decide en qué estaciones y en qué momento del día funciona mejor, por sus notas y por lo que dice la gente.',
+    '5. Decide para cuáles de mis contextos de uso lo recomiendas.',
+    '',
+    '## Reglas',
+    '- Escribe las notas en castellano, con mayúscula inicial y sin repetir («Bergamota», «Haba tonka», «Pachulí»). Si la marca solo da una lista plana de notas, repártelas tú en los tres niveles según su volatilidad.',
+    '- "concentracion": exactamente uno de EDC, EDT, EDP, EXTRAIT, PARFUM, ACEITE u OTRO; null si no lo sabes.',
+    '- "anio": número de cuatro cifras; null si no lo encuentras.',
+    '- "acordes": de 3 a 6, del más fuerte al más débil, en castellano.',
+    '- "familias": de 1 a 4, del más fuerte al más débil, usando SOLO los identificadores de la lista de familias de abajo, escritos tal cual.',
+    '- "estaciones": uno o varios de PRIMAVERA, VERANO, OTONO, INVIERNO (sin tilde ni Ñ). Mínimo una.',
+    '- "momentos": DIA, NOCHE o los dos. Mínimo uno.',
+    '- "contextos": SOLO nombres de la lista de contextos de abajo, escritos tal cual. Sé selectivo: normalmente entre uno y tres. Los contextos hablan del entorno social y la formalidad, no de la hora ni de la estación.',
+    '- "fuentes": las URLs que hayas usado.',
+    '- No te inventes nada: lo que no encuentres, ponlo a null o como lista vacía y dilo en el resumen.',
+    '',
+    '## Familias (identificador: nombre)',
+    ...familias.map((f) => `- ${f.slug}: ${f.nombre}`),
+    '',
+    '## Mis contextos',
+    ...(contextos.length > 0 ? contextos.map((c) => `- ${c}`) : ['- (no tengo; deja "contextos" vacío)']),
+    '',
+    '## Formato de la respuesta',
+    'Responde ÚNICAMENTE con un bloque de código JSON, sin texto antes ni después, con exactamente estas claves:',
+    '',
+    '```json',
+    EJEMPLO,
+    '```',
+  ]
+    .filter((linea) => linea !== null)
+    .join('\n');
+}
+
+/* ---------------------------------------------------------- lectura */
+
+/** El primer objeto JSON del texto: dentro de ```json … ``` o suelto. */
+function extraerJson(texto: string): unknown {
+  const candidatos: string[] = [];
+  for (const m of texto.matchAll(/```(?:json|JSON)?\s*([\s\S]*?)```/g)) candidatos.push(m[1] ?? '');
+  const inicio = texto.indexOf('{');
+  const fin = texto.lastIndexOf('}');
+  if (inicio !== -1 && fin > inicio) candidatos.push(texto.slice(inicio, fin + 1));
+  for (const c of candidatos) {
+    try {
+      const valor: unknown = JSON.parse(c.trim());
+      if (valor && typeof valor === 'object' && !Array.isArray(valor)) return valor;
+    } catch {
+      // Se prueba el siguiente.
+    }
+  }
+  return null;
+}
+
+const comoTexto = (v: unknown): string | null =>
+  typeof v === 'string' && v.trim() !== '' ? v.trim() : null;
+
+const comoLista = (v: unknown): string[] => {
+  if (typeof v === 'string') v = v.split(/[,;\n]/);
+  if (!Array.isArray(v)) return [];
+  const vistos = new Set<string>();
+  const salida: string[] = [];
+  for (const e of v) {
+    const t = comoTexto(e);
+    if (!t || vistos.has(normalizar(t))) continue;
+    vistos.add(normalizar(t));
+    salida.push(t.slice(0, 120));
+  }
+  return salida;
+};
+
+/** Solo enlaces web de verdad: se pintan como enlaces en la revision. */
+function esUrl(texto: string): boolean {
+  try {
+    const url = new URL(texto);
+    return (url.protocol === 'https:' || url.protocol === 'http:') && url.hostname.includes('.');
+  } catch {
+    return false;
+  }
+}
+
+/** Busca una clave sin importar mayusculas ni acentos: «corazón», «Corazon». */
+function campo(objeto: Record<string, unknown>, ...claves: string[]): unknown {
+  const buscadas = claves.map(normalizar);
+  for (const [k, valor] of Object.entries(objeto)) {
+    if (buscadas.includes(normalizar(k))) return valor;
+  }
+  return undefined;
+}
+
+const ESTACIONES: Record<string, Estacion> = {
+  primavera: 'PRIMAVERA',
+  spring: 'PRIMAVERA',
+  verano: 'VERANO',
+  summer: 'VERANO',
+  otono: 'OTONO',
+  autumn: 'OTONO',
+  fall: 'OTONO',
+  invierno: 'INVIERNO',
+  winter: 'INVIERNO',
+};
+
+const MOMENTOS: Record<string, Momento> = {
+  dia: 'DIA',
+  day: 'DIA',
+  noche: 'NOCHE',
+  night: 'NOCHE',
+};
+
+function deVocabulario<T extends string>(
+  valores: string[],
+  vocabulario: Record<string, T>,
+  descartado: string[],
+  que: string,
+): T[] {
+  const salida: T[] = [];
+  for (const v of valores) {
+    const clave = vocabulario[normalizar(v)];
+    if (!clave) descartado.push(`${que} «${v}»`);
+    else if (!salida.includes(clave)) salida.push(clave);
+  }
+  return salida;
+}
+
+function concentracionDe(valor: unknown): Concentracion | null {
+  const t = comoTexto(valor);
+  if (!t) return null;
+  const c = normalizar(t).replace(/[^a-z]/g, '');
+  const directa = CONCENTRACIONES.find((x) => x.toLowerCase() === c);
+  if (directa) return directa;
+  if (c.includes('cologne') || c.includes('colonia')) return 'EDC';
+  if (c.includes('toilette')) return 'EDT';
+  if (c.includes('extrait') || c.includes('extracto')) return 'EXTRAIT';
+  if (c.includes('eaudeparfum') || c.includes('aguadeperfume')) return 'EDP';
+  if (c.includes('oil') || c.includes('aceite')) return 'ACEITE';
+  if (c.includes('parfum') || c.includes('perfume')) return 'PARFUM';
+  return 'OTRO';
+}
+
+/**
+ * Lee lo que haya contestado el agente. Devuelve null en los campos que no
+ * vengan o no se entiendan; solo falla si no hay JSON o no trae nada util.
+ */
+export function leerRespuestaFicha(
+  texto: string,
+  familias: FamiliaConocida[],
+  contextos: { id: string; nombre: string }[],
+): LecturaRespuesta {
+  const crudo = extraerJson(texto);
+  if (!crudo) {
+    return {
+      ok: false,
+      mensaje:
+        'No encuentro el JSON en lo pegado. Copia la respuesta entera del agente, con las llaves { }.',
+    };
+  }
+  const r = crudo as Record<string, unknown>;
+  const descartado: string[] = [];
+
+  const notasCrudas = campo(r, 'notas', 'notes', 'piramide');
+  const notasObj =
+    notasCrudas && typeof notasCrudas === 'object' && !Array.isArray(notasCrudas)
+      ? (notasCrudas as Record<string, unknown>)
+      : {};
+  const niveles = [
+    ['SALIDA', comoLista(campo(notasObj, 'salida', 'top', 'cabeza'))],
+    ['CORAZON', comoLista(campo(notasObj, 'corazon', 'heart', 'middle'))],
+    ['FONDO', comoLista(campo(notasObj, 'fondo', 'base'))],
+  ] as const;
+  const notas = niveles.flatMap(([nivel, lista]) => lista.map((nombre) => ({ nombre, nivel })));
+  // Una lista plana («notas»: [...]) sin niveles: van todas a corazon.
+  if (notas.length === 0 && Array.isArray(notasCrudas)) {
+    for (const nombre of comoLista(notasCrudas)) notas.push({ nombre, nivel: 'CORAZON' });
+  }
+
+  const acordes = comoLista(campo(r, 'acordes', 'accords'));
+  // Las familias, por identificador o por nombre; si no viene ninguna valida,
+  // las que salgan de los acordes, como con Fragrantica.
+  const familiasPedidas = comoLista(campo(r, 'familias', 'families', 'familia'));
+  const familiaIds: string[] = [];
+  for (const f of familiasPedidas) {
+    // «fresco-especiado» llega con guion, como el identificador.
+    const [id] = familiasDeAcordes([f.replace(/-/g, ' ')], familias);
+    if (!id) descartado.push(`familia «${f}»`);
+    else if (!familiaIds.includes(id)) familiaIds.push(id);
+  }
+  if (familiaIds.length === 0) familiaIds.push(...familiasDeAcordes(acordes, familias));
+
+  const porNombre = new Map(contextos.map((c) => [normalizar(c.nombre), c.id]));
+  const contextoIds: string[] = [];
+  for (const c of comoLista(campo(r, 'contextos', 'contexts'))) {
+    const id = porNombre.get(normalizar(c));
+    if (!id) descartado.push(`contexto «${c}»`);
+    else if (!contextoIds.includes(id)) contextoIds.push(id);
+  }
+
+  const estaciones = deVocabulario(
+    comoLista(campo(r, 'estaciones', 'seasons')),
+    ESTACIONES,
+    descartado,
+    'estación',
+  );
+  const momentos = deVocabulario(comoLista(campo(r, 'momentos', 'momento', 'time')), MOMENTOS, descartado, 'momento');
+
+  const anioCrudo = campo(r, 'anio', 'año', 'year', 'lanzamiento');
+  const anioNum = typeof anioCrudo === 'number' ? anioCrudo : Number.parseInt(String(anioCrudo ?? ''), 10);
+  const anio = Number.isInteger(anioNum) && anioNum >= 1700 && anioNum <= 2200 ? anioNum : null;
+
+  const ficha: FichaDePrompt = {
+    nombre: comoTexto(campo(r, 'nombre', 'name'))?.slice(0, 200) ?? null,
+    marca: comoTexto(campo(r, 'marca', 'brand'))?.slice(0, 200) ?? null,
+    concentracion: concentracionDe(campo(r, 'concentracion', 'concentration')),
+    anio,
+    notas: notas.slice(0, 90),
+    familiaIds,
+    acordes,
+    estaciones,
+    momentos,
+    contextoIds,
+    resumen: comoTexto(campo(r, 'resumen', 'summary'))?.slice(0, 1000) ?? null,
+    fuentes: comoLista(campo(r, 'fuentes', 'sources')).filter(esUrl).slice(0, 10),
+    descartado,
+  };
+
+  const util =
+    ficha.notas.length > 0 ||
+    ficha.familiaIds.length > 0 ||
+    ficha.estaciones.length > 0 ||
+    ficha.momentos.length > 0;
+  if (!util) {
+    return {
+      ok: false,
+      mensaje: 'La respuesta no trae ni notas, ni familias, ni estaciones, ni momento. Pídele al agente que lo complete.',
+    };
+  }
+  return { ok: true, ficha };
+}
