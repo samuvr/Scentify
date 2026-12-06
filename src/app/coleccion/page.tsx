@@ -17,6 +17,8 @@ import {
 } from '@/servicios/consultas';
 import { formatearFecha } from '@/componentes/BloquePromedios';
 import { tonoDePerfume } from '@/componentes/tono-familia';
+import { FotoFrasco } from '@/componentes/FotoFrasco';
+import { fotoDelFrasco } from '@/dominio/fragrantica';
 import { Filtros } from './Filtros';
 import { uuidOVacio } from '@/dominio/navegacion';
 import { esDecant, ESTADOS_PERFUME } from '@/dominio/tipos';
@@ -164,8 +166,8 @@ export default async function PaginaColeccion({
 
       {/*
         Filas y no tarjetas: con cincuenta perfumes, cincuenta cajas iguales son
-        un muro. El filete de la izquierda lleva el tono de la familia principal,
-        que es lo que hace reconocible cada fila sin leerla.
+        un muro. El filete de la izquierda lleva el tono de la familia principal
+        y la foto del frasco, cuando la hay, hace reconocible cada fila sin leerla.
       */}
       <ul className="-mx-4 divide-y divide-borde/60 border-y border-borde/60">
         {perfumes.map((perfume) => {
@@ -180,6 +182,10 @@ export default async function PaginaColeccion({
                   aria-hidden="true"
                   className="w-1 shrink-0"
                   style={{ backgroundColor: tono ?? 'transparent' }}
+                />
+                <FotoFrasco
+                  src={fotoDelFrasco(perfume.fragranticaUrl, 'miniatura')}
+                  className="h-16 w-12 self-center"
                 />
                 <div className="min-w-0 flex-1">
                   <p className="nombre-perfume truncate text-lg">{perfume.nombre}</p>

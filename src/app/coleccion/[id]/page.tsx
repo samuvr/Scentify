@@ -10,6 +10,8 @@ import { CompletarUso } from '@/componentes/CompletarUso';
 import { ParecidosFragrantica } from '@/componentes/ParecidosFragrantica';
 import { PropuestasMarcas } from '@/componentes/PropuestasMarcas';
 import { VolverAColeccion } from '@/componentes/VolverAColeccion';
+import { FotoFrasco } from '@/componentes/FotoFrasco';
+import { fotoDelFrasco } from '@/dominio/fragrantica';
 import { propuestasDeLaColeccion } from '@/servicios/recategorizacion';
 import { hoyIso } from '@/servicios/usos';
 import { zonaDelUsuario } from '@/servicios/zona';
@@ -70,6 +72,7 @@ export default async function PaginaFicha({
   const disponible = loTengoParaPonerme(perfume.estado) && !perfume.archivado;
   const decant = esDecant(perfume.estado);
   const gastado = perfume.estado === 'DECANT_GASTADO';
+  const foto = fotoDelFrasco(perfume.fragranticaUrl, 'grande');
   const nombreContexto = (contextoId: string) =>
     contextos.find((c) => c.id === contextoId)?.nombre ?? '—';
 
@@ -92,8 +95,10 @@ export default async function PaginaFicha({
                 : 'Cambios guardados.'}
           </p>
         ) : null}
-        <div className="flex items-start justify-between gap-3">
-          <div>
+        <div className="flex items-start gap-4">
+          {/* Sin URL de Fragrantica no hay foto, y un hueco vacio tan grande sobra. */}
+          {foto ? <FotoFrasco src={foto} className="h-32 w-24" /> : null}
+          <div className="min-w-0 flex-1">
             <h1 className="titulo">{perfume.nombre}</h1>
             <p className="text-texto-tenue">
               {perfume.marca}
@@ -101,7 +106,10 @@ export default async function PaginaFicha({
               {perfume.anioLanzamiento ? ` · ${perfume.anioLanzamiento}` : ''}
             </p>
           </div>
-          <Link href={`/coleccion/${perfume.id}/editar`} className="boton-secundario px-4 text-sm">
+          <Link
+            href={`/coleccion/${perfume.id}/editar`}
+            className="boton-secundario shrink-0 px-4 text-sm"
+          >
             Editar
           </Link>
         </div>
