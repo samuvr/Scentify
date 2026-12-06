@@ -92,3 +92,19 @@ describe('sqlDeLote', () => {
     expect(sql.match(/\$datos0\$/g)).toHaveLength(2);
   });
 });
+
+describe('datos/catalogo', () => {
+  it('cada lote es valido y su migracion esta al dia con el JSON', async () => {
+    const { readdirSync, readFileSync } = await import('node:fs');
+    const lotes = readdirSync('datos/catalogo').filter((f) => /^lote-\d+\.json$/.test(f));
+    const journal = JSON.parse(readFileSync('drizzle/meta/_journal.json', 'utf8')) as { entries: { tag: string }[] };
+    for (const fichero of lotes) {
+      const lote = fichero.replace(/\.json$/, '');
+      const r = leerLote(readFileSync(`datos/catalogo/${fichero}`, 'utf8'));
+      if (!r.ok) throw new Error(`${lote}: ${r.errores.join('\n')}`);
+      const tag = journal.entries.find((e) => e.tag.endsWith(`_catalogo_${lote.replace(/-/g, '_')}`))?.tag;
+      expect(tag, `${lote} sin migración`).toBeTruthy();
+      expect(readFileSync(`drizzle/${tag}.sql`, 'utf8'), `${lote} desfasado`).toBe(sqlDeLote(lote, r.fichas));
+    }
+  });
+});
