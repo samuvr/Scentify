@@ -106,6 +106,14 @@ const NOTA_BASE: Record<string, string> = Object.fromEntries(
     Ambroxán: ['Ambroxan', 'Ambrox'],
     Pomelo: ['Toronja'],
     Geranio: ['Geranio Bourbon', 'Hoja de geranio'],
+    Abedul: ['Hoja de abedul', 'Hojas de abedul', 'Alquitrán de abedul'],
+    'Hoja de violeta': ['Hojas de violeta'],
+    'Hoja de piña': ['Hojas de piña'],
+    'Maderas ambaradas': ['Maderas ambarinas', 'Ámbar amaderado'],
+    Tomillo: ['Tomillo rojo'],
+    Enebro: ['Bayas de enebro', 'Baya de enebro'],
+    Abeto: ['Resina de abeto', 'Bálsamo de abeto'],
+    'Naranja amarga': ['Naranja agria'],
   }).flatMap(([base, variantes]) => variantes.map((v) => [normalizar(v), base])),
 );
 

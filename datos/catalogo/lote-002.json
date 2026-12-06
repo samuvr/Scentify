@@ -1,0 +1,823 @@
+[
+  {
+    "nombre": "Sauvage",
+    "marca": "Dior",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": ["Bergamota"],
+      "corazon": ["Lavanda", "Pimienta de Sichuan", "Anís", "Nuez moscada"],
+      "fondo": ["Vainilla", "Ambroxán"]
+    },
+    "acordes": ["aromático", "fresco especiado", "ambarado"],
+    "familias": ["aromatico", "fresco-especiado", "ambar"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Versión más redonda del Sauvage original: mantiene la bergamota y la lavanda, pero el anís y la nuez moscada le dan un giro especiado. La vainilla suaviza el fondo de ambroxán y lo hace más cálido que el EDT.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/sauvage-eau-de-parfum/composition",
+      "https://basenotes.com/fragrances/sauvage-eau-de-parfum-by-christian-dior.26154931"
+    ]
+  },
+  {
+    "nombre": "Sauvage",
+    "marca": "Dior",
+    "concentracion": "PARFUM",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Bergamota", "Mandarina", "Elemí"],
+      "corazon": ["Sándalo", "Cedro"],
+      "fondo": ["Olíbano", "Haba tonka", "Vainilla"]
+    },
+    "acordes": ["amaderado", "ambarado", "resinoso"],
+    "familias": ["amaderado", "ambar", "resinoso"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "La lectura más amaderada y cremosa de Sauvage, con el sándalo como protagonista. Los cítricos de salida dan paso a un fondo de incienso, tonka y vainilla más suave y envolvente que el de las otras concentraciones.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/sauvage-parfum/composition",
+      "https://basenotes.com/fragrances/sauvage-parfum-by-christian-dior.26159841"
+    ]
+  },
+  {
+    "nombre": "Sauvage Elixir",
+    "marca": "Dior",
+    "concentracion": "PARFUM",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Canela", "Nuez moscada", "Cardamomo", "Pomelo"],
+      "corazon": ["Lavanda"],
+      "fondo": ["Regaliz", "Sándalo", "Ámbar", "Pachulí", "Vetiver"]
+    },
+    "acordes": ["cálido especiado", "aromático", "amaderado"],
+    "familias": ["calido-especiado", "aromatico", "amaderado", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un Sauvage muy concentrado que arranca con especias en lugar de cítricos. La lavanda hace de puente hacia un fondo denso de regaliz, sándalo y pachulí, oscuro y muy duradero.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/sauvage-elixir/composition",
+      "https://www.decantx.com/products/dior-sauvage-elixir-for-men"
+    ]
+  },
+  {
+    "nombre": "Dior Homme Intense",
+    "marca": "Dior",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": ["Lavanda"],
+      "corazon": ["Iris", "Ambreta", "Pera"],
+      "fondo": ["Vetiver", "Cedro"]
+    },
+    "acordes": ["atalcado", "floral", "amaderado"],
+    "familias": ["atalcado", "floral", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Gira en torno al iris, con un efecto empolvado y casi aterciopelado poco habitual en perfumería masculina. La pera y la ambreta lo endulzan ligeramente y el vetiver y el cedro le dan un cierre seco y elegante.",
+    "fuentes": [
+      "https://theperfumespot.com/dior-homme-intense-by-christian-dior-3-4-oz-edp-spray-for-men/",
+      "https://heyscent.com/dior-homme-intense-2011-by-dior-review/"
+    ]
+  },
+  {
+    "nombre": "Dior Homme",
+    "marca": "Dior",
+    "concentracion": "EDT",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Bergamota", "Pimienta rosa", "Elemí"],
+      "corazon": ["Cedro", "Pachulí", "Cashmeran"],
+      "fondo": ["Vetiver", "Almizcle", "Iso E Super"]
+    },
+    "acordes": ["amaderado", "fresco especiado", "almizclado"],
+    "familias": ["amaderado", "fresco-especiado", "almizclado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "La reformulación de 2020 deja atrás el iris del original y se centra en las maderas. Abre con bergamota y pimienta rosa y se asienta en un fondo limpio de cedro, vetiver y almizcle, fácil de llevar a diario.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/dior-homme-2020-eau-de-toilette",
+      "https://basenotes.com/fragrances/dior-homme-eau-de-toilette-2020-version-by-christian-dior.26160162"
+    ]
+  },
+  {
+    "nombre": "Fahrenheit",
+    "marca": "Dior",
+    "concentracion": "EDT",
+    "anio": 1988,
+    "notas": {
+      "salida": ["Mandarina", "Bergamota", "Limón", "Lavanda", "Madreselva"],
+      "corazon": ["Hoja de violeta", "Jazmín", "Lirio de los valles", "Cedro", "Sándalo"],
+      "fondo": ["Cuero", "Abedul", "Estoraque", "Pachulí", "Vetiver", "Haba tonka", "Almizcle", "Ámbar"]
+    },
+    "acordes": ["cuero", "amaderado", "aromático"],
+    "familias": ["cuero", "amaderado", "aromatico"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un clásico inconfundible que mezcla la hoja de violeta verde con un cuero ahumado de abedul. Tiene un matiz casi mineral, como de gasolina, que lo hace muy reconocible y distinto de cualquier otro masculino.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/fahrenheit/composition",
+      "https://basenotes.com/fragrances/fahrenheit-by-christian-dior.26120610"
+    ]
+  },
+  {
+    "nombre": "Eau Sauvage",
+    "marca": "Dior",
+    "concentracion": "EDT",
+    "anio": 1966,
+    "notas": {
+      "salida": ["Limón", "Bergamota", "Albahaca", "Romero", "Lavanda"],
+      "corazon": ["Jazmín", "Clavel", "Cilantro", "Iris", "Pachulí"],
+      "fondo": ["Vetiver", "Musgo de roble", "Almizcle", "Ámbar", "Sándalo"]
+    },
+    "acordes": ["cítrico", "aromático", "chipre"],
+    "familias": ["citrico", "aromatico", "chipre"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Colonia cítrico-aromática de corte clásico, luminosa y muy limpia, con un jazmín transparente en el centro. El vetiver y el musgo de roble le dan un poso chipre sobrio y elegante.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/eau-sauvage-by-christian-dior.26120547",
+      "https://www.olfastory.com/en/perfume/eau-sauvage/composition"
+    ]
+  },
+  {
+    "nombre": "Bleu de Chanel",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 2010,
+    "notas": {
+      "salida": ["Pomelo", "Limón", "Bergamota", "Menta", "Pimienta rosa"],
+      "corazon": ["Jengibre", "Nuez moscada", "Jazmín", "Iso E Super"],
+      "fondo": ["Cedro", "Sándalo", "Vetiver", "Incienso", "Pachulí", "Labdanum", "Almizcle blanco"]
+    },
+    "acordes": ["amaderado", "cítrico", "fresco especiado"],
+    "familias": ["amaderado", "citrico", "fresco-especiado", "aromatico"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Abre con un golpe cítrico de pomelo y limón animado por la menta y la pimienta rosa. El jengibre y la nuez moscada llevan a un fondo amaderado con un toque de incienso, versátil para casi cualquier ocasión.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/bleu-de-chanel/composition",
+      "https://qudobeauty.com/product/chanel-bleu-de-eau-de-toilette-50ml/",
+      "https://www.aromatrail.com/products/chanel-bleu-de-chanel-eau-de-toilette"
+    ]
+  },
+  {
+    "nombre": "Bleu de Chanel",
+    "marca": "Chanel",
+    "concentracion": "PARFUM",
+    "anio": 2018,
+    "notas": {
+      "salida": ["Limón", "Bergamota", "Menta", "Artemisa"],
+      "corazon": ["Lavanda", "Geranio", "Piña", "Notas verdes"],
+      "fondo": ["Sándalo", "Cedro", "Haba tonka", "Iso E Super"]
+    },
+    "acordes": ["amaderado", "aromático", "cítrico"],
+    "familias": ["amaderado", "aromatico", "citrico"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "La versión más cremosa y profunda de la línea, con el sándalo en primer plano. La lavanda y el geranio aportan un corazón aromático, y el conjunto resulta más redondo y menos chispeante que el EDT.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/bleu-de-chanel-parfum-by-chanel.26155217",
+      "https://www.olfastory.com/en/perfume/bleu-de-chanel-parfum/composition",
+      "https://www.michael84.co.uk/bleu-de-chanel-parfum-review/"
+    ]
+  },
+  {
+    "nombre": "Allure Homme Sport",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 2004,
+    "notas": {
+      "salida": ["Aldehídos", "Naranja", "Mandarina", "Notas marinas"],
+      "corazon": ["Pimienta negra", "Cedro", "Neroli"],
+      "fondo": ["Haba tonka", "Vainilla", "Vetiver", "Almizcle blanco", "Ámbar", "Elemí"]
+    },
+    "acordes": ["cítrico", "fresco", "almizclado"],
+    "familias": ["citrico", "fresco", "amaderado", "almizclado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Fresco y deportivo, con una salida de naranja y aire marino muy luminosa. Se asienta sobre almizcle blanco, tonka y vainilla, lo que le da un cierre limpio con un punto suave y cálido.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/allure-homme-sport-by-chanel.26122738",
+      "https://www.aromatrail.com/products/chanel-allure-homme-sport-eau-de-toilette",
+      "https://makeupstore.com/product/1227/"
+    ]
+  },
+  {
+    "nombre": "Allure Homme Sport Eau Extrême",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": 2012,
+    "notas": {
+      "salida": ["Mandarina", "Menta", "Ciprés", "Salvia esclarea"],
+      "corazon": ["Pimienta negra"],
+      "fondo": ["Haba tonka", "Almizcle", "Sándalo", "Cedro"]
+    },
+    "acordes": ["aromático", "amaderado", "fresco especiado"],
+    "familias": ["aromatico", "amaderado", "fresco-especiado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Más aromático y denso que el Sport original, con menta y ciprés que dan una frescura casi helada. La pimienta y un fondo de tonka y sándalo lo hacen más cálido y persistente.",
+    "fuentes": [
+      "https://www.michael84.co.uk/chanel-allure-homme-sport-eau-extreme-fragrance-review/",
+      "https://www.aromatrail.com/products/chanel-allure-homme-sport-eau-extreme-eau-de-parfum",
+      "https://thescentbase.com/perfumes/chanel/allure-homme-sport-eau-extreme"
+    ]
+  },
+  {
+    "nombre": "Allure Homme",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 1999,
+    "notas": {
+      "salida": ["Bergamota", "Mandarina", "Limón"],
+      "corazon": ["Pimienta negra", "Cedro"],
+      "fondo": ["Vetiver", "Haba tonka", "Labdanum", "Sándalo", "Pachulí"]
+    },
+    "acordes": ["amaderado", "cálido especiado", "ambarado"],
+    "familias": ["amaderado", "calido-especiado", "ambar"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un masculino sobrio que combina cítricos suaves con pimienta y cedro. El fondo de vetiver, tonka y labdanum le da calidez ambarada sin resultar pesado.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/allure-homme",
+      "https://basenotes.com/fragrances/allure-homme-by-chanel.26120079"
+    ]
+  },
+  {
+    "nombre": "Platinum Égoïste",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 1993,
+    "notas": {
+      "salida": ["Lavanda", "Romero", "Neroli", "Petit grain"],
+      "corazon": ["Salvia esclarea", "Geranio", "Gálbano", "Jazmín"],
+      "fondo": ["Musgo de roble", "Vetiver", "Cedro", "Sándalo", "Ámbar", "Labdanum"]
+    },
+    "acordes": ["fougère", "aromático", "verde"],
+    "familias": ["fougere", "aromatico", "verde"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Fougère aromático de líneas muy limpias, con lavanda, romero y geranio. El gálbano le da un filo verde y el musgo de roble y el vetiver lo cierran con aire clásico y pulido.",
+    "fuentes": [
+      "https://www.basenotes.net/ID26121301.html",
+      "https://makeupstore.com/product/1202/"
+    ]
+  },
+  {
+    "nombre": "Y",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDT",
+    "anio": 2017,
+    "notas": {
+      "salida": ["Aldehídos", "Bergamota", "Jengibre"],
+      "corazon": ["Salvia", "Geranio", "Hoja de violeta"],
+      "fondo": ["Ámbar gris", "Incienso", "Bálsamo de abeto", "Cedro", "Almizcle"]
+    },
+    "acordes": ["aromático", "fresco", "amaderado"],
+    "familias": ["aromatico", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Fresco y luminoso, con aldehídos y jengibre que dan una salida chispeante. La salvia y el geranio forman un corazón aromático y el fondo de abeto y cedro lo mantiene limpio y moderno.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/y-by-yves-saint-laurent.26153729",
+      "https://www.scento.com/perfumes/y-eau-de-toilette-yves-saint-laurent"
+    ]
+  },
+  {
+    "nombre": "Y Le Parfum",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Manzana", "Aldehídos", "Pomelo", "Jengibre"],
+      "corazon": ["Lavanda", "Salvia", "Geranio"],
+      "fondo": ["Haba tonka", "Cedro", "Olíbano", "Pachulí"]
+    },
+    "acordes": ["aromático", "fougère", "ambarado"],
+    "familias": ["aromatico", "fougere", "ambar", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Fougère ambarado más oscuro que el Y original. La manzana y el pomelo abren paso a lavanda y salvia, y el incienso, la tonka y el pachulí le dan un fondo cálido y ligeramente ahumado.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/y-le-parfum/composition",
+      "https://www.decantx.com/products/yves-saint-laurent-y-le-parfum-for-men",
+      "https://www.jomashop.com/yves-saint-laurent-y-le-parfum-eau-de-parfum-spray-100ml-3-4oz-3614273318105.html"
+    ]
+  },
+  {
+    "nombre": "Y L'Elixir",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "PARFUM",
+    "anio": 2024,
+    "notas": {
+      "salida": ["Lavanda"],
+      "corazon": ["Geranio"],
+      "fondo": ["Olíbano", "Oud"]
+    },
+    "acordes": ["aromático", "amaderado", "resinoso"],
+    "familias": ["aromatico", "amaderado", "resinoso"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Composición corta y concentrada en la que la lavanda y el geranio llevan la voz cantante. El incienso y un toque de oud oscurecen el fondo y le dan un carácter más denso y nocturno que el resto de la línea Y.",
+    "fuentes": [
+      "https://www.yslbeauty.co.uk/fragrances/fragrances-for-him/y/y-l-elixir/WW-51155YSL.html",
+      "https://scentverdict.com/perfume/yves-saint-laurent-y-elixir-parfum",
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent/y-l-elixir"
+    ]
+  },
+  {
+    "nombre": "La Nuit de L'Homme",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDT",
+    "anio": 2009,
+    "notas": {
+      "salida": ["Bergamota", "Cardamomo"],
+      "corazon": ["Lavanda", "Cedro", "Geranio", "Pimienta negra"],
+      "fondo": ["Vetiver", "Haba tonka", "Alcaravea"]
+    },
+    "acordes": ["cálido especiado", "aromático", "amaderado"],
+    "familias": ["calido-especiado", "aromatico", "amaderado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "El cardamomo marca su identidad desde la salida, con un aire especiado y algo seductor. La lavanda y el cedro le dan cuerpo y el vetiver con la tonka lo cierran suave y cálido, muy pensado para la noche.",
+    "fuentes": [
+      "https://www.yslbeauty.ca/en_CA/fragrances/fragrances-for-him/la-nuit-de-l-homme/la-nuit-de-l-homme-eau-de-toilette/426YSL.html",
+      "https://theperfumemag.com/review/la-nuit-de-lhomme/"
+    ]
+  },
+  {
+    "nombre": "L'Homme",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDT",
+    "anio": 2006,
+    "notas": {
+      "salida": ["Jengibre", "Bergamota", "Limón"],
+      "corazon": ["Hoja de violeta", "Pimienta blanca", "Albahaca"],
+      "fondo": ["Haba tonka", "Cedro", "Vetiver"]
+    },
+    "acordes": ["amaderado", "fresco especiado", "cítrico"],
+    "familias": ["amaderado", "fresco-especiado", "citrico"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Masculino limpio y elegante que une cítricos y jengibre con un corazón verde de hoja de violeta. El cedro acaba dominando sobre la piel, con un leve dulzor de tonka en el fondo.",
+    "fuentes": [
+      "https://www.decantx.com/products/yves-saint-laurent-lhomme-eau-de-toilette-for-men",
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent/L_Homme_Eau_de_Toilette",
+      "https://www.fragranceoutlet.com/products/ysl-lhomme-yves-saint-laurent-mens-eau-de-toilette"
+    ]
+  },
+  {
+    "nombre": "MYSLF",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": ["Bergamota"],
+      "corazon": ["Azahar"],
+      "fondo": ["Pachulí", "Ambroxán"]
+    },
+    "acordes": ["floral", "amaderado", "cítrico"],
+    "familias": ["floral", "amaderado", "citrico"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un masculino que pone una flor en el centro: un azahar intenso enmarcado por bergamota. El pachulí y un fondo ambarado y almizclado le dan estructura amaderada y buena estela.",
+    "fuentes": [
+      "https://www.yslbeautyus.com/fragrance/mens-fragrances/myslf/myslf-eau-de-parfum/WW-51115YSL.html",
+      "https://www.olfastory.com/en/perfume/myslf/composition",
+      "https://theperfumespot.com/myslf-by-yves-saint-laurent-3-4-oz-edp-spray-for-men/"
+    ]
+  },
+  {
+    "nombre": "Kouros",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDT",
+    "anio": 1981,
+    "notas": {
+      "salida": ["Aldehídos", "Bergamota", "Estragón", "Salvia esclarea", "Cilantro", "Artemisa"],
+      "corazon": ["Clavel", "Jazmín", "Geranio", "Canela", "Clavo", "Pachulí", "Iris", "Vetiver"],
+      "fondo": ["Miel", "Cuero", "Almizcle", "Musgo de roble", "Ámbar", "Haba tonka", "Civeta", "Incienso", "Vainilla"]
+    },
+    "acordes": ["fougère", "animálico", "especiado"],
+    "familias": ["fougere", "aromatico", "cuero", "calido-especiado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Fougère potente y de otra época, con hierbas y aldehídos en la salida y un corazón especiado de clavel y canela. El fondo de miel, cuero y civeta le da un carácter animálico que no deja indiferente.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/kouros-by-yves-saint-laurent.26120917",
+      "https://en.wikipedia.org/wiki/Kouros_(perfume)",
+      "https://www.olfastory.com/en/perfume/kouros/composition"
+    ]
+  },
+  {
+    "nombre": "Acqua di Giò Profondo",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Notas marinas", "Notas ozónicas", "Bergamota", "Mandarina"],
+      "corazon": ["Romero", "Ciprés", "Lavanda", "Lentisco"],
+      "fondo": ["Pachulí", "Almizcle", "Ámbar", "Notas minerales"]
+    },
+    "acordes": ["marino", "aromático", "mineral"],
+    "familias": ["marino", "aromatico", "mineral", "fresco"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Una inmersión marina intensa, con notas acuáticas y ozónicas muy presentes desde el principio. Las hierbas mediterráneas aportan frescor y el fondo mineral le da un aire salino y profundo.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/acqua-di-gio-profondo-by-giorgio-armani.26160651",
+      "https://www.decantx.com/products/giorgio-armani-acqua-di-gio-profondo-eau-de-parfum-for-men"
+    ]
+  },
+  {
+    "nombre": "Acqua di Giò",
+    "marca": "Giorgio Armani",
+    "concentracion": "PARFUM",
+    "anio": 2023,
+    "notas": {
+      "salida": ["Bergamota", "Jengibre", "Notas marinas"],
+      "corazon": ["Geranio", "Romero", "Salvia esclarea"],
+      "fondo": ["Pachulí", "Incienso"]
+    },
+    "acordes": ["aromático", "marino", "amaderado"],
+    "familias": ["aromatico", "marino", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "La concentración más intensa de Acqua di Giò, menos acuática y más aromática. El geranio, el romero y la salvia llevan el peso, y el pachulí con incienso le da un fondo más serio y duradero.",
+    "fuentes": [
+      "https://www.armanibeauty.co.uk/perfume/fragrance-festival/acqua-di-gio-parfum/ww-00846-arm.html",
+      "https://www.olfastory.com/en/perfume/acqua-di-gio-parfum/composition"
+    ]
+  },
+  {
+    "nombre": "Acqua di Giò Profumo",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": ["Bergamota", "Notas marinas"],
+      "corazon": ["Romero", "Salvia", "Geranio"],
+      "fondo": ["Incienso", "Pachulí"]
+    },
+    "acordes": ["marino", "aromático", "resinoso"],
+    "familias": ["marino", "aromatico", "resinoso"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Combina el frescor marino de la línea con un fondo de incienso que le aporta un matiz mineral y ahumado. El romero y la salvia le dan un corazón aromático muy equilibrado.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/acqua-di-gio-profumo-by-giorgio-armani.26145389",
+      "https://thescentbase.com/perfumes/giorgio-armani/acqua-di-gio-profumo"
+    ]
+  },
+  {
+    "nombre": "Acqua di Giò",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Mandarina", "Notas marinas"],
+      "corazon": ["Salvia esclarea", "Geranio", "Lavanda"],
+      "fondo": ["Pachulí", "Vetiver", "Notas minerales"]
+    },
+    "acordes": ["marino", "aromático", "cítrico"],
+    "familias": ["marino", "aromatico", "citrico"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Versión más aromática del clásico acuático, con mandarina verde y notas marinas en la salida. La salvia y el geranio le dan cuerpo y el vetiver con notas minerales lo asienta.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/acqua-di-gio-eau-de-parfum-by-giorgio-armani.26185806",
+      "https://thescentbase.com/perfumes/giorgio-armani/acqua-di-gio-eau-de-parfum",
+      "https://www.decantx.com/products/giorgio-armani-acqua-di-gio-eau-de-parfum-for-men"
+    ]
+  },
+  {
+    "nombre": "Armani Code",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDT",
+    "anio": 2004,
+    "notas": {
+      "salida": ["Bergamota", "Limón"],
+      "corazon": ["Flor de olivo", "Anís"],
+      "fondo": ["Madera de gaiac", "Haba tonka", "Cuero", "Tabaco"]
+    },
+    "acordes": ["oriental", "amaderado", "especiado"],
+    "familias": ["oriental", "amaderado", "calido-especiado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Oriental masculino de tono seductor, con la flor de olivo y el anís como sello. El fondo de gaiac, tonka, cuero y tabaco lo vuelve cálido e ideal para la noche.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/armani-code-black-code-by-giorgio-armani.26122640",
+      "https://www.chaosfragrances.com/products/armani-code-edt"
+    ]
+  },
+  {
+    "nombre": "Armani Code",
+    "marca": "Giorgio Armani",
+    "concentracion": "PARFUM",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Bergamota"],
+      "corazon": ["Iris", "Salvia esclarea", "Aldehídos"],
+      "fondo": ["Haba tonka", "Cedro"]
+    },
+    "acordes": ["atalcado", "amaderado", "aromático"],
+    "familias": ["atalcado", "amaderado", "aromatico"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Lectura moderna de Code centrada en el iris, con un efecto empolvado y elegante. La salvia lo aligera y la tonka con cedro le da un fondo suave y amaderado.",
+    "fuentes": [
+      "https://www.giorgioarmanibeauty-usa.com/fragrances/mens-cologne/armani-code-parfum/ww-00650-arm.html",
+      "https://www.olfastory.com/en/perfume/code-parfum/composition",
+      "https://basenotes.com/fragrances/armani-code-parfum-by-giorgio-armani.26190881"
+    ]
+  },
+  {
+    "nombre": "Armani Code Profumo",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": ["Cardamomo", "Manzana", "Mandarina"],
+      "corazon": ["Nuez moscada", "Lavanda", "Azahar"],
+      "fondo": ["Haba tonka", "Ámbar", "Cuero"]
+    },
+    "acordes": ["oriental", "especiado", "dulce"],
+    "familias": ["oriental", "calido-especiado", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Más dulce e intenso que el Code original, con cardamomo y manzana verde en la salida. El fondo de tonka, ámbar y cuero resulta envolvente y muy nocturno.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/armani-code-profumo-by-giorgio-armani.26149945",
+      "https://www.decantx.com/products/armani-code-profumo-eau-de-parfum-for-men"
+    ]
+  },
+  {
+    "nombre": "Stronger With You",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDT",
+    "anio": 2017,
+    "notas": {
+      "salida": ["Pimienta rosa", "Cardamomo", "Hoja de violeta", "Manzana"],
+      "corazon": ["Salvia", "Lavanda", "Canela"],
+      "fondo": ["Castaña", "Vainilla", "Cedro", "Madera de gaiac"]
+    },
+    "acordes": ["fougère", "especiado", "dulce"],
+    "familias": ["fougere", "calido-especiado", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Fougère ambarado con un fondo de castaña glaseada y vainilla que lo hace muy goloso. Las especias de salida y la salvia equilibran el dulzor y le dan un aire juvenil y cálido.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/stronger-you/composition",
+      "https://www.boots.com/emporio-armani-stronger-with-you-eau-de-oilette-100ml-10230891"
+    ]
+  },
+  {
+    "nombre": "Stronger With You Intensely",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Pimienta rosa", "Enebro", "Hoja de violeta"],
+      "corazon": ["Caramelo", "Canela", "Lavanda", "Salvia"],
+      "fondo": ["Vainilla", "Haba tonka", "Ámbar", "Cuero de gamuza"]
+    },
+    "acordes": ["gourmand", "ambarado", "especiado"],
+    "familias": ["gourmand", "ambar", "calido-especiado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Gourmand ambarado de gran intensidad, con toffee, canela y vainilla muy marcados. La lavanda y la salvia evitan que resulte empalagoso y el ante le da un cierre suave.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/emporio-armani-stronger-with-you-intensely-by-giorgio-armani.26157632",
+      "https://www.decantx.com/products/emporio-armani-stronger-with-you-intensely-eau-de-parfum-for-men",
+      "https://www.michael84.co.uk/emporio-armani-stronger-with-you-intensely-review/"
+    ]
+  },
+  {
+    "nombre": "Stronger With You Absolutely",
+    "marca": "Giorgio Armani",
+    "concentracion": "PARFUM",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Ron", "Bergamota", "Elemí"],
+      "corazon": ["Lavanda", "Davana"],
+      "fondo": ["Vainilla", "Castaña", "Cedro", "Pachulí"]
+    },
+    "acordes": ["gourmand", "ambarado", "aromático"],
+    "familias": ["gourmand", "ambar", "aromatico"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Abre con un ron cálido y licoroso que lo distingue del resto de la línea. La lavanda y la davana dan un toque afrutado y aromático, y la castaña con vainilla lo vuelve denso y goloso.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/stronger-with-you-absolutely-by-giorgio-armani.26162937",
+      "https://theperfumemag.com/review/stronger-with-you-absolutely/",
+      "https://shoparomatix.com/products/armani-emporio-stronger-with-you-absolutely"
+    ]
+  },
+  {
+    "nombre": "Stronger With You Leather",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Castaña", "Elemí", "Notas especiadas"],
+      "corazon": ["Lavanda", "Salvia"],
+      "fondo": ["Vainilla", "Cuero", "Madera de gaiac", "Oud"]
+    },
+    "acordes": ["cuero", "gourmand", "amaderado"],
+    "familias": ["cuero", "gourmand", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Añade al ADN de castaña y vainilla de la línea un cuero suave y un toque de oud. El resultado es más oscuro y amaderado, con la lavanda y la salvia como contrapunto aromático.",
+    "fuentes": [
+      "https://scentverdict.com/perfume/giorgio-armani-emporio-armani-stronger-with-you-leather-eau-de-parfum",
+      "https://bestmenscolognes.com/stronger-with-you-leather-armani/",
+      "https://www.decanthouse.com/emporio-armani-stronger-with-you-leather-samples"
+    ]
+  },
+  {
+    "nombre": "1 Million",
+    "marca": "Rabanne",
+    "concentracion": "PARFUM",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Pomelo", "Monoi", "Sal"],
+      "corazon": ["Tuberosa", "Pino", "Cashmeran", "Canela"],
+      "fondo": ["Labdanum", "Cuero", "Ámbar", "Vainilla", "Haba tonka"]
+    },
+    "acordes": ["floral", "ambarado", "cuero"],
+    "familias": ["floral", "ambar", "cuero", "amaderado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Muy diferente del 1 Million original: una tuberosa salada y solar es la protagonista. El pomelo y el monoi le dan luminosidad y el fondo de cuero, labdanum y vainilla lo hace sensual y persistente.",
+    "fuentes": [
+      "https://www.rabanne.com/ww/en/fragrance/p/1-million-parfum--000000000065156001",
+      "https://www.olfastory.com/en/perfume/1-million-parfum/composition"
+    ]
+  },
+  {
+    "nombre": "1 Million Elixir",
+    "marca": "Rabanne",
+    "concentracion": "PARFUM",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Davana", "Manzana"],
+      "corazon": ["Rosa", "Osmanthus", "Cedro"],
+      "fondo": ["Vainilla", "Haba tonka", "Pachulí"]
+    },
+    "acordes": ["gourmand", "ambarado", "afrutado"],
+    "familias": ["gourmand", "ambar", "afrutado", "floral"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Ámbar gourmand con una salida afrutada de manzana y davana. La rosa y el osmanthus aportan un matiz floral y el fondo de vainilla, tonka y pachulí lo hace rico y dulce.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/1-million-elixir/composition",
+      "https://theperfumespot.com/1-million-elixir-by-paco-rabanne-3-4-oz-parfum-intense-spray-for-men/",
+      "https://perfumania.com/products/paco-rabanne-1-million-elixir-intense-cologne-for-men"
+    ]
+  },
+  {
+    "nombre": "Invictus",
+    "marca": "Rabanne",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": ["Pomelo", "Notas marinas", "Mandarina"],
+      "corazon": ["Laurel", "Jazmín"],
+      "fondo": ["Madera de gaiac", "Pachulí", "Musgo de roble", "Ámbar gris"]
+    },
+    "acordes": ["fresco", "marino", "amaderado"],
+    "familias": ["fresco", "marino", "amaderado", "citrico"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Fresco y deportivo, con pomelo y aire marino en la salida. El laurel aporta un matiz aromático y el fondo de gaiac y ámbar gris le da un cierre amaderado algo dulce.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/invictus/composition",
+      "https://www.caretobeauty.com/us/paco-rabanne-invictus-eau-de-toilette/"
+    ]
+  },
+  {
+    "nombre": "Invictus Victory Elixir",
+    "marca": "Rabanne",
+    "concentracion": "PARFUM",
+    "anio": 2023,
+    "notas": {
+      "salida": ["Lavanda", "Cardamomo", "Pimienta negra"],
+      "corazon": ["Incienso", "Pachulí"],
+      "fondo": ["Vainilla", "Haba tonka"]
+    },
+    "acordes": ["ambarado", "especiado", "resinoso"],
+    "familias": ["ambar", "calido-especiado", "resinoso", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Ámbar especiado muy intenso, con lavanda y especias en la salida. El incienso y el pachulí le dan profundidad y la vainilla con tonka lo cierra dulce y envolvente.",
+    "fuentes": [
+      "https://perfumania.com/products/paco-rabanne-invictus-victory-elixir-cologne-for-men",
+      "https://www.beautybase.com/products/rabanne-invictus-victory-elixir-parfum-intense-100ml-spray"
+    ]
+  },
+  {
+    "nombre": "Invictus Platinum",
+    "marca": "Rabanne",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Absenta", "Pomelo"],
+      "corazon": ["Menta", "Lavanda"],
+      "fondo": ["Ciprés", "Pachulí"]
+    },
+    "acordes": ["aromático", "fresco", "verde"],
+    "familias": ["aromatico", "fresco", "verde"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Una variante herbal y muy fresca de Invictus, con absenta y pomelo en la salida. La menta y la lavanda forman un corazón aromático y el ciprés con pachulí aporta el fondo amaderado.",
+    "fuentes": [
+      "https://www.decantx.com/products/paco-rabanne-invictus-platinum-eau-de-parfum-for-men",
+      "https://thescentbase.com/perfumes/rabanne/invictus-platinum",
+      "https://www.olfastory.com/en/perfume/invictus-platinum/composition"
+    ]
+  },
+  {
+    "nombre": "Phantom",
+    "marca": "Rabanne",
+    "concentracion": "EDT",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Limón", "Lavanda"],
+      "corazon": ["Manzana", "Pachulí", "Notas ahumadas"],
+      "fondo": ["Vainilla", "Vetiver", "Lavanda"]
+    },
+    "acordes": ["aromático", "fougère", "dulce"],
+    "familias": ["aromatico", "fougere", "dulce", "citrico"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "La lavanda recorre todo el perfume, desde una salida de limón hasta el fondo. La manzana y un matiz ahumado le dan un toque moderno, y la vainilla con vetiver lo suaviza.",
+    "fuentes": [
+      "https://www.decantx.com/products/paco-rabanne-phantom-eau-de-toilette-for-men",
+      "https://refectbeauty.com/products/phantom-eau-de-toilette",
+      "https://www.rainbowcosmetics.co.uk/paco-rabanne-phantom-100ml-eau-de-toilette-20ml-eau-de-toilette-gift-set-for-men"
+    ]
+  },
+  {
+    "nombre": "Phantom Intense",
+    "marca": "Rabanne",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": ["Azahar", "Limón", "Cardamomo"],
+      "corazon": ["Lavanda", "Salvia esclarea", "Ron"],
+      "fondo": ["Vainilla", "Cedro", "Musgo"]
+    },
+    "acordes": ["aromático", "ambarado", "dulce"],
+    "familias": ["aromatico", "ambar", "dulce", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Más cálido y denso que el Phantom original, con lavanda y salvia acompañadas de un toque de ron. El azahar ilumina la salida y la vainilla con cedro deja un fondo ambarado y suave.",
+    "fuentes": [
+      "https://www.ulta.com/p/phantom-eau-de-parfum-intense-pimprod2046661?sku=2626620",
+      "https://www.harrods.com/en-us/p/paco-rabanne-phantom-intense-eau-de-parfum-50ml-000000000007577099",
+      "https://www.sephora.com/product/paco-rabanne-phantom-intense-P513110",
+      "https://www.nordstrom.com/s/rabanne-phantom-intense-eau-de-parfum/7931874"
+    ]
+  },
+  {
+    "nombre": "Pure XS",
+    "marca": "Rabanne",
+    "concentracion": "EDT",
+    "anio": 2017,
+    "notas": {
+      "salida": ["Jengibre", "Tomillo", "Pomelo", "Bergamota", "Notas verdes"],
+      "corazon": ["Vainilla", "Licor", "Canela", "Cuero", "Manzana"],
+      "fondo": ["Mirra", "Azúcar", "Cedro", "Cashmeran", "Pachulí"]
+    },
+    "acordes": ["cálido especiado", "dulce", "oriental"],
+    "familias": ["calido-especiado", "dulce", "oriental"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Oriental especiado y dulce, con jengibre y tomillo en la salida. La vainilla, la canela y un acorde licoroso dominan el corazón, y la mirra con azúcar deja un fondo cálido y seductor.",
+    "fuentes": [
+      "https://www.decantx.com/products/paco-rabanne-pure-xs-eau-de-toilette-for-men",
+      "https://www.caretobeauty.com/us/paco-rabanne-pure-xs-for-men-eau-de-toilette-100ml/",
+      "https://www.maxaroma.com/fragrance/men/pure-xs-paco-rabanne-cologne-for-men/pid/19317/locale"
+    ]
+  },
+  {
+    "nombre": "Le Male Le Parfum",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Cardamomo"],
+      "corazon": ["Lavanda", "Iris"],
+      "fondo": ["Vainilla", "Notas amaderadas", "Ámbar"]
+    },
+    "acordes": ["aromático", "dulce", "atalcado"],
+    "familias": ["aromatico", "dulce", "atalcado", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Una versión más elegante y empolvada de Le Male, con el iris acompañando a la lavanda. El cardamomo abre con calidez y la vainilla con maderas ambaradas lo cierra suave y envolvente.",
+    "fuentes": [
+      "https://www.sephora.fr/p/le-male-le-parfum---eau-de-parfum-P10010217.html",
+      "https://www.nordstrom.com/s/jean-paul-gaultier-le-male-le-parfum-eau-de-parfum-intense/5880373",
+      "https://escentual.com/blogs/editorial/jean-paul-gaultier-le-male-le-parfum-eau-de-parfum-intense-review"
+    ]
+  }
+]

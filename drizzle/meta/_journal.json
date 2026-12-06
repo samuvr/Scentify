@@ -106,6 +106,41 @@
       "when": 1796575529366,
       "tag": "0014_catalogo_lote_001",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796576534895,
+      "tag": "0015_catalogo_lote_002",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796576535672,
+      "tag": "0016_catalogo_lote_003",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796576536420,
+      "tag": "0017_catalogo_lote_004",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796576537180,
+      "tag": "0018_catalogo_lote_005",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796576537955,
+      "tag": "0019_catalogo_lote_006",
+      "breakpoints": true
     }
   ]
 }

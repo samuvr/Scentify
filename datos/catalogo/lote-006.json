@@ -1,0 +1,1640 @@
+[
+  {
+    "nombre": "Luna Rossa Sport",
+    "marca": "Prada",
+    "concentracion": "EDT",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Enebro",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Lavanda"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "dulce",
+      "fresco especiado"
+    ],
+    "familias": [
+      "aromatico",
+      "fresco-especiado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Arranca con un golpe chispeante de enebro y jengibre que enseguida se apoya en la lavanda. El fondo de vainilla y tonka lo vuelve suave y algo dulzón, más acogedor que deportivo. Funciona bien a diario y en noches informales de entretiempo.",
+    "fuentes": [
+      "https://perfumania.com/products/luna-rossa-sport-eau-de-toilette-spray-for-men-by-prada",
+      "https://www.decantx.com/products/prada-luna-rossa-sport-eau-de-toilette-for-men",
+      "https://basenotes.com/fragrances/luna-rossa-sport-by-prada.26145975"
+    ]
+  },
+  {
+    "nombre": "Legend",
+    "marca": "Montblanc",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Hoja de violeta"
+      ],
+      "corazon": [
+        "Geranio",
+        "Magnolia",
+        "Jazmín",
+        "Notas amaderadas"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Cuero"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "amaderado",
+      "floral"
+    ],
+    "familias": [
+      "aromatico",
+      "amaderado",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Versión más densa y redonda del Legend clásico: abre con bergamota y un matiz verde de hoja de violeta. El corazón floral con geranio y magnolia descansa sobre musgo y un cuero discreto. Es un masculino pulido y versátil, fácil de llevar a la oficina o a una cena.",
+    "fuentes": [
+      "https://www.montblanc.com/en-us/montblanc-legend-100-ml-MB127070.html",
+      "https://escentual.com/products/montblanc-legend-eau-de-parfum-spray"
+    ]
+  },
+  {
+    "nombre": "Bentley for Men Intense",
+    "marca": "Bentley",
+    "concentracion": "EDP",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Pimienta negra",
+        "Laurel",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Ron",
+        "Notas amaderadas",
+        "Canela",
+        "Salvia esclarea",
+        "Geranio"
+      ],
+      "fondo": [
+        "Incienso",
+        "Cuero",
+        "Benjuí",
+        "Cedro",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "cálido especiado",
+      "cuero",
+      "amaderado",
+      "balsámico"
+    ],
+    "familias": [
+      "calido-especiado",
+      "cuero",
+      "amaderado",
+      "resinoso"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un perfume oscuro y licoroso en el que el ron y la canela mandan durante las primeras horas. Después aparecen el cuero y el incienso, que le dan un secado ahumado y balsámico. Pide frío y noche; en calor resulta pesado.",
+    "fuentes": [
+      "https://www.fragrancex.com/products/bentley/bentley-intense-cologne",
+      "https://theperfumeshopusa.com/products/bentley-intense-by-bentley-for-men",
+      "https://www.silloria.com/en/perfumes/bentley/bentley-for-men-intense"
+    ]
+  },
+  {
+    "nombre": "Individuel",
+    "marca": "Montblanc",
+    "concentracion": "EDT",
+    "anio": 2003,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Canela",
+        "Piña",
+        "Enebro",
+        "Menta",
+        "Bergamota",
+        "Romero",
+        "Cardamomo",
+        "Cilantro"
+      ],
+      "corazon": [
+        "Azahar",
+        "Violeta",
+        "Geranio",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Frambuesa",
+        "Vainilla",
+        "Sándalo",
+        "Cacao",
+        "Almizcle",
+        "Ámbar",
+        "Pachulí",
+        "Vetiver",
+        "Musgo de roble"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "dulce",
+      "aromático",
+      "amaderado"
+    ],
+    "familias": [
+      "oriental",
+      "dulce",
+      "aromatico",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Mezcla una salida aromática de lavanda y especias con un fondo dulce de vainilla, chocolate y frambuesa. El resultado es cálido y fácil de querer, con un punto afrutado bastante desenfadado. Rinde mejor con tiempo fresco.",
+    "fuentes": [
+      "https://perfumania.com/products/mont-blanc-individuel-mens-eau-de-toilette-spray",
+      "https://beautyhouse.com/products/mont-blanc-individuel-eau-de-toilette-for-men",
+      "https://www.notino.co.uk/mont-blanc/individuel-eau-de-toilette-for-men/"
+    ]
+  },
+  {
+    "nombre": "XS Excess",
+    "marca": "Rabanne",
+    "concentracion": "EDT",
+    "anio": 1993,
+    "notas": {
+      "salida": [
+        "Romero",
+        "Mandarina",
+        "Estragón",
+        "Menta",
+        "Bergamota",
+        "Limón"
+      ],
+      "corazon": [
+        "Cilantro",
+        "Enebro",
+        "Salvia",
+        "Geranio",
+        "Palo de rosa"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Pachulí",
+        "Sándalo",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "amaderado",
+      "almizclado"
+    ],
+    "familias": [
+      "aromatico",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un aromático de los noventa con mucha hierba al principio: romero, estragón y menta sobre cítricos. El corazón especiado de cilantro y enebro deja paso a un fondo amaderado y almizclado bastante limpio. Tiene un aire clásico de barbería, cómodo para el día.",
+    "fuentes": [
+      "https://www.amazon.com/Paco-Rabanne-Excess-Homme-Toilette/dp/B004HEGTSM",
+      "https://www.sovranaparfums.com/en/eau-de-toilette/415-paco-rabanne-xs-excess-homme-eau-de-toilette-30ml.html"
+    ]
+  },
+  {
+    "nombre": "Rochas Man",
+    "marca": "Rochas",
+    "concentracion": "EDT",
+    "anio": 1999,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Bergamota",
+        "Notas verdes"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Lirio de los valles",
+        "Frambuesa"
+      ],
+      "fondo": [
+        "Café",
+        "Sándalo",
+        "Pachulí",
+        "Ámbar",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "aromático",
+      "dulce"
+    ],
+    "familias": [
+      "gourmand",
+      "aromatico",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Su sello es un acorde de café con leche y moca que la lavanda mantiene a raya. Por debajo, vainilla, ámbar y sándalo lo hacen cálido y envolvente sin llegar a empalagar. Es un gourmand masculino discreto, de proyección moderada.",
+    "fuentes": [
+      "https://www.fragranceoutlet.com/products/rochas-man-eau-de-toilette-spray-for-men-by-rochas",
+      "https://www.notino.co.uk/rochas/rochas-man-eau-de-toilette-for-men/",
+      "https://www.scentsangel.com/products/rochas-man"
+    ]
+  },
+  {
+    "nombre": "Defy",
+    "marca": "Calvin Klein",
+    "concentracion": "EDT",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Hoja de cedro"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Salvia esclarea",
+        "Hoja de violeta"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "amaderado",
+      "fresco"
+    ],
+    "familias": [
+      "aromatico",
+      "amaderado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un fougère moderno y luminoso, con cítricos y lavanda en primer plano. El vetiver le da una columna seca y terrosa, y el ámbar suaviza el final. Es limpio, sencillo de llevar y pensado para el día a día.",
+    "fuentes": [
+      "https://escentual.com/products/calvin-klein-defy-eau-de-toilette-spray",
+      "https://www.ferwer.com/calvin-klein-defy-eau-de-toilette-for-men",
+      "https://www.caretobeauty.com/us/calvin-klein-defy-eau-de-toilette/"
+    ]
+  },
+  {
+    "nombre": "Cool Water Intense",
+    "marca": "Davidoff",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Mandarina"
+      ],
+      "corazon": [
+        "Coco"
+      ],
+      "fondo": [
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "ambarado",
+      "cítrico"
+    ],
+    "familias": [
+      "dulce",
+      "ambar",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Construido con solo tres notas: mandarina verde, agua de coco y ámbar. Poco tiene que ver con el Cool Water original; es cremoso, dulce y algo solar. Encaja en días templados y noches de verano.",
+    "fuentes": [
+      "https://www.zinodavidoff.com/fragrances/cool-water-intense-eau-de-parfum-125-ml",
+      "https://basenotes.com/fragrances/cool-water-intense-by-davidoff.26162033",
+      "https://makeupstore.com/product/471001/"
+    ]
+  },
+  {
+    "nombre": "Michael Kors for Men",
+    "marca": "Michael Kors",
+    "concentracion": "EDT",
+    "anio": 2001,
+    "notas": {
+      "salida": [
+        "Anís",
+        "Resina de abeto",
+        "Canela",
+        "Cardamomo",
+        "Estragón",
+        "Cilantro",
+        "Alcaravea",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Tabaco",
+        "Cuero de gamuza",
+        "Incienso"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Ciruela",
+        "Sándalo",
+        "Frutos secos"
+      ]
+    },
+    "acordes": [
+      "tabaco",
+      "cálido especiado",
+      "cuero",
+      "amaderado"
+    ],
+    "familias": [
+      "tabaco",
+      "calido-especiado",
+      "cuero",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Abre muy especiado, con anís, cardamomo y un toque resinoso de abeto. El corazón de tabaco de pipa, gamuza e incienso le da un aire de club antiguo, y la ciruela con frutos secos endulza el fondo. Es un perfume de abrigo, para el frío.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/michael-for-men-by-michael-kors.26121094",
+      "https://99perfume.com/products/michael-kors-michael-cologne-eau-de-toilette",
+      "https://www.theperfumegirl.com/perfumes/fragrances/michael-kors/michael-kors-for-men/"
+    ]
+  },
+  {
+    "nombre": "Jimmy Choo Man",
+    "marca": "Jimmy Choo",
+    "concentracion": "EDT",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Mandarina",
+        "Melón"
+      ],
+      "corazon": [
+        "Pimienta rosa",
+        "Geranio",
+        "Hoja de piña"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Maderas ambarinas",
+        "Cuero de gamuza"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "afrutado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una apertura afrutada de melón y mandarina sobre lavanda, muy jugosa y desenfadada. La pimienta rosa y el geranio aportan algo de chispa, y el fondo de pachulí y gamuza lo asienta. Es un masculino ligero y amable, ideal para el buen tiempo.",
+    "fuentes": [
+      "https://www.fragazon.com/products/jimmy-choo-for-men-by-jimmy-choo-eau-de-toilette-spray-3-4-oz",
+      "https://www.dillards.com/p/jimmy-choo-man-eau-de-toilette-spray/504839177",
+      "https://www.theperfumeshop.com/jimmy-choo/man/eau-de-toilette-spray/p/71360EDTJU?varSel=1149053"
+    ]
+  },
+  {
+    "nombre": "Jimmy Choo Man Intense",
+    "marca": "Jimmy Choo",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Melón",
+        "Lavanda",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Pimienta negra",
+        "Geranio",
+        "Artemisa"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Pachulí",
+        "Labdanum"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "ambarado",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "aromatico",
+      "ambar",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Comparte la salida de melón y lavanda del original, pero gira hacia un fondo más oscuro y resinoso. La pimienta negra y la artemisa añaden aspereza, y la tonka con el labdanum lo hacen cálido. Va mejor en entretiempo y por la tarde-noche.",
+    "fuentes": [
+      "https://perfumania.com/products/jimmy-choo-man-intense-by-jimmy-choo-for-men-eau-de-toilette-edt-s",
+      "https://www.dillards.com/p/jimmy-choo-man-intense-eau-de-toilette-spray/506399297",
+      "https://www.nordstrom.com/s/jimmy-choo-man-intense-eau-de-toilette/4420452"
+    ]
+  },
+  {
+    "nombre": "Pour Homme",
+    "marca": "Bottega Veneta",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Pino",
+        "Enebro",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Abeto",
+        "Salvia esclarea",
+        "Pimienta de Jamaica"
+      ],
+      "fondo": [
+        "Labdanum",
+        "Cuero",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "cuero",
+      "aromático",
+      "verde"
+    ],
+    "familias": [
+      "amaderado",
+      "cuero",
+      "aromatico",
+      "verde"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un amaderado de bosque nórdico, con pino y enebro frescos y un toque cítrico al abrir. El abeto y la salvia lo mantienen aromático, y el fondo de cuero y labdanum lo vuelve elegante y algo animal. Muy sobrio, pensado para oficina y días fríos.",
+    "fuentes": [
+      "https://www.decantx.com/products/bottega-veneta-pour-homme-eau-de-toilette-for-men",
+      "https://basenotes.com/fragrances/bottega-veneta-pour-homme-by-bottega-veneta.26139734",
+      "https://avvenice.com/en/fragrances/26636-bottega-veneta-bottega-veneta-pour-homme-eau-de-toilette-italy-beauty-fragrances-luxury-50-ml.html"
+    ]
+  },
+  {
+    "nombre": "Guilty pour Homme",
+    "marca": "Gucci",
+    "concentracion": "EDT",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Limón"
+      ],
+      "corazon": [
+        "Azahar",
+        "Neroli",
+        "Lavanda"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "fougère",
+      "cítrico",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "fougere",
+      "citrico",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un fougère luminoso en el que el limón y la pimienta rosa dan paso a un corazón de azahar y lavanda. El pachulí y el cedro dejan un secado limpio y algo terroso. Polivalente y sin estridencias, sirve casi para cualquier ocasión.",
+    "fuentes": [
+      "https://www.gucci.com/us/en/pr/beauty/fragrances/fragrances-for-men/gucci-guilty-pour-homme-90ml-eau-de-toilette-p-563057999990099",
+      "https://www.ulta.com/p/guilty-pour-homme-eau-de-toilette-xlsImpprod3400101?sku=2229090"
+    ]
+  },
+  {
+    "nombre": "Guilty pour Homme",
+    "marca": "Gucci",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Rosa",
+        "Vinagre balsámico",
+        "Chile",
+        "Sal"
+      ],
+      "corazon": [
+        "Azahar",
+        "Neroli",
+        "Lavanda"
+      ],
+      "fondo": [
+        "Cedro",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "especiado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "especiado",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Parte del mismo corazón de azahar y lavanda que la versión EDT, pero abre con una rosa picante, chile y un curioso toque avinagrado y salino. El fondo de cedro y pachulí lo mantiene seco. Tiene más personalidad que el original sin dejar de ser fácil.",
+    "fuentes": [
+      "https://www.gucci.com/hu/en_gb/pr/beauty/fragrances/fragrances-for-men/gucci-guilty-pour-homme-90ml-eau-de-parfum-p-613748999990099",
+      "https://www.sephora.com/product/gucci-guilty-eau-de-parfum-pour-homme-P457489"
+    ]
+  },
+  {
+    "nombre": "Guilty Elixir de Parfum pour Homme",
+    "marca": "Gucci",
+    "concentracion": "PARFUM",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Azahar",
+        "Nuez moscada",
+        "Pimienta de Jamaica"
+      ],
+      "corazon": [
+        "Iris",
+        "Osmanthus"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ambroxán",
+        "Benjuí",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "ambarado",
+      "atalcado",
+      "cálido especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "ambar",
+      "atalcado",
+      "calido-especiado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "La versión más concentrada de la línea Guilty masculina, centrada en un iris empolvado con osmanthus. Las especias de la salida y el fondo de benjuí, vainilla y ámbar le dan un tono cálido y casi de cuero suave. Pide frío y ocasiones de noche.",
+    "fuentes": [
+      "https://www.sephora.com/product/gucci-gucci-guilty-pour-homme-elixir-de-parfum-P509255",
+      "https://www.ulta.com/p/guilty-elixir-de-parfum-pour-homme-pimprod2041376?sku=2615703",
+      "https://www.macys.com/shop/product/gucci-mens-guilty-elixir-de-parfum-spray-2-oz.?ID=16401586"
+    ]
+  },
+  {
+    "nombre": "Gucci pour Homme",
+    "marca": "Gucci",
+    "concentracion": "EDT",
+    "anio": 2003,
+    "notas": {
+      "salida": [
+        "Pimienta blanca",
+        "Jengibre",
+        "Laurel"
+      ],
+      "corazon": [
+        "Papiro",
+        "Iris"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Incienso",
+        "Labdanum",
+        "Cuero"
+      ]
+    },
+    "acordes": [
+      "resinoso",
+      "amaderado",
+      "especiado",
+      "cuero"
+    ],
+    "familias": [
+      "resinoso",
+      "amaderado",
+      "especiado",
+      "cuero"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un amaderado de incienso seco y austero, con una salida de jengibre y pimienta blanca. El papiro y el iris aportan un tono casi de humo de iglesia, y el fondo de labdanum y cuero lo hace profundo. Es sobrio y muy elegante en días fríos.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/gucci-pour-homme-by-gucci.26121989",
+      "https://fragplace.com/en/fragrances/36088/gucci/gucci-pour-homme-2003"
+    ]
+  },
+  {
+    "nombre": "Gucci Guilty Absolute pour Homme",
+    "marca": "Gucci",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Cuero"
+      ],
+      "corazon": [
+        "Ciprés",
+        "Pachulí"
+      ],
+      "fondo": [
+        "Notas amaderadas",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "cuero",
+      "amaderado",
+      "verde"
+    ],
+    "familias": [
+      "cuero",
+      "amaderado",
+      "verde"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un perfume corto de notas y muy directo: cuero desde el primer momento sobre maderas de ciprés. El pachulí y el vetiver lo mantienen seco y terroso, sin dulzor. Para quien busque un masculino oscuro y poco convencional.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/gucci-guilty-absolute-homme-eau-de-parfum",
+      "https://www.fragranceoutlet.com/products/guilty-absolute-eau-de-parfum-spray-for-men-by-gucci?variant=43890945420",
+      "https://leparfumier.com/en/products/gucci-guilty-absolute-for-men-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Icon",
+    "marca": "Dunhill",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Neroli",
+        "Bergamota",
+        "Pimienta negra",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Cardamomo",
+        "Salvia",
+        "Enebro"
+      ],
+      "fondo": [
+        "Iris",
+        "Musgo de roble",
+        "Cuero",
+        "Oud",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "amaderado",
+      "cítrico",
+      "cuero"
+    ],
+    "familias": [
+      "aromatico",
+      "amaderado",
+      "citrico",
+      "cuero"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Abre fresco y cítrico con neroli y bergamota, con un pellizco de pimienta. El corazón de lavanda y cardamomo lo hace clásico y aromático, y el fondo de iris, vetiver y cuero aporta elegancia. Es un perfume de traje, cómodo para trabajar.",
+    "fuentes": [
+      "https://www.jomashop.com/dunhill-mens-icon-edp-spray-3-4-oz-fragrances-085715806017.html",
+      "https://www.fragranceoutlet.com/products/icon-eau-de-parfum-spray-for-men-by-alfred-dunhill",
+      "https://basenotes.com/fragrances/dunhill-icon-by-dunhill.26145014"
+    ]
+  },
+  {
+    "nombre": "Club de Nuit Intense Man",
+    "marca": "Armaf",
+    "concentracion": "EDT",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Bergamota",
+        "Grosella negra",
+        "Piña",
+        "Manzana"
+      ],
+      "corazon": [
+        "Abedul",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ámbar gris",
+        "Pachulí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "amaderado",
+      "ahumado",
+      "cítrico"
+    ],
+    "familias": [
+      "afrutado",
+      "amaderado",
+      "citrico",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Abre con un limón muy intenso y frutas como piña y grosella. Pronto aparece un abedul ahumado que le da carácter, y el fondo de almizcle y ámbar gris lo alarga mucho. Proyecta con fuerza, así que conviene dosificarlo.",
+    "fuentes": [
+      "https://armafperfume.com/products/armaf-club-de-nuit-intense-eau-de-toilette-for-man-105ml",
+      "https://basenotes.com/fragrances/club-de-nuit-intense-for-men-by-armaf.26148985"
+    ]
+  },
+  {
+    "nombre": "Club de Nuit Intense Man Limited Edition",
+    "marca": "Armaf",
+    "concentracion": "PARFUM",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Piña",
+        "Pimienta rosa",
+        "Pimienta negra",
+        "Lima",
+        "Limón",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Rosa",
+        "Lirio de los valles",
+        "Fresia",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Cuero",
+        "Cedro",
+        "Pachulí",
+        "Almizcle blanco",
+        "Ambroxán",
+        "Ámbar gris"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "fresco especiado",
+      "amaderado",
+      "almizclado"
+    ],
+    "familias": [
+      "afrutado",
+      "fresco-especiado",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Más pulido y menos ahumado que el EDT: la piña y los cítricos se mezclan con pimientas desde el principio. Un corazón floral ligero lleva a un fondo de cuero, cedro y ambroxán muy persistente. Es versátil y aguanta todo el día.",
+    "fuentes": [
+      "https://armafperfume.com/products/armaf-club-de-nuit-intense-man-parfum-limited-edition-105ml",
+      "https://sprayonyx.com/products/club-de-nuit-intense-man-limited-edition-parfum",
+      "https://www.aarfragrances.com/product/armaf-club-de-nuit-intense-man-limited-edition?page=1"
+    ]
+  },
+  {
+    "nombre": "Club de Nuit Urban Man Elixir",
+    "marca": "Armaf",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pimienta rosa",
+        "Azahar",
+        "Jazmín"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Tagetes",
+        "Geranio",
+        "Vetiver",
+        "Elemí",
+        "Azafrán"
+      ],
+      "fondo": [
+        "Ambroxán",
+        "Ámbar",
+        "Pachulí",
+        "Cedro",
+        "Labdanum"
+      ]
+    },
+    "acordes": [
+      "fresco especiado",
+      "aromático",
+      "ambarado",
+      "amaderado"
+    ],
+    "familias": [
+      "fresco-especiado",
+      "aromatico",
+      "ambar",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un fresco especiado de bergamota y pimienta rosa con un fondo ambarado muy marcado de ambroxán. La lavanda, el geranio y el azafrán le dan cuerpo aromático. Es enérgico y de buena proyección, útil en casi cualquier época salvo el frío intenso.",
+    "fuentes": [
+      "https://armaf.com/products/club-de-nuit-urban-elixir-100ml",
+      "https://www.notino.co.uk/armaf/club-de-nuit-urban-man-elixir-eau-de-parfum-for-men/",
+      "https://fragrantvilla.com/products/armaf-club-de-nuit-urban-man-elixir-for-men-eau-de-parfum-spray-3-6-oz"
+    ]
+  },
+  {
+    "nombre": "Club de Nuit Iconic",
+    "marca": "Armaf",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Limón",
+        "Menta",
+        "Pimienta rosa",
+        "Cilantro"
+      ],
+      "corazon": [
+        "Jengibre",
+        "Nuez moscada",
+        "Jazmín",
+        "Melón"
+      ],
+      "fondo": [
+        "Incienso",
+        "Ámbar",
+        "Cedro",
+        "Sándalo",
+        "Pachulí",
+        "Labdanum",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "fresco especiado",
+      "cítrico",
+      "amaderado",
+      "aromático"
+    ],
+    "familias": [
+      "fresco-especiado",
+      "citrico",
+      "amaderado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Abre con pomelo y menta muy frescos, con jengibre y nuez moscada en el corazón. El fondo de incienso, cedro y sándalo le da un secado amaderado limpio. Es un fresco especiado polivalente, muy cómodo para el día.",
+    "fuentes": [
+      "https://armaf.com/products/club-de-nuit-blue-iconic-200ml",
+      "https://www.armaf.uk/portfolio/p/arf32107489",
+      "https://www.fragrancenet.com/cologne/armaf/armaf-club-de-nuit-iconic/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "La Vie Est Belle L'Extrait",
+    "marca": "Lancôme",
+    "concentracion": "EXTRAIT",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pimienta rosa",
+        "Incienso"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín",
+        "Iris"
+      ],
+      "fondo": [
+        "Oud"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "amaderado",
+      "atalcado",
+      "resinoso"
+    ],
+    "familias": [
+      "floral",
+      "amaderado",
+      "atalcado",
+      "resinoso"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "La lectura más oscura de La Vie Est Belle: deja atrás el dulzor de praliné y apuesta por iris y rosa. El incienso de salida y el acorde de oud del fondo le dan un tono amaderado y sobrio. Es un floral de noche para épocas frías.",
+    "fuentes": [
+      "https://www.lancome.co.uk/discover-lancome/a-guide-to-la-vie-est-belle-fragrance.html",
+      "https://www.macys.com/shop/product/lancome-la-vie-est-belle-lextrait-de-parfum?ID=17109626",
+      "https://thoushaltnotcovet.net/2023/10/09/lancome-la-vie-est-belle-lextrait-fragrance-review/"
+    ]
+  },
+  {
+    "nombre": "La Vie Est Belle L'Élixir",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Violeta",
+        "Rosa"
+      ],
+      "fondo": [
+        "Cacao",
+        "Cuero",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "afrutado",
+      "floral",
+      "cuero"
+    ],
+    "familias": [
+      "gourmand",
+      "afrutado",
+      "floral",
+      "cuero"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Abre con una frambuesa licorosa sobre bergamota y pasa a un corazón de violeta y rosa. El fondo de manteca de cacao con cuero y cedro lo hace goloso pero con cierta profundidad. Un gourmand afrutado para otoño e invierno.",
+    "fuentes": [
+      "https://www.nordstrom.com/s/lancome-la-vie-est-belle-lelixir-eau-de-parfum/7954279",
+      "https://www.bloomingdales.com/shop/product/lancome-la-vie-est-belle-lelixir-eau-de-parfum?ID=5313437",
+      "https://escentual.com/blogs/editorial/lancome-la-vie-est-belle-elixir-eau-de-parfum-review"
+    ]
+  },
+  {
+    "nombre": "La Vie Est Belle Iris Absolu",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Higo",
+        "Grosella negra"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Azahar"
+      ],
+      "fondo": [
+        "Iris",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "atalcado",
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "atalcado",
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Es la variante de la familia con más protagonismo del iris, que aparece empolvado en el fondo junto al pachulí. La salida de higo y grosella le da un punto verde y afrutado, y el jazmín suaviza el conjunto. Elegante y algo cremoso, para entretiempo.",
+    "fuentes": [
+      "https://www.ulta.com/p/la-vie-est-belle-iris-absolu-eau-de-parfum-pimprod2039716?sku=2613200",
+      "https://www.macys.com/shop/product/lancome-la-vie-est-belle-iris-absolu-eau-de-parfum-1.7-oz.?ID=15801792",
+      "https://www.scento.com/perfume-database/perfumes/lancome-la-vie-est-belle-iris-absolu"
+    ]
+  },
+  {
+    "nombre": "Idôle",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pera",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Vainilla",
+        "Pachulí",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "almizclado",
+      "chipre",
+      "fresco"
+    ],
+    "familias": [
+      "floral",
+      "almizclado",
+      "chipre",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una rosa limpia y luminosa acompañada de jazmín, con pera y pimienta rosa al abrir. El fondo de almizcle blanco y un pachulí ligero le da un aire de chipre moderno. Es fresco, sobrio y muy fácil para el día.",
+    "fuentes": [
+      "https://www.sephora.com/product/idole-P448111",
+      "https://www.ulta.com/p/idole-eau-de-parfum-pimprod2008623?sku=2553350",
+      "https://www.nordstrom.com/s/lancome-idle-eau-de-parfum/5374911"
+    ]
+  },
+  {
+    "nombre": "Trésor",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 1990,
+    "notas": {
+      "salida": [
+        "Melocotón",
+        "Rosa",
+        "Flor de albaricoque",
+        "Lila",
+        "Piña",
+        "Lirio de los valles",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Rosa",
+        "Iris",
+        "Heliotropo",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Melocotón",
+        "Albaricoque",
+        "Vainilla",
+        "Sándalo",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "atalcado",
+      "afrutado",
+      "ambarado"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "afrutado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un clásico de rosa y melocotón con un corazón empolvado de iris y heliotropo. El fondo de vainilla, sándalo y ámbar lo hace cálido y muy envolvente. Tiene un aire romántico y algo retro, de mucha presencia.",
+    "fuentes": [
+      "https://www.sabina.com/en/women-s-perfumes/486-tresor-lancome-eau-de-parfum.html",
+      "https://fragrancevault.net/products/lancome-tresor-vintage-eau-de-parfum",
+      "https://perfumefactory.ca/products/lancome-tresor-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "La Nuit Trésor",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Lichi",
+        "Frambuesa"
+      ],
+      "corazon": [
+        "Rosa",
+        "Incienso"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Praliné",
+        "Pachulí",
+        "Papiro"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "oriental",
+      "floral",
+      "afrutado"
+    ],
+    "familias": [
+      "gourmand",
+      "oriental",
+      "floral",
+      "afrutado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una rosa oscura rodeada de frutas rojas y lichi, con un velo de incienso. El fondo de praliné y vainilla la vuelve golosa, mientras el pachulí y el papiro le dan profundidad. Pensado para noches frías.",
+    "fuentes": [
+      "https://www.lancome-usa.com/fragrance/fragrance-by-collection/tresor/la-nuit-tresor-eau-de-parfum/102607.html",
+      "https://www.lancome.co.uk/perfume/women-s-perfume/tresor/la-nuit-tresor/07210w-LAC.html"
+    ]
+  },
+  {
+    "nombre": "Miracle",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 2000,
+    "notas": {
+      "salida": [
+        "Lichi",
+        "Fresia"
+      ],
+      "corazon": [
+        "Magnolia",
+        "Jengibre",
+        "Pimienta negra",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "especiado",
+      "afrutado",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "especiado",
+      "afrutado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Combina la frescura acuosa del lichi y la fresia con un corazón floral de magnolia picado por jengibre y pimienta. El fondo de ámbar y almizcle lo deja suave y limpio. Es alegre y luminoso, muy de primavera.",
+    "fuentes": [
+      "https://www.selfridges.com/US/en/product/lancome-miracle-eau-de-parfum_340-84010339-MIRACLEEDP/",
+      "https://www.tendance-parfums.com/en/miracle-eau-de-parfum-vaporisateur-lancome.html",
+      "https://basenotes.com/fragrances/miracle-by-lancome.10212067"
+    ]
+  },
+  {
+    "nombre": "Libre Intense",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Bergamota",
+        "Lavanda"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Azahar",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vainilla",
+        "Ámbar gris",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "floral",
+      "aromático",
+      "dulce"
+    ],
+    "familias": [
+      "oriental",
+      "floral",
+      "aromatico",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Lleva el contraste de lavanda y azahar de Libre hacia un terreno más cálido y denso. La orquídea, la vainilla y la tonka le dan un fondo cremoso y envolvente. Es más nocturno y de abrigo que la versión original.",
+    "fuentes": [
+      "https://www.yslbeauty.co.uk/fragrances/fragrances-for-her/libre/libre-eau-de-parfum-intense/WW-50657YSL.html",
+      "https://www.sephora.com/product/yves-saint-laurent-libre-eau-de-parfum-intense-P462417",
+      "https://basenotes.com/fragrances/libre-intense-by-yves-saint-laurent.26161526"
+    ]
+  },
+  {
+    "nombre": "Libre Le Parfum",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "PARFUM",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Jengibre",
+        "Azafrán"
+      ],
+      "corazon": [
+        "Azahar",
+        "Lavanda"
+      ],
+      "fondo": [
+        "Miel",
+        "Vainilla",
+        "Vetiver",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "cálido especiado",
+      "floral",
+      "oriental",
+      "dulce"
+    ],
+    "familias": [
+      "calido-especiado",
+      "floral",
+      "oriental",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Añade a la base de lavanda y azahar de Libre un giro especiado de jengibre y azafrán. El fondo de miel y vainilla lo hace dorado y meloso, con el vetiver como contrapunto seco. Ideal para noches de otoño e invierno.",
+    "fuentes": [
+      "https://www.superdrug.com/fragrance/perfume-for-women/womens-perfume/ysl-libre-le-parfum-90ml/p/824707",
+      "https://www.lookfantastic.com/p/yves-saint-laurent-libre-le-parfum-50ml/13836882/",
+      "https://www.decantx.com/products/yves-saint-laurent-libre-le-parfum-for-women"
+    ]
+  },
+  {
+    "nombre": "Libre",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDT",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Lavanda",
+        "Manzana",
+        "Pera"
+      ],
+      "corazon": [
+        "Té blanco",
+        "Lavanda",
+        "Lirio de los valles",
+        "Azahar",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vainilla",
+        "Ámbar gris",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "aromático",
+      "fresco",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "aromatico",
+      "fresco",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una versión más aireada de Libre, con manzana, pera y té blanco junto a la lavanda. El azahar sigue en el centro, pero el fondo de almizcle y vainilla es más ligero. Pensada para el día y el buen tiempo.",
+    "fuentes": [
+      "https://www.yslbeauty.com/int/fragrance/fragrance-for-her/libre/libre-eau-de-toilette/WW-50789YSL.html",
+      "https://www.lookfantastic.com/p/yves-saint-laurent-libre-eau-de-toilette-50ml/12803829/"
+    ]
+  },
+  {
+    "nombre": "Black Opium",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Pimienta rosa",
+        "Azahar"
+      ],
+      "corazon": [
+        "Café",
+        "Jazmín",
+        "Almendra amarga",
+        "Regaliz"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Pachulí",
+        "Cashmeran",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "oriental",
+      "dulce",
+      "floral"
+    ],
+    "familias": [
+      "gourmand",
+      "oriental",
+      "dulce",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un gourmand construido sobre café y vainilla, con flores blancas que lo aligeran. La pera y la pimienta rosa dan un arranque chispeante, y el pachulí con maderas cálidas sostiene el fondo. Muy reconocible, de noche y de temporada fría.",
+    "fuentes": [
+      "https://www.yslbeautyus.com/fragrance/womens-fragrances/black-opium/black-opium-eau-de-parfum/252YSL.html",
+      "https://perfumania.com/products/yves-saint-laurent-black-opium-perfume-for-women",
+      "https://www.fragrancenet.com/perfume/yves-saint-laurent/black-opium/eau-de-parfum"
+    ]
+  }
+]
