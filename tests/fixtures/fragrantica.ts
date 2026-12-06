@@ -178,3 +178,27 @@ export const PARECIDOS_HTML = `
 </body>
 </html>
 `;
+
+/**
+ * Ficha sin piramide (p. ej. Sol de Janeiro Cheirosa 71): Fragrantica enseña
+ * las notas en un solo bloque, sin rotulos «Salida/Corazón/Base». Mismo
+ * marcado que la piramide de la ficha actual, con las clases que llevan
+ * «text-base», que no deben confundirse con el nivel de base.
+ */
+export const FICHA_SIN_PIRAMIDE = `
+<!doctype html>
+<html>
+<head><title>Cheirosa 71 Sol de Janeiro perfume - una fragancia para Mujeres 2023</title></head>
+<body>
+<div class="mb-8" id="pyramid"><div class="flex items-center gap-4 mb-5"><span class="text-[10px] font-bold uppercase">Composición de la fragancia</span></div>
+<div><div><span class="text-base">Pirámide del perfume</span></div><div><button type="button"><span>Mostrar votos</span></button><button type="button"><span>Ocultar etiquetas</span></button></div></div>
+<div><div class="flex flex-wrap justify-center" style="gap: 0.75rem;">
+<a href="https://www.fragrantica.es/notas/Pistacho-1179.html" class="flex flex-col text-base" style="opacity: 1;"><div><img loading="lazy" src="https://fimgs.net/mdimg/sastojci/t.1179.jpg" alt="pistacho" style="width: 5rem;"></div><span class="text-xs md:text-base"> pistacho </span></a>
+<a href="https://www.fragrantica.es/notas/Caramelo-salado-1449.html" class="flex flex-col text-base" style="opacity: 0.9;"><div><img loading="lazy" src="https://fimgs.net/mdimg/sastojci/t.1449.jpg" alt="caramelo salado" style="width: 4rem;"></div><span class="text-xs md:text-base"> caramelo salado </span></a>
+<a href="https://www.fragrantica.es/notas/Vainilla-2.html" class="flex flex-col text-base" style="opacity: 0.8;"><div><img loading="lazy" src="https://fimgs.net/mdimg/sastojci/t.2.jpg" alt="vainilla" style="width: 3.5rem;"></div><span class="text-xs md:text-base"> vainilla </span></a>
+</div></div>
+<div><button type="button"> Votar por ingredientes</button></div></div>
+<div id="perfume-description-content" itemprop="description"><p><b>Cheirosa 71</b> de <b>Sol de Janeiro</b> es una fragancia de la familia olfativa Oriental Vainilla para Mujeres. <b>Cheirosa 71</b> se lanzó en 2023.</p></div>
+</body>
+</html>
+`;

@@ -470,8 +470,12 @@ function piramideEstructurada(fuente: string): PiramideNotas {
   const niveles = Object.keys(ETIQUETAS_NIVEL) as (keyof PiramideNotas)[];
   const cortes = niveles
     .map((nivel) => {
+      // En HTML, solo como nodo de texto: buscado a pelo, «base» casa con la
+      // clase `text-base` y se inventa un nivel de fondo que no existe.
       const posiciones = ETIQUETAS_NIVEL[nivel]
-        .flatMap((etiqueta) => posicionesDeRotulo(region, etiqueta, esHtml))
+        .flatMap((etiqueta) =>
+          esHtml ? posicionesDeNodo(region, etiqueta) : posicionesDe(region, etiqueta),
+        )
         .sort((a, b) => a - b);
       return { nivel, inicio: posiciones[0] ?? -1 };
     })
@@ -479,6 +483,14 @@ function piramideEstructurada(fuente: string): PiramideNotas {
     .sort((a, b) => a.inicio - b.inicio);
 
   const piramide: PiramideNotas = { salida: [], corazon: [], fondo: [] };
+
+  // Ficha sin piramide: Fragrantica enseña las notas en un solo bloque, sin
+  // «Salida/Corazón/Base». Van todas a corazon, que es el nivel que no presume
+  // nada de cuando se huelen y el que la base de datos admite.
+  if (cortes.length === 0) {
+    piramide.corazon = notasSinNiveles(fuente);
+    return piramide;
+  }
 
   cortes.forEach((corte, i) => {
     // La frontera de verdad es el nivel siguiente. Para el ultimo nivel, que no
@@ -505,6 +517,66 @@ function piramideEstructurada(fuente: string): PiramideNotas {
   return piramide;
 }
 
+/** Rotulos que abren el bloque de notas en el texto pegado, sin contenedor. */
+const INICIO_PIRAMIDE_TEXTO = [
+  'composición de la fragancia',
+  'composicion de la fragancia',
+  'pirámide del perfume',
+  'piramide del perfume',
+  'fragrance pyramid',
+  'perfume pyramid',
+];
+
+/**
+ * Las notas de una ficha que no las reparte por niveles.
+ *
+ * En HTML hace falta el contenedor de la piramide: sin el no hay forma de
+ * saber donde empiezan las notas y se colaria la pagina entera. Dentro, cada
+ * nota es un enlace a su pagina (`/notas/...`, `/notes/...`); si la maqueta
+ * cambia y no los hay, valen los nodos de texto que no son rotulos.
+ */
+function notasSinNiveles(fuente: string): string[] {
+  const esHtml = pareceHtml(fuente);
+  let trozo: string;
+
+  if (esHtml) {
+    if (!fuente.includes(ANCLA_PIRAMIDE)) return [];
+    const { inicio, fin } = regionPiramide(fuente);
+    trozo = fuente.slice(inicio, fin);
+  } else {
+    const inicio = INICIO_PIRAMIDE_TEXTO.flatMap((r) => posicionesDe(fuente, r)).sort(
+      (a, b) => a - b,
+    )[0];
+    if (inicio === undefined) return [];
+    const resto = fuente.slice(inicio);
+    const fin = FIN_PIRAMIDE.flatMap((m) => posicionesDe(resto, m))
+      .filter((p) => p > 0)
+      .sort((a, b) => a - b)[0];
+    trozo = resto.slice(0, Math.min(fin ?? resto.length, 5000));
+  }
+
+  const valida = (t: string) => esNombreDeNota(t) && !esRuidoDePiramide(t);
+
+  if (esHtml) {
+    const enlaces = [
+      ...trozo.matchAll(/<a\b[^>]*href=["'][^"']*\/(?:notas|notes)\/[^"']*["'][^>]*>([\s\S]*?)<\/a>/gi),
+    ]
+      .map((m) => limpiarTexto(m[1] ?? '').join(' ').trim())
+      .filter(valida);
+    if (enlaces.length > 0) return [...new Set(enlaces)];
+    return [...new Set(limpiarTexto(trozo).filter(valida))];
+  }
+
+  return [
+    ...new Set(
+      trozo
+        .split(/[\n;,]+/)
+        .map((t) => t.trim())
+        .filter(valida),
+    ),
+  ];
+}
+
 /**
  * Segundo camino: la frase del resumen.
  *
@@ -525,16 +597,27 @@ function piramideEnProsa(fuente: string): PiramideNotas {
 
   for (const [nivel, patron] of Object.entries(patrones) as [keyof PiramideNotas, RegExp][]) {
     const encontrado = texto.match(patron)?.[1];
-    if (!encontrado) continue;
-    piramide[nivel] = encontrado
-      // "a, b y c" -> tres notas. El parentesis de "cempasúchil (tagete,
-      // clavelón)" se respeta porque no se parte dentro de el.
-      .split(/,(?![^(]*\))|\s+y\s+(?![^(]*\))/)
-      .map((t) => t.trim())
-      .filter(esNombreDeNota);
+    if (encontrado) piramide[nivel] = listaDeNotas(encontrado);
+  }
+
+  // Ficha sin piramide: el resumen no habla de niveles, solo de «las notas».
+  //   "Las notas de la fragancia son pistacho, caramelo salado y vainilla."
+  if (piramideVacia(piramide)) {
+    const plana = texto.match(
+      /\bnotas?(?: (?:olfativas|principales|de (?:la|esta) fragancia|del perfume))?\s+(?:son|es|incluyen|incluye)\s+([^;.]+)/i,
+    )?.[1];
+    if (plana) piramide.corazon = listaDeNotas(plana);
   }
 
   return piramide;
+}
+
+/** "a, b y c" -> tres notas. El parentesis de "cempasúchil (tagete, clavelón)" se respeta. */
+function listaDeNotas(frase: string): string[] {
+  return frase
+    .split(/,(?![^(]*\))|\s+(?:y|e|and)\s+(?![^(]*\))/)
+    .map((t) => t.trim())
+    .filter(esNombreDeNota);
 }
 
 /* -------------------------------------------------------- marca, año, acordes */
