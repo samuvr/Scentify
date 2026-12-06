@@ -216,6 +216,23 @@ export const ficha = pgTable(
      * guarda, porque se enseña en la ficha; nada decide con ello.
      */
     parecidos: jsonb('parecidos').$type<ParecidosLeidos>(),
+    /**
+     * Cuando y a que hora del dia le va mejor, como sugerencia para el alta.
+     * Cada frasco guarda las suyas en `perfume_estacion` y `perfume_momento`;
+     * estas solo rellenan el formulario de quien da de alta la ficha sin que
+     * nadie la tenga aun (las del catalogo precargado).
+     */
+    estacionesSugeridas: estacionEnum('estaciones_sugeridas').array(),
+    momentosSugeridos: momentoEnum('momentos_sugeridos').array(),
+    /** Dos o tres frases propias sobre su caracter. */
+    resumen: text('resumen'),
+    /** De donde salen las notas y el año: web de la marca, tiendas. */
+    fuentes: text('fuentes').array(),
+    /**
+     * La cargo el catalogo precargado (`datos/catalogo`) y no una persona.
+     * Volver a cargarlo solo toca estas fichas, nunca una dada de alta a mano.
+     */
+    deCatalogo: boolean('de_catalogo').notNull().default(false),
     /** Quien la dio de alta. Si esa cuenta desaparece, la ficha sigue. */
     creadaPor: uuid('creada_por').references(() => usuario.id, { onDelete: 'set null' }),
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),

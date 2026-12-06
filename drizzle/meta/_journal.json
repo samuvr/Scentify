@@ -92,6 +92,13 @@
       "when": 1796553558180,
       "tag": "0012_foto_propia",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796575228998,
+      "tag": "0013_catalogo",
+      "breakpoints": true
     }
   ]
 }
