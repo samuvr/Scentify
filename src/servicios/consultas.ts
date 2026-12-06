@@ -537,6 +537,7 @@ export async function listarColeccion(userId: string, filtros: FiltrosColeccion 
       archivado: p.archivado,
       valoracion: p.valoracion,
       concentracion: f.concentracion,
+      fragranticaUrl: f.fragranticaUrl,
       vecesUsado: agregados.vecesUsado,
       ultimoUso: agregados.ultimoUso,
       // Las familias por relevancia, para el filete de color de la lista: se

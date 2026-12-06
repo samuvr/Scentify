@@ -13,6 +13,7 @@ import { describe, expect, it } from 'vitest';
 import {
   datosDeUrlFragrantica,
   esUrlDeFichaValida,
+  fotoDelFrasco,
   leerFichaFragrantica,
   urlDeFichaEn,
 } from '@/dominio/fragrantica';
@@ -486,5 +487,28 @@ describe('los votos que no se han pintado no se inventan', () => {
   it('la ficha pintada sigue dando sus votos', () => {
     expect(real.estaciones?.INVIERNO.votos).toBe(2300);
     expect(real.momentos?.NOCHE.votos).toBe(2700);
+  });
+});
+
+/* ------------------------------------------------------ foto del frasco */
+
+describe('fotoDelFrasco', () => {
+  it('da la misma foto que pinta la cabecera de la ficha real', () => {
+    // La de tests/fixtures/fragrantica-popular.html, `itemprop="image"`.
+    const url = 'https://www.fragrantica.es/perfume/Armaf/Club-De-Nuit-Urban-Elixir-77860.html';
+    expect(fixture('popular')).toContain(fotoDelFrasco(url, 'grande'));
+    expect(fotoDelFrasco(url, 'miniatura')).toBe('https://fimgs.net/mdimg/perfume/m.77860.jpg');
+  });
+
+  it('vale igual con fragrantica.com', () => {
+    expect(
+      fotoDelFrasco('https://www.fragrantica.com/perfume/Rayhaan/Nava-Sol-138578.html', 'grande'),
+    ).toBe('https://fimgs.net/mdimg/perfume-thumbs/375x500.138578.jpg');
+  });
+
+  it('sin URL de ficha no hay foto', () => {
+    expect(fotoDelFrasco(null, 'miniatura')).toBeNull();
+    expect(fotoDelFrasco('', 'grande')).toBeNull();
+    expect(fotoDelFrasco('https://www.fragrantica.es/noticias/algo.html', 'grande')).toBeNull();
   });
 });

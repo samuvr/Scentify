@@ -941,6 +941,27 @@ export function idDeFichaFragrantica(url: string): string | null {
 }
 
 /**
+ * La foto del frasco, a partir de la URL de la ficha. Fragrantica la sirve en
+ * una direccion fija con el mismo numero que la ficha, asi que no hace falta
+ * leer la pagina ni guardar nada: vale para todo lo que ya tenga URL.
+ *
+ *   - `grande`: la de la cabecera de la ficha, 375x500.
+ *   - `miniatura`: la de «Esta fragancia me recuerda a», para las listas.
+ *
+ * Sin URL de ficha, `null`: la pantalla pinta su hueco.
+ */
+export function fotoDelFrasco(
+  url: string | null | undefined,
+  tamano: 'grande' | 'miniatura',
+): string | null {
+  const id = url ? idDeFichaFragrantica(url) : null;
+  if (!id) return null;
+  return tamano === 'grande'
+    ? `https://fimgs.net/mdimg/perfume-thumbs/375x500.${id}.jpg`
+    : `https://fimgs.net/mdimg/perfume/m.${id}.jpg`;
+}
+
+/**
  * Para un perfume sin URL guardada: una busqueda web acotada a Fragrantica,
  * que lleva a su ficha en un toque.
  */
