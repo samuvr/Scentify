@@ -36,7 +36,7 @@ nunca se tocan: solo se les rellenan las sugerencias que les falten.
   "concentracion": "EDT",
   "anio": 2015,
   "notas": {
-    "salida": ["Bergamota de Calabria", "Pimienta"],
+    "salida": ["Bergamota", "Pimienta de Sichuan"],
     "corazon": ["Pimienta de Sichuan", "Lavanda", "Pimienta rosa", "Vetiver", "Pachulí", "Geranio", "Elemí"],
     "fondo": ["Ambroxán", "Cedro", "Labdanum"]
   },
@@ -80,6 +80,9 @@ Cuero, Almizcle, Almizcle blanco, Castóreo, Tabaco, Vainilla, Haba tonka,
 Caramelo, Miel, Cacao, Café, Praliné, Coco, Musgo de roble, Pólvora, Cuero de
 gamuza.
 
-Una nota más concreta que la de la marca se deja como la da la marca
-(«Bergamota de Calabria», «Vainilla de Madagascar»); `npm run catalogo`
+Una variante de origen o de calidad se escribe como la nota base: «Bergamota
+de Calabria» es «Bergamota», «Jazmín sambac» es «Jazmín», «Vainilla Bourbon»
+es «Vainilla», «Rosa de mayo» es «Rosa». Así el parecido por notas y la
+estadística no se parten en mil variantes. Solo se deja aparte una nota que
+huele distinto («Rosa de Taif», «Almizcle blanco»). `npm run catalogo -- lote-NNN`
 lista las notas nuevas de cada lote para revisarlas.
