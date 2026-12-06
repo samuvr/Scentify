@@ -5,8 +5,10 @@ están cargadas y no se repiten aquí. Al investigar un lote se toman las 50
 siguientes sin hacer; si alguna resulta no existir o estar mal, se corrige
 aquí.
 
-Estado: lotes 002–006 hechos con los primeros 250 de la lista. Los que se
-quedaron sin investigar están en «Pendientes» y van en los próximos lotes.
+Estado: hechos los 400 primeros de la lista (lotes 002–011). Los que se
+quedaron sin investigar están en «Pendientes». Fuera por no existir o no
+encajar: Givenchy L'Homme Absolu y Chanel Coco Mademoiselle L'Eau Privée
+(es una «fragancia de noche», sin concentración).
 
 ## Diseñador · masculino
 
@@ -252,7 +254,6 @@ Yves Saint Laurent | Mon Paris | EDP
 Yves Saint Laurent | Opium | EDP
 Yves Saint Laurent | Cinéma | EDP
 Chanel | Coco Mademoiselle | PARFUM
-Chanel | Coco Mademoiselle L'Eau Privée | EDP
 Chanel | Chance | EDT
 Chanel | Chance Eau Tendre | EDT
 Chanel | Chance Eau Fraîche | EDT
@@ -1013,58 +1014,9 @@ Mancera | Coco Vanille | EDP
 Montale | Honey Aoud | EDP
 Kilian | Vodka on the Rocks | EDP
 
-## Pendientes (quedaron sin investigar en los lotes 002–006)
+## Pendientes (quedaron sin investigar; van primero en la próxima tanda)
 
-Jean Paul Gaultier | Le Male Elixir | PARFUM
-Jean Paul Gaultier | Le Beau | EDT
-Jean Paul Gaultier | Le Beau Le Parfum | EDP
-Jean Paul Gaultier | Ultra Male | EDT
-Jean Paul Gaultier | Scandal pour Homme | EDT
-Versace | Eros | EDP
-Versace | Eros Flame | EDP
-Versace | Eros Energy | EDP
-Versace | Dylan Blue | EDT
-Versace | Pour Homme | EDT
-Montblanc | Explorer Platinum | EDP
-Montblanc | Legend Red | EDP
-Azzaro | The Most Wanted | EDP
-Azzaro | The Most Wanted Parfum | PARFUM
-Azzaro | Wanted | EDT
-Tom Ford | Noir Extreme | EDP
-Tom Ford | Tuscan Leather | EDP
-Tom Ford | Fucking Fabulous | EDP
-Tom Ford | Grey Vetiver | EDP
-Tom Ford | Neroli Portofino | EDP
-Tom Ford | Costa Azzurra | EDP
-Tom Ford | Beau de Jour | EDP
-Tom Ford | Ébène Fumé | EDP
-Tom Ford | Tobacco Oud | EDP
-Tom Ford | Lost Cherry | EDP
-Maison Margiela | Replica Beach Walk | EDT
-Maison Margiela | Replica Autumn Vibes | EDT
-Dior | Dior Homme Parfum | PARFUM
-Dior | Dior Homme Cologne | EDC
-Dior | Higher | EDT
-Chanel | Antaeus | EDT
-Yves Saint Laurent | Y Eau Fraîche | EDT
-Guerlain | Héritage | EDT
-Hermès | Terre d'Hermès Eau Givrée | EDP
-Givenchy | Gentleman | EDT
-Valentino | Born in Roma Uomo Green Stravaganza | EDT
 Armaf | Odyssey Homme | EDP
 Yves Saint Laurent | Black Opium Le Parfum | PARFUM
-Yves Saint Laurent | Black Opium Over Red | EDP
-Yves Saint Laurent | Mon Paris | EDP
-Yves Saint Laurent | Opium | EDP
-Yves Saint Laurent | Cinéma | EDP
-Chanel | Coco Mademoiselle | PARFUM
-Chanel | Coco Mademoiselle L'Eau Privée | EDP
-Chanel | Chance | EDT
-Chanel | Chance Eau Tendre | EDT
-Chanel | Chance Eau Fraîche | EDT
-Chanel | Chance | EDP
-Chanel | Chance Eau Tendre | EDP
-Chanel | N°5 | PARFUM
-Chanel | N°5 L'Eau | EDT
-Chanel | Coco | EDP
-Chanel | Gabrielle | EDP
+Marc Jacobs | Daisy | EDT
+Narciso Rodriguez | Narciso | EDP

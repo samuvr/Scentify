@@ -1,0 +1,1768 @@
+[
+  {
+    "nombre": "Cinéma",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDP",
+    "anio": 2004,
+    "notas": {
+      "salida": [
+        "Clementina",
+        "Flor de almendro",
+        "Ciclamen"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Amarilis",
+        "Peonía"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Almizcle",
+        "Benjuí",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "ambarado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "ambar",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un floral ambarado que abre con clementina y flor de almendro y se asienta sobre un fondo cálido de benjuí, ámbar y vainilla. Tiene un aire glamuroso y envolvente, más de noche que de oficina.",
+    "fuentes": [
+      "https://www.theperfumeshop.com/yves-saint-laurent/cinema/eau-de-parfum-spray/p/1308874",
+      "https://www.escentual.com/yves-saint-laurent/fragrance/cinema",
+      "https://www.theperfumegirl.com/perfumes/fragrances/yves-saint-laurent/cinema/"
+    ]
+  },
+  {
+    "nombre": "Coco Mademoiselle",
+    "marca": "Chanel",
+    "concentracion": "PARFUM",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Mandarina",
+        "Bergamota",
+        "Azahar"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Mimosa",
+        "Rosa",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vetiver",
+        "Almizcle blanco",
+        "Opopónaco",
+        "Haba tonka",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "floral",
+      "ambarado"
+    ],
+    "familias": [
+      "chipre",
+      "floral",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "La versión extracto del chipre moderno de Chanel: cítricos luminosos, un corazón de flores blancas y mimosa y un fondo de pachulí más denso y redondo que en el eau de parfum. Se lleva cerca de la piel y dura muchas horas.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Coco_Mademoiselle_Parfum"
+    ]
+  },
+  {
+    "nombre": "Chance",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 2002,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Iris",
+        "Piña",
+        "Jacinto"
+      ],
+      "corazon": [
+        "Cítricos",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Almizcle",
+        "Pachulí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "chipre"
+    ],
+    "familias": [
+      "floral",
+      "chipre",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral chispeante en el que la pimienta rosa y la piña dan un arranque vivo antes de un jazmín ligero. El fondo de pachulí y almizcle le aporta algo de estructura sin perder frescura.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Chance_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Chance Eau Tendre",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Membrillo",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Jacinto",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Iris",
+        "Ámbar",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "La cara más suave de Chance: membrillo y pomelo jugosos sobre un ramo de jacinto y jazmín. Se apaga en un fondo limpio de almizcle e iris, cómodo para el día a día.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Chance_Eau_Tendre_Eau_deToilette"
+    ]
+  },
+  {
+    "nombre": "Chance Eau Fraîche",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Cítricos",
+        "Cedro"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Jacinto",
+        "Pimienta rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Iris",
+        "Vetiver",
+        "Ámbar",
+        "Pachulí",
+        "Madera de teca"
+      ]
+    },
+    "acordes": [
+      "fresco",
+      "cítrico",
+      "amaderado"
+    ],
+    "familias": [
+      "fresco",
+      "citrico",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "La variante más fresca y verde de Chance, con un arranque de limón y cedro algo húmedo. Debajo hay un jazmín acuoso y un fondo seco de maderas, vetiver y almizcle.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Chance_Eau_Fraiche_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Chance",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Iris",
+        "Piña",
+        "Jacinto"
+      ],
+      "corazon": [
+        "Cítricos",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Almizcle",
+        "Pachulí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "chipre",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "chipre",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Comparte estructura con el eau de toilette, pero aquí el pachulí y la vainilla pesan más y restan chispa a la fruta. El resultado es más cálido, redondo y persistente.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Chance"
+    ]
+  },
+  {
+    "nombre": "Chance Eau Tendre",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Membrillo"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": []
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "fresco"
+    ],
+    "familias": [
+      "floral",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Versión más concentrada de Eau Tendre en la que la rosa gana protagonismo junto al jazmín. El membrillo y el pomelo le dan un toque frutal tierno; es un floral amable y fácil de llevar.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Chance_Eau_Tendre_Eau_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "N°5",
+    "marca": "Chanel",
+    "concentracion": "PARFUM",
+    "anio": 1921,
+    "notas": {
+      "salida": [
+        "Aldehídos",
+        "Bergamota",
+        "Limón",
+        "Neroli"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Iris",
+        "Lirio de los valles",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Sándalo",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "aldehídico",
+      "floral",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "El clásico aldehídico por excelencia en su forma más concentrada: un destello jabonoso de aldehídos que da paso a un ramo de jazmín, rosa e iris. El fondo de sándalo, vetiver y vainilla lo hace cremoso y empolvado.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/No_5"
+    ]
+  },
+  {
+    "nombre": "N°5 L'Eau",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Aldehídos",
+        "Mandarina",
+        "Naranja"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Rosa",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Vetiver",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "cítrico",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "citrico",
+      "almizclado",
+      "atalcado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una lectura ligera y cítrica del N°5, con los aldehídos aireados por limón y mandarina. Queda un floral limpio, casi jabonoso, con un fondo suave de cedro y almizcle.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/N5_L_Eau"
+    ]
+  },
+  {
+    "nombre": "Coco",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Cilantro",
+        "Frangipani",
+        "Pimienta de Jamaica"
+      ],
+      "corazon": [
+        "Angélica",
+        "Ylang-ylang",
+        "Azahar",
+        "Rosa",
+        "Canela",
+        "Jazmín",
+        "Iris"
+      ],
+      "fondo": [
+        "Benjuí",
+        "Incienso",
+        "Miel",
+        "Pachulí",
+        "Ámbar",
+        "Almizcle",
+        "Civeta",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "especiado",
+      "floral"
+    ],
+    "familias": [
+      "oriental",
+      "calido-especiado",
+      "floral",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un oriental especiado y opulento, con especias cálidas y flores densas sobre un fondo de incienso, benjuí y miel. Es barroco y elegante, pensado para el frío y la noche.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Coco"
+    ]
+  },
+  {
+    "nombre": "Gabrielle",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Mandarina",
+        "Grosella negra"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Azahar",
+        "Ylang-ylang",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "cítrico"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un ramo de flores blancas luminoso, con tuberosa, jazmín y azahar aligerados por pomelo y mandarina. El fondo de almizcle y sándalo es discreto y lo mantiene limpio y radiante.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Gabrielle_Chanel"
+    ]
+  },
+  {
+    "nombre": "Gabrielle Essence",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Cítricos",
+        "Frutos rojos"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Jazmín",
+        "Azahar",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Sándalo",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Mantiene el ramo de flores blancas de Gabrielle pero lo hace más cálido y envolvente. Los frutos rojos de salida y la vainilla del fondo le dan un tono más sensual y dulce.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/gabrielle-chanel-essence"
+    ]
+  },
+  {
+    "nombre": "Allure",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": 1999,
+    "notas": {
+      "salida": [
+        "Mandarina"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "atalcado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral empolvado y abstracto, con mandarina al principio y una rosa suave que se funde en vainilla. Es cremoso, pulido y versátil, sin ninguna nota que destaque demasiado.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Allure_Eau_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "Coco Noir",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Bergamota",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Pachulí",
+        "Geranio",
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Sándalo",
+        "Haba tonka",
+        "Incienso",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "oriental",
+      "amaderado"
+    ],
+    "familias": [
+      "chipre",
+      "oriental",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un chipre oscuro en el que el pachulí y la rosa dominan tras una apertura cítrica. El incienso, la tonka y el sándalo le dan profundidad y un aire nocturno y sofisticado.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Coco_Noir"
+    ]
+  },
+  {
+    "nombre": "N°19",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": 1971,
+    "notas": {
+      "salida": [
+        "Gálbano",
+        "Jacinto",
+        "Bergamota",
+        "Neroli"
+      ],
+      "corazon": [
+        "Iris",
+        "Jazmín",
+        "Lirio de los valles",
+        "Narciso",
+        "Rosa",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Almizcle",
+        "Cedro",
+        "Cuero",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "chipre",
+      "atalcado"
+    ],
+    "familias": [
+      "verde",
+      "chipre",
+      "floral",
+      "atalcado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un chipre verde y algo austero, con gálbano amargo al principio y un iris empolvado como eje. El fondo de musgo, cuero y sándalo le da un carácter seco y elegante.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/N19_Eau_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "J'adore",
+    "marca": "Dior",
+    "concentracion": "EXTRAIT",
+    "anio": null,
+    "notas": {
+      "salida": [],
+      "corazon": [
+        "Ylang-ylang",
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": []
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "La versión más concentrada de J'adore se centra en su trío floral de ylang-ylang, rosa y jazmín. Es densa, cremosa y algo dulce, y se queda pegada a la piel.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/J_Adore_Extrait_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "J'adore L'Or",
+    "marca": "Dior",
+    "concentracion": "EXTRAIT",
+    "anio": 2023,
+    "notas": {
+      "salida": [],
+      "corazon": [
+        "Jazmín",
+        "Azahar",
+        "Rosa"
+      ],
+      "fondo": []
+    },
+    "acordes": [
+      "floral",
+      "cremoso"
+    ],
+    "familias": [
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una esencia muy concentrada construida solo con absolutos florales de jazmín, azahar y rosa. Es un floral cremoso, rico y sin adornos, que se proyecta poco pero dura.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/j-adore-l-or-2023-essence-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Miss Dior",
+    "marca": "Dior",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Peonía",
+        "Iris",
+        "Lirio de los valles"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Benjuí",
+        "Vainilla",
+        "Sándalo",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "atalcado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral de rosa centifolia rodeado de peonía y lirio de los valles, con un toque empolvado de iris. El fondo de vainilla, benjuí y tonka lo vuelve suave y cremoso.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/miss-dior-2021-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Miss Dior Blooming Bouquet",
+    "marca": "Dior",
+    "concentracion": "EDT",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Bergamota"
+      ],
+      "corazon": [
+        "Guisante de olor",
+        "Peonía",
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "fresco",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "almizclado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un ramo ligero y tierno de peonía, rosa y guisante de olor con una chispa de bergamota. Termina en un almizcle blanco limpio; es delicado y muy fácil de llevar de día.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/miss-dior-blooming-bouquet-2023-eau-de-toilette"
+    ]
+  },
+  {
+    "nombre": "Miss Dior",
+    "marca": "Dior",
+    "concentracion": "PARFUM",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Fresa",
+        "Melocotón",
+        "Albaricoque"
+      ],
+      "corazon": [
+        "Jazmín"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Madera ambarada",
+        "Musgo",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "chipre",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "chipre",
+      "amaderado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una interpretación frutal y oscura de Miss Dior, con fresa silvestre, melocotón y albaricoque sobre un fondo de pachulí y maderas ambaradas. Resulta más profunda y chipre que el eau de parfum.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/miss-dior-parfum-parfum"
+    ]
+  },
+  {
+    "nombre": "Hypnotic Poison",
+    "marca": "Dior",
+    "concentracion": "EDT",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Almendra amarga",
+        "Coco",
+        "Albaricoque",
+        "Pimienta de Jamaica",
+        "Ciruela"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Tuberosa",
+        "Lirio de los valles",
+        "Rosa",
+        "Palo de rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "gourmand",
+      "dulce"
+    ],
+    "familias": [
+      "oriental",
+      "gourmand",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un oriental de almendra amarga y vainilla, con coco y fruta de hueso en la salida. El jazmín y el sándalo le dan un fondo cremoso y adictivo, muy reconocible.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/Hypnotic_Poison"
+    ]
+  },
+  {
+    "nombre": "Poison Girl",
+    "marca": "Dior",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Naranja amarga"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "floral"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una apertura de naranja amarga da paso a una rosa envuelta en tonka y vainilla. El conjunto es dulce y goloso, con un aire de postre tostado que gana en la piel.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/Poison_Girl_Eau_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "Dior Addict",
+    "marca": "Dior",
+    "concentracion": "EDP",
+    "anio": 2002,
+    "notas": {
+      "salida": [
+        "Hoja de mandarino",
+        "Mora"
+      ],
+      "corazon": [
+        "Reina de la noche",
+        "Jazmín",
+        "Azahar",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Sándalo",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "dulce",
+      "floral"
+    ],
+    "familias": [
+      "oriental",
+      "dulce",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un oriental floral nocturno, con mora y hoja de mandarino al principio y flores blancas en el corazón. El fondo de vainilla, sándalo y tonka es denso, cálido y algo ahumado.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/Dior_Addict"
+    ]
+  },
+  {
+    "nombre": "Joy",
+    "marca": "Dior",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Cedro",
+        "Pachulí",
+        "Sándalo",
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "cítrico",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "citrico",
+      "almizclado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral luminoso de rosa y jazmín abierto con mandarina y bergamota. Se asienta en un fondo de maderas y almizcle blanco limpio, ligeramente empolvado.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Dior/Joy"
+    ]
+  },
+  {
+    "nombre": "Good Girl Suprême",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Frutos rojos",
+        "Jazmín"
+      ],
+      "corazon": [
+        "Haba tonka",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "floral",
+      "afrutado"
+    ],
+    "familias": [
+      "gourmand",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una variación más frutal de Good Girl, con frutos del bosque y jazmín en la salida. La tonka tostada y la tuberosa le dan un corazón goloso y floral, y el vetiver lo seca un poco al final.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/good-girl-eau-de-parfum-supreme"
+    ]
+  },
+  {
+    "nombre": "Very Good Girl",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Lichi",
+        "Grosella roja"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral frutal de lichi y grosella roja centrado en una rosa jugosa. La vainilla y el vetiver del fondo lo hacen dulce pero con cierto contrapunto seco.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/very-good-girl-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Good Girl Blush",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Almendra amarga",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Peonía",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "atalcado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral rosado y empolvado, con almendra amarga y bergamota al inicio y peonía e ylang-ylang en el centro. La tonka y la vainilla lo cierran de forma suave y dulce.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/good-girl-blush-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Good Girl Légère",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Pimienta negra",
+        "Canela"
+      ],
+      "corazon": [
+        "Geranio",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Cedro",
+        "Pachulí",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "calido-especiado",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una versión más ligera de Good Girl, con pimienta y canela al principio y un corazón de tuberosa y geranio. El fondo de cedro, pachulí y sándalo le da un final amaderado y seco.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/Good_Girl_Eau_de_Parfum_Legere",
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera"
+    ]
+  },
+  {
+    "nombre": "212 VIP Rosé",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Champán rosado",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Flor de melocotón",
+        "Rosa"
+      ],
+      "fondo": [
+        "Notas amaderadas",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "efervescente"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un perfume festivo que abre con un acorde efervescente de champán rosado y pimienta rosa. La flor de melocotón y la rosa le dan un corazón frutal, sobre un fondo ligero de maderas y almizcle.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/212-vip-rose-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "212 Sexy",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2005,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Bergamota",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Notas florales",
+        "Gardenia"
+      ],
+      "fondo": [
+        "Algodón de azúcar",
+        "Vainilla",
+        "Almizcle blanco",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "floral",
+      "especiado"
+    ],
+    "familias": [
+      "dulce",
+      "floral",
+      "calido-especiado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un floral dulce y especiado, con pimienta rosa en la salida y gardenia en el corazón. El algodón de azúcar, la vainilla y el almizcle le dan un fondo goloso y envolvente.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/212_Sexy"
+    ]
+  },
+  {
+    "nombre": "212",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 1997,
+    "notas": {
+      "salida": [
+        "Flor de cactus",
+        "Bergamota",
+        "Azahar",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Camelia",
+        "Fresia",
+        "Gardenia",
+        "Lirio",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "fresco",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "fresco",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral fresco y transparente, con flor de cactus y cítricos en la salida y un ramo de camelia, gardenia y fresia. Termina en almizcle y sándalo, limpio y urbano.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/212"
+    ]
+  },
+  {
+    "nombre": "Carolina Herrera",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 1988,
+    "notas": {
+      "salida": [],
+      "corazon": [
+        "Jazmín",
+        "Lirio"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "ambarado"
+    ],
+    "familias": [
+      "floral",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "El primer perfume de la casa en su versión eau de toilette: un floral blanco de jazmín y lirio. El fondo de ámbar y sándalo le da calidez y un aire clásico.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/Carolina_Herrera_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "CH",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón"
+      ],
+      "corazon": [
+        "Rosa",
+        "Azahar",
+        "Canela",
+        "Jazmín",
+        "Praliné"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Cashmeran",
+        "Cedro",
+        "Almizcle",
+        "Pachulí",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "gourmand",
+      "ambarado"
+    ],
+    "familias": [
+      "floral",
+      "gourmand",
+      "ambar",
+      "calido-especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral cálido con un toque goloso de praliné y canela tras una salida cítrica. El fondo de ámbar, maderas y pachulí lo hace confortable y duradero.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/CH"
+    ]
+  },
+  {
+    "nombre": "La Bomba",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2025,
+    "notas": {
+      "salida": [
+        "Pitaya"
+      ],
+      "corazon": [
+        "Peonía",
+        "Frangipani"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral frutal con pitaya en la salida y un corazón de peonía y frangipani. La vainilla del fondo lo redondea con un toque dulce y alegre.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Carolina_Herrera/la-bomba"
+    ]
+  },
+  {
+    "nombre": "Paradoxe Intense",
+    "marca": "Prada",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Azahar",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Neroli",
+        "Jazmín",
+        "Musgo"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ambroxán",
+        "Ámbar",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "ambarado",
+      "floral",
+      "almizclado"
+    ],
+    "familias": [
+      "ambar",
+      "floral",
+      "almizclado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una versión más cálida de Paradoxe, con pera y bergamota al inicio y un corazón de neroli y jazmín con un matiz de musgo. El fondo de moléculas ambaradas y almizcladas con vainilla es luminoso y persistente.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Prada/paradoxe-intense"
+    ]
+  },
+  {
+    "nombre": "Candy",
+    "marca": "Prada",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Almizcle blanco"
+      ],
+      "corazon": [
+        "Benjuí"
+      ],
+      "fondo": [
+        "Caramelo"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "resinoso"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "resinoso",
+      "almizclado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una composición muy sencilla de almizcle blanco, benjuí y caramelo. Resulta golosa y resinosa a la vez, como un caramelo con un punto balsámico.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Prada/Candy_Eau_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "La Femme",
+    "marca": "Prada",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [],
+      "corazon": [
+        "Frangipani",
+        "Tuberosa",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Cera de abeja",
+        "Vainilla",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "cremoso",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral blanco cremoso de frangipani, tuberosa e ylang-ylang con un matiz ceroso de cera de abeja. La vainilla y el vetiver le dan un fondo suave con algo de contraste seco.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Prada/La_Femme"
+    ]
+  },
+  {
+    "nombre": "Infusion d'Iris",
+    "marca": "Prada",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Cítricos",
+        "Mandarina",
+        "Neroli",
+        "Aldehídos"
+      ],
+      "corazon": [
+        "Iris",
+        "Cedro"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      "atalcado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "atalcado",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un iris limpio y empolvado acompañado de neroli y mandarina, con un leve brillo aldehídico. El cedro, el benjuí y el almizcle le dan un fondo sereno y elegante para el día.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Prada/Infusion_d_Iris_Eau_de_Parfum_2015"
+    ]
+  },
+  {
+    "nombre": "Sì",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Grosella negra",
+        "Mandarina",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Neroli",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar gris",
+        "Maderas claras",
+        "Ámbar",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "chipre",
+      "afrutado",
+      "dulce",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un chipre frutal moderno dominado por la grosella negra, muy jugosa al principio. La rosa y el jazmín se funden en un fondo de vainilla, pachulí y maderas claras, dulce y persistente.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani/Si"
+    ]
+  },
+  {
+    "nombre": "Sì Passione",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Grosella negra",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Rosa",
+        "Heliotropo"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar gris",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una variante más vibrante de Sì, con pera, grosella negra y pimienta rosa en la salida. El corazón de rosa, jazmín y heliotropo descansa sobre vainilla y cedro.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani/S_Passione"
+    ]
+  }
+]

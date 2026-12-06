@@ -109,7 +109,7 @@ const NOTA_BASE: Record<string, string> = Object.fromEntries(
     Abedul: ['Hoja de abedul', 'Hojas de abedul', 'Alquitrán de abedul'],
     'Hoja de violeta': ['Hojas de violeta'],
     'Hoja de piña': ['Hojas de piña'],
-    'Maderas ambaradas': ['Maderas ambarinas', 'Ámbar amaderado'],
+    'Maderas ambaradas': ['Maderas ambarinas', 'Ámbar amaderado', 'Madera ambarada', 'Madera ambarina'],
     Tomillo: ['Tomillo rojo'],
     Enebro: ['Bayas de enebro', 'Baya de enebro'],
     Abeto: ['Resina de abeto', 'Bálsamo de abeto'],
