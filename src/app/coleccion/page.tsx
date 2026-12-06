@@ -16,7 +16,7 @@ import {
   type FiltrosColeccion,
 } from '@/servicios/consultas';
 import { formatearFecha } from '@/componentes/BloquePromedios';
-import { tonoDeFamilia } from '@/componentes/tono-familia';
+import { tonoDePerfume } from '@/componentes/tono-familia';
 import { Filtros } from './Filtros';
 import { uuidOVacio } from '@/dominio/navegacion';
 import { esDecant, ESTADOS_PERFUME } from '@/dominio/tipos';
@@ -169,7 +169,7 @@ export default async function PaginaColeccion({
       */}
       <ul className="-mx-4 divide-y divide-borde/60 border-y border-borde/60">
         {perfumes.map((perfume) => {
-          const tono = tonoDeFamilia(perfume.familiaPrincipal);
+          const tono = tonoDePerfume(perfume.familias);
           return (
             <li key={perfume.id}>
               <Link
