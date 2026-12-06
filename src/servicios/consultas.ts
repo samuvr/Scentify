@@ -539,13 +539,16 @@ export async function listarColeccion(userId: string, filtros: FiltrosColeccion 
       concentracion: f.concentracion,
       vecesUsado: agregados.vecesUsado,
       ultimoUso: agregados.ultimoUso,
-      // La familia mas relevante, para el filete de color de la lista.
-      familiaPrincipal: sql<string | null>`(
-        select fa.slug from ${schema.fichaFamilia} ff
+      // Las familias por relevancia, para el filete de color de la lista: se
+      // pinta la primera que tenga tono (ver `tonoDePerfume`).
+      familias: sql<{ slug: string; nombre: string }[]>`(
+        select coalesce(
+          json_agg(json_build_object('slug', fa.slug, 'nombre', fa.nombre) order by ff.orden),
+          '[]'::json
+        )
+        from ${schema.fichaFamilia} ff
         join ${schema.familia} fa on fa.id = ff.familia_id
         where ff.ficha_id = ${p.fichaId}
-        order by ff.orden
-        limit 1
       )`,
     })
     .from(p)
