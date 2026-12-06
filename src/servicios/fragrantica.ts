@@ -332,6 +332,12 @@ function huella(descarga: Extract<Descarga, { ok: true }>, lector: ResultadoCons
   };
 }
 
+/** Cualquier nivel cuenta: una ficha sin piramide las trae todas en corazon. */
+function hayNotas(ficha: FichaFragrantica): boolean {
+  const { salida, corazon, fondo } = ficha.notas;
+  return salida.length + corazon.length + fondo.length > 0;
+}
+
 function leerDescarga(descarga: Descarga, conLector: boolean): ResultadoConsulta {
   if (!descarga.ok) {
     const { motivo, detalle } = descarga;
@@ -344,8 +350,7 @@ function leerDescarga(descarga: Descarga, conLector: boolean): ResultadoConsulta
   const vacia =
     !ficha.estaciones &&
     !ficha.momentos &&
-    ficha.notas.salida.length === 0 &&
-    ficha.notas.fondo.length === 0;
+    !hayNotas(ficha);
 
   if (!vacia) return { ok: true, ficha };
   // Lo tipico es la pagina de reto de Cloudflare: su titulo lo dice.
@@ -386,6 +391,6 @@ export function mensajeDeFallo({ motivo, conLector, detalle }: Fallo): string {
 /** Fallback 1 de la 5.2: el usuario pega el texto copiado del navegador. */
 export function leerTextoPegado(texto: string): ResultadoConsulta {
   const ficha = leerFichaFragrantica(texto);
-  const vacia = !ficha.estaciones && !ficha.momentos && ficha.notas.salida.length === 0;
+  const vacia = !ficha.estaciones && !ficha.momentos && !hayNotas(ficha);
   return vacia ? { ok: false, motivo: 'sin-datos', conLector: false } : { ok: true, ficha };
 }

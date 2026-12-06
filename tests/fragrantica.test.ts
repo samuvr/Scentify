@@ -16,7 +16,12 @@ import {
   leerFichaFragrantica,
   urlDeFichaEn,
 } from '@/dominio/fragrantica';
-import { FICHA_EN_INGLES, PAGINA_SIN_DATOS, TEXTO_PEGADO } from './fixtures/fragrantica';
+import {
+  FICHA_EN_INGLES,
+  FICHA_SIN_PIRAMIDE,
+  PAGINA_SIN_DATOS,
+  TEXTO_PEGADO,
+} from './fixtures/fragrantica';
 
 const fixture = (nombre: string) =>
   readFileSync(new URL(`./fixtures/fragrantica-${nombre}.html`, import.meta.url), 'utf8');
@@ -154,6 +159,38 @@ describe('ficha en inglés (fragrantica.com)', () => {
     // 268 + 119 + 42 + 228 = 657
     expect(ficha.estaciones?.INVIERNO.pct).toBe(41);
     expect(ficha.estaciones?.VERANO.pct).toBe(6);
+  });
+});
+
+describe('ficha sin pirámide: las notas en un solo bloque', () => {
+  const notas = ['pistacho', 'caramelo salado', 'vainilla'];
+
+  it('lee las notas del HTML y las deja en corazón', () => {
+    expect(leerFichaFragrantica(FICHA_SIN_PIRAMIDE).notas).toEqual({
+      salida: [],
+      corazon: notas,
+      fondo: [],
+    });
+  });
+
+  it('lee las notas del texto pegado del navegador', () => {
+    const texto = [
+      'Cheirosa 71 Sol de Janeiro',
+      'Composición de la fragancia',
+      'Pirámide del perfume',
+      'Mostrar votos',
+      'Ocultar etiquetas',
+      ...notas,
+      'Votar por ingredientes',
+    ].join('\n');
+    expect(leerFichaFragrantica(texto).notas).toEqual({ salida: [], corazon: notas, fondo: [] });
+  });
+
+  it('lee las notas de la descripción cuando no hay bloque', () => {
+    const texto =
+      'Cheirosa 71 de Sol de Janeiro es una fragancia para Mujeres. ' +
+      'Las notas de la fragancia son pistacho, caramelo salado y vainilla.';
+    expect(leerFichaFragrantica(texto).notas).toEqual({ salida: [], corazon: notas, fondo: [] });
   });
 });
 
