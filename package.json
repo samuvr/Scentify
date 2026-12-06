@@ -15,7 +15,8 @@
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
-    "db:seed": "tsx src/db/seed.ts"
+    "db:seed": "tsx src/db/seed.ts",
+    "catalogo": "tsx src/db/catalogo.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.131.0",

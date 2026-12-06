@@ -1,0 +1,1900 @@
+[
+  {
+    "nombre": "My Way",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Azahar"
+      ],
+      "corazon": [
+        "Tuberosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Cedro",
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "almizclado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "almizclado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Floral blanco luminoso en el que el azahar y la tuberosa se apoyan en una base cremosa de vainilla y almizcle. Es amable y versátil, pensado para llevar a diario sin resultar pesado.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/my-way",
+      "https://www.fragrancenet.com/perfume/giorgio-armani/armani-my-way/eau-de-parfum",
+      "https://www.decantx.com/products/giorgio-armani-my-way-eau-de-parfum-for-women"
+    ]
+  },
+  {
+    "nombre": "My Way Intense",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Azahar",
+        "Naranja",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Tuberosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Versión más densa de My Way: la tuberosa gana protagonismo y el fondo se vuelve cremoso con sándalo y vainilla. Funciona mejor en tiempo fresco y por la tarde.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/my-way-intense/composition",
+      "https://www.fragrancex.com/products/giorgio-armani/giorgio-armani-my-way-intense-perfume",
+      "https://escentual.com/products/giorgio-armani-my-way-intense-eau-de-parfum-refillable-spray"
+    ]
+  },
+  {
+    "nombre": "Acqua di Gioia",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Menta",
+        "Limón"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Peonía",
+        "Pimienta rosa"
+      ],
+      "fondo": [
+        "Cedro",
+        "Labdanum",
+        "Azúcar moreno"
+      ]
+    },
+    "acordes": [
+      "fresco",
+      "cítrico",
+      "floral",
+      "marino"
+    ],
+    "familias": [
+      "fresco",
+      "citrico",
+      "floral",
+      "marino"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Fresco acuático de menta y limón que se suaviza con un jazmín transparente. El fondo de cedro y azúcar moreno le da un punto cálido sin quitarle ligereza; ideal para el calor.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/acqua-di-gioia",
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani/Acqua_di_Gioia",
+      "https://basenotes.com/fragrances/acqua-di-gioia-by-giorgio-armani.26131620"
+    ]
+  },
+  {
+    "nombre": "Because It's You",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Grosella negra",
+        "Neroli"
+      ],
+      "corazon": [
+        "Violeta",
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Afrutado floral alegre en el que la frambuesa abre paso a una rosa jugosa. El fondo de vainilla y almizcle lo deja dulce y envolvente, con un aire juvenil.",
+    "fuentes": [
+      "https://www.armanibeauty.co.uk/perfume/womens-perfumes/emporio-armani-for-her/emporio-armani-because-its-you/ww-00085-arm.html",
+      "https://www.olfastory.com/en/perfume/because-its-you/composition"
+    ]
+  },
+  {
+    "nombre": "Born in Roma Donna",
+    "marca": "Valentino",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Grosella negra",
+        "Bergamota",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Té verde"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Cashmeran",
+        "Madera de gaiac"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un triple jazmín sostenido por vainilla y maderas suaves, con un arranque afrutado de grosella. Resulta moderno, dulce y con buena estela.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/donna-born-roma",
+      "https://basenotes.com/fragrances/valentino-donna-born-in-roma-by-valentino.26159217",
+      "https://fragrancelord.com/products/valentino-valentino-donna-born-in-roma-eau-de-parfum-spray"
+    ]
+  },
+  {
+    "nombre": "Born in Roma Donna Intense",
+    "marca": "Valentino",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Vainilla",
+        "Ámbar"
+      ],
+      "corazon": [
+        "Jazmín"
+      ],
+      "fondo": [
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      "ámbar",
+      "dulce",
+      "floral",
+      "resinoso"
+    ],
+    "familias": [
+      "ambar",
+      "dulce",
+      "floral",
+      "resinoso"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una vuelta más oscura y golosa de Donna Born in Roma: vainilla y ámbar dominan desde el principio y el jazmín queda envuelto en resina de benjuí. Es cálido y pensado para la noche.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/born-roma-intense-donna",
+      "https://scentverdict.com/perfume/valentino-donna-born-in-roma-intense-eau-de-parfum",
+      "https://fragplace.com/en/fragrances/21990/valentino/valentino-donna-born-in-roma-intense"
+    ]
+  },
+  {
+    "nombre": "Voce Viva",
+    "marca": "Valentino",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Bergamota",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Azahar",
+        "Gardenia"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Haba tonka",
+        "Sándalo",
+        "Musgo de roble",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "cítrico"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Floral de azahar y gardenia con un comienzo cítrico y un toque de jengibre. El fondo de vainilla y musgo le da cuerpo suave y elegante para el día.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/voce-viva",
+      "https://www.fragrancex.com/products/valentino/voce-viva-perfume",
+      "https://www.lookfantastic.com/p/valentino-voce-viva-eau-de-parfum-for-women-30ml/12737271/"
+    ]
+  },
+  {
+    "nombre": "Lady Million",
+    "marca": "Rabanne",
+    "concentracion": "EDP",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Neroli",
+        "Limón"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Azahar",
+        "Gardenia"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Miel",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "afrutado",
+      "ámbar"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "afrutado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Floral blanco opulento con chispa de frambuesa y un fondo meloso de miel y pachulí. Es llamativo y de mucha presencia, más de noche que de oficina.",
+    "fuentes": [
+      "https://www.fragrancex.com/products/paco-rabanne/lady-million-perfume",
+      "https://www.osmoz.com/perfumes/paco-rabanne/1328/lady-million",
+      "https://www.sabina.com/en/women-s-perfumes/570-lady-million-eau-de-parfum-de-paco-rabanne.html"
+    ]
+  },
+  {
+    "nombre": "Olympéa",
+    "marca": "Rabanne",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Jazmín",
+        "Mandarina",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Sal",
+        "Vainilla"
+      ],
+      "fondo": [
+        "Ámbar gris",
+        "Cashmeran",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "ámbar",
+      "floral",
+      "marino"
+    ],
+    "familias": [
+      "dulce",
+      "ambar",
+      "floral",
+      "marino"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Vainilla salada sobre un jazmín acuático, con un fondo ambarado y amaderado. El contraste dulce-salado lo hace adictivo y fácil de reconocer.",
+    "fuentes": [
+      "https://perfumeparadise.com/products/paco-rabanne-olympea-2-7-edp-w",
+      "https://www.fragrancex.com/products/paco-rabanne/olympea-perfume",
+      "http://www.basenotes.net/ID26146053.html"
+    ]
+  },
+  {
+    "nombre": "Fame",
+    "marca": "Rabanne",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Mango",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Incienso"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Vainilla",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "dulce",
+      "resinoso"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "dulce",
+      "resinoso"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Jazmín jugoso con mango en la salida y un velo de incienso que le da un aire limpio y ligeramente místico. Termina cremoso con sándalo y vainilla.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/fame-eau-de-parfum",
+      "https://basenotes.com/fragrances/fame-by-paco-rabanne.26189765",
+      "https://www.fragrancenet.com/perfume/paco-rabanne/paco-rabanne-fame/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Lady Million Royal",
+    "marca": "Rabanne",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Granada",
+        "Mandarina",
+        "Notas verdes"
+      ],
+      "corazon": [
+        "Azahar",
+        "Jazmín",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Cashmeran",
+        "Pachulí",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Floral blanco con un toque ácido de granada y mandarina que lo aligera frente al Lady Million original. El fondo de cashmeran y almizcle lo deja suave y amaderado.",
+    "fuentes": [
+      "https://www.johnlewis.com/rabanne-lady-million-royal-eau-de-parfum/p110345228",
+      "https://gordonsdirect.com/products/paco-rabanne-lady-million-royal-eau-de-parfum-various-sizes",
+      "https://www.perfumery.com.au/lady-million-royal-by-rabanne-edp-spray-50ml-for-w"
+    ]
+  },
+  {
+    "nombre": "Alien",
+    "marca": "Mugler",
+    "concentracion": "EDP",
+    "anio": 2005,
+    "notas": {
+      "salida": [
+        "Jazmín"
+      ],
+      "corazon": [
+        "Cashmeran"
+      ],
+      "fondo": [
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "ámbar",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "ambar",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Jazmín solar y potente sobre maderas de cashmeran y un ámbar blanco. Es intenso, de gran proyección y con un carácter casi hipnótico.",
+    "fuentes": [
+      "https://www.sephora.com/product/alien-P196516",
+      "https://www.mugler.co.uk/mugler-world/mugler-mag/the-secrets-of-alien.html",
+      "https://nstperfume.com/2005/09/16/perfume-review-thierry-mugler-alien/"
+    ]
+  },
+  {
+    "nombre": "Angel",
+    "marca": "Mugler",
+    "concentracion": "EDP",
+    "anio": 1992,
+    "notas": {
+      "salida": [
+        "Bergamota"
+      ],
+      "corazon": [
+        "Praliné"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "oriental",
+      "dulce",
+      "amaderado"
+    ],
+    "familias": [
+      "gourmand",
+      "oriental",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Pionero del estilo gourmand: un praliné acaramelado choca con un pachulí terroso y profundo. Es muy dulce, potente y polarizante, de los que se notan al entrar en una sala.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/angel",
+      "https://en.wikipedia.org/wiki/Angel_(perfume)"
+    ]
+  },
+  {
+    "nombre": "Alien Goddess",
+    "marca": "Mugler",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Agua de coco"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Heliotropo"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Cashmeran"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "floral",
+      "ámbar"
+    ],
+    "familias": [
+      "dulce",
+      "floral",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Vainilla luminosa con un jazmín soleado y un guiño de coco en la salida. Más cálido y goloso que Alien, con un fondo suave de maderas.",
+    "fuentes": [
+      "https://www.lookfantastic.com/p/mugler-alien-goddess-eau-de-parfum-60ml/13035924/",
+      "https://www.decantx.com/products/mugler-alien-goddess-eau-de-parfum-for-women",
+      "https://scentverdict.com/perfume/mugler-alien-goddess-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Angel Nova",
+    "marca": "Mugler",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Lichi"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Akigalawood",
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "amaderado",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "amaderado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Rosa afrutada con frambuesa y lichi chispeantes, sobre un fondo amaderado y especiado. Comparte el dulzor de la familia Angel pero en un registro mucho más ligero.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/angel-nova/composition",
+      "https://basenotes.com/fragrances/angel-nova-by-thierry-mugler.26161170",
+      "https://www.thebeautyinformer.com/2020/10/mugler-angel-nova-review.html"
+    ]
+  },
+  {
+    "nombre": "Aura",
+    "marca": "Mugler",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Ruibarbo",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Notas verdes",
+        "Azahar",
+        "Ylang-ylang",
+        "Pera"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Sándalo",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "familias": [
+      "verde",
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Contraste entre una salida verde y ácida de ruibarbo y un fondo de vainilla y maderas ambarinas. Tiene algo de jungla vegetal y a la vez resulta sensual.",
+    "fuentes": [
+      "https://www.fragrancenet.com/perfume/thierry-mugler/aura-mugler/eau-de-parfum",
+      "https://www.olfastory.com/en/perfume/mugler-aura",
+      "https://southbeachperfumes.com/products/aura-mugler"
+    ]
+  },
+  {
+    "nombre": "Scandal",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Miel",
+        "Gardenia",
+        "Azahar",
+        "Jazmín",
+        "Melocotón"
+      ],
+      "fondo": [
+        "Cera de abejas",
+        "Caramelo",
+        "Pachulí",
+        "Regaliz"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "gourmand",
+      "floral",
+      "chipre"
+    ],
+    "familias": [
+      "dulce",
+      "gourmand",
+      "floral",
+      "chipre"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Gardenia empapada en miel con un fondo de pachulí y cera de abejas. Es dulce, denso y descarado, para noches de otoño e invierno.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Jean_Paul_Gaultier/Scandal",
+      "https://whiffscope.com/perfumes/Jean-Paul-Gaultier/Scandal",
+      "https://basenotes.com/fragrances/scandal-by-jean-paul-gaultier.26153504"
+    ]
+  },
+  {
+    "nombre": "La Belle",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Notas florales"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Vetiver",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "gourmand",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "dulce",
+      "gourmand",
+      "afrutado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Pera jugosa sobre una vainilla cremosa con un trazo de vetiver que evita que se vuelva empalagoso. Goloso y cómodo, ideal para el frío.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/la-belle/composition",
+      "https://thescentbase.com/perfumes/jean-paul-gaultier/la-belle",
+      "https://www.fragrancex.com/products/jean-paul-gaultier/jean-paul-gaultier-la-belle-perfume"
+    ]
+  },
+  {
+    "nombre": "Classique",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "EDT",
+    "anio": 1993,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Pera",
+        "Anís",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Azahar",
+        "Iris",
+        "Ylang-ylang",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Almizcle",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "floral",
+      "atalcado",
+      "dulce"
+    ],
+    "familias": [
+      "oriental",
+      "floral",
+      "atalcado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Floral oriental clásico con un aire empolvado y especiado, de jengibre y azahar sobre vainilla y ámbar. Recuerda a un tocador antiguo, femenino y envolvente.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/classique",
+      "https://perfumeparadise.com/products/jean-paul-gaultier-classique-eau-de-toilette-for-women",
+      "https://en.wikipedia.org/wiki/Classique_(fragrance)"
+    ]
+  },
+  {
+    "nombre": "Divine",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Notas marinas",
+        "Bergamota",
+        "Frutos rojos"
+      ],
+      "corazon": [
+        "Lirio",
+        "Jazmín",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Merengue",
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "gourmand",
+      "marino",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "gourmand",
+      "marino",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Flores blancas con brisa marina y un fondo de merengue azucarado. Juega con el contraste salado-dulce de forma luminosa y fácil de llevar.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/divine",
+      "https://escentual.com/products/jean-paul-gaultier-gaultier-divine-eau-de-parfum-spray",
+      "https://thoushaltnotcovet.net/2023/09/14/jean-paul-gaultier-divine-fragrance-review/"
+    ]
+  },
+  {
+    "nombre": "La Belle Le Parfum",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Pera"
+      ],
+      "corazon": [
+        "Haba tonka",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "afrutado"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "afrutado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Versión intensa de La Belle: la pera se funde con haba tonka y una vainilla espesa. Más rica y sensual que el original, pensada para el frío y la noche.",
+    "fuentes": [
+      "https://www.decantx.com/products/jean-paul-gaultier-la-belle-le-parfum-eau-de-perfume-intense-for-women",
+      "https://www.fragranceoutlet.com/products/la-belle-le-parfum-eau-de-parfum-intense",
+      "https://colognecurators.com/products/jean-paul-gaultier-la-belle-le-parfum-edp-intense-1"
+    ]
+  },
+  {
+    "nombre": "Bright Crystal",
+    "marca": "Versace",
+    "concentracion": "EDT",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Yuzu",
+        "Granada"
+      ],
+      "corazon": [
+        "Peonía",
+        "Loto",
+        "Magnolia"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Caoba",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "fresco",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "fresco",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Floral acuoso y transparente con granada y yuzu en la apertura. Ligero, limpio y fácil de llevar en primavera y verano.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/bright-crystal-by-versace.26125225",
+      "https://www.fragrancex.com/products/versace/bright-crystal-perfume",
+      "https://www.olfastory.com/en/perfume/bright-crystal/composition"
+    ]
+  },
+  {
+    "nombre": "Crystal Noir",
+    "marca": "Versace",
+    "concentracion": "EDT",
+    "anio": 2004,
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Pimienta negra",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Gardenia",
+        "Peonía",
+        "Azahar"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Sándalo",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "floral",
+      "especiado",
+      "ámbar"
+    ],
+    "familias": [
+      "oriental",
+      "floral",
+      "especiado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Floral oscuro de gardenia con una salida especiada de cardamomo y pimienta. El fondo ambarado y amaderado lo hace misterioso y nocturno.",
+    "fuentes": [
+      "https://www.samsclub.com/ip/Versace-Crystal-Noir-Eau-de-Toilette-3-0-fl-oz/13632105924",
+      "https://southbeachperfumes.com/blogs/the-fragrance-encyclopedia-by-south-beach-perfumes/versace-crystal-noir-notes-longevity-review-complete-guide"
+    ]
+  },
+  {
+    "nombre": "Eros pour Femme",
+    "marca": "Versace",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Bergamota",
+        "Granada"
+      ],
+      "corazon": [
+        "Flor de limonero",
+        "Jazmín",
+        "Peonía"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ámbar",
+        "Almizcle",
+        "Maderas secas"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "cítrico",
+      "amaderado",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "citrico",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Jazmín radiante abierto con cítricos chispeantes y granada. El fondo de sándalo y almizcle aporta calidez y una estela sensual.",
+    "fuentes": [
+      "https://www.versace.com/us/en/eros-pour-femme-edp-100-ml-gold/R750032-R100MLS_RTU_TU_RNUL__.html",
+      "https://basenotes.com/fragrances/eros-pour-femme-by-versace.26146993",
+      "https://www.osmoz.com/perfumes/versace/8011/eros-pour-femme"
+    ]
+  },
+  {
+    "nombre": "Dylan Purple",
+    "marca": "Versace",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Pera",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Fresia",
+        "Pomarose",
+        "Mahonial"
+      ],
+      "fondo": [
+        "Iso E Super",
+        "Cedro",
+        "Ambroxán",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "almizclado",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "almizclado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Afrutado floral moderno de pera y cítricos con un corazón de fresia. El fondo de moléculas amaderadas y almizcladas le da un acabado limpio y luminoso.",
+    "fuentes": [
+      "https://www.versace.com/us/en/women/accessories/fragrances-body-care/dylan-purple/dylan-purple-edp-100-ml-purple/R702232-R100MLS_RNUL.html",
+      "https://www.fragrancenet.com/perfume/gianni-versace/versace-dylan-purple/eau-de-parfum",
+      "https://www.decantx.com/products/versace-pour-femme-dylan-purple-eau-de-parfum-for-women"
+    ]
+  },
+  {
+    "nombre": "Versense",
+    "marca": "Versace",
+    "concentracion": "EDT",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Higo",
+        "Pera"
+      ],
+      "corazon": [
+        "Cardamomo",
+        "Lirio",
+        "Jazmín",
+        "Narciso"
+      ],
+      "fondo": [
+        "Cedro",
+        "Almizcle",
+        "Olivo",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "fresco",
+      "cítrico",
+      "floral",
+      "verde"
+    ],
+    "familias": [
+      "fresco",
+      "citrico",
+      "floral",
+      "verde"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Fresco mediterráneo con cítricos verdes e higo, un corazón floral ligeramente especiado y fondo de madera de olivo. Sereno y luminoso para el calor.",
+    "fuentes": [
+      "https://www.scento.com/perfume-database/perfumes/versace-versense",
+      "https://www.fragranceoutlet.com/products/versace-versense-womens-eau-de-toilette-spray",
+      "http://www.mimifroufrou.com/scentedsalamander/2011/02/versace_versense_2009_fragranc_1.html"
+    ]
+  },
+  {
+    "nombre": "Flowerbomb",
+    "marca": "Viktor&Rolf",
+    "concentracion": "EDP",
+    "anio": 2005,
+    "notas": {
+      "salida": [
+        "Té",
+        "Bergamota",
+        "Fresia"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Cashmeran",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "oriental"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Explosión floral dulce de rosa, jazmín y orquídea sobre pachulí y ámbar. Es femenino, envolvente y de mucha presencia.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/flowerbomb/composition",
+      "https://basenotes.com/fragrances/flowerbomb-by-viktor-rolf.26123723"
+    ]
+  },
+  {
+    "nombre": "Bonbon",
+    "marca": "Viktor&Rolf",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Naranja",
+        "Grosella negra"
+      ],
+      "corazon": [
+        "Melocotón",
+        "Jazmín",
+        "Azahar"
+      ],
+      "fondo": [
+        "Cedro",
+        "Madera de gaiac",
+        "Caramelo"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "afrutado"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "afrutado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Caramelo con cítricos jugosos y melocotón, apoyado en maderas que le dan algo de estructura. Goloso y juguetón, para quien busca un dulce evidente.",
+    "fuentes": [
+      "https://www.boots.com/viktor-and-rolf-bonbon-eau-de-parfum-50ml-10176818",
+      "https://www.viktor-rolf.com/en-gb/products/bonbon-eau-de-parfum-50ml",
+      "https://www.olfastory.com/en/perfume/bonbon/composition"
+    ]
+  },
+  {
+    "nombre": "Good Fortune",
+    "marca": "Viktor&Rolf",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Hinojo",
+        "Genciana"
+      ],
+      "corazon": [
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "floral",
+      "aromático"
+    ],
+    "familias": [
+      "dulce",
+      "floral",
+      "aromatico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Vainilla y jazmín con un giro anisado y amargo de hinojo y genciana. El resultado es dulce pero con un punto herbal que lo diferencia.",
+    "fuentes": [
+      "https://intl.viktor-rolf-fragrances.com/int/good_fortune/eau_de_parfum",
+      "https://www.olfastory.com/en/perfume/good-fortune",
+      "https://www.fragranceoutlet.com/products/good-fortune-eau-de-parfum-for-women-by-viktor-rolf"
+    ]
+  },
+  {
+    "nombre": "L'Interdit",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Azahar",
+        "Jazmín",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "amaderado",
+      "chipre"
+    ],
+    "familias": [
+      "floral",
+      "amaderado",
+      "chipre"
+    ],
+    "estaciones": [
+      "OTONO",
+      "PRIMAVERA",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Flores blancas luminosas que se oscurecen con un fondo terroso de pachulí y vetiver. Elegante con un lado rebelde.",
+    "fuentes": [
+      "https://www.givenchybeauty.com/us/p/l-interdit-F10100099.html",
+      "https://parfumistas.us/perfume/linterdit-eau-de-parfum-givenchy/"
+    ]
+  },
+  {
+    "nombre": "L'Interdit Rouge",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Azahar",
+        "Jazmín",
+        "Pimienta de Jamaica"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "especiado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Variante especiada de L'Interdit: naranja sanguina y jengibre encienden las flores blancas, y el fondo de pachulí y sándalo lo hace cálido. Más intenso y nocturno.",
+    "fuentes": [
+      "https://www.givenchybeauty.com/us/p/l-interdit-rouge-F10100152.html",
+      "https://www.olfastory.com/en/perfume/linterdit-eau-de-parfum-rouge/composition"
+    ]
+  },
+  {
+    "nombre": "Irresistible",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Ambreta"
+      ],
+      "corazon": [
+        "Rosa",
+        "Iris"
+      ],
+      "fondo": [
+        "Cedro",
+        "Maderas claras"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "amaderado",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Rosa afrutada con pera y un toque almizclado de ambreta, sobre maderas claras. Luminoso y limpio, pensado para el día.",
+    "fuentes": [
+      "https://www.givenchybeauty.com/us/p/irresistible-F10100128.html",
+      "https://www.olfastory.com/en/perfume/irresistible"
+    ]
+  },
+  {
+    "nombre": "Ange ou Démon",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Tomillo",
+        "Mandarina",
+        "Azafrán"
+      ],
+      "corazon": [
+        "Lirio",
+        "Ylang-ylang",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vainilla",
+        "Roble",
+        "Palo de rosa"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "floral",
+      "dulce",
+      "especiado"
+    ],
+    "familias": [
+      "oriental",
+      "floral",
+      "dulce",
+      "especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Oriental floral con un arranque herbal de tomillo y azafrán y flores blancas en el centro. El fondo de vainilla, haba tonka y madera de roble es cálido y misterioso.",
+    "fuentes": [
+      "https://www.givenchybeauty.com/us/p/ange-ou-demon-F10100001.html",
+      "https://basenotes.com/fragrances/ange-ou-demon-by-givenchy.26125697",
+      "https://escentual.com/products/givenchy-ange-ou-demon-eau-de-parfum-spray"
+    ]
+  },
+  {
+    "nombre": "Very Irrésistible",
+    "marca": "Givenchy",
+    "concentracion": "EDT",
+    "anio": 2003,
+    "notas": {
+      "salida": [
+        "Casia",
+        "Verbena",
+        "Anís"
+      ],
+      "corazon": [
+        "Rosa",
+        "Peonía",
+        "Magnolia"
+      ],
+      "fondo": [
+        "Rosa de Taif",
+        "Almizcle",
+        "Vainilla",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "fresco",
+      "especiado"
+    ],
+    "familias": [
+      "floral",
+      "fresco",
+      "especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Retrato de la rosa en varias facetas, avivado por verbena y anís. Fresco, verde y luminoso, una rosa moderna para el día.",
+    "fuentes": [
+      "https://www.fragrancex.com/products/givenchy/very-irresistible-perfume",
+      "https://perfumania.com/products/givenchy-very-irresistible-womens-eau-de-toilette-spray",
+      "https://basenotes.com/fragrances/very-irresistible-eau-de-toilette-by-givenchy.10211557"
+    ]
+  },
+  {
+    "nombre": "Bloom",
+    "marca": "Gucci",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Jazmín"
+      ],
+      "corazon": [
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Enredadera de Rangún"
+      ]
+    },
+    "acordes": [
+      "floral"
+    ],
+    "familias": [
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un ramo de flores blancas denso y natural, centrado en tuberosa y jazmín. Muy floral, sin apenas dulzor, con un toque verde.",
+    "fuentes": [
+      "https://www.sephora.com/product/bloom-eau-de-parfum-for-her-P422093?skuId=1964840",
+      "https://www.kohls.com/product/prd-5082952/gucci-bloom-eau-de-parfum-with-tuberose-and-jasmine.jsp",
+      "https://basenotes.com/fragrances/gucci-bloom-by-gucci.26153448"
+    ]
+  },
+  {
+    "nombre": "Flora Gorgeous Gardenia",
+    "marca": "Gucci",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Frutos rojos"
+      ],
+      "corazon": [
+        "Gardenia",
+        "Jazmín",
+        "Frangipani"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Azúcar moreno"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "afrutado"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Gardenia cremosa con un toque de frutos rojos y un fondo de azúcar moreno. Alegre, dulce y luminosa, muy de primavera.",
+    "fuentes": [
+      "https://www.gucci.com/us/en/pr/beauty/fragrances/fragrances-for-women/gucci-flora-gorgeous-gardenia-100ml-eau-de-parfum-p-667343999990099",
+      "https://www.olfastory.com/en/perfume/flora-gorgeous-gardenia"
+    ]
+  },
+  {
+    "nombre": "Flora Gorgeous Jasmine",
+    "marca": "Gucci",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Bergamota",
+        "Pimienta negra"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Magnolia",
+        "Rosa"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Benjuí",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "amaderado",
+      "cítrico"
+    ],
+    "familias": [
+      "floral",
+      "amaderado",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Jazmín luminoso realzado con mandarina y una pizca de pimienta. El fondo de sándalo y benjuí le da cuerpo suave y elegante.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/gucci-flora-gorgeous-jasmine-by-gucci.26189830",
+      "https://www.olfastory.com/en/perfume/flora-gorgeous-jasmine/composition",
+      "https://houseoffragrancesusa.com/products/floral-33-oz-edp-w"
+    ]
+  },
+  {
+    "nombre": "Guilty pour Femme",
+    "marca": "Gucci",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Bergamota",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Lila",
+        "Rosa",
+        "Violeta",
+        "Geranio"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "chipre",
+      "ámbar"
+    ],
+    "familias": [
+      "floral",
+      "chipre",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "PRIMAVERA",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Lila y rosa con un toque de pimienta rosa, sobre un fondo de pachulí ambarado. Versión más rica del Guilty femenino.",
+    "fuentes": [
+      "https://www.gucci.com/us/en/pr/beauty/fragrances/fragrances-for-women/gucci-guilty/gucci-guilty-pour-femme-90ml-eau-de-parfum-p-563241999990099",
+      "https://www.leparfumier.com/en/gucci-guilty-for-women-eau-de-parfum.html",
+      "https://www.nordstrom.com/s/gucci-guilty-pour-femme-eau-de-parfum/5261520"
+    ]
+  },
+  {
+    "nombre": "Rush",
+    "marca": "Gucci",
+    "concentracion": "EDT",
+    "anio": 1999,
+    "notas": {
+      "salida": [
+        "Melocotón",
+        "Gardenia",
+        "Fresia"
+      ],
+      "corazon": [
+        "Cilantro",
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vainilla",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "chipre",
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Chipre afrutado de melocotón y gardenia con un toque especiado de cilantro. El fondo de pachulí y vainilla lo hace sensual y muy reconocible.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/rush-by-gucci.10211592",
+      "https://skinsociety.me/products/gucci-rush-eau-de-toilette",
+      "https://www.tjhughes.co.uk/products/gucci-rush-eau-de-toilette-75ml"
+    ]
+  },
+  {
+    "nombre": "Gucci by Gucci",
+    "marca": "Gucci",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Guayaba",
+        "Pera"
+      ],
+      "corazon": [
+        "Tiaré",
+        "Lirio de los valles",
+        "Azahar"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Almizcle",
+        "Miel"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "floral",
+      "afrutado"
+    ],
+    "familias": [
+      "chipre",
+      "floral",
+      "afrutado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Chipre floral moderno con frutas tropicales en la salida y flor de tiaré en el corazón. El fondo de pachulí y miel le da un acabado sofisticado.",
+    "fuentes": [
+      "https://www.notino.co.uk/gucci/by-gucci-eau-de-parfum-for-women/",
+      "https://perfumeparadise.com/products/gucci-by-gucci-eau-de-parfum-women"
+    ]
+  },
+  {
+    "nombre": "Light Blue",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDT",
+    "anio": 2001,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Manzana",
+        "Cedro",
+        "Campanilla"
+      ],
+      "corazon": [
+        "Bambú",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Cedro",
+        "Almizcle",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "fresco",
+      "afrutado"
+    ],
+    "familias": [
+      "citrico",
+      "fresco",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítrico mediterráneo de limón y manzana verde con un corazón floral ligero. Fresco y sencillo, un clásico del verano.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/light-blue-by-dolce-gabbana.10211214",
+      "https://houseoffragrancesusa.com/products/light-blue-33oz-w-edt",
+      "https://southbeachperfumes.com/blogs/the-fragrance-encyclopedia-by-south-beach-perfumes/light-blue-by-dolce-gabbana-notes-longevity-review-complete-guide"
+    ]
+  }
+]

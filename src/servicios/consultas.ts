@@ -42,6 +42,11 @@ import {
  * «nombre marca» y «lattafa khamrah» o «club nuit» no encontraban nada. Se
  * mira tambien la clave sin espacios para que «9pm» encuentre «9 PM».
  */
+/** Escapa los comodines de LIKE en un texto que se busca tal cual. */
+function escaparLike(texto: string): string {
+  return texto.replace(/[\\%_]/g, (c) => `\\${c}`);
+}
+
 function coincidePorPalabras(columna: typeof schema.ficha.busquedaNormalizada, texto: string) {
   const palabras = palabrasDeBusqueda(texto).map((p) => p.replace(/[\\%_]/g, (c) => `\\${c}`));
   return and(
@@ -835,7 +840,7 @@ export async function listarWishlist(userId: string, orden: 'prioridad' | 'antig
  * dos veces lo que otra persona ya ha metido. Dice ademas si ya lo tengo, que
  * es el aviso de duplicado de la seccion 4.1.
  */
-export async function buscarEnCatalogo(userId: string, texto: string, limite = 6) {
+export async function buscarEnCatalogo(userId: string, texto: string, limite = 8) {
   const consulta = normalizar(texto);
   if (consulta.length < MINIMO_CARACTERES_BUSQUEDA) return [];
   const db = crearDb();
@@ -865,7 +870,21 @@ export async function buscarEnCatalogo(userId: string, texto: string, limite = 6
     })
     .from(f)
     .where(coincidePorPalabras(f.busquedaNormalizada, consulta))
-    .orderBy(asc(f.nombre), asc(f.marca))
+    // Con el catalogo precargado hay cientos de coincidencias parciales, y en
+    // orden alfabetico «sauvage» enseñaba antes «Eau Sauvage» que «Sauvage».
+    // Primero lo que empieza por lo escrito, luego lo que tiene una palabra que
+    // empieza asi; dentro de cada grupo, lo que mas gente tiene y el nombre mas
+    // corto (el original antes que sus flankers).
+    .orderBy(
+      sql`case
+        when ${f.busquedaNormalizada} like ${`${escaparLike(consulta)}%`} then 0
+        when ${f.busquedaNormalizada} like ${`% ${escaparLike(consulta)}%`} then 1
+        else 2 end`,
+      sql`(select count(distinct fr.user_id) from ${p} fr where fr.ficha_id = ${f}.id) desc`,
+      sql`length(${f.nombre})`,
+      asc(f.nombre),
+      asc(f.marca),
+    )
     .limit(limite);
 }
 
@@ -1020,8 +1039,11 @@ export async function fichaParaAlta(fichaId: string) {
     fragranticaUrl: ficha.fragranticaUrl,
     notas,
     familiaIds: familias.map((f) => f.id),
-    estaciones: primero ? (marcas.estaciones.get(primero.id) ?? []) : [],
-    momentos: primero ? (marcas.momentos.get(primero.id) ?? []) : [],
+    // Las del primer frasco; si nadie la tiene aun, las sugeridas del catalogo.
+    estaciones: primero
+      ? (marcas.estaciones.get(primero.id) ?? [])
+      : (ficha.estacionesSugeridas ?? []),
+    momentos: primero ? (marcas.momentos.get(primero.id) ?? []) : (ficha.momentosSugeridos ?? []),
   };
 }
 
