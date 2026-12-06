@@ -538,6 +538,9 @@ export async function listarColeccion(userId: string, filtros: FiltrosColeccion 
       valoracion: p.valoracion,
       concentracion: f.concentracion,
       fragranticaUrl: f.fragranticaUrl,
+      // Solo si la hay: la foto en si se pide aparte, por su ruta.
+      tieneFoto: sql<boolean>`${p.foto} is not null`,
+      actualizadoEn: p.actualizadoEn,
       vecesUsado: agregados.vecesUsado,
       ultimoUso: agregados.ultimoUso,
       // Las familias por relevancia, para el filete de color de la lista: se
@@ -701,10 +704,14 @@ export async function fichaDePerfume(userId: string, perfumeId: string) {
     .limit(1);
   if (!fila) return null;
   const fichaId = fila.ficha.id;
+  // La foto no viaja con la ficha: se sirve por su ruta, y aqui basta saber
+  // si la hay.
+  const { foto, ...frasco } = fila.frasco;
   // Frasco y ficha en un solo objeto: las pantallas no tienen por que saber
   // que parte es de todos y que parte es solo mia.
   const perfume = {
-    ...fila.frasco,
+    ...frasco,
+    tieneFoto: foto !== null,
     nombre: fila.ficha.nombre,
     marca: fila.ficha.marca,
     concentracion: fila.ficha.concentracion,

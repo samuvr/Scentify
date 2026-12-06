@@ -44,6 +44,11 @@ export interface DatosPerfume {
   estado: EstadoPerfume;
   valoracion?: number | null;
   notasPersonales?: string | null;
+  /**
+   * Foto propia del frasco como data URL. Sin el campo, la que hubiera se
+   * queda (el CSV y las copias no la traen); con null, se quita.
+   */
+  foto?: string | null;
   fragranticaUrl?: string | null;
   /**
    * «Esta fragancia me recuerda a», ya validado. Sin el, lo guardado se queda
@@ -397,6 +402,8 @@ function camposFrasco(datos: DatosPerfume) {
     estado: datos.estado,
     valoracion: datos.valoracion ?? null,
     notasPersonales: datos.notasPersonales ?? null,
+    // undefined y no null: drizzle no incluye la columna y la foto sigue.
+    foto: datos.foto,
   };
 }
 

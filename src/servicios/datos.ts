@@ -672,7 +672,7 @@ type FilaFicha = Copia['fichas'][number];
  */
 interface CopiaV1 extends Omit<Copia, 'version' | 'perfumes' | 'fichas' | 'fichaNota' | 'fichaFamilia'> {
   version: 1;
-  perfumes: (Omit<Copia['perfumes'][number], 'fichaId'> &
+  perfumes: (Omit<Copia['perfumes'][number], 'fichaId' | 'foto'> &
     Pick<FilaFicha, 'nombre' | 'marca' | 'concentracion' | 'anioLanzamiento' | 'fragranticaUrl'>)[];
   perfumeNota: { perfumeId: string; notaId: string; nivel: 'SALIDA' | 'CORAZON' | 'FONDO'; orden: number }[];
   perfumeFamilia: { perfumeId: string; familiaId: string; orden: number }[];
@@ -694,6 +694,7 @@ export function aVersion2(copia: Copia | CopiaV1): Copia {
       estado: p.estado,
       valoracion: p.valoracion,
       notasPersonales: p.notasPersonales,
+      foto: null,
       archivado: p.archivado,
       creadoEn: p.creadoEn,
       actualizadoEn: p.actualizadoEn,

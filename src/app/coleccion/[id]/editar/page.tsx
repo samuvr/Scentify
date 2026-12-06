@@ -2,6 +2,7 @@
  * Edicion de la ficha: abre en la revision de una pantalla, con los pasos a
  * mano para corregir. Con ?fragrantica=1 vuelve a leer la ficha guardada.
  */
+import { urlDeFotoPropia } from '@/dominio/foto';
 import { notFound, redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import type { ValoresPerfume } from '@/componentes/valores-perfume';
@@ -87,6 +88,11 @@ export default async function PaginaEditar({
         notasConocidas={notas.map((n) => n.nombre)}
         consultarAlAbrir={fragrantica === '1' && Boolean(iniciales.fragranticaUrl)}
         recienComprado={recienComprado}
+        fotoActual={
+          ficha.perfume.tieneFoto
+            ? urlDeFotoPropia(ficha.perfume.id, ficha.perfume.actualizadoEn)
+            : null
+        }
       />
     </div>
   );
