@@ -11,7 +11,7 @@ import { ParecidosFragrantica } from '@/componentes/ParecidosFragrantica';
 import { PropuestasMarcas } from '@/componentes/PropuestasMarcas';
 import { VolverAColeccion } from '@/componentes/VolverAColeccion';
 import { FotoFrasco } from '@/componentes/FotoFrasco';
-import { fotoDelFrasco } from '@/dominio/fragrantica';
+import { fotoDePerfume } from '@/dominio/foto';
 import { propuestasDeLaColeccion } from '@/servicios/recategorizacion';
 import { hoyIso } from '@/servicios/usos';
 import { zonaDelUsuario } from '@/servicios/zona';
@@ -72,7 +72,7 @@ export default async function PaginaFicha({
   const disponible = loTengoParaPonerme(perfume.estado) && !perfume.archivado;
   const decant = esDecant(perfume.estado);
   const gastado = perfume.estado === 'DECANT_GASTADO';
-  const foto = fotoDelFrasco(perfume.fragranticaUrl, 'grande');
+  const foto = fotoDePerfume(perfume, 'grande');
   const nombreContexto = (contextoId: string) =>
     contextos.find((c) => c.id === contextoId)?.nombre ?? '—';
 
@@ -96,7 +96,7 @@ export default async function PaginaFicha({
           </p>
         ) : null}
         <div className="flex items-start gap-4">
-          {/* Sin URL de Fragrantica no hay foto, y un hueco vacio tan grande sobra. */}
+          {/* Sin foto propia ni de Fragrantica, un hueco vacio tan grande sobra. */}
           {foto ? <FotoFrasco src={foto} className="h-32 w-24" /> : null}
           <div className="min-w-0 flex-1">
             <h1 className="titulo">{perfume.nombre}</h1>

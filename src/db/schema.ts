@@ -298,6 +298,14 @@ export const perfume = pgTable(
     estado: estadoPerfumeEnum('estado').notNull().default('LO_TENGO'),
     valoracion: smallint('valoracion'),
     notasPersonales: text('notas_personales'),
+    /**
+     * Foto propia del frasco, como data URL (JPEG ya reducido en el navegador,
+     * unas decenas de kB). Es del frasco y no de la ficha: una foto hecha por
+     * mi no se enseña en las cuentas de los demas. Si la hay, manda sobre la
+     * de Fragrantica; sin ella, se sigue tirando de la URL de la ficha.
+     * Nunca se lee en los listados: se sirve en `/api/perfumes/[id]/foto`.
+     */
+    foto: text('foto'),
     archivado: boolean('archivado').notNull().default(false),
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
     actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull().defaultNow(),

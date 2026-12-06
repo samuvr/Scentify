@@ -18,7 +18,7 @@ import {
 import { formatearFecha } from '@/componentes/BloquePromedios';
 import { tonoDePerfume } from '@/componentes/tono-familia';
 import { FotoFrasco } from '@/componentes/FotoFrasco';
-import { fotoDelFrasco } from '@/dominio/fragrantica';
+import { fotoDePerfume } from '@/dominio/foto';
 import { Filtros } from './Filtros';
 import { uuidOVacio } from '@/dominio/navegacion';
 import { esDecant, ESTADOS_PERFUME } from '@/dominio/tipos';
@@ -184,7 +184,7 @@ export default async function PaginaColeccion({
                   style={{ backgroundColor: tono ?? 'transparent' }}
                 />
                 <FotoFrasco
-                  src={fotoDelFrasco(perfume.fragranticaUrl, 'miniatura')}
+                  src={fotoDePerfume(perfume, 'miniatura')}
                   className="h-16 w-12 self-center"
                 />
                 <div className="min-w-0 flex-1">

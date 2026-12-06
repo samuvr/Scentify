@@ -10,6 +10,7 @@ import { z } from 'zod';
 import { esModoDuplicados, type ModoDuplicados } from '@/dominio/csv';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
 import { esquemaParecido, MAXIMO_PARECIDOS } from '@/dominio/parecidos';
+import { MAXIMO_FOTO } from '@/dominio/foto';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
 import {
   actualizarPerfume,
@@ -399,6 +400,17 @@ const esquemaPerfume = z.object({
   estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
   valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
   notasPersonales: z.string().max(4000).nullable().optional(),
+  /**
+   * Foto propia del frasco, ya reducida en el navegador (ver `reducirFoto`).
+   * El tope deja margen sobre lo que sale de ahi y frena un envio a mano de
+   * una foto entera, que se serviria en cada visita a la ficha.
+   */
+  foto: z
+    .string()
+    .max(MAXIMO_FOTO, 'La foto es demasiado grande.')
+    .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/, 'La foto no es válida.')
+    .nullable()
+    .optional(),
   fragranticaUrl: z.string().url().max(500).nullable().optional(),
   /**
    * «Esta fragancia me recuerda a», si se ha leido la ficha en este alta o

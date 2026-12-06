@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * La foto del frasco, servida por Fragrantica (ver `fotoDelFrasco`).
+ * La foto del frasco: la propia o la de Fragrantica (ver `fotoDePerfume`).
  *
  * Siempre ocupa su hueco, haya foto o no: asi la lista no baila de una fila a
  * otra. Si no hay URL de ficha, o la imagen no carga (sin conexion, o

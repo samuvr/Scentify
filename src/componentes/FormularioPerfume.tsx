@@ -36,6 +36,7 @@ import { promptSugerencia } from '@/dominio/sugerencia-contextos';
 import { VALORES_VACIOS, type Nivel, type ValoresPerfume } from '@/componentes/valores-perfume';
 import { ParecidosFragrantica } from '@/componentes/ParecidosFragrantica';
 import { AltaPorPrompt } from '@/componentes/AltaPorPrompt';
+import { SelectorFoto } from '@/componentes/SelectorFoto';
 import {
   leerRespuestaFicha,
   promptFichaManual,
@@ -76,7 +77,7 @@ const PASOS = [
   'Estaciones',
   'Momento',
   'Contextos',
-  'Inventario',
+  'Foto e inventario',
 ] as const;
 
 function alternar<T>(lista: T[], valor: T): T[] {
@@ -176,7 +177,10 @@ export function FormularioPerfume({
   decantParaRegistrar = false,
   fechaUso,
   recienComprado = false,
+  fotoActual = null,
 }: {
+  /** Al editar: la foto propia ya guardada, si la hay. */
+  fotoActual?: string | null;
   perfumeId?: string;
   /**
    * «Decant nuevo» desde Hoy o el calendario: los mismos pasos que el alta,
@@ -289,6 +293,8 @@ export function FormularioPerfume({
   }, [soloEvaluar]);
 
   const cambiar = (parcial: Partial<ValoresPerfume>) => setV((previo) => ({ ...previo, ...parcial }));
+  /** Foto propia: undefined si no se ha tocado, null para quitarla. */
+  const [foto, setFoto] = useState<string | null | undefined>(undefined);
 
   /** Lo escrito en cada campo de nota y aun no añadido. */
   const [pendientes, setPendientes] = useState<Record<Nivel, string>>({
@@ -578,6 +584,7 @@ export function FormularioPerfume({
         estado: v.estado,
         valoracion: v.valoracion || null,
         notasPersonales: v.notasPersonales || null,
+        foto,
         fragranticaUrl: v.fragranticaUrl || null,
         // Solo si esta lectura los trae: si no, se quedan los que hubiera.
         parecidos: ficha && ficha.parecidos.length > 0 ? ficha.parecidos : undefined,
@@ -1109,8 +1116,18 @@ export function FormularioPerfume({
     </div>
   );
 
+  const seccionFoto = () => (
+    <SelectorFoto
+      valor={foto}
+      actual={fotoActual}
+      deFragrantica={Boolean(v.fragranticaUrl)}
+      onCambio={setFoto}
+    />
+  );
+
   const seccionInventario = () => (
       <section className="space-y-4">
+        {modo === 'pasos' ? seccionFoto() : null}
         <div>
           <span className="block text-sm font-medium text-texto-tenue">Estado</span>
           <div className="mt-1 grid grid-cols-2 gap-2">
@@ -1309,6 +1326,7 @@ export function FormularioPerfume({
           <h2 className="subtitulo">Contextos</h2>
           {seccionContextos()}
         </div>
+        {sinInventario ? null : <div className="tarjeta">{seccionFoto()}</div>}
         {sinInventario ? null : (
           // Recien comprado, abierto: es lo unico que falta por decir.
           <details className="tarjeta" open={comprado}>
