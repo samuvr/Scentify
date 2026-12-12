@@ -2,7 +2,19 @@
  * Seccion 10.3 — Modo viaje.
  *
  * Dados los contextos previstos de dia y de noche, las fechas y el destino,
- * propone el set minimo de frascos que los cubre. Es un problema de cobertura de conjuntos: NP-duro en general,
+ * propone los frascos que mejor encajan con ESE viaje y lo cubren entero.
+ *
+ * Encaje antes que cantidad. Con "el menor numero de frascos" a secas, un
+ * perfume marcado para las cuatro estaciones y casi todos los contextos ganaba
+ * siempre: cubre cualquier viaje de un golpe, y la maleta salia igual para
+ * China en verano que para Alemania en invierno. Ahora cada frasco tiene un
+ * encaje con el viaje —que parte de sus estaciones, contextos y momentos
+ * marcados se usan en el— y su coste crece cuanto menos encaja: uno de verano
+ * para un viaje de verano cuesta 1; uno de las cuatro estaciones, 2,5 o mas.
+ * Asi un todoterreno solo entra cuando de verdad ahorra frascos (sustituye a
+ * tres especificos) o cuando no hay nada mas concreto.
+ *
+ * Es un problema de cobertura de conjuntos con pesos: NP-duro en general,
  * pero aqui el tamaño lo hace tratable de forma EXACTA, y un resultado exacto
  * importa —"llevate tres" cuando bastaban dos es justo lo que no quieres en una
  * maleta—.
@@ -10,8 +22,9 @@
  * Los numeros reales: seis contextos por dos momentos son doce requisitos, o
  * sea 4096 subconjuntos. Se resuelve por programacion dinamica sobre mascaras
  * de bits, ramificando solo por el primer requisito sin cubrir, que es la poda
- * clasica de este problema. Por encima de veinte requisitos se cae a voraz, que
- * no garantiza el minimo pero no se cuelga.
+ * clasica de este problema. Por encima de veinte requisitos se cae a voraz
+ * (requisitos nuevos por unidad de coste), que no garantiza el minimo pero no
+ * se cuelga.
  *
  * "Cubrir" es idoneidad 100 (6.2): mismo criterio que la recomendacion y que la
  * deteccion de huecos, para que las tres pantallas no se contradigan. Un
@@ -63,6 +76,12 @@ export interface PeticionViaje {
 export interface FrascoElegido {
   perfume: PerfumeCandidato;
   /**
+   * De 0 a 1: que parte del perfil del perfume (estaciones, contextos y
+   * momentos marcados) usa este viaje. 1 es "hecho para este viaje"; bajo, un
+   * todoterreno que entra porque sirve para todo.
+   */
+  encaje: number;
+  /**
    * Requisitos que cubre este frasco y ningun otro de los elegidos antes. En
    * los de refuerzo, todos los que cubre: ahi no hay nada nuevo que repartir.
    */
@@ -75,7 +94,7 @@ export interface ResultadoViaje {
   frascos: FrascoElegido[];
   /** Requisitos que no cubre nada de la coleccion, o que no caben en el tope. */
   sinCubrir: RequisitoViaje[];
-  /** true si el resultado es el minimo demostrado, false si es una aproximacion. */
+  /** true si el resultado es el de menor coste demostrado, false si es una aproximacion. */
   esOptimo: boolean;
   /** Frascos que faltan para el minimo pedido porque no hay mas que encajen. */
   faltanParaMinimo: number;
@@ -85,6 +104,72 @@ export interface ResultadoViaje {
 const MAXIMO_REQUISITOS_EXACTO = 20;
 
 const MOMENTOS_POR_DEFECTO: Momento[] = ['DIA', 'NOCHE'];
+
+/**
+ * Coste de un frasco que encaja del todo con el viaje. Entero para que las
+ * comparaciones no dependan de redondeos de coma flotante.
+ */
+const COSTE_BASE = 100;
+/**
+ * Lo que se añade a un frasco que no encaja nada (encaje 0). Con 300, un
+ * perfume de las cuatro estaciones en un viaje de una sola cuesta 2,5 frascos,
+ * y uno que ademas vale para el doble de contextos de los del viaje, ~3,3: el
+ * primero solo gana a los especificos cuando sustituye a tres; el segundo,
+ * a cuatro.
+ */
+const PENALIZACION_SIN_ENCAJE = 300;
+
+/**
+ * Cuanto pesa cada eje en el encaje. La estacion es lo que mas distingue un
+ * viaje de otro (verano en China, invierno en Alemania); el momento, lo que
+ * menos, porque casi todos los viajes tienen dia y noche.
+ */
+const PESO_ESTACION = 0.5;
+const PESO_CONTEXTO = 0.35;
+const PESO_MOMENTO = 0.15;
+
+/** Que parte de lo marcado esta dentro de lo que pide el viaje. Sin nada que pedir, no cuenta. */
+function proporcion<T>(marcados: T[], delViaje: Set<T>): number {
+  if (delViaje.size === 0 || marcados.length === 0) return 1;
+  return marcados.filter((m) => delViaje.has(m)).length / marcados.length;
+}
+
+interface PerfilViaje {
+  estaciones: Set<Estacion>;
+  contextos: Set<string>;
+  momentos: Set<Momento>;
+}
+
+/**
+ * Encaje de un perfume con el viaje, de 0 a 1: media geometrica ponderada de
+ * que parte de sus estaciones, contextos y momentos usa el viaje. Geometrica
+ * para que un eje muy abierto (las cuatro estaciones) no lo compense otro.
+ */
+export function encajeConViaje(
+  perfume: Pick<PerfumeCandidato, 'estaciones' | 'contextos' | 'momentos'>,
+  viaje: PerfilViaje,
+): number {
+  const e = proporcion(perfume.estaciones, viaje.estaciones);
+  const c = proporcion(perfume.contextos, viaje.contextos);
+  const m = proporcion(perfume.momentos, viaje.momentos);
+  if (e === 0 || c === 0 || m === 0) return 0;
+  return e ** PESO_ESTACION * c ** PESO_CONTEXTO * m ** PESO_MOMENTO;
+}
+
+const costeDe = (encaje: number) =>
+  COSTE_BASE + Math.round(PENALIZACION_SIN_ENCAJE * (1 - encaje));
+
+function perfilDelViaje(requisitos: RequisitoViaje[], estacionesCompatibles: Estacion[]): PerfilViaje {
+  const perfil: PerfilViaje = { estaciones: new Set(), contextos: new Set(), momentos: new Set() };
+  for (const r of requisitos) {
+    perfil.contextos.add(r.contextoId);
+    // Un atemporal (el gimnasio) no pide momento ni estacion: no los añade.
+    if (r.momento === null) continue;
+    perfil.momentos.add(r.momento);
+    for (const e of r.estaciones ?? estacionesCompatibles) perfil.estaciones.add(e);
+  }
+  return perfil;
+}
 
 /**
  * Orden de preferencia entre frascos que cubren lo mismo: primero el que mejor
@@ -181,6 +266,7 @@ export function resolverViaje(peticion: PeticionViaje): ResultadoViaje {
   const mascaras = candidatos.map((p) =>
     requisitos.reduce((m, r, i) => (cubreRequisito(p, r) ? m | (1 << i) : m), 0),
   );
+  const perfil = perfilDelViaje(requisitos, peticion.estacionesCompatibles);
 
   // Requisitos que no cubre nadie: se apartan antes de resolver, o el problema
   // no tendria solucion y no sabriamos por que.
@@ -188,8 +274,11 @@ export function resolverViaje(peticion: PeticionViaje): ResultadoViaje {
   const imposibles = requisitos.filter((_, i) => (alcanzable & (1 << i)) === 0);
   const objetivo = alcanzable;
 
-  const utiles = candidatos
-    .map((perfume, i) => ({ perfume, mascara: mascaras[i] as number }))
+  const utiles: Candidato[] = candidatos
+    .map((perfume, i) => {
+      const encaje = encajeConViaje(perfume, perfil);
+      return { perfume, mascara: mascaras[i] as number, encaje, coste: costeDe(encaje) };
+    })
     .filter((c) => c.mascara !== 0);
 
   const elegidos =
@@ -199,7 +288,7 @@ export function resolverViaje(peticion: PeticionViaje): ResultadoViaje {
 
   const esOptimo = requisitos.length <= MAXIMO_REQUISITOS_EXACTO;
 
-  // Tope de maleta: si el minimo no cabe, se queda con los que mas cubren.
+  // Tope de maleta: si lo elegido no cabe, se queda con los que mas cubren.
   const tope = peticion.maximoFrascos;
   const finales =
     tope !== undefined && elegidos.length > tope
@@ -210,11 +299,12 @@ export function resolverViaje(peticion: PeticionViaje): ResultadoViaje {
   // diga por que va cada uno y no se repita la misma razon tres veces.
   let yaCubierto = 0;
   const frascos: FrascoElegido[] = [];
-  for (const { perfume, mascara } of finales) {
+  for (const { perfume, mascara, encaje } of finales) {
     const nuevos = mascara & ~yaCubierto;
     yaCubierto |= mascara;
     frascos.push({
       perfume,
+      encaje,
       cubre: requisitos.filter((_, i) => (nuevos & (1 << i)) !== 0),
     });
   }
@@ -225,19 +315,25 @@ export function resolverViaje(peticion: PeticionViaje): ResultadoViaje {
   ];
 
   // Minimo pedido: si con menos ya se cubre todo, se completa con los que mas
-  // cosas cubren por su cuenta —un repuesto que sirve para mucho— y, a igual
-  // cobertura, con el que prefieres. Nunca con uno que no encaja en el viaje.
+  // aportan al viaje —cuanto cubren por lo bien que encajan, para que el
+  // refuerzo tampoco sea siempre el mismo todoterreno— y, a igualdad, con el
+  // que prefieres. Nunca con uno que no encaja en el viaje.
   // El tope de maleta manda sobre el minimo.
   const minimo = Math.min(peticion.minimoFrascos ?? 0, tope ?? Number.POSITIVE_INFINITY);
   let faltanParaMinimo = 0;
   if (frascos.length < minimo) {
     const refuerzos = utiles
       .filter((c) => !finales.includes(c))
-      .sort((a, b) => contarBits(b.mascara) - contarBits(a.mascara))
+      .sort(
+        (a, b) =>
+          contarBits(b.mascara) * b.encaje - contarBits(a.mascara) * a.encaje ||
+          contarBits(b.mascara) - contarBits(a.mascara),
+      )
       .slice(0, minimo - frascos.length);
-    for (const { perfume, mascara } of refuerzos) {
+    for (const { perfume, mascara, encaje } of refuerzos) {
       frascos.push({
         perfume,
+        encaje,
         cubre: requisitos.filter((_, i) => (mascara & (1 << i)) !== 0),
         deRefuerzo: true,
       });
@@ -253,59 +349,70 @@ export function resolverViaje(peticion: PeticionViaje): ResultadoViaje {
   };
 }
 
-type Candidato = { perfume: PerfumeCandidato; mascara: number };
+type Candidato = { perfume: PerfumeCandidato; mascara: number; encaje: number; coste: number };
+
+type Solucion = { elegidos: Candidato[]; coste: number };
 
 /**
- * Cobertura minima exacta.
+ * Cobertura de menor coste exacta.
  *
  * Solo se ramifica por los frascos que cubren el PRIMER requisito pendiente:
  * cualquier solucion tiene que incluir uno de ellos, asi que no se pierde el
- * optimo y el arbol se queda pequeño.
+ * optimo y el arbol se queda pequeño. A igual coste, menos frascos.
  */
 function cubrirExacto(utiles: Candidato[], objetivo: number): Candidato[] {
   if (objetivo === 0) return [];
 
-  const memoria = new Map<number, Candidato[]>();
+  const memoria = new Map<number, Solucion>();
 
-  const resolver = (pendiente: number): Candidato[] => {
-    if (pendiente === 0) return [];
+  const resolver = (pendiente: number): Solucion => {
+    if (pendiente === 0) return { elegidos: [], coste: 0 };
     const guardado = memoria.get(pendiente);
     if (guardado) return guardado;
 
     // El primer requisito pendiente, de menor indice.
     const primero = pendiente & -pendiente;
 
-    let mejor: Candidato[] | null = null;
+    let mejor: Solucion | null = null;
     for (const candidato of utiles) {
       if ((candidato.mascara & primero) === 0) continue;
       const resto = resolver(pendiente & ~candidato.mascara);
-      const propuesta = [candidato, ...resto];
-      if (mejor === null || propuesta.length < mejor.length) mejor = propuesta;
+      const propuesta = {
+        elegidos: [candidato, ...resto.elegidos],
+        coste: candidato.coste + resto.coste,
+      };
+      if (
+        mejor === null ||
+        propuesta.coste < mejor.coste ||
+        (propuesta.coste === mejor.coste && propuesta.elegidos.length < mejor.elegidos.length)
+      ) {
+        mejor = propuesta;
+      }
     }
 
     // `utiles` esta ordenado por preferencia y se recorre en ese orden, asi que
-    // entre dos soluciones del mismo tamaño gana la que encontro antes.
-    const resultado = mejor ?? [];
+    // entre dos soluciones iguales gana la que encontro antes.
+    const resultado = mejor ?? { elegidos: [], coste: 0 };
     memoria.set(pendiente, resultado);
     return resultado;
   };
 
-  return resolver(objetivo);
+  return resolver(objetivo).elegidos;
 }
 
-/** Voraz: en cada paso, el frasco que cubre mas requisitos pendientes. */
+/** Voraz: en cada paso, el frasco que cubre mas requisitos pendientes por unidad de coste. */
 function cubrirVoraz(utiles: Candidato[], objetivo: number): Candidato[] {
   const elegidos: Candidato[] = [];
   let pendiente = objetivo;
 
   while (pendiente !== 0) {
     let mejor: Candidato | null = null;
-    let mejorCuantos = 0;
+    let mejorRatio = 0;
     for (const candidato of utiles) {
-      const cuantos = contarBits(candidato.mascara & pendiente);
-      if (cuantos > mejorCuantos) {
+      const ratio = contarBits(candidato.mascara & pendiente) / candidato.coste;
+      if (ratio > mejorRatio) {
         mejor = candidato;
-        mejorCuantos = cuantos;
+        mejorRatio = ratio;
       }
     }
     if (!mejor) break;
@@ -327,7 +434,8 @@ function recortarAlTope(utiles: Candidato[], objetivo: number, tope: number): Ca
     for (const candidato of utiles) {
       if (elegidos.includes(candidato)) continue;
       const cuantos = contarBits(candidato.mascara & pendiente);
-      if (cuantos > mejorCuantos) {
+      // Con la maleta llena manda cubrir; a igualdad, el que mejor encaja.
+      if (cuantos > mejorCuantos || (cuantos === mejorCuantos && mejor && candidato.encaje > mejor.encaje)) {
         mejor = candidato;
         mejorCuantos = cuantos;
       }

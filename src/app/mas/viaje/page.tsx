@@ -43,6 +43,17 @@ const MS_DIA = 86_400_000;
 const sumarDias = (iso: string, dias: number) =>
   new Date(Date.parse(`${iso}T00:00:00Z`) + dias * MS_DIA).toISOString().slice(0, 10);
 
+/** A partir de aqui, un frasco se siente hecho para el viaje; por debajo del otro, todoterreno. */
+const ENCAJE_ALTO = 0.85;
+const ENCAJE_BAJO = 0.6;
+
+const etiquetaEncaje = (encaje: number) =>
+  encaje >= ENCAJE_ALTO
+    ? 'Hecho para este viaje'
+    : encaje < ENCAJE_BAJO
+      ? 'Todoterreno: entra porque sirve para casi todo'
+      : null;
+
 const nombrarEstaciones = (estaciones: Estacion[]) =>
   estaciones.map((e) => NOMBRE_ESTACION[e]).join(' / ');
 
@@ -163,7 +174,7 @@ export default async function PaginaViaje({
       <header className="space-y-1">
         <h1 className="titulo">Modo viaje</h1>
         <p className="text-sm text-texto-tenue">
-          El set mínimo de frascos que cubre lo que tienes previsto.
+          Los frascos de tu colección que mejor encajan con este viaje, sin llevar de más.
         </p>
       </header>
 
@@ -202,12 +213,17 @@ export default async function PaginaViaje({
                 </p>
               ) : null}
               <ul className="space-y-2">
-                {resultado.frascos.map(({ perfume, cubre, deRefuerzo }) => (
+                {resultado.frascos.map(({ perfume, cubre, deRefuerzo, encaje }) => (
                   <li key={perfume.id} className="tarjeta space-y-2">
                     <div>
                       <p className="nombre-perfume text-lg">{perfume.nombre}</p>
                       <p className="text-sm text-texto-tenue">{perfume.marca}</p>
                     </div>
+                    {etiquetaEncaje(encaje) ? (
+                      <p className="text-xs text-texto-tenue">
+                        {etiquetaEncaje(encaje)} · encaje {Math.round(encaje * 100)} %
+                      </p>
+                    ) : null}
                     <p className="text-sm">
                       {deRefuerzo ? 'De refuerzo · también sirve para: ' : 'Cubre: '}
                       {cubre.map(describirRequisito).join(' · ')}

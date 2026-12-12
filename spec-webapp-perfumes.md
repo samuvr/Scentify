@@ -339,7 +339,7 @@ Cruce de contextos × momentos × estaciones contra la colección, listando las 
 Al añadir un deseo, si comparte 3 o más notas de fondo con perfumes que ya tengo, aviso sin bloquear: *"Se parece a X e Y que ya tienes."*
 
 ### 10.3 Modo viaje
-Le indico los días y los contextos previstos y propone el **set mínimo de frascos** que los cubre, resolviendo la cobertura con el menor número de perfumes posible. Permite fijar la ubicación de destino para que la estación efectiva se calcule con el tiempo de allí.
+Le indico los días y los contextos previstos y propone los **frascos que mejor encajan con ese viaje** y lo cubren entero. No basta con el menor número de perfumes: así ganan siempre los todoterreno (los marcados para las cuatro estaciones y casi todos los contextos) y la maleta sale igual para cualquier viaje. Cada frasco tiene un **encaje** con el viaje, de 0 a 1: media geométrica ponderada de qué parte de sus estaciones (peso 0,5), contextos (0,35) y momentos (0,15) marcados pide el viaje. Su coste es 1 + 3 × (1 − encaje) y se elige la cobertura de menor coste (a igual coste, menos frascos): uno de verano para un viaje de verano cuesta 1; uno de las cuatro estaciones, 2,5 o más, así que solo entra si sustituye a tres específicos o no hay nada más concreto. Cada frasco enseña si está «hecho para este viaje» o es «todoterreno». Permite fijar la ubicación de destino para que la estación efectiva se calcule con el tiempo de allí.
 
 ### 10.4 Recordatorio diario
 Aviso para registrar el uso del día si a cierta hora no hay ningún registro.

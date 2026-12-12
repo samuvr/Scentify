@@ -544,6 +544,58 @@ describe('modo viaje', () => {
     expect(resultado.sinCubrir).toEqual([]);
   });
 
+  describe('encaje antes que cantidad', () => {
+    const CUATRO_ESTACIONES: Estacion[] = ['PRIMAVERA', 'VERANO', 'OTONO', 'INVIERNO'];
+    const todoterreno = [
+      perfume('Todoterreno A', { contextos: TODOS_LOS_CONTEXTOS, estaciones: CUATRO_ESTACIONES }),
+      perfume('Todoterreno B', { contextos: TODOS_LOS_CONTEXTOS, estaciones: CUATRO_ESTACIONES }),
+    ];
+    const coleccion = [
+      ...todoterreno,
+      perfume('Fresco de oficina', { contextos: [OFICINA, GIMNASIO], estaciones: ['VERANO'] }),
+      perfume('Cita de verano', { contextos: [CITA], estaciones: ['VERANO'] }),
+      perfume('Oficina de invierno', { contextos: [OFICINA, GIMNASIO], estaciones: ['INVIERNO'] }),
+      perfume('Cita de invierno', { contextos: [CITA], estaciones: ['INVIERNO'] }),
+    ];
+    const nombres = (estacion: Estacion) =>
+      resolverViaje({ coleccion, contextoIds: TODOS_LOS_CONTEXTOS, estacionesCompatibles: [estacion] })
+        .frascos.map((f) => f.perfume.nombre)
+        .sort();
+
+    it('no recomienda siempre los mismos todoterreno: cada viaje, su maleta', () => {
+      expect(nombres('VERANO')).toEqual(['Cita de verano', 'Fresco de oficina']);
+      expect(nombres('INVIERNO')).toEqual(['Cita de invierno', 'Oficina de invierno']);
+    });
+
+    it('el todoterreno entra si no hay nada más concreto', () => {
+      expect(nombres('PRIMAVERA')).toEqual(['Todoterreno A']);
+    });
+
+    it('el todoterreno entra si sustituye a tres o más específicos', () => {
+      const resultado = resolverViaje({
+        coleccion: [
+          todoterreno[0] as PerfumeCandidato,
+          perfume('Solo oficina', { contextos: [OFICINA], estaciones: ['VERANO'] }),
+          perfume('Solo gimnasio', { contextos: [GIMNASIO], estaciones: ['VERANO'] }),
+          perfume('Solo cita', { contextos: [CITA], estaciones: ['VERANO'] }),
+        ],
+        contextoIds: TODOS_LOS_CONTEXTOS,
+        estacionesCompatibles: ['VERANO'],
+      });
+      expect(resultado.frascos.map((f) => f.perfume.nombre)).toEqual(['Todoterreno A']);
+    });
+
+    it('cada frasco dice cuánto encaja con el viaje', () => {
+      const resultado = resolverViaje({
+        coleccion: [todoterreno[0] as PerfumeCandidato],
+        contextoIds: TODOS_LOS_CONTEXTOS,
+        estacionesCompatibles: ['VERANO'],
+      });
+      // Una de cuatro estaciones, todo lo demás dentro: raíz de 1/4.
+      expect(resultado.frascos[0]?.encaje).toBeCloseTo(0.5);
+    });
+  });
+
   it('cuenta los días de viaje con la ida y la vuelta', () => {
     expect(diasDeViaje('2026-10-15', '2026-10-15')).toBe(1);
     expect(diasDeViaje('2026-10-15', '2026-10-21')).toBe(7);
