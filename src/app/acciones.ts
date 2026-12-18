@@ -8,11 +8,25 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
-import { esquemaRegistro, MENSAJES_REGISTRO } from '@/dominio/esquemas';
-import { esquemaParecido, MAXIMO_PARECIDOS } from '@/dominio/parecidos';
-import { MAXIMO_LOTE } from '@/dominio/ficha-por-prompt';
+import {
+  DURACIONES,
+  ESTACIONES,
+  esquemaDeseo,
+  esquemaEvaluacion,
+  esquemaPerfume,
+  esquemaPropuesta,
+  esquemaRegistro,
+  esquemaUso,
+  esquemaValoracionRapida,
+  MENSAJES_REGISTRO,
+} from '@/dominio/esquemas';
 import type { EstadoPerfume } from '@/dominio/tipos';
-import { MAXIMO_FOTO } from '@/dominio/foto';
+import {
+  esquemaConsultaLote,
+  guardarLote,
+  loQueYaTengo,
+  type ResultadoDelLote,
+} from '@/servicios/lote';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
 import {
   actualizarPerfume,
@@ -21,7 +35,6 @@ import {
   crearPerfume,
   ErrorDuplicado,
   ErrorValidacion,
-  fichaPorClave,
   marcarDecantGastado,
   type DatosPerfume,
 } from '@/servicios/perfumes';
@@ -30,12 +43,12 @@ import {
   actualizarDeseo,
   borrarDeseo,
   marcarConvertido,
+  avisoDeSolapamiento,
   solapamientoConLaColeccion,
 } from '@/servicios/wishlist';
 import {
   candidatosParaRecomendar,
   listarContextos,
-  loQueTengoDeFicha,
   piramidesDeLaColeccion,
 } from '@/servicios/consultas';
 import { parecidosPorNotas } from '@/dominio/parecido-notas';
@@ -64,22 +77,7 @@ import {
   type DatosUso,
 } from '@/servicios/usos';
 
-const ESTACIONES = ['PRIMAVERA', 'VERANO', 'OTONO', 'INVIERNO'] as const;
-const MOMENTOS = ['DIA', 'NOCHE'] as const;
-const DURACIONES = ['MENOS_2H', 'DE_2_4H', 'DE_4_6H', 'DE_6_8H', 'MAS_8H'] as const;
 
-const esquemaUso = z.object({
-  id: z.string().uuid().optional(),
-  perfumeId: z.string().uuid(),
-  fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  momento: z.enum(MOMENTOS),
-  contextoId: z.string().uuid(),
-  sprays: z.coerce.number().int().min(0).max(100).nullable().optional(),
-  duracionPercibida: z.enum(DURACIONES).nullable().optional(),
-  valoracionDia: z.coerce.number().int().min(1).max(5).nullable().optional(),
-  comentario: z.string().max(2000).nullable().optional(),
-  estacionesForzadas: z.array(z.enum(ESTACIONES)).optional(),
-});
 
 /** Convierte un FormData en objeto, tratando los vacios como ausentes. */
 function desdeFormulario(datos: FormData): Record<string, unknown> {
@@ -236,12 +234,6 @@ export async function accionReemplazarUso(
   }
 }
 
-const esquemaValoracionRapida = z
-  .object({
-    valoracionDia: z.number().int().min(1).max(5).nullable().optional(),
-    duracionPercibida: z.enum(DURACIONES).nullable().optional(),
-  })
-  .strict();
 
 /**
  * Cierre del dia de un toque: guarda solo el campo que se ha tocado, sin
@@ -360,62 +352,6 @@ export async function accionGuardarContextos(datos: FormData) {
 
 /* --------------------------------------------------------------- perfumes */
 
-const esquemaPerfume = z.object({
-  /** Ficha del catalogo elegida al dar de alta, si se ha elegido una. */
-  fichaId: z.string().uuid().nullable().optional(),
-  nombre: z.string().min(1).max(200),
-  marca: z.string().min(1).max(200),
-  concentracion: z
-    .enum(['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'])
-    .nullable()
-    .optional(),
-  anioLanzamiento: z.coerce.number().int().min(1700).max(2200).nullable().optional(),
-  volumenMl: z.coerce.number().int().positive().nullable().optional(),
-  fechaCompra: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
-  estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
-  valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
-  notasPersonales: z.string().max(4000).nullable().optional(),
-  /**
-   * Foto propia del frasco, ya reducida en el navegador (ver `reducirFoto`).
-   * El tope deja margen sobre lo que sale de ahi y frena un envio a mano de
-   * una foto entera, que se serviria en cada visita a la ficha.
-   */
-  foto: z
-    .string()
-    .max(MAXIMO_FOTO, 'La foto es demasiado grande.')
-    .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/, 'La foto no es válida.')
-    .nullable()
-    .optional(),
-  fragranticaUrl: z.string().url().max(500).nullable().optional(),
-  /**
-   * «Me recuerda a», si la respuesta de la IA lo trae en este alta o
-   * edicion. La fecha la pone el servidor. Si no tiene la forma esperada se
-   * descarta y se guarda lo demas: nunca bloquea un alta.
-   */
-  parecidos: z
-    .unknown()
-    .optional()
-    .transform((crudo) => {
-      const analisis = z.array(esquemaParecido).max(MAXIMO_PARECIDOS).safeParse(crudo);
-      return analisis.success && analisis.data.length > 0
-        ? { leidosEn: new Date().toISOString(), perfumes: analisis.data }
-        : undefined;
-    }),
-  notas: z.array(
-    z.object({
-      nombre: z.string().min(1).max(80),
-      nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']),
-      orden: z.number().int().optional(),
-    }),
-  ),
-  familiaIds: z.array(z.string().uuid()),
-  contextoIds: z.array(z.string().uuid()).min(1, 'Marca al menos un contexto.'),
-  estaciones: z.array(z.enum(ESTACIONES)).min(1, 'Marca al menos una estación.'),
-  momentos: z.array(z.enum(MOMENTOS)).min(1, 'Marca al menos un momento del día.'),
-  confirmarDuplicado: z.boolean().optional(),
-  /** El deseo de la wishlist del que viene el alta: se marca como conseguido. */
-  deseoId: z.string().uuid().nullable().optional(),
-});
 
 export type RespuestaPerfume =
   | { ok: true; id: string; deseoConvertido?: boolean }
@@ -490,12 +426,6 @@ export async function accionMarcarDecant(datos: FormData): Promise<void> {
 
 /* ------------------------------------------------------ recategorizacion */
 
-const esquemaPropuesta = z.object({
-  perfumeId: z.string().uuid(),
-  eje: z.enum(['contexto', 'momento', 'estacion']),
-  valor: z.string().min(1).max(64),
-  accion: z.enum(['añadir', 'quitar']).optional(),
-});
 
 function revalidarMarcas(perfumeId: string) {
   revalidatePath(`/coleccion/${perfumeId}`);
@@ -533,15 +463,6 @@ export async function accionRechazarPropuesta(datos: FormData) {
 
 /* --------------------------------------------------------------- wishlist */
 
-const esquemaDeseo = z.object({
-  nombre: z.string().min(1).max(200),
-  marca: z.string().min(1).max(200),
-  prioridad: z.enum(['EN_EL_RADAR', 'LO_QUIERO', 'LO_NECESITO']),
-  precioObjetivo: z.coerce.number().min(0).nullable().optional(),
-  notas: z.string().max(2000).nullable().optional(),
-  fragranticaUrl: z.string().url().max(500).nullable().optional(),
-  notasFondo: z.array(z.string().min(1).max(80)).max(30).optional(),
-});
 
 export interface RespuestaDeseo {
   ok: boolean;
@@ -564,14 +485,8 @@ export async function accionGuardarDeseo(
   else await crearDeseo(userId, analisis.data);
   revalidatePath('/mas/wishlist');
 
-  const solapamientos = await solapamientoConLaColeccion(userId, analisis.data.notasFondo ?? []);
-  if (solapamientos.length === 0) return { ok: true };
-
-  const { explicarSolapamiento } = await import('@/dominio/solapamiento');
-  const detalle = solapamientos
-    .map((s) => `${s.nombre} (${s.comunes.join(', ')})`)
-    .join(' · ');
-  return { ok: true, aviso: `${explicarSolapamiento(solapamientos)} ${detalle}` };
+  const aviso = await avisoDeSolapamiento(userId, analisis.data.notasFondo ?? []);
+  return aviso ? { ok: true, aviso } : { ok: true };
 }
 
 /** Comprueba el solapamiento antes de guardar, mientras se escribe el deseo. */
@@ -589,19 +504,6 @@ export async function accionBorrarDeseo(datos: FormData) {
 
 /* --------------------------------------------------------- evaluar compra */
 
-const esquemaEvaluacion = z.object({
-  nombre: z.string().max(200),
-  marca: z.string().max(200),
-  contextoIds: z.array(z.string().uuid()).min(1, 'Marca al menos un contexto.'),
-  estaciones: z.array(z.enum(ESTACIONES)).min(1, 'Marca al menos una estación.'),
-  momentos: z.array(z.enum(MOMENTOS)).min(1, 'Marca al menos un momento del día.'),
-  /** La piramide entera: el parecido mira salida, corazon y fondo. */
-  notas: z
-    .array(z.object({ nombre: z.string().min(1).max(80), nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']) }))
-    .max(90),
-  /** «Me recuerda a», segun la respuesta de la IA. */
-  recuerdaA: z.array(esquemaParecido).max(MAXIMO_PARECIDOS),
-});
 
 export type RespuestaEvaluacion =
   | {
@@ -653,86 +555,19 @@ export async function accionEvaluarCompra(entrada: unknown): Promise<RespuestaEv
 
 /* ------------------------------------------------------ varios a la vez */
 
-/** Cada perfume del lote: a la coleccion (frasco o decant) o a la wishlist. */
-const esquemaDelLote = z.discriminatedUnion('destino', [
-  z.object({ destino: z.literal('COLECCION'), perfume: z.unknown() }),
-  z.object({
-    destino: z.literal('WISHLIST'),
-    deseo: esquemaDeseo.pick({ nombre: true, marca: true, notas: true, notasFondo: true }),
-  }),
-]);
-
-/**
- * Lo que ya tengo de cada perfume del lote, para avisar en la revision antes
- * de guardar: el frasco o el decant, o null.
- */
+/** Lo que ya tengo de cada perfume del lote, para avisar antes de guardar. */
 export async function accionYaTengo(
   entrada: unknown,
 ): Promise<({ id: string; estado: EstadoPerfume } | null)[]> {
   const userId = await exigirUsuario();
-  const lista = z
-    .array(
-      z.object({
-        nombre: z.string().min(1).max(200),
-        marca: z.string().min(1).max(200),
-        concentracion: esquemaPerfume.shape.concentracion,
-      }),
-    )
-    .max(MAXIMO_LOTE)
-    .safeParse(entrada);
-  if (!lista.success) return [];
-  return Promise.all(
-    lista.data.map(async (p) => {
-      const fichaId = await fichaPorClave(p);
-      return fichaId ? loQueTengoDeFicha(userId, fichaId) : null;
-    }),
-  );
+  const lista = esquemaConsultaLote.safeParse(entrada);
+  return lista.success ? loQueYaTengo(userId, lista.data) : [];
 }
 
-export type ResultadoDelLote =
-  | { ok: true; destino: 'COLECCION' | 'WISHLIST'; id: string }
-  | { ok: false; error: string; duplicado?: string };
-
-/**
- * Guarda de una vez lo revisado en «Varios a la vez». Cada perfume va por su
- * cuenta, con la misma validacion que el alta de uno: si uno falla (o ya
- * estaba en la coleccion) los demas se guardan igual, y se dice cual.
- */
+/** Guarda de una vez lo revisado en «Varios a la vez» (ver `servicios/lote.ts`). */
 export async function accionGuardarLote(entrada: unknown): Promise<ResultadoDelLote[]> {
   const userId = await exigirUsuario();
-  const lista = z.array(z.unknown()).max(MAXIMO_LOTE).safeParse(entrada);
-  if (!lista.success) return [{ ok: false, error: 'Demasiados perfumes de una vez.' }];
-
-  const resultados: ResultadoDelLote[] = [];
-  for (const cruda of lista.data) {
-    const item = esquemaDelLote.safeParse(cruda);
-    if (!item.success) {
-      resultados.push({ ok: false, error: 'Datos no válidos.' });
-      continue;
-    }
-    if (item.data.destino === 'WISHLIST') {
-      const id = await crearDeseo(userId, { ...item.data.deseo, prioridad: 'EN_EL_RADAR' });
-      resultados.push({ ok: true, destino: 'WISHLIST', id });
-      continue;
-    }
-    const perfume = esquemaPerfume.omit({ deseoId: true, foto: true }).safeParse(item.data.perfume);
-    if (!perfume.success) {
-      resultados.push({ ok: false, error: perfume.error.issues[0]?.message ?? 'Datos no válidos.' });
-      continue;
-    }
-    try {
-      const id = await crearPerfume(userId, perfume.data as DatosPerfume);
-      resultados.push({ ok: true, destino: 'COLECCION', id });
-    } catch (error) {
-      if (error instanceof ErrorDuplicado) {
-        resultados.push({ ok: false, error: error.message, duplicado: error.perfumeId });
-      } else if (error instanceof ErrorValidacion) {
-        resultados.push({ ok: false, error: error.message });
-      } else {
-        throw error;
-      }
-    }
-  }
+  const resultados = await guardarLote(userId, entrada);
   revalidatePath('/coleccion');
   revalidatePath('/mas/wishlist');
   return resultados;

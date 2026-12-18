@@ -13,7 +13,8 @@
  */
 import Link from 'next/link';
 import { useEffect, useMemo, useState, useTransition } from 'react';
-import { accionGuardarLote, accionYaTengo, type ResultadoDelLote } from '@/app/acciones';
+import { accionGuardarLote, accionYaTengo } from '@/app/acciones';
+import type { ResultadoDelLote } from '@/servicios/lote';
 import {
   leerRespuestaVarias,
   lineasDeLista,

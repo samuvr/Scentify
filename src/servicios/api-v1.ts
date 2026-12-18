@@ -11,6 +11,7 @@
 import 'server-only';
 import { z } from 'zod';
 import { ErrorDuplicado, ErrorValidacion } from './perfumes';
+import { elegirZona } from '@/dominio/zona';
 import { sesionDeToken, type SesionApi } from './tokens';
 
 export type CodigoError =
@@ -110,6 +111,11 @@ type Params = Record<string, string>;
 interface Contexto<P extends Params> {
   peticion: Request;
   params: P;
+  /**
+   * La zona horaria del movil, en `X-Zona-Horaria` (IANA, «Europe/Madrid»).
+   * Decide que dia es «hoy». Sin ella, la que deduzca Vercel por la IP.
+   */
+  zona: string;
 }
 
 /** Una ruta publica (iniciar sesion, registrarse): solo el manejo de errores. */
@@ -118,7 +124,11 @@ export function publica<P extends Params = Params>(
 ) {
   return async (peticion: Request, { params }: { params: Promise<P> }): Promise<Response> => {
     try {
-      return await manejar({ peticion, params: await params });
+      const zona = elegirZona(
+        peticion.headers.get('x-zona-horaria'),
+        peticion.headers.get('x-vercel-ip-timezone'),
+      );
+      return await manejar({ peticion, params: await params, zona });
     } catch (error) {
       return respuestaDeError(error);
     }
@@ -129,10 +139,10 @@ export function publica<P extends Params = Params>(
 export function conSesion<P extends Params = Params>(
   manejar: (c: Contexto<P> & SesionApi) => Promise<Response>,
 ) {
-  return publica<P>(async ({ peticion, params }) => {
-    const token = tokenDe(peticion);
+  return publica<P>(async (contexto) => {
+    const token = tokenDe(contexto.peticion);
     const sesion = token ? await sesionDeToken(token) : null;
     if (!sesion) throw new ErrorApi(401, 'NO_AUTENTICADO', 'Inicia sesión.');
-    return manejar({ peticion, params, ...sesion });
+    return manejar({ ...contexto, ...sesion });
   });
 }
