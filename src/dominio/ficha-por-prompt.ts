@@ -1,12 +1,12 @@
 /**
- * Alta mediante prompt: para los perfumes que no estan en Fragrantica.
+ * Alta mediante prompt: la forma de dar de alta una ficha nueva.
  *
  * Igual que la sugerencia de contextos, no llama a ninguna API. Arma un prompt
  * que se copia a cualquier agente de IA con busqueda en internet (Claude,
  * ChatGPT, Gemini, Perplexity…). El agente busca el perfume y contesta con un
  * bloque JSON de forma fija; ese texto se pega de vuelta en el alta y rellena
  * el formulario de golpe: año, concentracion, notas por nivel, familias,
- * estaciones, momento y contextos.
+ * estaciones, momento, contextos y los perfumes a los que se parece.
  *
  * La respuesta la escribe un modelo, asi que se lee con manga ancha: se busca
  * el JSON dentro de lo que venga (con o sin ```), se aceptan claves de mas, y
@@ -16,6 +16,7 @@
  * Funcion pura: las listas del usuario entran por parametro.
  */
 import { familiasDeAcordes, type FamiliaConocida } from './familias';
+import { MAXIMO_PARECIDOS, type Parecido } from './parecidos';
 import { normalizar } from './texto';
 import type { Estacion, Momento } from './tipos';
 
@@ -42,6 +43,8 @@ export interface FichaDePrompt {
   estaciones: Estacion[];
   momentos: Momento[];
   contextoIds: string[];
+  /** «Me recuerda a»: perfumes conocidos a los que se parece, sin votos. */
+  parecidos: Parecido[];
   /** Lo que el agente cuenta del perfume, para enseñarlo y que se vea de donde sale. */
   resumen: string | null;
   fuentes: string[];
@@ -66,6 +69,7 @@ const EJEMPLO = `{
   "estaciones": ["OTONO", "INVIERNO"],
   "momentos": ["NOCHE"],
   "contextos": ["Cita"],
+  "parecidos": [{ "nombre": "Nombre de otro perfume", "marca": "Su marca" }],
   "resumen": "Dos o tres frases sobre su carácter, proyección y duración según las reseñas.",
   "fuentes": ["https://…"]
 }`;
@@ -79,7 +83,7 @@ export function promptFichaManual(
   const concentracion = perfume.concentracion?.trim();
   const pista = perfume.pista?.trim();
   return [
-    'Eres un experto en perfumería con acceso a internet. Necesito la ficha completa de un perfume para mi colección personal, y no está en Fragrantica.',
+    'Eres un experto en perfumería con acceso a internet. Necesito la ficha completa de un perfume para mi colección personal.',
     '',
     '## El perfume',
     `${perfume.nombre.trim()} de ${perfume.marca.trim()}${concentracion ? ` (${concentracion})` : ''}`,
@@ -91,6 +95,7 @@ export function promptFichaManual(
     '3. Decide sus acordes principales y, a partir de ellos, sus familias olfativas.',
     '4. Decide en qué estaciones y en qué momento del día funciona mejor, por sus notas y por lo que dice la gente.',
     '5. Decide para cuáles de mis contextos de uso lo recomiendas.',
+    '6. Dime a qué perfumes conocidos se parece más, según las reseñas y comparativas.',
     '',
     '## Reglas',
     '- Escribe las notas en castellano, con mayúscula inicial y sin repetir («Bergamota», «Haba tonka», «Pachulí»). Si la marca solo da una lista plana de notas, repártelas tú en los tres niveles según su volatilidad.',
@@ -101,6 +106,7 @@ export function promptFichaManual(
     '- "estaciones": uno o varios de PRIMAVERA, VERANO, OTONO, INVIERNO (sin tilde ni Ñ). Mínimo una.',
     '- "momentos": DIA, NOCHE o los dos. Mínimo uno.',
     '- "contextos": SOLO nombres de la lista de contextos de abajo, escritos tal cual. Sé selectivo: normalmente entre uno y tres. Los contextos hablan del entorno social y la formalidad, no de la hora ni de la estación.',
+    `- "parecidos": de 0 a ${MAXIMO_PARECIDOS} perfumes de otras casas o de la misma, del más parecido al menos, cada uno con "nombre" y "marca" por separado. Solo los que la gente compare de verdad con este; si no hay ninguno claro, lista vacía.`,
     '- "fuentes": las URLs que hayas usado.',
     '- No te inventes nada: lo que no encuentres, ponlo a null o como lista vacía y dilo en el resumen.',
     '',
@@ -139,6 +145,15 @@ function extraerJson(texto: string): unknown {
     }
   }
   return null;
+}
+
+/**
+ * El JSON de una respuesta, compacto, o null si no lo trae. Para que lo
+ * compartido desde la app del agente viaje en la URL sin el texto que lo rodea.
+ */
+export function jsonDeRespuesta(texto: string): string | null {
+  const valor = extraerJson(texto);
+  return valor ? JSON.stringify(valor) : null;
 }
 
 const comoTexto = (v: unknown): string | null =>
@@ -227,6 +242,34 @@ function concentracionDe(valor: unknown): Concentracion | null {
 }
 
 /**
+ * Los parecidos: cada uno como objeto con nombre y marca, o como texto suelto
+ * («Eros de Versace»), que va entero en el nombre. Sin repetir y con tope.
+ */
+function parecidosDe(valor: unknown): Parecido[] {
+  if (!Array.isArray(valor)) return [];
+  const salida: Parecido[] = [];
+  const vistos = new Set<string>();
+  for (const e of valor) {
+    let nombre: string | null = null;
+    let marca: string | null = null;
+    if (e && typeof e === 'object' && !Array.isArray(e)) {
+      const o = e as Record<string, unknown>;
+      nombre = comoTexto(campo(o, 'nombre', 'name', 'perfume'));
+      marca = comoTexto(campo(o, 'marca', 'brand', 'casa'));
+    } else {
+      nombre = comoTexto(e);
+    }
+    if (!nombre) continue;
+    const clave = normalizar(`${nombre} ${marca ?? ''}`);
+    if (vistos.has(clave)) continue;
+    vistos.add(clave);
+    salida.push({ nombre: nombre.slice(0, 200), marca: marca?.slice(0, 200) ?? null });
+    if (salida.length === MAXIMO_PARECIDOS) break;
+  }
+  return salida;
+}
+
+/**
  * Lee lo que haya contestado el agente. Devuelve null en los campos que no
  * vengan o no se entiendan; solo falla si no hay JSON o no trae nada util.
  */
@@ -264,7 +307,7 @@ export function leerRespuestaFicha(
 
   const acordes = comoLista(campo(r, 'acordes', 'accords'));
   // Las familias, por identificador o por nombre; si no viene ninguna valida,
-  // las que salgan de los acordes, como con Fragrantica.
+  // las que salgan de los acordes.
   const familiasPedidas = comoLista(campo(r, 'familias', 'families', 'familia'));
   const familiaIds: string[] = [];
   for (const f of familiasPedidas) {
@@ -291,6 +334,8 @@ export function leerRespuestaFicha(
   );
   const momentos = deVocabulario(comoLista(campo(r, 'momentos', 'momento', 'time')), MOMENTOS, descartado, 'momento');
 
+  const parecidos = parecidosDe(campo(r, 'parecidos', 'similares', 'similar', 'recuerdaA'));
+
   const anioCrudo = campo(r, 'anio', 'año', 'year', 'lanzamiento');
   const anioNum = typeof anioCrudo === 'number' ? anioCrudo : Number.parseInt(String(anioCrudo ?? ''), 10);
   const anio = Number.isInteger(anioNum) && anioNum >= 1700 && anioNum <= 2200 ? anioNum : null;
@@ -306,6 +351,7 @@ export function leerRespuestaFicha(
     estaciones,
     momentos,
     contextoIds,
+    parecidos,
     resumen: comoTexto(campo(r, 'resumen', 'summary'))?.slice(0, 1000) ?? null,
     fuentes: comoLista(campo(r, 'fuentes', 'sources')).filter(esUrl).slice(0, 10),
     descartado,

@@ -413,10 +413,9 @@ const esquemaPerfume = z.object({
     .optional(),
   fragranticaUrl: z.string().url().max(500).nullable().optional(),
   /**
-   * «Esta fragancia me recuerda a», si se ha leido la ficha en este alta o
-   * edicion. La fecha de lectura la pone el servidor. Si no tiene la forma
-   * esperada se descarta y se guarda lo demas: Fragrantica no bloquea nunca
-   * un alta (5.2).
+   * «Me recuerda a», si la respuesta de la IA lo trae en este alta o
+   * edicion. La fecha la pone el servidor. Si no tiene la forma esperada se
+   * descarta y se guarda lo demas: nunca bloquea un alta.
    */
   parecidos: z
     .unknown()
@@ -625,7 +624,7 @@ const esquemaEvaluacion = z.object({
   notas: z
     .array(z.object({ nombre: z.string().min(1).max(80), nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']) }))
     .max(90),
-  /** «Esta fragancia me recuerda a», recien leido de Fragrantica. */
+  /** «Me recuerda a», segun la respuesta de la IA. */
   recuerdaA: z.array(esquemaParecido).max(MAXIMO_PARECIDOS),
 });
 

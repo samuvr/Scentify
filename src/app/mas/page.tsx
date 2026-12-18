@@ -21,7 +21,6 @@ const SECCIONES = [
     descripcion: 'Cuántos perfumes tienes por contexto, momento y estación',
   },
   { href: '/mas/viaje', titulo: 'Modo viaje', descripcion: 'El set mínimo de frascos para lo que viene' },
-  { href: '/mas/importador', titulo: 'Botón de Fragrantica', descripcion: 'Trae una ficha de un toque y completa las que ya tienes' },
   { href: '/mas/configuracion', titulo: 'Configuración', descripcion: 'Ubicación y umbrales de temperatura' },
   { href: '/mas/datos', titulo: 'Datos', descripcion: 'Importar, exportar y copia de seguridad' },
 ];

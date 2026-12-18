@@ -182,7 +182,7 @@ describe('evaluarCompra', () => {
       coleccion: COLECCION,
       contextos: CONTEXTOS,
       parecidos: [
-        { perfumeId: 'id-Gym', nombre: 'Gym', marca: 'Lattafa', comunes: { SALIDA: [], CORAZON: [], FONDO: ['Ámbar'] }, proporcion: 0.5, segunFragrantica: true },
+        { perfumeId: 'id-Gym', nombre: 'Gym', marca: 'Lattafa', comunes: { SALIDA: [], CORAZON: [], FONDO: ['Ámbar'] }, proporcion: 0.5, segunFicha: true },
       ],
     });
     expect(ev.veredictoPorCasillas).toBe('merece');
@@ -224,7 +224,7 @@ describe('parecidosEnLaColeccion', () => {
         marca: 'Lattafa',
         comunes: { SALIDA: [], CORAZON: [], FONDO: ['Ámbar', 'Vainilla', 'Tabaco'] },
         proporcion: 0.5,
-        segunFragrantica: true,
+        segunFicha: true,
       },
       {
         perfumeId: 'id-Khamrah',
@@ -232,7 +232,7 @@ describe('parecidosEnLaColeccion', () => {
         marca: 'Lattafa',
         comunes: { SALIDA: [], CORAZON: [], FONDO: [] },
         proporcion: null,
-        segunFragrantica: true,
+        segunFicha: true,
       },
     ]);
   });
@@ -257,7 +257,7 @@ describe('resumenEvaluacion', () => {
       candidato: candidato({}),
       coleccion: COLECCION,
       contextos: CONTEXTOS,
-      parecidos: [{ perfumeId: 'id-Gym', nombre: 'Gym', marca: 'Lattafa', comunes: { SALIDA: [], CORAZON: [], FONDO: [] }, proporcion: null, segunFragrantica: true }],
+      parecidos: [{ perfumeId: 'id-Gym', nombre: 'Gym', marca: 'Lattafa', comunes: { SALIDA: [], CORAZON: [], FONDO: [] }, proporcion: null, segunFicha: true }],
     });
     expect(resumenEvaluacion(ev)).toContain('sería «Merece la pena», pero se parece');
   });

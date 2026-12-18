@@ -86,7 +86,7 @@ const PRIORIDAD: Record<DeseoExportable['prioridad'], string> = {
 const ACERCA_DE = [
   'Exportación de una colección personal de perfumes hecha con la app Scentify.',
   '«coleccion» son los frascos que tengo ahora; «ya_no_tengo», los que tuve; «lista_de_deseos», los que me planteo comprar; «decants», los que tengo en pequeño (decant, muestra o probador) y todavía no se han acabado; «decants_gastados», los que se acabaron.',
-  'Las notas (salida, corazón, fondo) y las familias olfativas vienen de la ficha del perfume, normalmente copiada de Fragrantica.',
+  'Las notas (salida, corazón, fondo) y las familias olfativas vienen de la ficha del perfume.',
   '«estaciones», «momentos» y «contextos» son MIS marcas: cuándo y dónde me parece apropiado ponérmelo, no la opinión general.',
   '«valoracion» es mi nota de 1 a 5 al perfume; «uso» resume el diario de lo que me he puesto (veces, último día, nota media del día, sprays y duración que noto).',
   '«resumen» cuenta cuántos frascos de la colección llevan cada nota y cada familia, para detectar huecos y repeticiones.',

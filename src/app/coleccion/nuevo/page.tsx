@@ -7,8 +7,6 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import { VALORES_VACIOS } from '@/componentes/valores-perfume';
-import { desempaquetarFicha } from '@/dominio/ficha-compartida';
-import { datosDeUrlFragrantica } from '@/dominio/fragrantica';
 import { esUuid } from '@/dominio/navegacion';
 import { usuarioActual } from '@/servicios/auth';
 import {
@@ -33,7 +31,7 @@ export default async function PaginaNuevoPerfume({
     marca?: string;
     url?: string;
     compartido?: string;
-    ficha?: string;
+    respuesta?: string;
     deseo?: string;
     tipo?: string;
   }>;
@@ -46,15 +44,13 @@ export default async function PaginaNuevoPerfume({
     listarContextos(userId),
     listarFamilias(),
     listarNotas(),
-    // Compartido desde Fragrantica: si alguien ya dio de alta esa misma
-    // ficha, se usa tal cual en vez de volver a leerla.
+    // Desde un deseo con la URL de una ficha antigua: si esa ficha ya esta
+    // en el catalogo, se usa tal cual.
     previos.url ? fichaPorUrl(previos.url) : null,
   ]);
   const [miFrasco, fichaCatalogo] = fichaDeLaUrl
     ? await Promise.all([miFrascoDeFicha(userId, fichaDeLaUrl), fichaParaAlta(fichaDeLaUrl)])
     : [null, null];
-  // El enlace pegado en el alta llega solo: el nombre y la marca, de el.
-  const desdeUrl = previos.url ? datosDeUrlFragrantica(previos.url) : null;
   const decant = previos.tipo === 'decant';
 
   return (
@@ -69,19 +65,12 @@ export default async function PaginaNuevoPerfume({
         </p>
       ) : null}
       {/*
-        Llegando con una ficha (compartida desde Fragrantica, o pegada al
-        empezar) puede que aun no se haya comprado: se ofrece valorarla antes.
+        Llegando con la ficha compartida desde el agente de IA puede que aun no
+        se haya comprado: se ofrece valorarla antes.
       */}
-      {!miFrasco && !decant && !previos.deseo && (previos.url || previos.ficha) ? (
+      {!decant && !previos.deseo && previos.respuesta ? (
         <Link
-          href={`/evaluar?${new URLSearchParams(
-            Object.entries({
-              url: previos.url,
-              ficha: previos.ficha,
-              nombre: previos.nombre,
-              marca: previos.marca,
-            }).filter((e): e is [string, string] => Boolean(e[1])),
-          )}`}
+          href={`/evaluar?${new URLSearchParams({ respuesta: previos.respuesta })}`}
           className="tarjeta block"
         >
           <p className="font-semibold">¿Aún no lo has comprado?</p>
@@ -92,28 +81,25 @@ export default async function PaginaNuevoPerfume({
       ) : null}
       {previos.compartido === 'no-reconocido' ? (
         <p className="aviso-atencion">
-          Lo compartido no era una ficha de Fragrantica. Sigue a mano: no falta nada por hacer,
-          solo no se ha podido adelantar ningún dato.
+          Lo compartido no era la respuesta del agente de IA con la ficha. Sigue aquí: escribe el
+          nombre y la marca, y en el siguiente paso tienes el prompt.
         </p>
       ) : null}
       <FormularioPerfume
-        // Pegar un enlace en el alta vuelve aqui con la URL: el formulario se
-        // monta de nuevo, con lo que trae, y lee la ficha al abrirse.
-        key={previos.url ?? ''}
+        key={previos.respuesta ?? previos.url ?? ''}
         // Prerrellenado al convertir un deseo de la wishlist (4.5).
         iniciales={{
           ...VALORES_VACIOS,
           estado: decant ? 'DECANT' : 'LO_TENGO',
-          nombre: previos.nombre || desdeUrl?.nombre || '',
-          marca: previos.marca || desdeUrl?.marca || '',
+          nombre: previos.nombre || '',
+          marca: previos.marca || '',
           fragranticaUrl: previos.url ?? '',
         }}
         contextos={contextos.map((c) => ({ id: c.id, nombre: c.nombre }))}
         familias={familias.map((f) => ({ id: f.id, slug: f.slug, nombre: f.nombre }))}
         notasConocidas={notas.map((n) => n.nombre)}
-        fichaInicial={desempaquetarFicha(previos.ficha)}
+        respuestaInicial={previos.respuesta}
         fichaCatalogo={miFrasco ? null : fichaCatalogo}
-        yaLoTengo={Boolean(miFrasco)}
         deseoId={esUuid(previos.deseo) ? previos.deseo : undefined}
       />
     </div>

@@ -1,6 +1,6 @@
 /**
- * ¿Merece la pena comprarlo? Los mismos pasos que el alta (enlace de
- * Fragrantica, notas, estaciones, momentos y contextos) y, en vez de guardar,
+ * ¿Merece la pena comprarlo? Los mismos pasos que el alta (ficha con IA,
+ * notas, estaciones, momentos y contextos) y, en vez de guardar,
  * que aportaria a la coleccion: si llena casillas flojas del reparto o cae
  * donde ya vas servido, y si se parece a algo que ya tienes. No se guarda
  * nada salvo que se pulse «Lo he comprado» o «Guardar en la wishlist».
@@ -12,8 +12,6 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import { VALORES_VACIOS } from '@/componentes/valores-perfume';
-import { desempaquetarFicha } from '@/dominio/ficha-compartida';
-import { datosDeUrlFragrantica } from '@/dominio/fragrantica';
 import { esUuid } from '@/dominio/navegacion';
 import { usuarioActual } from '@/servicios/auth';
 import {
@@ -37,7 +35,7 @@ export default async function PaginaEvaluar({
     nombre?: string;
     marca?: string;
     url?: string;
-    ficha?: string;
+    respuesta?: string;
     deseo?: string;
   }>;
 }) {
@@ -54,7 +52,6 @@ export default async function PaginaEvaluar({
   const [miFrasco, fichaCatalogo] = fichaDeLaUrl
     ? await Promise.all([miFrascoDeFicha(userId, fichaDeLaUrl), fichaParaAlta(fichaDeLaUrl)])
     : [null, null];
-  const desdeUrl = previos.url ? datosDeUrlFragrantica(previos.url) : null;
   const sinFrecuencia = contextos.every((c) => c.usosSemana === null);
 
   return (
@@ -62,7 +59,7 @@ export default async function PaginaEvaluar({
       <header className="space-y-1">
         <h1 className="titulo">¿Merece la pena?</h1>
         <p className="text-sm text-texto-tenue">
-          Pega el enlace de Fragrantica y marca para qué lo usarías. Te digo si llena huecos de tu
+          Rellena la ficha con IA y marca para qué lo usarías. Te digo si llena huecos de tu
           colección o cae donde ya vas servido. No se guarda nada hasta que lo compres.
         </p>
       </header>
@@ -84,20 +81,19 @@ export default async function PaginaEvaluar({
         </p>
       ) : null}
       <FormularioPerfume
-        key={previos.url ?? ''}
+        key={previos.respuesta ?? previos.url ?? ''}
         evaluar
         iniciales={{
           ...VALORES_VACIOS,
-          nombre: previos.nombre || desdeUrl?.nombre || '',
-          marca: previos.marca || desdeUrl?.marca || '',
+          nombre: previos.nombre || '',
+          marca: previos.marca || '',
           fragranticaUrl: previos.url ?? '',
         }}
         contextos={contextos.map((c) => ({ id: c.id, nombre: c.nombre }))}
         familias={familias.map((f) => ({ id: f.id, slug: f.slug, nombre: f.nombre }))}
         notasConocidas={notas.map((n) => n.nombre)}
-        fichaInicial={desempaquetarFicha(previos.ficha)}
+        respuestaInicial={previos.respuesta}
         fichaCatalogo={miFrasco ? null : fichaCatalogo}
-        yaLoTengo={Boolean(miFrasco)}
         deseoId={esUuid(previos.deseo) ? previos.deseo : undefined}
       />
     </div>

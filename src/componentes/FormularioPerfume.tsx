@@ -3,21 +3,17 @@
 /**
  * Seccion 4.1 — Alta y edicion en pasos, optimizada para movil.
  *
- * Un paso por pantalla, una columna, botones grandes. El paso 2 es el
- * enriquecimiento con Fragrantica: si falla, se sigue a mano SIN perder lo ya
- * escrito (criterio de aceptacion 2), porque el estado vive aqui y la consulta
- * solo añade sugerencias encima.
- *
- * Los votos que llegan de Fragrantica se pintan junto a cada casilla y mueren
- * aqui: lo que se envia al servidor son unicamente mis selecciones (5.3). La
- * excepcion es «Esta fragancia me recuerda a», que se guarda en la ficha para
- * enseñarlo alli.
+ * Un paso por pantalla, una columna, botones grandes. El paso 2 es la ficha
+ * con IA: un prompt que se copia a cualquier agente de IA, cuya respuesta
+ * rellena el formulario entero (ver `ficha-por-prompt.ts`). Es opcional: se
+ * puede seguir a mano sin perder nada de lo escrito, porque el estado vive
+ * aqui y la respuesta solo se aplica al pegarla.
  *
  * La ficha (nombre, marca, notas, familias, concentracion, anio) es comun a
  * todas las cuentas. Al escribir el nombre se busca en ese catalogo, y elegir
  * una ficha rellena todo eso de golpe: solo queda lo personal.
  */
-import { useEffect, useRef, useState, useTransition } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   accionEvaluarCompra,
@@ -29,12 +25,10 @@ import {
 import { ResultadoEvaluacion } from '@/componentes/ResultadoEvaluacion';
 import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
 import { familiasDeAcordes } from '@/dominio/familias';
-import { urlDeFichaEn, type FichaFragrantica, type VotoEje } from '@/dominio/fragrantica';
-import { masVotadas } from '@/dominio/votos';
 import type { FichaParaAlta } from '@/servicios/consultas';
 import { promptSugerencia } from '@/dominio/sugerencia-contextos';
 import { VALORES_VACIOS, type Nivel, type ValoresPerfume } from '@/componentes/valores-perfume';
-import { ParecidosFragrantica } from '@/componentes/ParecidosFragrantica';
+import { Parecidos } from '@/componentes/Parecidos';
 import { AltaPorPrompt } from '@/componentes/AltaPorPrompt';
 import { SelectorFoto } from '@/componentes/SelectorFoto';
 import {
@@ -71,7 +65,7 @@ interface ResultadoCatalogo {
 
 const PASOS = [
   'Nombre y marca',
-  'Fragrantica',
+  'Ficha con IA',
   'Notas',
   'Familias',
   'Estaciones',
@@ -85,10 +79,10 @@ function alternar<T>(lista: T[], valor: T): T[] {
 }
 
 /**
- * Los acordes de Fragrantica bajo las familias: cuales se han marcado y cuales
- * no tienen familia en Scentify, para que se vea por que falta algo.
+ * Los acordes que ha dado la IA bajo las familias: cuales se han marcado y
+ * cuales no tienen familia en Scentify, para que se vea por que falta algo.
  */
-function AcordesDeFragrantica({
+function Acordes({
   acordes,
   familias,
 }: {
@@ -98,66 +92,12 @@ function AcordesDeFragrantica({
   const sinFamilia = acordes.filter((a) => familiasDeAcordes([a], familias).length === 0);
   return (
     <div className="space-y-1 text-xs text-texto-tenue">
-      <p>Acordes en Fragrantica: {acordes.join(', ')}.</p>
+      <p>Acordes según la IA: {acordes.join(', ')}.</p>
       <p>
         Se marcan solas las familias que coinciden.
         {sinFamilia.length > 0 ? ` Sin familia en Scentify: ${sinFamilia.join(', ')}.` : ''}
       </p>
     </div>
-  );
-}
-
-/**
- * La ficha se ha leido pero sin los votos de este eje: se dice, para que no
- * parezca que faltan las barras por un fallo de la pantalla.
- */
-function SinVotos({ ficha, eje }: { ficha: FichaFragrantica | null; eje: 'estaciones' | 'momentos' }) {
-  if (!ficha || ficha[eje]) return null;
-  return (
-    <p className="text-xs text-texto-tenue">
-      La lectura de Fragrantica no ha traído los votos de {eje === 'estaciones' ? 'estación' : 'día y noche'}.
-    </p>
-  );
-}
-
-/** Barra de apoyo con el voto de Fragrantica. Solo visual: no decide nada. */
-function BarraVoto({ voto }: { voto: VotoEje | undefined }) {
-  if (!voto) return null;
-  return (
-    // Hereda el color de la fila: sobre la fila elegida (relleno de acento)
-    // un gris tenue no se leeria.
-    <span className="ml-2 inline-flex items-center gap-1.5 text-xs font-normal opacity-80">
-      <span className="inline-block h-2 w-12 overflow-hidden border border-current">
-        <span className="block h-full bg-current" style={{ width: `${voto.pct}%` }} />
-      </span>
-      {voto.pct}%{voto.votos !== null ? ` · ${voto.votos}` : ''}
-    </span>
-  );
-}
-
-/**
- * «Marcar según Fragrantica»: pone de golpe las casillas que los votos dicen
- * claro. Es una propuesta que se ve marcada y se cambia a mano; no aparece si
- * no hay votos o si ya esta marcado justo eso.
- */
-function MarcarSegunVotos<C extends string>({
-  propuesta,
-  actual,
-  aplicar,
-  etiqueta = 'Marcar según Fragrantica',
-}: {
-  propuesta: C[];
-  actual: C[];
-  aplicar: (seleccion: C[]) => void;
-  etiqueta?: string;
-}) {
-  const yaEsta =
-    propuesta.length === actual.length && propuesta.every((clave) => actual.includes(clave));
-  if (propuesta.length === 0 || yaEsta) return null;
-  return (
-    <button type="button" onClick={() => aplicar(propuesta)} className="boton-secundario w-full text-sm">
-      {etiqueta}
-    </button>
   );
 }
 
@@ -167,11 +107,10 @@ export function FormularioPerfume({
   contextos,
   familias,
   notasConocidas,
-  fichaInicial,
   fichaCatalogo,
   compartidaCon = 0,
-  consultarAlAbrir = false,
-  yaLoTengo = false,
+  abrirConIa = false,
+  respuestaInicial,
   deseoId,
   evaluar = false,
   decantParaRegistrar = false,
@@ -200,47 +139,26 @@ export function FormularioPerfume({
   evaluar?: boolean;
   /** Alta desde «Convertir en colección»: al guardar, el deseo sale de la wishlist. */
   deseoId?: string;
+  /** Al editar, «Rehacer la ficha con IA»: abre en ese paso. */
+  abrirConIa?: boolean;
   /**
-   * Al editar, «Volver a consultar Fragrantica»: abre en ese paso y lanza la
-   * consulta con la direccion guardada, en vez de dejar en el paso 1.
+   * La respuesta del agente de IA compartida hacia Scentify desde su app
+   * («Compartir → Scentify»): se lee al abrir y rellena el formulario.
    */
-  consultarAlAbrir?: boolean;
-  /**
-   * El enlace es de un perfume que ya esta en mi coleccion: la pagina lo
-   * avisa, y leer la ficha sola gastaria una lectura de ZenRows para nada.
-   * El boton de consultar sigue ahi.
-   */
-  yaLoTengo?: boolean;
+  respuestaInicial?: string;
   iniciales?: ValoresPerfume;
-  /**
-   * Ficha del catalogo que ya encaja con lo que llega, p. ej. la misma URL de
-   * Fragrantica compartida desde el movil. Se usa directamente.
-   */
+  /** Ficha del catalogo que ya encaja con lo que llega (p. ej. desde un deseo). Se usa directamente. */
   fichaCatalogo?: FichaParaAlta | null;
   /** Al editar: cuantas personas mas tienen este perfume y veran la ficha. */
   compartidaCon?: number;
-  /**
-   * Ficha ya leida en el servidor, cuando se comparte el texto de la pagina
-   * desde el movil. Llega parseada para no tener que mandar los 17 kB de
-   * texto hasta el navegador solo para volver a analizarlos aqui.
-   */
-  fichaInicial?: FichaFragrantica | null;
   contextos: { id: string; nombre: string }[];
   familias: { id: string; slug: string; nombre: string }[];
   notasConocidas: string[];
 }) {
   const router = useRouter();
+  const [paso, setPaso] = useState(fichaCatalogo ? PRIMER_PASO_PERSONAL : abrirConIa ? 1 : 0);
   /**
-   * Llegando por «Compartir → Scentify» la URL ya viene puesta, y con ella el
-   * nombre y la marca sacados de la propia direccion. Empezar en el paso 1
-   * seria pedir lo que ya se tiene, asi que se salta al de Fragrantica.
-   */
-  const compartida = !perfumeId && Boolean(iniciales?.fragranticaUrl || fichaInicial);
-  const [paso, setPaso] = useState(
-    fichaCatalogo ? PRIMER_PASO_PERSONAL : compartida || consultarAlAbrir ? 1 : 0,
-  );
-  /**
-   * Con la ficha ya hecha —leida de Fragrantica o elegida del catalogo— ir
+   * Con la ficha ya hecha —rellenada por la IA o elegida del catalogo— ir
    * paso a paso es pulsar «Siguiente» sobre cosas ya rellenas. La revision
    * lo pone todo en una pantalla: lo comun resumido, a la vista solo lo que
    * hay que decidir, y el inventario plegado. Los pasos siguen ahi para
@@ -248,13 +166,7 @@ export function FormularioPerfume({
    */
   // Al editar tambien: cambiar un contexto eran siete toques de «Siguiente».
   const [modo, setModo] = useState<'pasos' | 'revision'>(
-    perfumeId
-      ? consultarAlAbrir
-        ? 'pasos'
-        : 'revision'
-      : fichaCatalogo || fichaInicial
-        ? 'revision'
-        : 'pasos',
+    perfumeId ? (abrirConIa ? 'pasos' : 'revision') : fichaCatalogo ? 'revision' : 'pasos',
   );
   const [v, setV] = useState<ValoresPerfume>(() =>
     fichaCatalogo ? conFicha(iniciales ?? VALORES_VACIOS, fichaCatalogo) : (iniciales ?? VALORES_VACIOS),
@@ -262,18 +174,11 @@ export function FormularioPerfume({
   const [fichaId, setFichaId] = useState<string | null>(fichaCatalogo?.id ?? null);
   const [catalogo, setCatalogo] = useState<ResultadoCatalogo[]>([]);
   const [cargandoFicha, setCargandoFicha] = useState(false);
-  const [ficha, setFicha] = useState<FichaFragrantica | null>(null);
-  const [avisoFragrantica, setAvisoFragrantica] = useState<string | null>(null);
-  const [textoPegado, setTextoPegado] = useState('');
-  const [consultando, setConsultando] = useState(false);
-  const [enlace, setEnlace] = useState('');
-  const [errorEnlace, setErrorEnlace] = useState<string | null>(null);
-  const [abriendoEnlace, abrirConTransicion] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
   /** El frasco que ya tengo de este perfume, si el servidor lo ha encontrado. */
   const [duplicadoDe, setDuplicadoDe] = useState<string | null>(null);
-  /** El prompt para la app de Claude, mientras se enseña. */
+  /** El prompt de sugerir contextos, mientras se enseña. */
   const [prompt, setPrompt] = useState<string | null>(null);
   /** La ficha que ha devuelto el agente de IA, en un alta mediante prompt. */
   const [fichaPrompt, setFichaPrompt] = useState<FichaDePrompt | null>(null);
@@ -351,62 +256,20 @@ export function FormularioPerfume({
   }, []);
 
   /**
-   * Y se intenta leer la ficha sola, que es lo que se espera al compartir. El
-   * ref evita repetirlo: sin el, cada render volveria a lanzar la peticion.
-   * Si falla, el aviso y el cuadro de pegar el texto aparecen igual que
-   * cuando se pulsa el boton a mano.
+   * Lo compartido desde la app del agente de IA se aplica al abrir. Si no se
+   * entiende, se dice y se sigue con el alta normal. El ref evita repetirlo.
    */
-  const yaConsultada = useRef(false);
+  const [avisoCompartido, setAvisoCompartido] = useState<string | null>(null);
+  const yaAplicada = useRef(false);
   useEffect(() => {
-    if (consultarAlAbrir && !yaConsultada.current && iniciales?.fragranticaUrl) {
-      yaConsultada.current = true;
-      void consultarFragrantica({ url: iniciales.fragranticaUrl });
-      return;
-    }
-    if (!compartida || yaConsultada.current) return;
-    yaConsultada.current = true;
-    // Ya estaba en el catalogo: la ficha esta hecha y no hace falta leer nada.
-    // Del texto compartido solo interesan los votos, que acompañan las
-    // casillas de estaciones y momentos.
-    if (fichaCatalogo) {
-      if (fichaInicial) setFicha(fichaInicial);
-      return;
-    }
-    // Si el texto compartido ya venia leido, no hay nada que pedir: se aplica
-    // y se acabo. Solo se consulta cuando lo unico que hay es la direccion.
-    if (fichaInicial) {
-      aplicarFicha(fichaInicial);
-      return;
-    }
-    if (yaLoTengo) return;
-    void consultarFragrantica({ url: iniciales?.fragranticaUrl ?? '' });
-    // Solo al montar: `compartida` se calcula de los valores iniciales.
+    if (!respuestaInicial || yaAplicada.current) return;
+    yaAplicada.current = true;
+    const lectura = leerRespuestaFicha(respuestaInicial, familias, contextos);
+    if (lectura.ok) aplicarFichaDePrompt(lectura.ficha);
+    else setAvisoCompartido(`No se ha podido usar lo compartido. ${lectura.mensaje}`);
+    // Solo al montar.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-
-  /**
-   * El enlace pegado al empezar un alta. Se vuelve a la pagina con la URL,
-   * igual que al compartir desde el movil: el servidor mira si la ficha ya
-   * esta en el catalogo, saca el nombre y la marca de la direccion, y el
-   * formulario se abre leyendo la ficha.
-   */
-  function abrirEnlace(texto: string, avisar = true) {
-    const url = urlDeFichaEn([texto]);
-    if (!url) {
-      if (avisar) {
-        setErrorEnlace('Ese enlace no es de una ficha: tiene que ser de fragrantica.es/perfume/… o .com.');
-      }
-      return;
-    }
-    setErrorEnlace(null);
-    const parametros = new URLSearchParams({ url });
-    if (deseoId) parametros.set('deseo', deseoId);
-    if (decantParaRegistrar && fechaUso) parametros.set('fecha', fechaUso);
-    // El tipo elegido no se pierde al leer la ficha.
-    if (!evaluar && !decantParaRegistrar && esDecant(v.estado)) parametros.set('tipo', 'decant');
-    const ruta = evaluar ? '/evaluar' : decantParaRegistrar ? '/decant' : '/coleccion/nuevo';
-    abrirConTransicion(() => router.push(`${ruta}?${parametros}`));
-  }
 
   /**
    * Mientras se escribe el nombre se mira si alguien lo ha dado de alta ya.
@@ -454,59 +317,9 @@ export function FormularioPerfume({
     }
   }
 
-  /** Aplica la ficha como SUGERENCIA: no pisa nada de lo que ya haya escrito. */
-  function aplicarFicha(nueva: FichaFragrantica) {
-    setFicha(nueva);
-    // Con la ficha leida, a la revision: alli estan los votos junto a cada
-    // casilla, tambien al volver a consultar desde la edicion.
-    setModo('revision');
-    const notasNuevas = [
-      ...nueva.notas.salida.map((nombre) => ({ nombre, nivel: 'SALIDA' as const })),
-      ...nueva.notas.corazon.map((nombre) => ({ nombre, nivel: 'CORAZON' as const })),
-      ...nueva.notas.fondo.map((nombre) => ({ nombre, nivel: 'FONDO' as const })),
-    ];
-    cambiar({
-      marca: v.marca || nueva.marca || '',
-      anioLanzamiento: v.anioLanzamiento || (nueva.anio ? String(nueva.anio) : ''),
-      notas: v.notas.length > 0 ? v.notas : notasNuevas,
-      // Las familias que coinciden con los acordes, en su orden de fuerza.
-      familiaIds: v.familiaIds.length > 0 ? v.familiaIds : familiasDeAcordes(nueva.acordes, familias),
-    });
-  }
-
-  async function consultarFragrantica(cuerpo: Record<string, string>) {
-    setConsultando(true);
-    setAvisoFragrantica(null);
-    try {
-      let r: Response;
-      try {
-        r = await fetch('/api/fragrantica', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify(cuerpo),
-        });
-      } catch {
-        setAvisoFragrantica('No hay conexión. Sigue a mano: no pierdes nada de lo escrito.');
-        return;
-      }
-      // Una respuesta sin JSON es del servidor (un fallo, o la funcion que se
-      // ha pasado de tiempo), no de la red: decir «no hay conexión» engañaba.
-      const datos = await r.json().catch(() => null);
-      if (datos?.ok) aplicarFicha(datos.ficha);
-      else if (datos?.mensaje) setAvisoFragrantica(datos.mensaje);
-      else {
-        setAvisoFragrantica(
-          `El servidor no ha podido leer la ficha (error ${r.status}). Inténtalo otra vez o pega el texto de la página.`,
-        );
-      }
-    } finally {
-      setConsultando(false);
-    }
-  }
-
   /**
-   * Arma el prompt con lo que haya escrito hasta ahora para pegarlo en la app
-   * de Claude. No llama a ninguna API: la opinion sale de la conversacion.
+   * Arma el prompt con lo que haya escrito hasta ahora para pegarlo en un
+   * agente de IA. No llama a ninguna API: la opinion sale de la conversacion.
    */
   function prepararPrompt() {
     setPrompt(
@@ -518,7 +331,6 @@ export function FormularioPerfume({
           anio: v.anioLanzamiento || undefined,
           notas: conNotasPendientes(),
           familias: familias.filter((f) => v.familiaIds.includes(f.id)).map((f) => f.nombre),
-          fragranticaUrl: v.fragranticaUrl || undefined,
         },
         contextos.map((c) => c.nombre),
       ),
@@ -549,9 +361,11 @@ export function FormularioPerfume({
     window.scrollTo({ top: 0 });
   }
 
+  // Con una ficha del catalogo elegida, lo comun ya esta hecho y es de todos.
   const altaPorPrompt = () =>
-    perfumeId || fichaId ? null : (
+    fichaId && !perfumeId ? null : (
       <AltaPorPrompt
+        abiertoAlInicio
         listo={v.nombre.trim() !== '' && v.marca.trim() !== ''}
         generar={() =>
           promptFichaManual(
@@ -586,8 +400,8 @@ export function FormularioPerfume({
         notasPersonales: v.notasPersonales || null,
         foto,
         fragranticaUrl: v.fragranticaUrl || null,
-        // Solo si esta lectura los trae: si no, se quedan los que hubiera.
-        parecidos: ficha && ficha.parecidos.length > 0 ? ficha.parecidos : undefined,
+        // Solo si la respuesta de la IA los trae: si no, se quedan los que hubiera.
+        parecidos: fichaPrompt && fichaPrompt.parecidos.length > 0 ? fichaPrompt.parecidos : undefined,
         notas: notas.map((n, orden) => ({ ...n, orden })),
         familiaIds: v.familiaIds,
         contextoIds: v.contextoIds,
@@ -642,7 +456,7 @@ export function FormularioPerfume({
         estaciones: v.estaciones,
         momentos: v.momentos,
         notas: notas.slice(0, 90),
-        recuerdaA: ficha?.parecidos ?? [],
+        recuerdaA: fichaPrompt?.parecidos ?? [],
       });
       if (respuesta.ok) {
         setEvaluacion(respuesta);
@@ -723,45 +537,6 @@ export function FormularioPerfume({
 
   const seccionNombre = () => (
       <section className="space-y-4">
-        {/* Si ya llego con la URL, el enlace esta puesto en el paso de Fragrantica. */}
-        {!perfumeId && !fichaId && !iniciales?.fragranticaUrl ? (
-          <div className="tarjeta space-y-3">
-            <div>
-              <label htmlFor="enlace">Enlace de Fragrantica</label>
-              <p className="mt-1 text-sm text-texto-tenue">
-                Pégalo y se rellena todo: nombre, marca, año, notas, familias y los votos de
-                estación y momento. Si no lo tienes, escribe el nombre y la marca debajo.
-              </p>
-            </div>
-            <input
-              id="enlace"
-              type="url"
-              inputMode="url"
-              placeholder="https://www.fragrantica.es/perfume/…"
-              value={enlace}
-              onChange={(e) => {
-                setEnlace(e.target.value);
-                setErrorEnlace(null);
-              }}
-              // Pegar un enlace de ficha basta; si lo pegado no lo es, se
-              // espera al boton para no regañar a medio escribir.
-              onPaste={(e) => abrirEnlace(e.clipboardData.getData('text'), false)}
-            />
-            {errorEnlace ? (
-              <p className="aviso-error" role="alert">
-                {errorEnlace}
-              </p>
-            ) : null}
-            <button
-              type="button"
-              disabled={abriendoEnlace || !enlace.trim()}
-              onClick={() => abrirEnlace(enlace)}
-              className="boton-primario w-full"
-            >
-              {abriendoEnlace ? 'Abriendo la ficha…' : 'Leer la ficha'}
-            </button>
-          </div>
-        ) : null}
         <div>
           <label htmlFor="nombre">Nombre</label>
           <input
@@ -815,109 +590,16 @@ export function FormularioPerfume({
             </p>
           </div>
         ) : null}
-        {altaPorPrompt()}
       </section>
   );
 
-  const seccionFragrantica = () => (
+  const seccionIa = () => (
       <section className="space-y-4">
         <p className="text-sm text-texto-tenue">
-          Opcional. Pega la URL de la ficha y se leen las notas y los votos como apoyo. Si falla,
-          sigues a mano y no pierdes nada.
+          Opcional. Copia el prompt en tu agente de IA (ChatGPT, Claude, Gemini…), pega aquí su
+          respuesta y se rellena todo. Si prefieres, sigue a mano con «Siguiente».
         </p>
-        <div>
-          <label htmlFor="fragrantica">URL de Fragrantica</label>
-          <input
-            id="fragrantica"
-            type="url"
-            inputMode="url"
-            placeholder="https://www.fragrantica.com/perfume/…"
-            value={v.fragranticaUrl}
-            onChange={(e) => cambiar({ fragranticaUrl: e.target.value })}
-            className="mt-1"
-          />
-        </div>
-        <button
-          type="button"
-          disabled={consultando || !v.fragranticaUrl}
-          onClick={() => consultarFragrantica({ url: v.fragranticaUrl })}
-          className="boton-secundario w-full"
-        >
-          {consultando ? 'Consultando…' : 'Consultar ficha'}
-        </button>
-        {consultando ? (
-          <p className="text-sm text-texto-tenue" role="status">
-            Leyendo la ficha en Fragrantica. Puede tardar hasta un minuto.
-          </p>
-        ) : null}
-
-        {ficha ? (
-          <p className="aviso-hecho">
-            Ficha leída. Los votos aparecen en los pasos de estaciones y momento.
-          </p>
-        ) : null}
-
-        {ficha && ficha.parecidos.length > 0 ? (
-          <div className="space-y-2">
-            <h2 className="subtitulo">Esta fragancia me recuerda a</h2>
-            <ParecidosFragrantica perfumes={ficha.parecidos} />
-            <p className="text-xs text-texto-tenue">Se guarda en la ficha al terminar.</p>
-          </div>
-        ) : null}
-
-        {avisoFragrantica ? (
-          <div className="space-y-3">
-            <p className="aviso-atencion">
-              {avisoFragrantica}
-            </p>
-            <p className="text-sm text-texto-tenue">
-              Lo más cómodo es el{' '}
-              <a href="/mas/importador" className="text-texto underline">
-                botón «Enviar a Scentify»
-              </a>
-              : lo pulsas con la ficha abierta en Fragrantica y llega todo leído, sin copiar nada.
-            </p>
-            <div>
-              <label htmlFor="pegado">O pega aquí el texto copiado del navegador</label>
-              {/*
-                Se pide la pagina entera a proposito. Acotar la seleccion a un
-                tramo concreto obligaba a nombrar rotulos que no estan en todas
-                las fichas —hay maquetaciones sin "Votar por ingredientes", y en
-                otras la piramide va al final, detras de las fotos—, asi que la
-                instruccion fallaba justo cuando mas falta hacia. El parser acota
-                por su cuenta el bloque de votos, de modo que el ruido de
-                resenias y noticias ya no le afecta.
-              */}
-              <p className="mt-1 text-sm text-texto-tenue">
-                Abre la ficha en el navegador, selecciona{' '}
-                <strong className="text-texto">toda la página</strong> con Ctrl+A (⌘+A en Mac),
-                cópiala y pégala aquí. No hace falta que recortes nada: de todo eso se sacan
-                los acordes, la pirámide de notas y los votos de estación y momento.
-              </p>
-              <p className="mt-2 text-sm text-texto-tenue">
-                En el móvil sale más a cuenta no pasar por aquí: selecciona todo y dale a{' '}
-                <strong className="text-texto">Compartir → Scentify</strong>. Llega ya leído y
-                te ahorras copiar y cambiar de aplicación.
-              </p>
-              <textarea
-                id="pegado"
-                rows={5}
-                value={textoPegado}
-                onChange={(e) => setTextoPegado(e.target.value)}
-                className="mt-2"
-              />
-            </div>
-            <button
-              type="button"
-              disabled={consultando || !textoPegado.trim()}
-              onClick={() => consultarFragrantica({ texto: textoPegado })}
-              className="boton-secundario w-full"
-            >
-              Leer el texto pegado
-            </button>
-          </div>
-        ) : null}
-        {ficha ? null : altaPorPrompt()}
+        {altaPorPrompt()}
       </section>
   );
 
@@ -995,23 +677,15 @@ export function FormularioPerfume({
             </button>
           ))}
         </div>
-        {ficha && ficha.acordes.length > 0 ? (
-          <AcordesDeFragrantica acordes={ficha.acordes} familias={familias} />
+        {fichaPrompt && fichaPrompt.acordes.length > 0 ? (
+          <Acordes acordes={fichaPrompt.acordes} familias={familias} />
         ) : null}
       </section>
   );
 
   const seccionEstaciones = () => (
       <section className="space-y-3">
-        <p className="text-sm text-texto-tenue">
-          Marca las estaciones. Los votos son solo una referencia: manda lo que marques tú.
-        </p>
-        <SinVotos ficha={ficha} eje="estaciones" />
-        <MarcarSegunVotos
-          propuesta={masVotadas(ficha?.estaciones)}
-          actual={v.estaciones}
-          aplicar={(estaciones) => cambiar({ estaciones })}
-        />
+        <p className="text-sm text-texto-tenue">Marca las estaciones. Mínimo una.</p>
         <ul className="space-y-2">
           {ESTACIONES.map(({ clave, nombre }) => (
             <li key={clave}>
@@ -1022,7 +696,6 @@ export function FormularioPerfume({
                 className="opcion fila-toque justify-between"
               >
                 <span className="font-medium">{nombre}</span>
-                <BarraVoto voto={ficha?.estaciones?.[clave]} />
               </button>
             </li>
           ))}
@@ -1033,12 +706,6 @@ export function FormularioPerfume({
   const seccionMomento = () => (
       <section className="space-y-3">
         <p className="text-sm text-texto-tenue">Día, noche o ambos. Mínimo uno.</p>
-        <SinVotos ficha={ficha} eje="momentos" />
-        <MarcarSegunVotos
-          propuesta={masVotadas(ficha?.momentos)}
-          actual={v.momentos}
-          aplicar={(momentos) => cambiar({ momentos })}
-        />
         <ul className="space-y-2">
           {(['DIA', 'NOCHE'] as const).map((m) => (
             <li key={m}>
@@ -1049,7 +716,6 @@ export function FormularioPerfume({
                 className="opcion fila-toque justify-between"
               >
                 <span className="font-medium">{m === 'DIA' ? 'Día' : 'Noche'}</span>
-                <BarraVoto voto={ficha?.momentos?.[m]} />
               </button>
             </li>
           ))}
@@ -1089,7 +755,7 @@ export function FormularioPerfume({
     DECANT_GASTADO: 'Se ha acabado',
   };
   /**
-   * Frasco o decant: en el alta (tambien al compartir desde Fragrantica), y al
+   * Frasco o decant: en el alta (tambien al compartir hacia Scentify), y al
    * editar, para corregir lo guardado con el tipo equivocado (un frasco que
    * era un decant, o un «Lo he comprado» pulsado por error). No al evaluar ni
    * en el «Decant nuevo» de Hoy, que ya lo es.
@@ -1234,7 +900,7 @@ export function FormularioPerfume({
   ].filter((f): f is string => f !== null);
 
   const puedeRevisar =
-    Boolean(perfumeId) || Boolean(ficha) || Boolean(fichaId) || Boolean(fichaPrompt);
+    Boolean(perfumeId) || Boolean(fichaId) || Boolean(fichaPrompt);
 
   /** Salta a un paso para corregirlo; desde alli se vuelve a la revision. */
   const irAPaso = (n: number) => {
@@ -1300,16 +966,16 @@ export function FormularioPerfume({
             </button>
           </div>
           {fichaPrompt ? <ResumenDePrompt ficha={fichaPrompt} /> : null}
-          {/* Recien leido: se guarda en la ficha con sus votos. */}
-          {ficha && ficha.parecidos.length > 0 ? (
-            <p className="text-sm">
-              <span className="text-texto-tenue">Me recuerda a: </span>
-              {ficha.parecidos.map((p) => p.nombre).join(', ')}
-            </p>
+          {/* Lo que propone la IA: se guarda en la ficha al terminar. */}
+          {fichaPrompt && fichaPrompt.parecidos.length > 0 ? (
+            <div className="space-y-1 text-sm">
+              <p className="text-texto-tenue">Me recuerda a:</p>
+              <Parecidos perfumes={fichaPrompt.parecidos} />
+            </div>
           ) : null}
           {perfumeId ? (
             <button type="button" onClick={() => irAPaso(1)} className="text-sm underline">
-              {v.fragranticaUrl ? 'Volver a consultar Fragrantica' : 'Consultar Fragrantica'}
+              Rehacer la ficha con IA
             </button>
           ) : null}
         </section>
@@ -1401,6 +1067,11 @@ export function FormularioPerfume({
 
   return (
     <div className="space-y-5">
+      {avisoCompartido ? (
+        <p className="aviso-atencion" role="alert">
+          {avisoCompartido}
+        </p>
+      ) : null}
       {comprado ? (
         <p className="aviso-hecho">
           Enhorabuena. Revisa lo marcado, añade el volumen o la valoración si quieres, y guárdalo.
@@ -1447,7 +1118,7 @@ export function FormularioPerfume({
 
       {modo === 'pasos' && paso === 0 ? seccionNombre() : null}
 
-      {modo === 'pasos' && paso === 1 ? seccionFragrantica() : null}
+      {modo === 'pasos' && paso === 1 ? seccionIa() : null}
 
       {modo === 'pasos' && paso === 2 ? seccionNotas() : null}
 
@@ -1572,7 +1243,7 @@ function conFicha(previo: ValoresPerfume, ficha: FichaParaAlta): ValoresPerfume 
 
 /**
  * «Sugerir contextos con IA»: en vez de llamar a la API, enseña un prompt con
- * todo lo necesario para pegarlo en una conversacion de la app de Claude.
+ * todo lo necesario para pegarlo en una conversacion de un agente de IA.
  */
 function PromptDeContextos({
   prompt,
@@ -1609,7 +1280,7 @@ function PromptDeContextos({
   return (
     <div className="tarjeta space-y-3 text-sm">
       <p>
-        Copia este texto y pégalo en una conversación nueva en la app de Claude. Te dirá qué
+        Copia este texto y pégalo en una conversación nueva de tu agente de IA. Te dirá qué
         contextos encajan y por qué; luego márcalos aquí abajo.
       </p>
       <textarea
@@ -1617,7 +1288,7 @@ function PromptDeContextos({
         rows={8}
         value={prompt}
         onFocus={(e) => e.currentTarget.select()}
-        aria-label="Prompt para la app de Claude"
+        aria-label="Prompt para el agente de IA"
         className="font-mono text-xs"
       />
       <div className="grid grid-cols-2 gap-2">

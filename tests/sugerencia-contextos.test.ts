@@ -18,13 +18,11 @@ describe('prompt de sugerencia de contextos', () => {
           { nombre: 'Vainilla', nivel: 'FONDO' },
         ],
         familias: ['Gourmand'],
-        fragranticaUrl: 'https://www.fragrantica.es/perfume/Lattafa-Perfumes/Khamrah-75805.html',
       },
       CONTEXTOS,
     );
     expect(texto.startsWith(INSTRUCCIONES_SUGERENCIA)).toBe(true);
     expect(texto).toContain('Khamrah de Lattafa (EDP, 2022)');
-    expect(texto).toContain('Ficha de Fragrantica: https://www.fragrantica.es/perfume/');
     expect(texto).toContain('- salida: Canela');
     expect(texto).toContain('- corazón: Dátil');
     expect(texto).toContain('- fondo: Vainilla');
@@ -38,6 +36,6 @@ describe('prompt de sugerencia de contextos', () => {
     expect(texto).toContain('Aventus de Creed\n');
     expect(texto).toContain('no las tengo; búscalas');
     expect(texto).not.toContain('Familias:');
-    expect(texto).not.toContain('Ficha de Fragrantica');
+    expect(texto).not.toContain('Fragrantica');
   });
 });
