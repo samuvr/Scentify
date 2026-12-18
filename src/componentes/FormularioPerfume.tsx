@@ -113,7 +113,7 @@ export function FormularioPerfume({
   respuestaInicial,
   deseoId,
   evaluar = false,
-  decantParaRegistrar = false,
+  paraRegistrar = false,
   fechaUso,
   recienComprado = false,
   fotoActual = null,
@@ -125,11 +125,11 @@ export function FormularioPerfume({
   hayFotoDeFicha?: boolean;
   perfumeId?: string;
   /**
-   * «Decant nuevo» desde Hoy o el calendario: los mismos pasos que el alta,
-   * sin inventario, y al guardar se va a registrar el uso. Se guarda como
-   * DECANT, en la pestaña de decants.
+   * «Nueva fragancia» desde Hoy o el calendario: los mismos pasos que el
+   * alta, con frasco o decant a elegir, y al guardar se va a registrar el
+   * uso. Un decant se queda sin el paso de inventario: es de usar y tirar.
    */
-  decantParaRegistrar?: boolean;
+  paraRegistrar?: boolean;
   /** El uso es de un dia concreto del calendario, no de hoy. */
   fechaUso?: string;
   /** Al editar desde «Lo he comprado» de un decant: abre el inventario. */
@@ -431,9 +431,9 @@ export function FormularioPerfume({
 
     if (respuesta.ok) {
       sinCambios.current = true;
-      // Guardado el decant, lo que queda es registrar el uso: a Hoy (o al dia
-      // del calendario) con el ya elegido.
-      if (decantParaRegistrar && !perfumeId) {
+      // Guardada la fragancia nueva, lo que queda es registrar el uso: a Hoy
+      // (o al dia del calendario) con la ya elegida.
+      if (paraRegistrar && !perfumeId) {
         const elegir = `elegir=${respuesta.id}`;
         router.push(fechaUso ? `/mas/calendario/${fechaUso}?${elegir}` : `/?${elegir}`);
         return;
@@ -527,7 +527,7 @@ export function FormularioPerfume({
   }
 
   /** Evaluando o con un decant para registrar, el inventario sobra: se acaba en los contextos. */
-  const sinInventario = soloEvaluar || (decantParaRegistrar && !perfumeId);
+  const sinInventario = soloEvaluar || (paraRegistrar && !perfumeId && esDecant(v.estado));
   const ultimoPaso = sinInventario ? PASOS.length - 2 : PASOS.length - 1;
 
   const puedeAvanzar = [
@@ -763,10 +763,10 @@ export function FormularioPerfume({
   /**
    * Frasco o decant: en el alta (tambien al compartir hacia Scentify), y al
    * editar, para corregir lo guardado con el tipo equivocado (un frasco que
-   * era un decant, o un «Lo he comprado» pulsado por error). No al evaluar ni
-   * en el «Decant nuevo» de Hoy, que ya lo es.
+   * era un decant, o un «Lo he comprado» pulsado por error), y en «Nueva
+   * fragancia». No al evaluar.
    */
-  const elegirTipo = !soloEvaluar && !decantParaRegistrar;
+  const elegirTipo = !soloEvaluar;
   const selectorTipo = () => (
     <div role="group" aria-label="Frasco o decant" className="grid grid-cols-2 gap-2">
       {[
@@ -778,7 +778,13 @@ export function FormularioPerfume({
           type="button"
           aria-pressed={esDecant(v.estado) === decant}
           onClick={() => {
-            if (esDecant(v.estado) !== decant) cambiar({ estado: decant ? 'DECANT' : 'LO_TENGO' });
+            if (esDecant(v.estado) === decant) return;
+            cambiar({ estado: decant ? 'DECANT' : 'LO_TENGO' });
+            // Al pasar a decant en «Nueva fragancia» desaparece el ultimo paso
+            // (inventario): si se estaba en el, se vuelve al anterior.
+            if (decant && paraRegistrar && !perfumeId && paso > PASOS.length - 2) {
+              setPaso(PASOS.length - 2);
+            }
           }}
           className="opcion"
         >
@@ -1069,7 +1075,7 @@ export function FormularioPerfume({
       ? 'Guardando…'
       : perfumeId
         ? 'Guardar cambios'
-        : decantParaRegistrar
+        : paraRegistrar
           ? 'Guardar y registrar el uso'
           : esDecant(v.estado)
             ? 'Añadir a mis decants'

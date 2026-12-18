@@ -628,6 +628,15 @@ export function FormularioRegistro({
   const marca = (id: string) =>
     yaRegistrados.has(id) ? <span className="text-xs opacity-80">✓ {fechaFija ? 'ya' : 'hoy'}</span> : null;
 
+  /** «Nueva fragancia», para el dia que se esta registrando y con lo ya escrito. */
+  const nuevaFragancia = (tipo?: 'frasco' | 'decant', nombre?: string) => {
+    const parametros = new URLSearchParams();
+    if (tipo) parametros.set('tipo', tipo);
+    if (nombre) parametros.set('nombre', nombre);
+    if (fechaFija) parametros.set('fecha', fechaFija);
+    return parametros.size ? `/nueva?${parametros}` : '/nueva';
+  };
+
   return (
     <section className="space-y-4">
       {/* Siempre montada: un lector de pantalla solo anuncia una region viva que ya existia. */}
@@ -649,13 +658,13 @@ export function FormularioRegistro({
               onChange={(e) => setConsulta(e.target.value)}
               className="mt-1"
             />
-            {/* Lo que aun no esta guardado: un decant, una muestra, el probador del aeropuerto. */}
+            {/* Lo que aun no esta guardado: un frasco recien comprado, un decant, el probador del aeropuerto. */}
             <Link
-              href={fechaFija ? `/decant?fecha=${fechaFija}` : '/decant'}
+              href={nuevaFragancia()}
               className="boton-fantasma mt-2 w-full justify-between px-1 text-sm"
             >
               <span>
-                <span aria-hidden="true">🧪 </span>Decant nuevo
+                <span aria-hidden="true">＋ </span>Nueva fragancia
               </span>
               <span aria-hidden="true">›</span>
             </Link>
@@ -685,14 +694,15 @@ export function FormularioRegistro({
             <div className="tarjeta space-y-3 text-sm">
               <p>Nada con «{consulta.trim()}» en tu colección.</p>
               <div className="flex flex-wrap gap-2">
+                {/* Las dos guardan y vuelven aqui a registrarlo. */}
                 <Link
-                  href={`/coleccion/nuevo?nombre=${encodeURIComponent(consulta.trim())}`}
+                  href={nuevaFragancia('frasco', consulta.trim())}
                   className="boton-secundario px-4 text-sm"
                 >
-                  Añadirlo
+                  Es un frasco nuevo
                 </Link>
                 <Link
-                  href={fechaFija ? `/decant?fecha=${fechaFija}` : '/decant'}
+                  href={nuevaFragancia('decant', consulta.trim())}
                   className="boton-fantasma px-3 text-sm"
                 >
                   Es un decant

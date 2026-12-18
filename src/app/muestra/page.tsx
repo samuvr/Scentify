@@ -1,6 +1,7 @@
 /**
- * Las muestras ahora son decants: los enlaces de antes (marcadores, el
- * service worker de una version anterior) siguen llevando al mismo sitio.
+ * Las muestras ahora son decants, y el decant nuevo es «Nueva fragancia»: los
+ * enlaces de antes (marcadores, el service worker de una version anterior)
+ * siguen llevando al mismo sitio.
  */
 import { redirect } from 'next/navigation';
 
@@ -14,5 +15,6 @@ export default async function PaginaMuestra({
       (par): par is [string, string] => typeof par[1] === 'string',
     ),
   );
-  redirect(parametros.size ? `/decant?${parametros}` : '/decant');
+  parametros.set('tipo', 'decant');
+  redirect(`/nueva?${parametros}`);
 }

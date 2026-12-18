@@ -363,6 +363,16 @@ ficha que nadie tiene (una prueba, un duplicado mal escrito) se puede borrar.
 La foto que se enseña de un frasco va por este orden: **la propia → la de la ficha →
 la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el hueco.
 
+### Nueva fragancia
+
+En Hoy (y en el calendario), «Nueva fragancia» abre `/nueva`: lo que te pones y aún
+no está en tu colección, sea un frasco recién comprado o un decant, una muestra o un
+probador. Es el alta de siempre, con la ficha por IA y frasco o decant a elegir
+arriba; al guardar vuelves a registrar el uso con ese perfume ya elegido. Si al
+buscar en Hoy no sale nada, «Es un frasco nuevo» y «Es un decant» llevan allí con
+el nombre ya escrito. `/decant` y `/muestra` redirigen a `/nueva` con el decant
+elegido.
+
 ### Privacidad y borrado de cuenta
 
 - `/privacidad`: la política de privacidad, pública. Si cambia lo que se guarda o con
