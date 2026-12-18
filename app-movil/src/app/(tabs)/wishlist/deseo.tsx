@@ -22,7 +22,8 @@ const OPCIONES_PRIORIDAD = [...PRIORIDADES]
   .map((p) => ({ valor: p, titulo: TEXTO_PRIORIDAD[p] }));
 
 export default function HojaDeseo() {
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  // `hueco` llega desde Tú › Análisis (p. ej. «Cita + Otoño + Día»).
+  const { id, hueco } = useLocalSearchParams<{ id?: string; hueco?: string }>();
   const enCache = id ? deseoEnCache(id) : null;
   // Si se llega sin la lista en cache (un enlace), se pide.
   const lista = useWishlist('prioridad');
@@ -48,10 +49,10 @@ export default function HojaDeseo() {
       </View>
     );
   }
-  return <Formulario key={deseo?.id ?? 'nuevo'} deseo={deseo} />;
+  return <Formulario key={deseo?.id ?? 'nuevo'} deseo={deseo} hueco={deseo ? undefined : hueco} />;
 }
 
-function Formulario({ deseo }: { deseo: Deseo | null }) {
+function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
   const vocabulario = useVocabulario();
   const conocidas = useMemo(() => vocabulario.data?.notas.map((n) => n.nombre) ?? [], [vocabulario.data]);
 
@@ -61,7 +62,8 @@ function Formulario({ deseo }: { deseo: Deseo | null }) {
   const [precio, setPrecio] = useState(precioParaCampo(deseo?.precioObjetivo ?? null));
   const [notasFondo, setNotasFondo] = useState<string[]>(deseo?.notasFondo ?? []);
   const pendiente = useRef('');
-  const [notas, setNotas] = useState(deseo?.notas ?? '');
+  const notasIniciales = deseo?.notas ?? (hueco ? `Para el hueco ${hueco}.` : '');
+  const [notas, setNotas] = useState(notasIniciales);
   const [guardando, setGuardando] = useState(false);
   const [intentado, setIntentado] = useState(false);
   const [error, setError] = useState<string | null>(null);

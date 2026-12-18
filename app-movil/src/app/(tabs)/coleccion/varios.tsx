@@ -7,10 +7,11 @@
  *      coleccion (frasco o decant), a la wishlist o a ninguna parte.
  * Se guarda todo de una vez y se dice, perfume a perfume, como ha ido.
  */
+import { entregarPrompt } from '~/componentes/prompt';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, usePreventRemove } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import {
   leerRespuestaVarias,
   lineasDeLista,
@@ -143,14 +144,7 @@ export default function Varios() {
     arriba();
   };
 
-  const enviarPrompt = async () => {
-    haptico.toque();
-    try {
-      await Share.share({ message: prompt });
-    } catch {
-      // Cancelado: no pasa nada.
-    }
-  };
+  const enviarPrompt = () => entregarPrompt(prompt);
 
   const leer = () => {
     const lectura = leerRespuestaVarias(respuesta, familias, contextos);
@@ -320,7 +314,7 @@ export default function Varios() {
                   {prompt}
                 </Text>
                 <Boton
-                  titulo="Enviar el prompt al agente"
+                  titulo="Copiar el prompt para la IA"
                   icono={<Ionicons name="share-outline" size={18} color={color.sobreAcento} />}
                   alPulsar={() => void enviarPrompt()}
                 />

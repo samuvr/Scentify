@@ -124,12 +124,14 @@ async function responder(respuesta: Notifications.NotificationResponse) {
 
   if (accion?.registrar) {
     const r = accion.registrar;
+    // El mismo id en la cola y en el servidor: reintentar no duplica.
+    const id = Crypto.randomUUID();
     await enviarOEncolar({
-      id: Crypto.randomUUID(),
+      id,
       metodo: 'POST',
       ruta: '/usos',
       cuerpo: {
-        // El mismo id en la cola y en el servidor: reintentar no duplica.
+        id,
         perfumeId: r.perfumeId,
         fecha: r.fecha,
         momento: r.momento,

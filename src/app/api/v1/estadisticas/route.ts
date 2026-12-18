@@ -29,5 +29,11 @@ export const GET = conSesion(async ({ peticion, userId, zona }) => {
     calcularEstadisticas(userId, rango, { momento: p.momento, contextoId: p.contexto }),
     propuestasDeLaColeccion(userId, hoy),
   ]);
-  return json({ rango, estadisticas, propuestas });
+  // El heatmap es un Map (la web lo usa asi): en JSON va como objeto
+  // { 'AAAA-MM-DD': registros }.
+  return json({
+    rango,
+    estadisticas: { ...estadisticas, heatmap: Object.fromEntries(estadisticas.heatmap) },
+    propuestas,
+  });
 });

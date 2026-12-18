@@ -29,3 +29,8 @@ export async function borrarToken(): Promise<void> {
   if (web) await AsyncStorage.removeItem(CLAVE);
   else await SecureStore.deleteItemAsync(CLAVE);
 }
+
+/** El token ya leido (sin esperar): `undefined` si aun no se ha leido. */
+export function tokenLeido(): string | null | undefined {
+  return enMemoria;
+}

@@ -4,14 +4,14 @@
  * pega su respuesta), la piramide de notas, las estaciones, el momento y los
  * contextos. Lo usan «¿Merece la pena?» y «Lo he comprado».
  */
+import { entregarPrompt } from '~/componentes/prompt';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Platform, Pressable, Share, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { leerRespuestaFicha, promptFichaManual, type FichaDePrompt } from '@/dominio/ficha-por-prompt';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Etiqueta } from '~/componentes/ui';
 import { color, espacio, TACTIL, texto } from '~/tema';
-import { avisarConAlerta } from './acciones';
 import { EditorPiramide, SelectorChips } from './piezas';
 import { ESTACIONES, MOMENTOS, TEXTO_ESTACION, TEXTO_MOMENTO } from './textos';
 import type { Marcas, NivelNota, Vocabulario } from './tipos';
@@ -123,23 +123,7 @@ export function FormularioMarcas({
 
 /* ---------------------------------------------------------------- la IA */
 
-async function compartirPrompt(prompt: string) {
-  if (Platform.OS === 'web') {
-    try {
-      await navigator.clipboard.writeText(prompt);
-      void avisarConAlerta('Prompt copiado', 'Pégalo en tu asistente de IA y copia su respuesta entera.');
-    } catch {
-      void avisarConAlerta('No se ha podido copiar el prompt');
-    }
-    return;
-  }
-  try {
-    // La hoja de compartir del sistema: «Copiar» o directo al asistente.
-    await Share.share({ message: prompt });
-  } catch {
-    void avisarConAlerta('No se ha podido compartir el prompt');
-  }
-}
+const compartirPrompt = entregarPrompt;
 
 /** Mezcla la ficha de la IA con lo marcado: lo que trae, manda; lo que no, se queda. */
 function aplicarFicha(m: Marcas, f: FichaDePrompt): Marcas {
@@ -213,7 +197,7 @@ function FichaConIa({
             1. Comparte el prompt con tu asistente de IA (Claude, ChatGPT, Gemini…), que buscará el perfume.
           </Text>
           <Boton
-            titulo="Compartir el prompt"
+            titulo="Copiar el prompt para la IA"
             variante="secundario"
             desactivado={sinNombre || !vocabulario}
             icono={<Ionicons name="share-outline" size={18} color={color.texto} />}

@@ -4,7 +4,7 @@
  * tactil mide al menos 48 de alto.
  */
 import { Image } from 'expo-image';
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -21,6 +21,7 @@ import {
 } from 'react-native';
 import { SafeAreaView, type Edge } from 'react-native-safe-area-context';
 import { urlAbsoluta } from '~/api/cliente';
+import { leerToken, tokenLeido } from '~/sesion/token';
 import { color, espacio, TACTIL, texto } from '~/tema';
 import { haptico } from './hapticos';
 
@@ -252,6 +253,7 @@ export function Campo({
         placeholderTextColor={color.textoTenue}
         selectionColor={color.acento}
         keyboardAppearance="dark"
+        accessibilityLabel={etiqueta}
         style={[estilos.campo, error ? { borderColor: color.idNula } : null, style]}
         {...props}
       />
@@ -301,13 +303,47 @@ export function Vacio({ titulo, texto: cuerpo, accion }: { titulo: string; texto
 
 /* ------------------------------------------------------------------- foto */
 
-/** Foto de un perfume, o un hueco con la inicial si no hay. */
-export function FotoPerfume({ url, nombre, tamano = 56 }: { url?: string | null; nombre: string; tamano?: number }) {
+/**
+ * Foto de un perfume, o un hueco con la inicial si no hay o no carga. La
+ * propia del frasco se sirve por /api/v1 y pide el token (la de la ficha del
+ * catalogo es publica): a esa se le pone la cabecera.
+ */
+export function FotoPerfume({
+  url,
+  nombre,
+  tamano = 56,
+  alto,
+}: {
+  url?: string | null;
+  nombre: string;
+  tamano?: number;
+  /** Por defecto, cuadrada. */
+  alto?: number;
+}) {
+  const conToken = Boolean(url?.startsWith('/api/v1/'));
+  const [token, setToken] = useState<string | null | undefined>(() => (conToken ? tokenLeido() : null));
+  const [fallo, setFallo] = useState(false);
+  useEffect(() => {
+    if (!conToken || token !== undefined) return;
+    let vivo = true;
+    void leerToken().then((t) => vivo && setToken(t));
+    return () => {
+      vivo = false;
+    };
+  }, [conToken, token]);
+  useEffect(() => setFallo(false), [url]);
+
+  const marco = { width: tamano, height: alto ?? tamano };
   const absoluta = urlAbsoluta(url);
-  if (!absoluta) {
+  if (!absoluta || fallo || (conToken && token === undefined)) {
     return (
-      <View style={[estilos.hueco, { width: tamano, height: tamano }]}>
-        <Text style={[texto.subtitulo, { color: color.textoTenue, fontSize: tamano * 0.4, lineHeight: tamano * 0.5 }]}>
+      <View style={[estilos.hueco, marco]}>
+        <Text
+          style={[
+            texto.subtitulo,
+            { color: color.textoTenue, fontSize: Math.min(tamano, alto ?? tamano) * 0.4, lineHeight: Math.min(tamano, alto ?? tamano) * 0.5 },
+          ]}
+        >
           {nombre.trim().charAt(0).toUpperCase()}
         </Text>
       </View>
@@ -315,11 +351,12 @@ export function FotoPerfume({ url, nombre, tamano = 56 }: { url?: string | null;
   }
   return (
     <Image
-      source={{ uri: absoluta }}
-      style={{ width: tamano, height: tamano, backgroundColor: color.superficieAlta }}
+      source={{ uri: absoluta, headers: conToken && token ? { authorization: `Bearer ${token}` } : undefined }}
+      style={[marco, { backgroundColor: color.superficieAlta }]}
       contentFit="cover"
       transition={150}
       cachePolicy="disk"
+      onError={() => setFallo(true)}
       accessibilityIgnoresInvertColors
     />
   );

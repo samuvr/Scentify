@@ -14,6 +14,7 @@ import type { Estacion, Momento } from '@/dominio/tipos';
 import { esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Cargando, ErrorConReintento, Parrafo, Subtitulo, Vacio } from '~/componentes/ui';
+import { cambiarFiltros } from '~/pantallas/coleccion/filtros';
 import { abrirMenu, avisarConAlerta } from '~/pantallas/tu/acciones';
 import { useAnalisis, useRefresco } from '~/pantallas/tu/datos';
 import { TarjetaPropuesta } from '~/pantallas/tu/graficos';
@@ -230,20 +231,40 @@ function explicarCasilla(c: Casilla) {
     c.nivel === 'sin-frecuencia' ? 'Sin frecuencia: no se juzga.' : `${TEXTO_NIVEL[c.nivel]}.`,
     c.detalle ? `${c.detalle.charAt(0).toUpperCase()}${c.detalle.slice(1)}.` : null,
   ].filter(Boolean);
-  if (c.nivel === 'vacia' || c.nivel === 'escasa') {
-    abrirMenu({
-      titulo: c.descripcion,
-      mensaje: lineas.join(' '),
-      opciones: [
-        {
-          texto: 'Añadir un deseo a la wishlist',
-          accion: () => router.push({ pathname: '/wishlist/deseo', params: { hueco: c.textoWishlist } }),
-        },
-      ],
+  const opciones = [];
+  if (c.cuantos > 0) {
+    opciones.push({
+      texto: 'Ver cuáles son',
+      // La Colección guarda sus filtros en memoria: se ponen y se salta a ella.
+      accion: () => {
+        cambiarFiltros({
+          tipo: 'frascos',
+          q: '',
+          archivados: false,
+          estado: undefined,
+          marca: undefined,
+          familia: undefined,
+          nota: undefined,
+          valoracion: undefined,
+          contexto: c.contextoId,
+          momento: c.momento ?? undefined,
+          estacion: c.estacion ?? undefined,
+        });
+        router.navigate('/coleccion');
+      },
     });
+  }
+  if (c.nivel === 'vacia' || c.nivel === 'escasa') {
+    opciones.push({
+      texto: 'Añadir un deseo a la wishlist',
+      accion: () => router.push({ pathname: '/wishlist/deseo', params: { hueco: c.textoWishlist } }),
+    });
+  }
+  if (opciones.length === 0) {
+    avisarConAlerta(c.descripcion, lineas.join(' '));
     return;
   }
-  avisarConAlerta(c.descripcion, lineas.join(' '));
+  abrirMenu({ titulo: c.descripcion, mensaje: lineas.join(' '), opciones });
 }
 
 function VistaReparto({ r }: { r: Reparto }) {

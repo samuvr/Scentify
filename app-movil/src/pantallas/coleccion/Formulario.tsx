@@ -6,6 +6,7 @@
  * catalogo lo rellena y deja solo lo personal. «Rellenar con IA» comparte el
  * prompt con el agente que se use y lee su respuesta pegada.
  */
+import { entregarPrompt } from '~/componentes/prompt';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, usePreventRemove } from 'expo-router';
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
@@ -14,7 +15,6 @@ import {
   Platform,
   Pressable,
   ScrollView,
-  Share,
   StyleSheet,
   Text,
   TextInput,
@@ -250,14 +250,7 @@ export function FormularioPerfume({
   /* ----------------------------------------------------------------- IA */
 
   const listoParaIa = v.nombre.trim() !== '' && v.marca.trim() !== '';
-  const compartirPrompt = async (prompt: string) => {
-    haptico.toque();
-    try {
-      await Share.share({ message: prompt });
-    } catch {
-      // Cancelado: no pasa nada.
-    }
-  };
+  const compartirPrompt = entregarPrompt;
 
   const aplicarFichaDePrompt = (f: FichaDePrompt) => {
     setFichaPrompt(f);
@@ -420,7 +413,7 @@ export function FormularioPerfume({
         su respuesta y pégala aquí: se rellenan las notas, las familias, las estaciones, el momento y los contextos.
       </Parrafo>
       <Boton
-        titulo="Enviar el prompt al agente"
+        titulo="Copiar el prompt para la IA"
         variante="secundario"
         desactivado={!listoParaIa}
         icono={<Ionicons name="share-outline" size={18} color={color.texto} />}

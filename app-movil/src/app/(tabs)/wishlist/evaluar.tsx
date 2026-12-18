@@ -264,8 +264,11 @@ export default function Evaluar() {
             {llegada.data?.sinFrecuencia ? (
               <Aviso>
                 Ninguno de tus contextos tiene dicho cuántas veces lo usas a la semana, y sin eso no se puede valorar.
-                Ponlo en Tú › Configuración.
+                Ponlo en Tú › Ajustes.
               </Aviso>
+            ) : null}
+            {llegada.data?.sinFrecuencia ? (
+              <Boton titulo="Ir a Ajustes" variante="secundario" alPulsar={() => router.navigate('/tu/ajustes')} />
             ) : null}
 
             {nombreFijo ? null : (

@@ -21,6 +21,10 @@ export function EstadoVacio({
     <Boton titulo="Ir a la colección" variante="secundario" alPulsar={() => router.navigate('/coleccion')} />
   );
 
+  const verHuecos = (
+    <Boton titulo="Ver huecos" variante="secundario" alPulsar={() => router.navigate('/tu/analisis')} />
+  );
+
   if (!causa || !nombreContexto) {
     return (
       <Vacio
@@ -54,7 +58,12 @@ export function EstadoVacio({
       <Vacio
         titulo={`Nada para ${nombreContexto}`}
         texto={`Ninguno de tus ${causa.disponibles} perfumes está marcado para ${nombreContexto}. Aquí da igual la hora y la estación: basta con marcarlo para ${nombreContexto} en su ficha.`}
-        accion={irAColeccion}
+        accion={
+          <View style={{ gap: espacio.s, alignSelf: 'stretch' }}>
+            {irAColeccion}
+            {verHuecos}
+          </View>
+        }
       />
     );
   }
@@ -76,6 +85,7 @@ export function EstadoVacio({
             <Boton titulo="Usar la estación calculada" variante="secundario" alPulsar={alUsarEstacionCalculada} />
           ) : null}
           {irAColeccion}
+          {verHuecos}
         </View>
       }
     />

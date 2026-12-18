@@ -92,7 +92,7 @@ Todos los errores tienen la misma forma:
 | `GET /vocabulario` | `contextos`, `familias`, `notas`, `marcas`: los desplegables y autocompletados del alta. |
 | `GET /catalogo?q=` · `GET /catalogo?id=` | Buscar en el catálogo común (con «ya lo tengo»), o una ficha entera para rellenar el alta. Cada ficha con su `fotoUrl` (la de la ficha o la de Fragrantica). |
 | `GET /idoneidad?perfumeId&fecha&momento&contextoId&estacionesForzadas` | Vista previa de la idoneidad mientras se rellena un uso. |
-| `GET /estadisticas?periodo=30d\|90d\|anio-en-curso\|365d\|personalizado&desde&hasta&momento&contexto` | `rango`, `estadisticas`, `propuestas`. |
+| `GET /estadisticas?periodo=30d\|90d\|anio-en-curso\|365d\|personalizado&desde&hasta&momento&contexto` | `rango`, `estadisticas` (con `heatmap` como objeto `{ "AAAA-MM-DD": registros }`), `propuestas`. |
 | `GET /wishlist?orden=prioridad\|antiguedad` | `deseos` (con `notasFondo`) y `conseguidos`. |
 | `GET /ajustes` | Umbrales, contextos (con uso semanal y % de noche) y recordatorio (con `horaMaxima`). |
 | `GET /calendario?mes=AAAA-MM` | El mes (por defecto, el de hoy en la zona del móvil): `mes`, `hoy`, `mesActual`, `anterior`, `siguiente`, `diaSemanaInicial` (huecos antes del día 1 con la semana en lunes: 0 = lunes … 6 = domingo), `dias` (cada uno `{ fecha, dia, usos, estado: REGISTRADO\|SIN_REGISTRO\|FUTURO, esHoy }`), `registrados` y `sinRegistro` (cuántos días de cada). Las semanas las monta la app. 400 si el mes no es válido. |
