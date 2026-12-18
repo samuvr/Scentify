@@ -579,7 +579,7 @@ página desde el móvil (Android) entra por el mismo camino.
   recuerda mientras dure la instancia, para no gastar un viaje en cada lectura.
 - **Tarda.** Abrir la página en un navegador y esperar a los votos lleva sus buenos
   segundos. La consulta entera tiene un plazo de 100 s, la ruta `maxDuration = 120`
-  (como el asistente) y la pantalla avisa de que puede tardar. Si se agota con
+  y la pantalla avisa de que puede tardar. Si se agota con
   ZenRows, no se gasta lo que queda en la petición directa, que desde Vercel no pasa.
 - **Si ZenRows falla** (sin créditos, la clave mal o caído), se prueba la petición
   directa, que no cuesta nada. Si tampoco pasa, quedan los dos fallbacks de la 5.2:

@@ -19,7 +19,6 @@
     "catalogo": "tsx src/db/catalogo.ts"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.131.0",
     "@neondatabase/serverless": "^0.10.4",
     "@next/env": "^15.5.25",
     "drizzle-orm": "^0.36.4",
