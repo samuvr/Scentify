@@ -1,6 +1,6 @@
 /**
  * Portal de administracion: las fichas que han entrado a mano sin revisar y
- * las que no tienen foto. Solo para los correos de `SCENTIFY_ADMINS`; para el
+ * las que no tienen foto. Solo para los ids de `SCENTIFY_ADMINS`; para el
  * resto, 404.
  */
 import Link from 'next/link';

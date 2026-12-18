@@ -60,20 +60,22 @@ cuando('Portal de administración', () => {
     await borrarUsuarioDePruebas(userId);
   });
 
-  it('el permiso va por correo, sin distinguir mayúsculas', async () => {
-    const { correosAdmin, esAdmin } = await import('@/servicios/admin');
+  it('el permiso va por id de usuario, no por correo', async () => {
+    const { idsAdmin, esAdmin } = await import('@/servicios/admin');
     const { datosDeUsuario } = await import('@/servicios/auth');
-    expect([...correosAdmin(' A@b.com, ,c@D.com ')]).toEqual(['a@b.com', 'c@d.com']);
-    expect(correosAdmin(undefined).size).toBe(0);
+    const a = '00000000-0000-4000-8000-00000000000A';
+    expect([...idsAdmin(` ${a}, ,yo@ejemplo.com,no-es-id `)]).toEqual([a.toLowerCase()]);
+    expect(idsAdmin(undefined).size).toBe(0);
 
     const antes = process.env.SCENTIFY_ADMINS;
     try {
       delete process.env.SCENTIFY_ADMINS;
       expect(await esAdmin(userId)).toBe(false);
-      const { email } = (await datosDeUsuario(userId))!;
-      process.env.SCENTIFY_ADMINS = `otra@ejemplo.com,${email.toUpperCase()}`;
+      process.env.SCENTIFY_ADMINS = `${a},${userId.toUpperCase()}`;
       expect(await esAdmin(userId)).toBe(true);
-      process.env.SCENTIFY_ADMINS = 'otra@ejemplo.com';
+      // El correo de la cuenta no da permiso: no esta verificado.
+      const { email } = (await datosDeUsuario(userId))!;
+      process.env.SCENTIFY_ADMINS = email;
       expect(await esAdmin(userId)).toBe(false);
     } finally {
       if (antes === undefined) delete process.env.SCENTIFY_ADMINS;
@@ -170,6 +172,48 @@ cuando('Portal de administración', () => {
     const { ponerFotoDeFicha, fichaParaRevisar } = await import('@/servicios/admin');
     expect(await ponerFotoDeFicha(fichaId, null)).toBe(true);
     expect((await fichaParaRevisar(fichaId))?.fotoEn).toBeNull();
+  });
+
+  it('al cambiar qué perfume es, la ficha pierde la foto y vuelve a nuevas', async () => {
+    const { ponerFotoDeFicha, marcarRevisada, fichaParaRevisar } = await import('@/servicios/admin');
+    const { actualizarPerfume } = await import('@/servicios/perfumes');
+    const { listarContextos } = await import('@/servicios/consultas');
+    const contextos = await listarContextos(userId);
+    const datos = (nombre: string, concentracion: 'EDP' | 'EDT') => ({
+      nombre,
+      marca: 'Casa Portal',
+      concentracion,
+      estado: 'LO_TENGO' as const,
+      notas: [{ nombre: 'Bergamota', nivel: 'SALIDA' as const }],
+      familiaIds: [],
+      contextoIds: [contextos[0]!.id],
+      estaciones: ['VERANO' as const],
+      momentos: ['DIA' as const],
+    });
+    await ponerFotoDeFicha(fichaId, JPEG);
+    await marcarRevisada(fichaId);
+
+    // Guardar sin cambiar la clave no toca nada.
+    await actualizarPerfume(userId, perfumeId, datos(`Revisable ${RONDA}`, 'EDP'));
+    let ficha = await fichaParaRevisar(fichaId);
+    expect(ficha?.fotoEn).not.toBeNull();
+    expect(ficha?.revisadaEn).not.toBeNull();
+
+    // Otra concentracion: el mismo frasco, pero hay que volver a mirarla.
+    await actualizarPerfume(userId, perfumeId, datos(`Revisable ${RONDA}`, 'EDT'));
+    ficha = await fichaParaRevisar(fichaId);
+    expect(ficha?.fotoEn).not.toBeNull();
+    expect(ficha?.revisadaEn).toBeNull();
+
+    // Otro nombre: la foto era de otro perfume.
+    await marcarRevisada(fichaId);
+    await actualizarPerfume(userId, perfumeId, datos(`Renombrado ${RONDA}`, 'EDT'));
+    ficha = await fichaParaRevisar(fichaId);
+    expect(ficha?.nombre).toBe(`Renombrado ${RONDA}`);
+    expect(ficha?.fotoEn).toBeNull();
+    expect(ficha?.revisadaEn).toBeNull();
+    const { fotoDeFichaGuardada } = await import('@/servicios/admin');
+    expect(await fotoDeFichaGuardada(fichaId)).toBeNull();
   });
 
   it('solo se borran fichas sin frascos', async () => {

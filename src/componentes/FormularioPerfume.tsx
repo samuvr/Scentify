@@ -175,6 +175,8 @@ export function FormularioPerfume({
     fichaCatalogo ? conFicha(iniciales ?? VALORES_VACIOS, fichaCatalogo) : (iniciales ?? VALORES_VACIOS),
   );
   const [fichaId, setFichaId] = useState<string | null>(fichaCatalogo?.id ?? null);
+  /** La ficha elegida tiene foto de catalogo: es la que se vera sin una propia. */
+  const [fichaConFoto, setFichaConFoto] = useState(Boolean(fichaCatalogo?.fotoEn));
   const [catalogo, setCatalogo] = useState<ResultadoCatalogo[]>([]);
   const [cargandoFicha, setCargandoFicha] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -310,6 +312,7 @@ export function FormularioPerfume({
       if (!r.ok || !datos.ficha) throw new Error();
       setV((previo) => conFicha(previo, datos.ficha));
       setFichaId(id);
+      setFichaConFoto(Boolean(datos.ficha.fotoEn));
       setCatalogo([]);
       setPaso(PRIMER_PASO_PERSONAL);
       setModo('revision');
@@ -790,7 +793,7 @@ export function FormularioPerfume({
       valor={foto}
       actual={fotoActual}
       respaldo={
-        hayFotoDeFicha || fichaCatalogo?.fotoEn
+        hayFotoDeFicha || (fichaId && fichaConFoto)
           ? 'ficha'
           : v.fragranticaUrl
             ? 'fragrantica'

@@ -2,9 +2,11 @@
  * Portal de administracion: revisar las fichas que entran a mano y ponerles
  * foto (ver docs/plan-apps-nativas.md, «Fotos y portal de revision»).
  *
- * Quien administra se decide por correo, en `SCENTIFY_ADMINS` (separados por
- * comas). Asi no hace falta tocar la base para dar o quitar el permiso, y una
- * cuenta no puede darselo a si misma.
+ * Quien administra se decide por id de usuario, en `SCENTIFY_ADMINS`
+ * (separados por comas). Por id y no por correo: los correos no se verifican,
+ * y cualquiera con el codigo de invitacion podria registrarse con el de un
+ * administrador que aun no tuviera cuenta. Asi tampoco hace falta tocar la
+ * base para dar o quitar el permiso, y una cuenta no puede darselo a si misma.
  *
  * Las fichas son comunes a todas las cuentas: lo que se cambie aqui lo ve
  * cualquiera que tenga ese perfume. Por eso solo se toca lo que no es juicio
@@ -15,23 +17,20 @@ import { and, asc, desc, eq, isNull, sql } from 'drizzle-orm';
 import { notFound, redirect } from 'next/navigation';
 import { crearDb, schema } from '@/db';
 import { decodificarFoto } from '@/dominio/foto';
-import { datosDeUsuario, usuarioActual } from './auth';
+import { usuarioActual } from './auth';
 
-/** Los correos con permiso, en minusculas. */
-export function correosAdmin(valor = process.env.SCENTIFY_ADMINS): Set<string> {
+/** Los ids con permiso, en minusculas. Lo que no parezca un id se ignora. */
+export function idsAdmin(valor = process.env.SCENTIFY_ADMINS): Set<string> {
   return new Set(
     (valor ?? '')
       .split(',')
       .map((c) => c.trim().toLowerCase())
-      .filter(Boolean),
+      .filter((c) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(c)),
   );
 }
 
 export async function esAdmin(userId: string): Promise<boolean> {
-  const admins = correosAdmin();
-  if (admins.size === 0) return false;
-  const usuario = await datosDeUsuario(userId);
-  return usuario !== null && admins.has(usuario.email.toLowerCase());
+  return idsAdmin().has(userId.toLowerCase());
 }
 
 /**

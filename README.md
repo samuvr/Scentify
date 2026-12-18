@@ -346,8 +346,10 @@ usos, los descartes y la wishlist siguen apuntando donde estaban.
 
 ### Portal de administración y fotos de ficha
 
-`/admin` es para quien administra (los correos de `SCENTIFY_ADMINS`, separados por
-comas; para el resto la página no existe). Tiene dos listas:
+`/admin` es para quien administra: los **ids de usuario** de `SCENTIFY_ADMINS`,
+separados por comas (el tuyo es el de `SCENTIFY_USER_ID`). Para el resto la página no
+existe. Va por id y no por correo porque los correos no se verifican: con el código
+de invitación cualquiera podría registrarse con el correo de un administrador. Tiene dos listas:
 
 - **Nuevas**: las fichas dadas de alta a mano que nadie ha revisado, de la más
   reciente. «Revisada, a la siguiente» las va despachando.
