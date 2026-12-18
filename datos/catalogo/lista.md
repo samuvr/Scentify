@@ -5,10 +5,14 @@ están cargadas y no se repiten aquí. Al investigar un lote se toman las 50
 siguientes sin hacer; si alguna resulta no existir o estar mal, se corrige
 aquí.
 
-Estado: hechos los 400 primeros de la lista (lotes 002–011). Los que se
-quedaron sin investigar están en «Pendientes». Fuera por no existir o no
-encajar: Givenchy L'Homme Absolu y Chanel Coco Mademoiselle L'Eau Privée
-(es una «fragancia de noche», sin concentración).
+Estado: hechos los 760 primeros de la lista (lotes 002–020), hasta
+«Goldfield & Banks | Silky Woods». Los que se quedaron sin investigar están en
+«Pendientes». Fuera por no existir, ser ambiguos o no tener pirámide fiable:
+Givenchy L'Homme Absolu, Chanel Coco Mademoiselle L'Eau Privée, Van Cleef &
+Arpels Oriental Zarafa, Xerjoff More Than Words y 40 Knots, Zara Bohemian
+Bouquet, Ultra Silver y Seoul, Lattafa The Kingdom y Hayaati, Electimuss
+Vanilla Edmonda, Louis Vuitton Afternoon Swim, y los de una sola molécula
+(Juliette Has a Gun Not a Perfume, Escentric Molecules Molecule 01 y 02).
 
 ## Diseñador · masculino
 
@@ -1016,7 +1020,6 @@ Kilian | Vodka on the Rocks | EDP
 
 ## Pendientes (quedaron sin investigar; van primero en la próxima tanda)
 
-Armaf | Odyssey Homme | EDP
-Yves Saint Laurent | Black Opium Le Parfum | PARFUM
-Marc Jacobs | Daisy | EDT
-Narciso Rodriguez | Narciso | EDP
+Frédéric Malle | Lipstick Rose | EDP
+Frédéric Malle | Promise | EDP
+Serge Lutens | Ambre Sultan | EDP

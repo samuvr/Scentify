@@ -232,6 +232,13 @@
       "when": 1797588862914,
       "tag": "0032_catalogo_lote_020",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1797588903343,
+      "tag": "0033_catalogo_lote_017",
+      "breakpoints": true
     }
   ]
 }
