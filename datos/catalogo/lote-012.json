@@ -1,0 +1,1783 @@
+[
+  {
+    "nombre": "Odyssey Homme",
+    "marca": "Armaf",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Neroli",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Rosa",
+        "Azahar"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Vainilla",
+        "Ámbar",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "ámbar",
+      "especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "ambar",
+      "amaderado",
+      "especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Abre con mandarina y cardamomo sobre un fondo cálido de vainilla y sándalo. Es un masculino ambarado y suave, más acogedor que fresco, que funciona bien en días fríos.",
+    "fuentes": [
+      "https://armafperfume.com/products/armaf_odyssey_homme_black_eau_de_parfum_for_men_100ml",
+      "https://www.parfumerie-de-dubai.com/en/product-2/fragrance-dubai-odyssey-homme/"
+    ]
+  },
+  {
+    "nombre": "Black Opium Le Parfum",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "PARFUM",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Mandarina",
+        "Canela"
+      ],
+      "corazon": [
+        "Azahar",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Café",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "vainilla",
+      "café",
+      "floral blanco"
+    ],
+    "familias": [
+      "gourmand",
+      "ambar",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "La versión más concentrada de Black Opium carga el peso en la vainilla, con el café y el pachulí dándole profundidad. Las flores blancas y el toque de canela la mantienen envolvente y nocturna.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/black-opium-le-parfum/composition",
+      "https://www.cosmeticsnow.com/iteminfo/yves-saint-laurent-black-opium-le-parfum-90ml"
+    ]
+  },
+  {
+    "nombre": "Daisy",
+    "marca": "Marc Jacobs",
+    "concentracion": "EDT",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Hoja de violeta",
+        "Pomelo",
+        "Fresa"
+      ],
+      "corazon": [
+        "Violeta",
+        "Gardenia",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Maderas blancas",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "verde"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "verde"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral luminoso donde la fresa y el pomelo dan frescura a un corazón de violeta y flores blancas. Termina limpio y suave sobre almizcle y maderas claras, ideal para el día a día.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/daisy-by-marc-jacobs.26128282",
+      "https://www.osmoz.com/perfumes/marc-jacobs/2469/daisy",
+      "https://www.marcjacobs.com/us-en/daisy-eau-de-toilette-100-ml/31655513034.html"
+    ]
+  },
+  {
+    "nombre": "Narciso",
+    "marca": "Narciso Rodriguez",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Gardenia",
+        "Rosa"
+      ],
+      "corazon": [
+        "Almizcle"
+      ],
+      "fondo": [
+        "Cedro",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "almizclado",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Gira en torno a un corazón de almizcle rodeado de gardenia y rosa blanca. El cedro y el vetiver le dan un fondo seco y elegante, de carácter pulido y discreto.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Narciso_Rodriguez/Narciso",
+      "https://www.osmoz.com/perfumes/narciso-rodriguez/8136/narciso",
+      "http://www.mimifroufrou.com/scentedsalamander/2014/11/narciso_rodriguez_narciso_eau_de_parfum.html"
+    ]
+  },
+  {
+    "nombre": "Flor",
+    "marca": "Agatha Ruiz de la Prada",
+    "concentracion": "EDT",
+    "anio": 2000,
+    "notas": {
+      "salida": [
+        "Mandarina"
+      ],
+      "corazon": [
+        "Lirio de los valles",
+        "Rosa"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "cítrico",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "citrico",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral sencillo y alegre que arranca con mandarina y se asienta en muguete y rosa. El fondo de sándalo y almizcle lo deja suave, pensado para uso diario.",
+    "fuentes": [
+      "https://www.perfumenvio.com/es/agatha-ruiz-de-la-prada-flor-woman-edt-100-ml.html",
+      "https://www.farmaciasrp.com.ar/fragancias/8660-agatha-ruiz-de-la-prada-flor-eau-de-toilette-100-ml-8410225543794.html"
+    ]
+  },
+  {
+    "nombre": "S by Shakira",
+    "marca": "Shakira",
+    "concentracion": "EDT",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Jazmín"
+      ],
+      "corazon": [
+        "Sándalo"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Benjuí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "oriental",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral oriental de estructura breve: jazmín al principio y sándalo cremoso en el centro. Acaba cálido y dulzón gracias al ámbar, el benjuí y la vainilla.",
+    "fuentes": [
+      "https://makeup.es/product/59667/",
+      "https://perfumesbogota.com.co/products/shakira-s-by-shakira-80ml"
+    ]
+  },
+  {
+    "nombre": "Cloud",
+    "marca": "Ariana Grande",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Pera",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Coco",
+        "Nata montada",
+        "Praliné",
+        "Vainilla"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "gourmand",
+      "almizclado"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Mezcla una salida fresca de lavanda y pera con un corazón cremoso de coco, nata y praliné. Se apoya en almizcles y maderas suaves que le dan un aire esponjoso y acogedor.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/cloud-by-ariana-grande.26155825",
+      "https://www.olfastory.com/en/perfume/cloud/composition",
+      "https://www.samsclub.com/ip/ariana-grande-cloud-eau-de-parfum-spray/13614154888"
+    ]
+  },
+  {
+    "nombre": "Thank U, Next",
+    "marca": "Ariana Grande",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Pera"
+      ],
+      "corazon": [
+        "Coco",
+        "Rosa"
+      ],
+      "fondo": [
+        "Macarón",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "dulce",
+      "gourmand"
+    ],
+    "familias": [
+      "gourmand",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Frambuesa y pera abren paso a un corazón de coco y pétalos de rosa. El fondo de macarón y almizcle lo hace dulce y juguetón, de estilo desenfadado.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/thank-u-next/composition",
+      "https://www.foreverbeaute.com/products/ariana-grande-thank-u-next"
+    ]
+  },
+  {
+    "nombre": "Sweet Like Candy",
+    "marca": "Ariana Grande",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Mora",
+        "Bergamota",
+        "Pera"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Frangipani",
+        "Madreselva"
+      ],
+      "fondo": [
+        "Grosella negra",
+        "Malvavisco",
+        "Cashmeran",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "afrutado",
+      "floral"
+    ],
+    "familias": [
+      "gourmand",
+      "afrutado",
+      "dulce",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un perfume de golosina: mora y pera chispeantes sobre flores blancas. El malvavisco y la vainilla en el fondo lo vuelven muy dulce y caramelizado.",
+    "fuentes": [
+      "https://arianagrandefragrances.com/products/sweet-like-candy",
+      "https://www.ulta.com/p/sweet-like-candy-eau-de-parfum-xlsImpprod14501028?sku=2306622"
+    ]
+  },
+  {
+    "nombre": "R.E.M.",
+    "marca": "Ariana Grande",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Higo",
+        "Caramelo",
+        "Membrillo"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Flor de peral"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Almizcle blanco",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "aromático",
+      "afrutado"
+    ],
+    "familias": [
+      "gourmand",
+      "aromatico",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Combina fruta jugosa y caramelo salado con un corazón de lavanda que le da un giro aromático. El fondo de tonka, almizcle blanco y sándalo lo deja suave y cálido.",
+    "fuentes": [
+      "https://www.prnewswire.co.uk/news-releases/grammy-winning-and-multi-platinum-recording-artist-ariana-grande-launches-her-new-fragrance-r-e-m--806342418.html",
+      "https://basenotes.net/ID26161688.html"
+    ]
+  },
+  {
+    "nombre": "Eilish",
+    "marca": "Billie Eilish",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Pétalos azucarados",
+        "Mandarina",
+        "Frutos rojos"
+      ],
+      "corazon": [
+        "Vainilla",
+        "Especias",
+        "Cacao"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Haba tonka",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "ámbar",
+      "gourmand",
+      "dulce"
+    ],
+    "familias": [
+      "gourmand",
+      "ambar",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un ámbar gourmand con salida de mandarina y frutos rojos azucarados. La vainilla, el cacao y las especias le dan un corazón cálido que termina en almizcle y tonka.",
+    "fuentes": [
+      "https://www.theperfumegirl.com/perfumes/fragrances/billie-eilish/eilish-eau-de-parfum/",
+      "https://theperfumemag.com/review/billie-eilish-eilish/"
+    ]
+  },
+  {
+    "nombre": "Fantasy",
+    "marca": "Britney Spears",
+    "concentracion": "EDP",
+    "anio": 2005,
+    "notas": {
+      "salida": [
+        "Kiwi",
+        "Lichi",
+        "Membrillo"
+      ],
+      "corazon": [
+        "Chocolate blanco",
+        "Cupcake",
+        "Orquídea",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Iris",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "afrutado",
+      "gourmand"
+    ],
+    "familias": [
+      "gourmand",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Fruta exótica de kiwi y lichi que desemboca en un corazón muy goloso de chocolate blanco y pastel. Iris y almizcle suavizan el final, que sigue siendo dulce y empolvado.",
+    "fuentes": [
+      "https://en.wikipedia.org/wiki/Fantasy_(fragrance)",
+      "https://www.osmoz.com/perfumes/britney-spears/259/fantasy",
+      "https://perfumania.com/products/britney-spears-fantasy-womens-eau-de-parfum-spray"
+    ]
+  },
+  {
+    "nombre": "Paris Hilton",
+    "marca": "Paris Hilton",
+    "concentracion": "EDP",
+    "anio": 2004,
+    "notas": {
+      "salida": [
+        "Manzana",
+        "Melocotón",
+        "Notas acuáticas",
+        "Lirio de los valles"
+      ],
+      "corazon": [
+        "Fresia",
+        "Mimosa",
+        "Jazmín",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ylang-ylang",
+        "Musgo de roble",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "acuático"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Abre fresco y acuoso con manzana helada y melocotón. Un ramo de fresia, mimosa y tuberosa da paso a un fondo de sándalo y musgo de roble más clásico.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/paris-hilton-by-paris-hilton.26123528",
+      "https://makeupstore.com/product/12898/"
+    ]
+  },
+  {
+    "nombre": "Darling",
+    "marca": "Kylie Minogue",
+    "concentracion": "EDT",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Maracuyá",
+        "Fresia",
+        "Lichi"
+      ],
+      "corazon": [
+        "Boronia",
+        "Lirio"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ámbar",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Fruta tropical de maracuyá y lichi sobre un corazón de boronia y lirio. El sándalo, el ámbar y la vainilla le dan un cierre cálido y amable.",
+    "fuentes": [
+      "https://www.theperfumegirl.com/perfumes/fragrances/kylie-minogue/kylie-minogue-darling/",
+      "https://www.osmoz.com/perfumes/kylie-minogue/310/darling",
+      "https://fragrancerackshop.com/products/kylie-minogue-darling-1-7-eau-de-toilette-spray"
+    ]
+  },
+  {
+    "nombre": "This is Her!",
+    "marca": "Zadig & Voltaire",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Jazmín",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Castaña",
+        "Vainilla"
+      ],
+      "fondo": [
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "gourmand",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Jazmín y pimienta rosa dan entrada a un corazón de castaña y vainilla, cremoso y algo tostado. El sándalo lo cierra con suavidad, en un registro cálido y cómodo.",
+    "fuentes": [
+      "https://zadig-et-voltaire.com/us/en/p/HEREDT50F_BLAN/fragrance-women-this-is-her--50-ml-heredt50f",
+      "https://www.olfastory.com/en/perfume/her-0/composition"
+    ]
+  },
+  {
+    "nombre": "Ralph",
+    "marca": "Ralph Lauren",
+    "concentracion": "EDT",
+    "anio": 2000,
+    "notas": {
+      "salida": [
+        "Hoja de manzano",
+        "Mandarina",
+        "Osmanthus"
+      ],
+      "corazon": [
+        "Fresia",
+        "Magnolia",
+        "Boronia"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Iris"
+      ]
+    },
+    "acordes": [
+      "fresco",
+      "floral",
+      "verde"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "verde",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral afrutado muy fresco, con hoja de manzano y mandarina en la salida. La fresia y la magnolia lo mantienen ligero y el almizcle con iris le da un final limpio.",
+    "fuentes": [
+      "https://www.decantx.com/products/ralph-lauren-ralph-eau-de-toilette-for-women",
+      "https://www.leparfumier.com/en/ralph-lauren-ralph-for-women-eau-de-toilette.html"
+    ]
+  },
+  {
+    "nombre": "Be Delicious",
+    "marca": "DKNY",
+    "concentracion": "EDP",
+    "anio": 2004,
+    "notas": {
+      "salida": [
+        "Pepino",
+        "Pomelo",
+        "Magnolia",
+        "Notas verdes"
+      ],
+      "corazon": [
+        "Lirio de los valles",
+        "Tuberosa",
+        "Violeta",
+        "Rosa",
+        "Manzana"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ámbar",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "verde",
+      "fresco"
+    ],
+    "familias": [
+      "afrutado",
+      "verde",
+      "floral",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Gira en torno a una manzana verde crujiente acompañada de pepino y pomelo. Las flores del corazón y un fondo de maderas suaves lo mantienen fresco y vivaz.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/DKNY/DKNY_Be_Delicious",
+      "https://scentverdict.com/perfume/dkny-be-delicious-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Red Delicious",
+    "marca": "DKNY",
+    "concentracion": "EDP",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Lichi"
+      ],
+      "corazon": [
+        "Rosa",
+        "Manzana",
+        "Pachulí"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Vainilla",
+        "Cuero"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "ámbar"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una versión más oscura de la manzana de DKNY, con frambuesa y lichi en la apertura. La rosa y el pachulí dan paso a un fondo cálido de ámbar, vainilla y cuero.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/DKNY/DKNY_Red_Delicious",
+      "https://www.leparfumier.com/en/donna-karan-dkny-red-delicious-for-women-eau-de-pa.html"
+    ]
+  },
+  {
+    "nombre": "Coach",
+    "marca": "Coach",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Hoja de frambuesa",
+        "Pera",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Rosa",
+        "Gardenia",
+        "Ciclamen"
+      ],
+      "fondo": [
+        "Cuero de gamuza",
+        "Almizcle",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Pera y pimienta rosa abren un corazón de rosa y gardenia. El fondo de gamuza, almizcle y sándalo le aporta una textura suave y pulida.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/coach/composition",
+      "https://www.fragrancenet.com/perfume/coach/coach/eau-de-parfum",
+      "https://www.caretobeauty.com/us/coach-eau-de-parfum-for-women-90ml/"
+    ]
+  },
+  {
+    "nombre": "Dreams",
+    "marca": "Coach",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Naranja",
+        "Notas afrutadas"
+      ],
+      "corazon": [
+        "Gardenia",
+        "Flor de cactus"
+      ],
+      "fondo": [
+        "Ambroxán",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Pera y naranja amarga dan una salida soleada a un corazón de gardenia y flor de cactus. El ambroxán y las maderas lo cierran con un aire cálido y desértico.",
+    "fuentes": [
+      "https://www.jomashop.com/coach-dreams-coach-edp-spray-3-0-oz-90-ml-w-3386460109567.html",
+      "https://www.olfastory.com/en/perfume/coach-dreams/composition"
+    ]
+  },
+  {
+    "nombre": "Valentina",
+    "marca": "Valentino",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Trufa"
+      ],
+      "corazon": [
+        "Fresa",
+        "Jazmín",
+        "Tuberosa",
+        "Azahar"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral blanco con un toque terroso de trufa en la salida. La fresa endulza el ramo de jazmín y tuberosa, que se asienta sobre vainilla y cedro.",
+    "fuentes": [
+      "https://www.fragrancex.com/products/valentino/valentina-perfume",
+      "https://www.fragranceoutlet.com/products/valentina-perfume",
+      "https://fragrancemarket.com/products/valentina-eau-de-parfum-spray-for-women-by-valentino"
+    ]
+  },
+  {
+    "nombre": "Signorina",
+    "marca": "Salvatore Ferragamo",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Grosella negra"
+      ],
+      "corazon": [
+        "Rosa",
+        "Peonía",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Panna cotta",
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "gourmand"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Grosella negra y pimienta rosa abren un ramo romántico de rosa, peonía y jazmín. El fondo de panna cotta y almizcle le da un final cremoso y delicado.",
+    "fuentes": [
+      "https://www.perfume-empire.com/products/signorina-by-salvatore-ferragamo-perfume-edp-3-3-3-4-oz-new-tester",
+      "https://hairsense.ca/products/signorina-eau-de-parfum-spray"
+    ]
+  },
+  {
+    "nombre": "Amo Ferragamo",
+    "marca": "Salvatore Ferragamo",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Campari",
+        "Grosella negra",
+        "Romero"
+      ],
+      "corazon": [
+        "Ruibarbo",
+        "Jazmín",
+        "Mate"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ambroxán",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "gourmand",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Arranca con un guiño amargo de Campari y grosella negra, matizado por el romero. El ruibarbo y el jazmín llevan a un fondo cálido de vainilla, ambroxán y sándalo.",
+    "fuentes": [
+      "https://beautyhouse.com/products/salvatore-ferragamo-amo-eau-de-parfum-for-women",
+      "https://sohoperfume.com/products/amo-ferragamo-by-salvatore-ferragamo-women"
+    ]
+  },
+  {
+    "nombre": "Signature",
+    "marca": "Montblanc",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Clementina"
+      ],
+      "corazon": [
+        "Magnolia",
+        "Peonía",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Benjuí",
+        "Vainilla",
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "almizclado",
+      "floral",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral almizclado y sereno que abre con clementina. Magnolia y peonía forman un corazón suave que acaba en una estela de almizcle blanco, benjuí y vainilla.",
+    "fuentes": [
+      "https://atlasofscents.com/perfumes/montblanc-signature/",
+      "https://www.wemakebeauty.com/products/mont-blanc-signature-eau-de-parfum-spray"
+    ]
+  },
+  {
+    "nombre": "Wanted Girl",
+    "marca": "Azzaro",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Flor de jengibre",
+        "Azahar",
+        "Granada",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Dulce de leche",
+        "Datura"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Pachulí",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "ámbar",
+      "floral"
+    ],
+    "familias": [
+      "gourmand",
+      "oriental",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Especias suaves y azahar abren paso al protagonista, un dulce de leche cremoso junto a la datura. Tonka, pachulí y vetiver le dan un fondo cálido y algo terroso.",
+    "fuentes": [
+      "https://www.leparfumier.com/en/azzaro-wanted-girl-for-women-eau-de-parfum.html",
+      "https://scentsamples.uk.com/products/azzaro-wanted-girl-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Eau de Rochas",
+    "marca": "Rochas",
+    "concentracion": "EDT",
+    "anio": 1970,
+    "notas": {
+      "salida": [
+        "Lima",
+        "Mandarina",
+        "Albahaca",
+        "Pomelo",
+        "Bergamota",
+        "Limón"
+      ],
+      "corazon": [
+        "Cilantro",
+        "Clavel",
+        "Pachulí",
+        "Jazmín",
+        "Narciso",
+        "Rosa"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Sándalo",
+        "Ámbar",
+        "Almizcle",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "chipre",
+      "aromático"
+    ],
+    "familias": [
+      "citrico",
+      "chipre",
+      "aromatico",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un clásico cítrico muy chispeante de lima, pomelo y albahaca. Por debajo asoman flores y un fondo de musgo de roble y vetiver que le dan carácter chipre.",
+    "fuentes": [
+      "https://perfumeseden.com/perfumes-mujer/perfumes/rochas-eau-de-rochas-eau-de-toilette/",
+      "https://uruguay.lucatmi.com/eau-de-rochas-edt"
+    ]
+  },
+  {
+    "nombre": "Mademoiselle Rochas",
+    "marca": "Rochas",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Manzana",
+        "Grosella negra",
+        "Naranja",
+        "Limón"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ámbar gris",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Abre con manzana caramelizada y grosella negra sobre un toque cítrico. Jazmín y rosa forman el corazón, y el fondo de sándalo, almizcle y vainilla lo vuelve suave y femenino.",
+    "fuentes": [
+      "https://www.perfumesclub.us/en/rochas/mademoiselle-rochas-edp-vapo/p_81016/",
+      "https://makeupstore.com/product/305425/",
+      "https://www.caretobeauty.com/us/rochas-mademoiselle-rochas-eau-de-parfum-90ml/"
+    ]
+  },
+  {
+    "nombre": "Lolita Lempicka",
+    "marca": "Lolita Lempicka",
+    "concentracion": "EDP",
+    "anio": 1997,
+    "notas": {
+      "salida": [
+        "Anís",
+        "Violeta",
+        "Hiedra"
+      ],
+      "corazon": [
+        "Regaliz",
+        "Cereza",
+        "Iris"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Haba tonka",
+        "Almizcle",
+        "Vetiver",
+        "Praliné"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "anisado",
+      "atalcado"
+    ],
+    "familias": [
+      "gourmand",
+      "atalcado",
+      "dulce",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un gourmand pionero donde el anís y el regaliz conviven con cereza y violeta. El fondo de vainilla, tonka y praliné lo hace goloso, con un matiz empolvado de iris.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/lolita-lempicka-by-lolita-lempicka.10212178",
+      "https://vivir.com/article/lolita-lempicka-lolita-lempicka",
+      "https://cafleurebon.com/saturday-night-classics-lolita-lempicka-by-lolita-lempicka-by-annick-menardo-1997-start-wearing-purple/"
+    ]
+  },
+  {
+    "nombre": "Amor Amor",
+    "marca": "Cacharel",
+    "concentracion": "EDT",
+    "anio": 2003,
+    "notas": {
+      "salida": [
+        "Grosella negra",
+        "Naranja",
+        "Mandarina",
+        "Pomelo",
+        "Casia",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Rosa",
+        "Albaricoque",
+        "Jazmín",
+        "Lirio",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Haba tonka",
+        "Almizcle",
+        "Ámbar",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una explosión de cítricos y grosella negra que da paso a rosa y albaricoque. Termina en un fondo cálido de vainilla, tonka y almizcle, con un tono alegre y desenfadado.",
+    "fuentes": [
+      "https://southbeachperfumes.com/blogs/the-fragrance-encyclopedia-by-south-beach-perfumes/amor-amor-by-cacharel-notes-longevity-review-complete-guide",
+      "https://www.olfastory.com/en/perfume/amor-amor/composition",
+      "https://www.caretobeauty.com/us/cacharel-amor-amor-eau-de-toilette-100ml/"
+    ]
+  },
+  {
+    "nombre": "Anaïs Anaïs",
+    "marca": "Cacharel",
+    "concentracion": "EDT",
+    "anio": 1978,
+    "notas": {
+      "salida": [
+        "Jacinto",
+        "Madreselva",
+        "Grosella negra"
+      ],
+      "corazon": [
+        "Lirio",
+        "Lirio de los valles",
+        "Rosa",
+        "Ylang-ylang",
+        "Jazmín",
+        "Azahar"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "verde",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "verde",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un ramo blanco y verde de jacinto, madreselva y lirio, muy romántico. El sándalo y el almizcle del fondo lo dejan suave y limpio, con aire de clásico atemporal.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/anais-anais-loriginal",
+      "https://www.boots.com/cacharel-ana%C3%8Fs-ana%C3%8Fs-eau-de-toilette-spray-100ml-10028794",
+      "https://www.parfumo.com/Perfumes/Cacharel/anais-anais-eau-de-toilette"
+    ]
+  },
+  {
+    "nombre": "Noa",
+    "marca": "Cacharel",
+    "concentracion": "EDT",
+    "anio": 1998,
+    "notas": {
+      "salida": [
+        "Almizcle blanco",
+        "Peonía",
+        "Fresia",
+        "Notas verdes",
+        "Melocotón",
+        "Ciruela"
+      ],
+      "corazon": [
+        "Lirio",
+        "Lirio de los valles",
+        "Jazmín",
+        "Ylang-ylang",
+        "Rosa"
+      ],
+      "fondo": [
+        "Café",
+        "Vainilla",
+        "Sándalo",
+        "Cilantro",
+        "Incienso",
+        "Haba tonka",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "almizclado",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral almizclado muy limpio con peonía y fresia sobre notas verdes. En el fondo, un toque discreto de café y especias le da calidez sin perder su delicadeza.",
+    "fuentes": [
+      "https://www.caretobeauty.com/us/cacharel-noa-eau-de-toilette/",
+      "https://southbeachperfumes.com/blogs/the-fragrance-encyclopedia-by-south-beach-perfumes/noa-by-cacharel-notes-longevity-review-complete-guide"
+    ]
+  },
+  {
+    "nombre": "Yes I Am",
+    "marca": "Cacharel",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Mandarina",
+        "Bergamota",
+        "Limón"
+      ],
+      "corazon": [
+        "Gardenia",
+        "Flor de jengibre",
+        "Jazmín",
+        "Azahar",
+        "Rosa"
+      ],
+      "fondo": [
+        "Leche",
+        "Caramelo",
+        "Vainilla",
+        "Cardamomo",
+        "Regaliz",
+        "Benjuí",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "floral"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Frambuesa y cítricos abren un corazón de gardenia y flores blancas. El fondo lácteo de caramelo, vainilla y cardamomo lo vuelve cremoso y muy dulce.",
+    "fuentes": [
+      "https://www.notino.co.uk/cacharel/yes-i-am-eau-de-parfum-for-women/",
+      "https://www.olfastory.com/en/perfume/yes-i-am"
+    ]
+  },
+  {
+    "nombre": "Kenzo World",
+    "marca": "Kenzo",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Frambuesa"
+      ],
+      "corazon": [
+        "Peonía",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Ambroxán"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "ámbar"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una composición corta y moderna: frambuesa jugosa, un corazón de peonía y jazmín, y ambroxán como fondo. Resulta floral, algo salada y con buena proyección.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/kenzo-world/composition",
+      "https://makeupstore.com/product/335367/"
+    ]
+  },
+  {
+    "nombre": "Poême",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 1995,
+    "notas": {
+      "salida": [
+        "Amapola",
+        "Flor de lichi"
+      ],
+      "corazon": [
+        "Azahar",
+        "Mimosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Datura"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "ámbar"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral opulento de flores blancas y amarillas, con mimosa y azahar en el centro. La vainilla y la datura le dan un fondo cálido, denso y muy envolvente.",
+    "fuentes": [
+      "https://www.lancome.co.uk/perfume/women-s-perfume/poeme/poeme/092025-LAC.html",
+      "https://www.olfastory.com/en/perfume/poeme/composition"
+    ]
+  },
+  {
+    "nombre": "Magie Noire",
+    "marca": "Lancôme",
+    "concentracion": "EDT",
+    "anio": 1978,
+    "notas": {
+      "salida": [
+        "Rosa",
+        "Grosella negra"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Sándalo",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "ámbar",
+      "floral"
+    ],
+    "familias": [
+      "chipre",
+      "oriental",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un clásico misterioso que une rosa y grosella negra con jazmín e ylang-ylang. El ámbar, el sándalo y el pachulí le dan un fondo oscuro y sensual, muy de noche.",
+    "fuentes": [
+      "https://www.lancome-usa.com/fragrance/magie-noire-eau-de-toilette/1000006.html",
+      "https://www.olfastory.com/en/perfume/magie-noire",
+      "https://www.parfumo.com/Perfumes/Lancome/Magie_Noire_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Organza",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 1996,
+    "notas": {
+      "salida": [
+        "Nuez moscada",
+        "Gardenia",
+        "Azahar",
+        "Notas verdes",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Tuberosa",
+        "Jazmín",
+        "Madreselva",
+        "Iris",
+        "Peonía",
+        "Macis"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Madera de gaiac",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "ámbar",
+      "especiado"
+    ],
+    "familias": [
+      "floral",
+      "oriental",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un floral blanco suntuoso de gardenia y tuberosa, especiado con nuez moscada. La vainilla, el ámbar y el gaiac le dan un fondo cálido y aterciopelado.",
+    "fuentes": [
+      "https://southbeachperfumes.com/products/organza-by-givenchy-edp-1-oz-sp-ladies",
+      "https://fragrancemarket.com/products/givenchy-organza-womens-eau-de-parfum-spray",
+      "https://www.fragrancex.com/products/givenchy/organza-perfume"
+    ]
+  },
+  {
+    "nombre": "Amarige",
+    "marca": "Givenchy",
+    "concentracion": "EDT",
+    "anio": 1991,
+    "notas": {
+      "salida": [
+        "Azahar",
+        "Melocotón",
+        "Ciruela",
+        "Violeta",
+        "Neroli"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Jazmín",
+        "Tuberosa",
+        "Rosa",
+        "Orquídea",
+        "Clavel"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Cedro",
+        "Almizcle",
+        "Ámbar",
+        "Haba tonka",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un floral exuberante de tuberosa y flores blancas con fruta madura de melocotón y ciruela. El fondo de maderas, almizcle y vainilla lo hace potente y muy noventero.",
+    "fuentes": [
+      "https://vipfragrances.net/products/amarige-by-givenchy-1-7-oz",
+      "https://www.perfumeoutlet.com/products/amarige-by-givenchy-eau-de-toilette-spray-for-women"
+    ]
+  },
+  {
+    "nombre": "Angel Muse",
+    "marca": "Mugler",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Crema de avellana"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Pachulí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "amaderado",
+      "dulce"
+    ],
+    "familias": [
+      "gourmand",
+      "amaderado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Contrapone una crema de avellana muy golosa a un fondo seco de vetiver y pachulí. El pomelo de salida aligera el conjunto y le da un contraste interesante.",
+    "fuentes": [
+      "https://www.mugler.com/discontinued-products/angel-muse/M020403044.html",
+      "https://basenotes.com/fragrances/angel-muse-by-thierry-mugler.26148733",
+      "https://www.olfastory.com/en/perfume/angel-muse/composition"
+    ]
+  }
+]

@@ -183,6 +183,27 @@
       "when": 1796577340866,
       "tag": "0025_catalogo_lote_013",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796577349427,
+      "tag": "0026_catalogo_lote_012",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1797588575617,
+      "tag": "0027_catalogo_lote_014",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1797588576442,
+      "tag": "0028_catalogo_lote_016",
+      "breakpoints": true
     }
   ]
 }

@@ -1,0 +1,1879 @@
+[
+  {
+    "nombre": "Greenley",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Manzana",
+        "Bergamota",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Petit grain",
+        "Cashmeran",
+        "Cedro",
+        "Rosa",
+        "Violeta"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Almizcle",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "verde",
+      "afrutado",
+      "amaderado",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una apertura de manzana verde y cítricos chispeantes que se asienta sobre cedro, violeta y un musgo limpio. Es un perfume luminoso y fácil de llevar, pensado para el día y para climas templados.",
+    "fuentes": [
+      "https://www.luckyscent.com/products/greenley-by-parfums-de-marly",
+      "https://www.fragrancenet.com/cologne/parfums-de-marly/parfums-de-marly-greenley/eau-de-parfum",
+      "https://www.venbafragrance.com/products/parfums-de-marly-greenley-edp"
+    ]
+  },
+  {
+    "nombre": "Haltane",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Bergamota",
+        "Salvia esclarea"
+      ],
+      "corazon": [
+        "Azafrán",
+        "Praliné"
+      ],
+      "fondo": [
+        "Oud",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "amaderado",
+      "dulce"
+    ],
+    "familias": [
+      "amaderado",
+      "aromatico",
+      "dulce",
+      "especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Une lavanda y salvia aromáticas con un corazón de azafrán y praliné, antes de caer en un fondo de oud y cedro. Resulta elegante y algo dulce, con presencia suficiente para noches frías.",
+    "fuentes": [
+      "https://www.jomashop.com/parfums-de-marly-mens-haltane-edp-4-2-oz-fragrances-3700578502681.html",
+      "https://fragrancetesters.co.uk/products/parfums-de-marly-haltane-eau-de-parfum",
+      "https://thevelvetlife.com/fragrance/parfums-de-marly-haltane-review/"
+    ]
+  },
+  {
+    "nombre": "Althaïr",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Elemí"
+      ],
+      "corazon": [
+        "Azahar",
+        "Canela",
+        "Cardamomo"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Madera de gaiac",
+        "Praliné"
+      ]
+    },
+    "acordes": [
+      "vainilla",
+      "especiado cálido",
+      "gourmand"
+    ],
+    "familias": [
+      "gourmand",
+      "calido-especiado",
+      "ambar",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una vainilla especiada con canela y cardamomo, aligerada al principio por cítricos y azahar. El praliné y la madera de gaiac le dan un fondo cálido y envolvente, ideal para el frío.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/parfums-de-marly-althair/composition",
+      "https://redolia.com/blogs/scent-knowledge/parfums-de-marly-althair-vs-althair-exclusif-which-should-you-buy",
+      "https://www.johnlewis.com/parfums-de-marly-althair-eau-de-parfum/p111043859"
+    ]
+  },
+  {
+    "nombre": "Valaya",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Melocotón",
+        "Aldehídos"
+      ],
+      "corazon": [
+        "Azahar",
+        "Vetiver"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Akigalawood",
+        "Ambroxán"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "floral",
+      "afrutado"
+    ],
+    "familias": [
+      "almizclado",
+      "floral",
+      "afrutado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un almizcle limpio y aldehídico con un toque de melocotón blanco y azahar. Transmite sensación de ropa recién lavada y piel cuidada, muy versátil para el día.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/parfums-de-marly-valaya",
+      "https://www.parfumo.com/Perfumes/Parfums_de_Marly/valaya-eau-de-parfum",
+      "https://scentsamples.uk.com/products/parfums-de-marly-valaya-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Oriana",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Bergamota",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Azahar",
+        "Grosella negra",
+        "Frambuesa"
+      ],
+      "fondo": [
+        "Malvavisco",
+        "Nata",
+        "Almizcle",
+        "Ambreta",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "afrutado",
+      "gourmand"
+    ],
+    "familias": [
+      "gourmand",
+      "afrutado",
+      "dulce",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Frutos rojos y azahar sobre una base cremosa de malvavisco, nata y vainilla. Es dulce y juguetón, con un fondo almizclado suave que lo hace cómodo de llevar.",
+    "fuentes": [
+      "https://www.scentbox.com/shop/details.cfm?id=130260",
+      "https://parfumerienasreen.com/products/oriana-sample",
+      "https://perfumenez.com/blogs/perfume-guide/parfums-de-marly-oriana-review/"
+    ]
+  },
+  {
+    "nombre": "Carlisle",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Nuez moscada",
+        "Manzana"
+      ],
+      "corazon": [
+        "Haba tonka",
+        "Rosa"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "ámbar",
+      "especiado cálido",
+      "dulce"
+    ],
+    "familias": [
+      "ambar",
+      "calido-especiado",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Manzana y nuez moscada abren paso a una rosa envuelta en haba tonka, con un fondo denso de pachulí y vainilla. Es un perfume opulento y abrigado, pensado para noches de invierno.",
+    "fuentes": [
+      "https://www.fragranceusa.com/products/carlisle-by-parfums-de-marly",
+      "https://scentsamples.uk.com/products/parfums-de-marly-carlisle-eau-de-parfum-1",
+      "https://www.aurafragrance.com/products/carlisle-parfums-de-marly-unisex-edp"
+    ]
+  },
+  {
+    "nombre": "Kalan",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Pimienta negra",
+        "Especias"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Azahar"
+      ],
+      "fondo": [
+        "Notas amaderadas",
+        "Musgo",
+        "Haba tonka",
+        "Sándalo",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "fresco-especiado",
+      "amaderado",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Naranja sanguina y pimienta negra dan un arranque vivo que se suaviza con lavanda y azahar. El fondo de maderas, musgo y haba tonka aporta calidez sin perder frescura.",
+    "fuentes": [
+      "https://www.scentsplit.com/products/parfums-de-marly-kalan-sample-decants",
+      "https://www.jomashop.com/parfums-de-marly-mens-kalan-edp-spray-4-2-oz-fragrances-3700578525000.html",
+      "https://scentsamples.uk.com/products/parfums-de-marly-eau-de-parfum-zzz"
+    ]
+  },
+  {
+    "nombre": "Layton Exclusif",
+    "marca": "Parfums de Marly",
+    "concentracion": "PARFUM",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pomelo",
+        "Manzana"
+      ],
+      "corazon": [
+        "Geranio",
+        "Canela",
+        "Lavanda",
+        "Oud"
+      ],
+      "fondo": [
+        "Cipriol",
+        "Madera de gaiac",
+        "Pachulí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "especiado cálido",
+      "oud"
+    ],
+    "familias": [
+      "amaderado",
+      "calido-especiado",
+      "aromatico",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Versión más oscura y densa del Layton, donde la manzana y la lavanda conviven con canela y oud. El fondo de maderas, pachulí y vainilla lo vuelve rico y persistente, muy de noche.",
+    "fuentes": [
+      "https://parfums-de-marly.com/products/layton-exclusif",
+      "https://parfumerienasreen.com/blogs/news/fragrance-spotlight-parfums-de-marly-layton"
+    ]
+  },
+  {
+    "nombre": "Side Effect",
+    "marca": "Initio",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Canela",
+        "Ron"
+      ],
+      "corazon": [
+        "Tabaco",
+        "Azafrán"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Hedione",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "tabaco",
+      "especiado cálido",
+      "dulce"
+    ],
+    "familias": [
+      "tabaco",
+      "calido-especiado",
+      "dulce",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Ron, tabaco y canela forman un conjunto embriagador y dulce, con azafrán y vainilla redondeando el fondo. Es intenso y seductor, claramente un perfume de noche y de frío.",
+    "fuentes": [
+      "https://us.initioparfums.com/products/side-effect",
+      "https://fragranceinsider.com/products/side-effect",
+      "https://www.fragranceusa.com/products/side-effect-by-initio"
+    ]
+  },
+  {
+    "nombre": "Oud for Greatness",
+    "marca": "Initio",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Azafrán",
+        "Nuez moscada",
+        "Lavanda"
+      ],
+      "corazon": [
+        "Oud"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "oud",
+      "amaderado",
+      "especiado"
+    ],
+    "familias": [
+      "amaderado",
+      "especiado",
+      "resinoso"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un oud protagonista, especiado con azafrán y nuez moscada y aligerado por un toque de lavanda. El pachulí y el almizcle le dan un fondo profundo y muy persistente.",
+    "fuentes": [
+      "https://us.initioparfums.com/products/oud-for-greatness",
+      "https://www.parfumo.com/Perfumes/Initio/oud-for-greatness-eau-de-parfum",
+      "https://www.fragrancenet.com/fragrances/initio-parfums-prives/oud-for-greatness/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Rehab",
+    "marca": "Initio",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Cedro",
+        "Vetiver",
+        "Pachulí"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle",
+        "Madera de gaiac"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "almizclado",
+      "aromático"
+    ],
+    "familias": [
+      "amaderado",
+      "almizclado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Lavanda y bergamota abren un perfume amaderado y almizclado de aire limpio y sereno. Cedro, vetiver y sándalo le dan una estela suave y adictiva que funciona en cualquier época.",
+    "fuentes": [
+      "https://fragrancetesters.co.uk/products/initio-rehab-eau-de-parfum",
+      "https://www.aurafragrance.com/products/rehab-initio-unisex-edp",
+      "https://www.decantx.com/products/initio-parfums-rehab-eau-de-parfum-unisex"
+    ]
+  },
+  {
+    "nombre": "Musk Therapy",
+    "marca": "Initio",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Magnolia",
+        "Grosella negra"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle blanco",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "floral",
+      "afrutado"
+    ],
+    "familias": [
+      "almizclado",
+      "floral",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un perfume de almizcles que mezcla cítricos, magnolia y un punto de grosella negra. Se percibe limpio y cercano a la piel, con un fondo cremoso de sándalo.",
+    "fuentes": [
+      "https://us.initioparfums.com/products/musk-therapy",
+      "https://www.olfactoryfactoryllc.com/products/initio-musk-therapy",
+      "https://www.harrods.com/en-us/p/initio-parfums-prives-musk-therapy-eau-de-parfum-90ml-000000000006827627"
+    ]
+  },
+  {
+    "nombre": "Atomic Rose",
+    "marca": "Initio",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Bergamota",
+        "Hedione"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "floral rosa",
+      "dulce",
+      "ámbar"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una rosa intensa y luminosa, avivada por pimienta rosa y bergamota y acompañada de jazmín. La vainilla y el ámbar la envuelven en un fondo cálido y sensual.",
+    "fuentes": [
+      "https://initioparfums.com/products/atomic-rose?variant=41317261836465",
+      "https://theparfums.com/products/atomic-rose",
+      "https://www.scentsplit.com/products/initio-parfums-atomic-rose-sample-decants"
+    ]
+  },
+  {
+    "nombre": "Absolute Aphrodisiac",
+    "marca": "Initio",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Flores blancas"
+      ],
+      "corazon": [
+        "Ámbar",
+        "Vainilla",
+        "Cuero"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Castóreo"
+      ]
+    },
+    "acordes": [
+      "animálico",
+      "ámbar",
+      "vainilla"
+    ],
+    "familias": [
+      "ambar",
+      "almizclado",
+      "cuero",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Vainilla y ámbar con un matiz animálico de castóreo, cuero y almizcle. Es sensual, cálido y pegado a la piel, pensado para la noche.",
+    "fuentes": [
+      "https://www.fragranceusa.com/collections/initio/products/absolute-aphrodisiac-by-initio?variant=30300505047126",
+      "https://scentverdict.com/perfume/initio-parfums-prives-absolute-aphrodisiac-eau-de-parfum",
+      "https://theparfums.com/products/absolute-aphrodisiac"
+    ]
+  },
+  {
+    "nombre": "Naxos",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón",
+        "Lavanda",
+        "Incienso"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Miel",
+        "Canela",
+        "Cashmeran"
+      ],
+      "fondo": [
+        "Tabaco",
+        "Vainilla",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "tabaco",
+      "miel",
+      "aromático"
+    ],
+    "familias": [
+      "tabaco",
+      "dulce",
+      "aromatico",
+      "calido-especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Lavanda y cítricos sicilianos dan paso a miel, canela y una hoja de tabaco dulce. El resultado es cálido y refinado, con un fondo de vainilla y haba tonka muy confortable.",
+    "fuentes": [
+      "https://www.xerjoff.com/en-us/products/naxos-eau-de-parfum",
+      "https://www.noteboxd.com/fragrance/xerjoff/naxos",
+      "https://perfumedefrance.com/products/xerjoff-naxos-perfume"
+    ]
+  },
+  {
+    "nombre": "Erba Pura",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Bergamota",
+        "Naranja"
+      ],
+      "corazon": [
+        "Notas afrutadas"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Vainilla",
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "cítrico",
+      "almizclado"
+    ],
+    "familias": [
+      "afrutado",
+      "citrico",
+      "dulce",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Cítricos jugosos y un cesto de frutas mediterráneas sobre un fondo de ámbar, vainilla y almizcle blanco. Es radiante, dulce y con mucha estela.",
+    "fuentes": [
+      "https://www.xerjoff.com/en-us/products/erba-pura-eau-de-parfum",
+      "https://beautinow.com/products/xerjoff-erba-pura-eau-de-parfum/",
+      "https://scentsamples.uk.com/products/xerjoff-erba-pura-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Alexandria II",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Manzana",
+        "Canela",
+        "Lavanda",
+        "Palo de rosa"
+      ],
+      "corazon": [
+        "Rosa",
+        "Cedro",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Oud",
+        "Sándalo",
+        "Ámbar",
+        "Vainilla",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "oud",
+      "ámbar"
+    ],
+    "familias": [
+      "amaderado",
+      "ambar",
+      "calido-especiado",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Manzana, canela y lavanda abren una composición lujosa que evoluciona hacia rosa y cedro. El fondo de oud, sándalo, ámbar y vainilla es suntuoso y muy duradero.",
+    "fuentes": [
+      "https://www.xerjoff.com/en-us/products/alexandria-ll-parfum",
+      "https://basenotes.com/fragrances/oud-stars-alexandria-ii-by-xerjoff.26154727",
+      "https://theparfums.com/products/alexandria-ii"
+    ]
+  },
+  {
+    "nombre": "Renaissance",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Limón",
+        "Bergamota",
+        "Naranja",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Menta",
+        "Lirio de los valles",
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Cedro",
+        "Ámbar",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "fresco"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "fresco",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un cóctel de cítricos con hoja de menta fresca y un toque floral de rosa y lirio de los valles. Es chispeante y limpio, con un fondo ligero de almizcle y cedro, perfecto para el calor.",
+    "fuentes": [
+      "https://www.xerjoff.com/en-us/products/renaissance-eau-de-parfum",
+      "https://www.venbafragrance.com/products/xerjoff-renaissance-edp"
+    ]
+  },
+  {
+    "nombre": "Torino21",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Menta",
+        "Limón",
+        "Albahaca",
+        "Tomillo"
+      ],
+      "corazon": [
+        "Grosella negra",
+        "Lavanda",
+        "Romero",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Verbena"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "fresco",
+      "cítrico"
+    ],
+    "familias": [
+      "aromatico",
+      "fresco",
+      "citrico",
+      "verde"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Menta, limón y hierbas mediterráneas crean una sensación muy fresca y verde. La lavanda y la verbena mantienen ese aire limpio hasta un fondo almizclado ligero.",
+    "fuentes": [
+      "https://www.venbafragrance.com/products/xerjoff-torino21-edp-3-4-oz",
+      "https://www.scentsamples.com/products/xerjoff-torino-21-eau-de-parfum",
+      "https://perfumeinsight.com/torino21-by-xerjoff-complete-perfume/"
+    ]
+  },
+  {
+    "nombre": "Lira",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Lavanda",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Canela",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Caramelo",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "especiado cálido"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "calido-especiado",
+      "citrico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Naranja sanguina y lavanda sobre un corazón de canela y flores, que acaba en caramelo y vainilla. Es un gourmand alegre y goloso, muy agradable en los meses fríos.",
+    "fuentes": [
+      "https://www.xerjoff.com/en-us/products/lira-eau-de-parfum",
+      "https://www.venbafragrance.com/products/xerjoff-lira",
+      "https://www.fragranceusa.com/products/lira-by-xerjoff"
+    ]
+  },
+  {
+    "nombre": "Uden",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Ron",
+        "Madera de gaiac",
+        "Sándalo",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Café",
+        "Almizcle",
+        "Ámbar gris"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "dulce",
+      "café"
+    ],
+    "familias": [
+      "amaderado",
+      "dulce",
+      "gourmand",
+      "citrico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Cítricos brillantes que se oscurecen con ron, maderas y rosa. El fondo de café y vainilla le da un carácter cálido y algo goloso.",
+    "fuentes": [
+      "https://www.fragranceusa.com/products/uden-by-xerjoff",
+      "https://www.jomashop.com/xerjoff-unisex-uden-edp-spray-1-7-oz-fragrances-8033488151522.html",
+      "https://www.olfastory.com/en/perfume/xerjoff-uden"
+    ]
+  },
+  {
+    "nombre": "Interlude Man",
+    "marca": "Amouage",
+    "concentracion": "EDP",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Orégano",
+        "Pimienta de Jamaica"
+      ],
+      "corazon": [
+        "Ámbar",
+        "Incienso",
+        "Opopónaco",
+        "Labdanum",
+        "Vainilla"
+      ],
+      "fondo": [
+        "Oud",
+        "Cuero",
+        "Sándalo",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "resinoso",
+      "ahumado",
+      "amaderado"
+    ],
+    "familias": [
+      "resinoso",
+      "ambar",
+      "amaderado",
+      "especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una explosión de incienso, resinas y ámbar con un arranque especiado de orégano y pimienta. El fondo de oud y cuero lo hace denso, ahumado y muy proyectado.",
+    "fuentes": [
+      "https://amouage.com/products/interlude-man-100ml",
+      "https://www.olfactoryfactoryllc.com/products/amouage-interlude-man",
+      "https://kafkaesqueblog.com/2013/08/04/perfume-review-amouage-interlude-man/"
+    ]
+  },
+  {
+    "nombre": "Reflection Man",
+    "marca": "Amouage",
+    "concentracion": "EDP",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Romero",
+        "Pimienta rosa",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Neroli",
+        "Iris",
+        "Jazmín",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Pachulí",
+        "Sándalo",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "floral blanco",
+      "amaderado",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "amaderado",
+      "atalcado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un floral blanco masculino de neroli, jazmín e iris, abierto con romero y pimienta. Las maderas del fondo le dan elegancia y lo hacen muy versátil.",
+    "fuentes": [
+      "https://amouage.com/products/reflection-man-100ml",
+      "https://www.parfumo.com/Perfumes/Amouage/Reflection_Man",
+      "https://www.nordstrom.com/s/reflection-eau-de-parfum/7262244"
+    ]
+  },
+  {
+    "nombre": "Jubilation XXV",
+    "marca": "Amouage",
+    "concentracion": "EDP",
+    "anio": 2008,
+    "notas": {
+      "salida": [
+        "Labdanum",
+        "Cilantro",
+        "Naranja",
+        "Davana",
+        "Incienso",
+        "Mora"
+      ],
+      "corazon": [
+        "Miel",
+        "Laurel",
+        "Canela",
+        "Orquídea",
+        "Rosa",
+        "Clavo",
+        "Semillas de apio",
+        "Madera de gaiac"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Opopónaco",
+        "Mirra",
+        "Cedro",
+        "Almizcle",
+        "Musgo",
+        "Ámbar gris",
+        "Oud",
+        "Siempreviva"
+      ]
+    },
+    "acordes": [
+      "resinoso",
+      "afrutado",
+      "especiado"
+    ],
+    "familias": [
+      "resinoso",
+      "ambar",
+      "afrutado",
+      "especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una composición barroca de incienso, frutos oscuros y miel especiada. Las resinas, el oud y el musgo del fondo le dan profundidad y una estela majestuosa.",
+    "fuentes": [
+      "https://www.harrods.com/en-us/p/amouage-jubilation-xxv-eau-de-parfum-100ml-000000000007258810",
+      "https://www.cosmeticsnow.com/iteminfo/amouage-jubilation-xxv-eau-de-parfum-spray-100ml",
+      "https://zgoperfumery.com/products/amouage-jubilation-xxv-man-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Guidance",
+    "marca": "Amouage",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Incienso",
+        "Avellana"
+      ],
+      "corazon": [
+        "Azafrán",
+        "Rosa",
+        "Jazmín",
+        "Osmanthus"
+      ],
+      "fondo": [
+        "Labdanum",
+        "Sándalo",
+        "Akigalawood",
+        "Ámbar gris",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "ámbar",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "ambar",
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Pera y avellana con un velo de incienso dan paso a un corazón floral de rosa, jazmín y osmanthus. El fondo de sándalo, labdanum y vainilla es cremoso y envolvente.",
+    "fuentes": [
+      "https://amouage.com/products/100ml-guidance",
+      "https://www.decantx.com/products/amouage-guidance-eau-de-parfum-unisex",
+      "https://www.venbafragrance.com/products/amouage-guidance-edp"
+    ]
+  },
+  {
+    "nombre": "Epic Man",
+    "marca": "Amouage",
+    "concentracion": "EDP",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Incienso",
+        "Comino",
+        "Cardamomo",
+        "Azafrán",
+        "Macis",
+        "Nuez moscada",
+        "Mirto"
+      ],
+      "corazon": [
+        "Geranio",
+        "Mirra"
+      ],
+      "fondo": [
+        "Oud",
+        "Sándalo",
+        "Pachulí",
+        "Cuero",
+        "Cedro",
+        "Almizcle",
+        "Castóreo"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "resinoso",
+      "amaderado"
+    ],
+    "familias": [
+      "especiado",
+      "resinoso",
+      "amaderado",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un perfume de especias e incienso que evoca rutas de caravanas, con comino, azafrán y cardamomo. Mirra, oud y cuero construyen un fondo oscuro y misterioso.",
+    "fuentes": [
+      "https://amouage.com/products/epic-man-100ml",
+      "https://www.decantx.com/products/amouage-epic-man-eau-de-parfum-for-men",
+      "https://xtraitperfumery.com/products/amouage-epic-man"
+    ]
+  },
+  {
+    "nombre": "Memoir Man",
+    "marca": "Amouage",
+    "concentracion": "EDP",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Ajenjo",
+        "Albahaca",
+        "Menta"
+      ],
+      "corazon": [
+        "Rosa",
+        "Lavanda",
+        "Incienso"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Vetiver",
+        "Madera de gaiac",
+        "Ámbar",
+        "Vainilla",
+        "Almizcle",
+        "Musgo de roble",
+        "Cuero",
+        "Tabaco"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "cuero",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "cuero",
+      "amaderado",
+      "fougere"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Ajenjo y hierbas verdes abren un perfume amargo y aromático que se vuelve más oscuro con incienso y rosa. El fondo de cuero, musgo y maderas le da un carácter introspectivo y con mucha presencia.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Amouage/Memoir_Man",
+      "https://basenotes.com/fragrances/memoir-man-amouage.26131757",
+      "https://decantboutique.com/product/amouage-memoir-man-edp/"
+    ]
+  },
+  {
+    "nombre": "Search",
+    "marca": "Amouage",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Lima",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Incienso",
+        "Pimienta negra",
+        "Elemí"
+      ],
+      "fondo": [
+        "Cade",
+        "Vetiver",
+        "Madera de gaiac"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "ahumado",
+      "amaderado"
+    ],
+    "familias": [
+      "citrico",
+      "amaderado",
+      "resinoso",
+      "fresco-especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítricos muy frescos se encuentran con incienso, pimienta y elemí. El fondo de cade y vetiver aporta un matiz ahumado y seco que le da personalidad.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/amouage-search",
+      "https://www.decantx.com/products/amouage-search-eau-de-parfum-unisex",
+      "https://www.zgoperfumery.com/amouage-search-eau-de-parfum/"
+    ]
+  },
+  {
+    "nombre": "Reflection Woman",
+    "marca": "Amouage",
+    "concentracion": "EDP",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Notas verdes",
+        "Fresia",
+        "Violeta"
+      ],
+      "corazon": [
+        "Magnolia",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Cedro",
+        "Sándalo",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "floral blanco",
+      "verde",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "verde",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral luminoso de magnolia y jazmín con un arranque verde de hojas y fresia. Las maderas suaves del fondo lo mantienen elegante y sereno.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Amouage/Reflection_Woman",
+      "https://www.decantx.com/products/amouage-reflection-woman-eau-de-parfum-for-women",
+      "https://www.thescentsampler.com/products/amouage-reflection-woman-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Gypsy Water",
+    "marca": "Byredo",
+    "concentracion": "EDP",
+    "anio": 2008,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón",
+        "Pimienta",
+        "Bayas de enebro"
+      ],
+      "corazon": [
+        "Incienso",
+        "Agujas de pino",
+        "Iris"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Vainilla",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "aromático",
+      "fresco"
+    ],
+    "familias": [
+      "amaderado",
+      "aromatico",
+      "fresco",
+      "resinoso"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítricos, enebro y agujas de pino evocan un bosque al aire libre, con un hilo de incienso. La vainilla y el sándalo le dan un final suave y acogedor.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/byredo-gypsy-water",
+      "https://www.parfumo.com/Perfumes/Byredo/Gypsy_Water_Eau_de_Parfum",
+      "https://scentsamples.uk.com/products/byredo-gypsy-water-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Mojave Ghost",
+    "marca": "Byredo",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Ambreta",
+        "Zapote"
+      ],
+      "corazon": [
+        "Magnolia",
+        "Violeta",
+        "Sándalo"
+      ],
+      "fondo": [
+        "Cedro",
+        "Almizcle",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "almizclado",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Ambreta y una fruta exótica abren un floral seco y etéreo de magnolia y violeta. Las maderas y el almizcle le dan un aire limpio, sutil y fácil de llevar.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/mojave-ghost-byredo",
+      "https://www.parfumo.com/Perfumes/Byredo/Mojave_Ghost_Eau_de_Parfum",
+      "https://www.fragrancenet.com/fragrances/byredo/mojave-ghost-byredo/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Bal d'Afrique",
+    "marca": "Byredo",
+    "concentracion": "EDP",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón",
+        "Neroli",
+        "Tagete",
+        "Buchú"
+      ],
+      "corazon": [
+        "Violeta",
+        "Jazmín",
+        "Ciclamen"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Almizcle",
+        "Vetiver",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "citrico",
+      "floral",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítricos y tagete abren un perfume alegre y soleado con violeta y jazmín. El fondo de vetiver, cedro y almizcle lo mantiene cálido y suave.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Byredo/Bal_d_Afrique_Eau_de_Parfum",
+      "https://www.olfastory.com/en/perfume/byredo-bal-d-afrique",
+      "https://scentsamples.uk.com/collections/byredo/products/byredo-bal-d-afrique-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Blanche",
+    "marca": "Byredo",
+    "concentracion": "EDP",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Aldehídos",
+        "Rosa"
+      ],
+      "corazon": [
+        "Peonía",
+        "Violeta"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "aldehídico",
+      "floral"
+    ],
+    "familias": [
+      "almizclado",
+      "floral",
+      "atalcado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Aldehídos y flores blancas recrean la sensación de sábanas limpias y algodón. Es un almizcle pulcro y minimalista, discreto y muy versátil.",
+    "fuentes": [
+      "https://www.byredo.com/us_en/p/blanche-eau-de-parfum",
+      "https://www.olfastory.com/en/perfume/byredo-blanche"
+    ]
+  },
+  {
+    "nombre": "Rose of No Man's Land",
+    "marca": "Byredo",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Rosa"
+      ],
+      "corazon": [
+        "Flor de frambuesa"
+      ],
+      "fondo": [
+        "Papiro",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "floral rosa",
+      "especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "especiado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una rosa fresca y algo picante gracias a la pimienta rosa, con un matiz afrutado de frambuesa. El papiro y el ámbar le dan un fondo seco y cálido.",
+    "fuentes": [
+      "https://www.fragrancefragrance.com/fragrances/byredo-rose-of-no-man-s-land-eau-de-parfum",
+      "https://scentsamples.uk.com/products/byredo-rose-of-no-man-s-land-eau-de-parfum",
+      "https://www.cosmeticsnow.com/iteminfo/byredo-rose-of-nomans-land-eau-de-parfum-spray-50ml"
+    ]
+  },
+  {
+    "nombre": "Super Cedar",
+    "marca": "Byredo",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Rosa"
+      ],
+      "corazon": [
+        "Cedro"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "almizclado"
+    ],
+    "familias": [
+      "amaderado",
+      "almizclado",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un cedro limpio y lápiz suavizado por un toque de rosa y almizcle. Es minimalista, seco y muy fácil de llevar en el día a día.",
+    "fuentes": [
+      "https://www.scentsamples.com/products/byredo-super-cedar-eau-de-parfum",
+      "https://www.scentdecant.com/products/super-cedar-byredo-perfume",
+      "https://www.luckyscent.com/products/super-cedar-by-byredo"
+    ]
+  },
+  {
+    "nombre": "Bibliothèque",
+    "marca": "Byredo",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Ciruela",
+        "Canela"
+      ],
+      "corazon": [
+        "Cuero",
+        "Violeta"
+      ],
+      "fondo": [
+        "Abedul",
+        "Pachulí",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "cuero",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "cuero",
+      "afrutado",
+      "amaderado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Ciruela madura y violeta sobre un cuero suave que recuerda a libros viejos. El abedul, el pachulí y la vainilla le dan un fondo cálido y acogedor.",
+    "fuentes": [
+      "https://www.byredo.com/us_en/p/bibliotheque-eau-de-parfum",
+      "https://www.olfastory.com/en/perfume/byredo-bibliotheque",
+      "https://fragplace.com/en/fragrances/10006/byredo/bibliotheque"
+    ]
+  },
+  {
+    "nombre": "Mixed Emotions",
+    "marca": "Byredo",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Grosella negra",
+        "Mate"
+      ],
+      "corazon": [
+        "Té negro",
+        "Hoja de violeta"
+      ],
+      "fondo": [
+        "Abedul",
+        "Papiro"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "amaderado",
+      "ahumado"
+    ],
+    "familias": [
+      "verde",
+      "amaderado",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Grosella negra y mate abren paso a un té negro con hoja de violeta. El abedul y el papiro aportan un fondo seco y ligeramente ahumado.",
+    "fuentes": [
+      "https://www.luckyscent.com/products/mixed-emotions-by-byredo",
+      "https://www.cosmeticsnow.com/iteminfo/byredo-mixed-emotions-eau-de-parfum-spray-100ml",
+      "https://www.perfumerflavorist.com/fragrance/fine-fragrance/news/21867980/byredo-announces-mixed-emotions-unisex-fragrance"
+    ]
+  },
+  {
+    "nombre": "Santal 33",
+    "marca": "Le Labo",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Violeta"
+      ],
+      "corazon": [
+        "Sándalo",
+        "Cedro",
+        "Papiro",
+        "Iris"
+      ],
+      "fondo": [
+        "Cuero",
+        "Ambroxán",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "cuero",
+      "atalcado"
+    ],
+    "familias": [
+      "amaderado",
+      "cuero",
+      "especiado",
+      "atalcado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Sándalo y cedro dominan un perfume seco y cremoso, especiado con cardamomo y matizado por iris y violeta. El cuero y el almizcle del fondo le dan un aire urbano muy reconocible.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/santal-33-le-labo",
+      "https://www.osmoz.com/perfumes/le-labo/4568/santal-33",
+      "https://scentverdict.com/perfume/le-labo-santal-33-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Another 13",
+    "marca": "Le Labo",
+    "concentracion": "EDP",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Manzana",
+        "Cítricos"
+      ],
+      "corazon": [
+        "Ambreta",
+        "Salicilato de amilo",
+        "Musgo",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Iso E Super",
+        "Ambroxán",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "ámbar",
+      "amaderado"
+    ],
+    "familias": [
+      "almizclado",
+      "ambar",
+      "amaderado",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un perfume de moléculas almizcladas y ambaradas con un leve toque afrutado de pera y manzana. Se funde con la piel y deja una estela limpia, abstracta y muy personal.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/another-13-le-labo",
+      "https://www.fragrancesline.com/products/another-13-perfume-fragrance-sample-decant",
+      "https://www.findafragrance.com/fragrance-reviews/another-13-eau-de-parfum"
+    ]
+  }
+]
