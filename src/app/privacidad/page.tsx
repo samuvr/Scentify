@@ -94,10 +94,12 @@ export default function PaginaPrivacidad() {
             En la web, si activas los avisos, la suscripción que da el navegador para mandarlos.
           </li>
           <li>
-            <strong>Intentos fallidos de entrar</strong>: si te equivocas de contraseña o de código
-            de invitación, el correo que escribiste y la dirección IP desde la que se intentó, para
-            frenar a quien prueba contraseñas a ciegas. Se borran solos en un día como mucho, y al
-            entrar bien o borrar la cuenta.
+            <strong>Intentos de entrar</strong>: si te equivocas de contraseña, el correo que
+            escribiste y la dirección IP desde la que se intentó; si te equivocas de código de
+            invitación, la IP; y, al entrar bien, el correo y la IP, para no bloquearte a ti si
+            alguien prueba tu contraseña desde otro sitio. Sirve para frenar a quien prueba
+            contraseñas a ciegas. Se borra solo en un día como mucho; al entrar bien se olvidan los
+            fallos desde ese sitio, y al borrar la cuenta, todo lo de tu correo.
           </li>
         </ul>
         <p>
@@ -157,7 +159,7 @@ export default function PaginaPrivacidad() {
           aproximada que se deduce de tu conexión, que hace falta para saber qué tiempo hace (la
           puedes sustituir por una ciudad fija en los ajustes). La ubicación del móvil y los avisos,
           solo con tu consentimiento: los activas tú y los puedes quitar cuando quieras desde los
-          ajustes del móvil o de la app. Los intentos fallidos de entrar se guardan por interés
+          ajustes del móvil o de la app. Los intentos de entrar se guardan por interés
           legítimo (art. 6.1.f): proteger tu cuenta.
         </p>
       </section>

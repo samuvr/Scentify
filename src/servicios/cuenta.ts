@@ -17,13 +17,7 @@ import 'server-only';
 import { and, eq, inArray, notExists, sql } from 'drizzle-orm';
 import { crearDb, enUnaTransaccion, schema } from '@/db';
 import { passwordCorrecta } from './auth';
-import {
-  claves,
-  olvidarFallos,
-  olvidarFallosQueEmpiezan,
-  prefijoLoginDe,
-  reservarIntento,
-} from './intentos';
+import { claves, conReserva, olvidarCorreo, olvidarFallos, reservarIntento } from './intentos';
 
 /** Comprueba la contraseña de la cuenta, para confirmar algo irreversible. */
 export async function contrasenaDeLaCuenta(userId: string, clave: string): Promise<boolean> {
@@ -47,17 +41,21 @@ export async function borrarCuenta(userId: string, clave: string): Promise<Resul
   const limitadas = [claves.cuenta(userId)];
   const reserva = await reservarIntento(limitadas);
   if ('esperar' in reserva) return { resultado: 'esperar', segundos: reserva.esperar };
-  // Si no es la suya, lo apuntado se queda como fallo.
-  if (!(await contrasenaDeLaCuenta(userId, clave))) return { resultado: 'contrasena-incorrecta' };
-  const [usuario] = await crearDb()
-    .select({ email: schema.usuario.email })
-    .from(schema.usuario)
-    .where(eq(schema.usuario.id, userId));
-  await borrarTodoDe(userId);
-  // La cuenta ya no existe: tampoco sus intentos (la politica dice «todo»).
-  await olvidarFallos(limitadas);
-  if (usuario) await olvidarFallosQueEmpiezan(prefijoLoginDe(usuario.email));
-  return { resultado: 'borrada' };
+  return conReserva(reserva, async () => {
+    // Si no es la suya, lo apuntado se queda como fallo.
+    if (!(await contrasenaDeLaCuenta(userId, clave))) {
+      return { resultado: 'contrasena-incorrecta' as const };
+    }
+    const [usuario] = await crearDb()
+      .select({ email: schema.usuario.email })
+      .from(schema.usuario)
+      .where(eq(schema.usuario.id, userId));
+    await borrarTodoDe(userId);
+    // La cuenta ya no existe: tampoco lo que se guardaba de su correo.
+    await olvidarFallos(limitadas);
+    if (usuario) await olvidarCorreo(usuario.email);
+    return { resultado: 'borrada' as const };
+  });
 }
 
 /** El borrado en si, sin comprobar nada. */

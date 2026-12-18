@@ -11,7 +11,7 @@
  * mismo dia no hace nada.
  */
 import 'server-only';
-import { and, eq, sql } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import webpush from 'web-push';
 import { crearDb, schema } from '@/db';
 import { elegirZona, ZONA_POR_DEFECTO } from '@/dominio/zona';
@@ -131,6 +131,8 @@ export interface ResultadoRecordatorios {
 export async function enviarRecordatoriosPendientes(
   ahora = new Date(),
   pedir: typeof fetch = fetch,
+  /** Solo estos usuarios: para los tests, que corren a la vez y no deben verse. */
+  soloDe?: string[],
 ): Promise<ResultadoRecordatorios> {
   const resultado: ResultadoRecordatorios = {
     revisados: 0,
@@ -148,7 +150,12 @@ export async function enviarRecordatoriosPendientes(
   const configuraciones = await db
     .select({ userId: schema.ajuste.userId, valor: schema.ajuste.valor })
     .from(schema.ajuste)
-    .where(eq(schema.ajuste.clave, 'recordatorio'));
+    .where(
+      and(
+        eq(schema.ajuste.clave, 'recordatorio'),
+        soloDe ? inArray(schema.ajuste.userId, soloDe) : undefined,
+      ),
+    );
 
   // Lo de la app se envia al final aunque la pasada se corte a medias: los
   // usuarios ya anotados como avisados no se volverian a intentar hoy.

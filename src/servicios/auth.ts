@@ -13,7 +13,15 @@ import { promisify } from 'node:util';
 import { cookies } from 'next/headers';
 import { eq, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
-import { claves, liberarIntento, olvidarFallos, reservarIntento } from './intentos';
+import {
+  claves,
+  conReserva,
+  liberarIntento,
+  marcarSitioDeConfianza,
+  olvidarFallos,
+  reservarIntento,
+  sitioDeConfianza,
+} from './intentos';
 
 const COOKIE = 'scentify_sesion';
 const DURACION_DIAS = 90;
@@ -79,14 +87,18 @@ export async function entrar(
   ip: string | null,
 ): Promise<ResultadoEntrada> {
   const deEsteSitio = claves.loginCorreoIp(email, ip);
-  const reserva = await reservarIntento([deEsteSitio, ...claves.loginIp(ip)]);
+  // Desde donde el dueño ya entro, el limite por cuenta no cuenta: si no,
+  // cualquiera podria dejarle fuera fallando a proposito desde otros sitios.
+  const porCuenta = (await sitioDeConfianza(email, ip)) ? [] : [claves.loginCuenta(email)];
+  const reserva = await reservarIntento([deEsteSitio, ...claves.loginIp(ip), ...porCuenta]);
   if ('esperar' in reserva) return { ok: false, esperar: reserva.esperar };
-  const userId = await comprobarCredenciales(email, clave);
+  const userId = await conReserva(reserva, () => comprobarCredenciales(email, clave));
   // Si falla, lo apuntado se queda como fallo.
   if (!userId) return { ok: false, esperar: null };
   // Las erratas de antes desde aqui eran del dueño; las de otros sitios, no.
   await olvidarFallos([deEsteSitio]);
   await liberarIntento(reserva);
+  await marcarSitioDeConfianza(email, ip);
   return { ok: true, userId };
 }
 
@@ -174,11 +186,19 @@ export async function registrarUsuario(
   { conCookie = true, ip = null }: { conCookie?: boolean; ip?: string | null } = {},
 ): Promise<ResultadoRegistro> {
   if (!registroAbierto()) return { ok: false, motivo: 'CERRADO' };
-  // Sin `ip` (los tests, `db:seed`) no hay freno.
-  const reserva = ip ? await reservarIntento(claves.registro(ip)) : { ids: [] };
+  // Sin `ip` (los tests, fuera de Vercel) no hay freno.
+  const reserva = await reservarIntento(claves.registroIp(ip));
   if ('esperar' in reserva) return { ok: false, motivo: 'ESPERA', esperar: reserva.esperar };
   if (!codigoInvitacionValido(codigo)) return { ok: false, motivo: 'CODIGO' };
+  return conReserva(reserva, () => crearCuenta(email, clave, reserva, conCookie));
+}
 
+async function crearCuenta(
+  email: string,
+  clave: string,
+  reserva: { ids: string[] },
+  conCookie: boolean,
+): Promise<ResultadoRegistro> {
   const db = crearDb();
   const [creado] = await db
     .insert(schema.usuario)

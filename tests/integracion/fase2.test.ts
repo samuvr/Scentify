@@ -131,7 +131,7 @@ cuando('recordatorio diario (10.4)', () => {
 
   it('con el recordatorio desactivado no revisa a nadie', async () => {
     await ajustes.guardarAjuste(USUARIO, 'recordatorio', { activo: false, hora: 0 });
-    const resultado = await recordatorio.enviarRecordatoriosPendientes();
+    const resultado = await recordatorio.enviarRecordatoriosPendientes(undefined, undefined, [USUARIO]);
     expect(resultado.revisados).toBe(0);
   });
 
@@ -140,6 +140,8 @@ cuando('recordatorio diario (10.4)', () => {
     // Las 06:00 en Madrid: aún faltan muchas horas para las 23.
     const resultado = await recordatorio.enviarRecordatoriosPendientes(
       new Date('2026-09-21T04:00:00Z'),
+      undefined,
+      [USUARIO],
     );
     expect(resultado.revisados).toBe(1);
     expect(resultado.enviados).toBe(0);

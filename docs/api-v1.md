@@ -174,13 +174,14 @@ alarga la espera.
 
 | Qué | Clave | Límite |
 | --- | --- | --- |
-| Entrar | el correo **y** la IP | 10 fallos en 15 min (al acertar desde ahí se olvidan). Por correo solo no: cualquiera podría dejar fuera al dueño. |
+| Entrar | el correo **y** la IP | 10 fallos en 15 min (al acertar desde ahí se olvidan) |
 | Entrar | la IP | 30 fallos en 15 min |
-| Registrarse | la IP | 10 códigos malos o correos ya usados en 1 h |
-| Registrarse | todos | 100 en 1 h, por si se prueba el código desde muchas IP |
+| Entrar | la cuenta, desde cualquier sitio | 50 fallos en 15 min. No se aplica desde un sitio donde el dueño entró bien en el último día: si no, cualquiera que sepa su correo podría dejarle fuera. |
+| Registrarse | la IP | 10 códigos malos o correos ya usados en 1 h. Sin tope global (cerraría el registro a todos); por eso el código de invitación debe ser largo. |
 | Borrar la cuenta | la cuenta | 5 contraseñas malas en 15 min |
 
-Una IPv6 cuenta por su /64.
+Una IPv6 cuenta por su /64. Si algo falla en el servidor tras apuntar el intento,
+no cuenta como fallo.
 
 La web aplica lo mismo a sus formularios. El cron borra los fallos de más de
 un día.

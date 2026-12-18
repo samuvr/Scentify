@@ -11,11 +11,18 @@
  * sin mirar la contraseña, que ademas es lo caro (scrypt). Si sale bien, la
  * reserva se libera; si sale mal, se queda como fallo.
  *
- * Al entrar, el limite estricto es por correo E IP: uno solo por correo
- * dejaria a cualquiera que sepa tu correo dejarte fuera de tu cuenta fallando
- * a proposito desde otro sitio. El de IP (mas alto, detras de una IP puede
- * haber una casa entera) frena al que prueba muchas cuentas. Las IPv6 cuentan
- * por su /64, que es lo que suele tener cada cliente.
+ * Al entrar hay tres limites:
+ * - por correo E IP, el estricto: frena a quien prueba desde un sitio;
+ * - por IP (mas alto: detras de una IP puede haber una casa entera), a quien
+ *   prueba muchas cuentas;
+ * - por cuenta, mas alto aun, a quien prueba una cuenta desde muchos sitios.
+ *   Este no se aplica desde un sitio donde el dueño ya entro bien en el
+ *   ultimo dia (`login:confiable:…`): si no, cualquiera que sepa tu correo
+ *   podria dejarte fuera de tu cuenta fallando a proposito.
+ * Las IPv6 cuentan por su /64, que es lo que suele tener cada cliente.
+ *
+ * Las marcas de «sitio de confianza» viven en la misma tabla (no cuentan para
+ * ningun limite: tienen su propia clave) y el cron las borra igual, al dia.
  */
 import 'server-only';
 import { and, asc, count, eq, gt, inArray, lt, ne, sql } from 'drizzle-orm';
@@ -31,9 +38,13 @@ const MINUTO = 60_000;
 export const LIMITES = {
   loginCorreoIp: { maximo: 10, ventanaMs: 15 * MINUTO },
   loginIp: { maximo: 30, ventanaMs: 15 * MINUTO },
+  loginCuenta: { maximo: 50, ventanaMs: 15 * MINUTO },
+  /**
+   * Sin tope global: un atacante con unas pocas IP lo llenaria y cerraria el
+   * registro a todos. Contra el que prueba desde muchas IP, el codigo de
+   * invitacion tiene que ser largo (ver README).
+   */
   registroIp: { maximo: 10, ventanaMs: 60 * MINUTO },
-  /** Por si el codigo se prueba desde muchas IP: lo nota todo el registro. */
-  registroGlobal: { maximo: 100, ventanaMs: 60 * MINUTO },
   cuenta: { maximo: 5, ventanaMs: 15 * MINUTO },
 } satisfies Record<string, Limite>;
 
@@ -66,20 +77,24 @@ const correoNormal = (email: string) => email.trim().toLowerCase();
 
 /** El principio de las claves de login de un correo, desde cualquier IP. */
 export const prefijoLoginDe = (email: string) => `login:correo-ip:${correoNormal(email)}:`;
+const prefijoConfiableDe = (email: string) => `login:confiable:${correoNormal(email)}:`;
+const sitio = (ip: string | null) => (ip ? claveDeIp(ip) : 'sin-ip');
 
 export const claves = {
   /** Sin IP conocida (fuera de Vercel), todas cuentan como la misma. */
   loginCorreoIp: (email: string, ip: string | null): ClaveLimitada => [
-    `${prefijoLoginDe(email)}${ip ? claveDeIp(ip) : 'sin-ip'}`,
+    `${prefijoLoginDe(email)}${sitio(ip)}`,
     LIMITES.loginCorreoIp,
+  ],
+  loginCuenta: (email: string): ClaveLimitada => [
+    `login:cuenta:${correoNormal(email)}`,
+    LIMITES.loginCuenta,
   ],
   /** Sin IP conocida no hay clave: un cubo comun dejaria bloquear a todos. */
   loginIp: (ip: string | null): ClaveLimitada[] =>
     ip ? [[`login:ip:${claveDeIp(ip)}`, LIMITES.loginIp]] : [],
-  registro: (ip: string | null): ClaveLimitada[] => [
-    ...(ip ? [[`registro:ip:${claveDeIp(ip)}`, LIMITES.registroIp] as ClaveLimitada] : []),
-    ['registro:todos', LIMITES.registroGlobal],
-  ],
+  registroIp: (ip: string | null): ClaveLimitada[] =>
+    ip ? [[`registro:ip:${claveDeIp(ip)}`, LIMITES.registroIp]] : [],
   cuenta: (userId: string): ClaveLimitada => [`cuenta:${userId}`, LIMITES.cuenta],
 };
 
@@ -140,6 +155,52 @@ export async function reservarIntento(
     return { esperar: espera };
   }
   return { ids };
+}
+
+/** ¿Entro bien el dueño de este correo desde este sitio en el ultimo dia? */
+export async function sitioDeConfianza(
+  email: string,
+  ip: string | null,
+  ahora = new Date(),
+): Promise<boolean> {
+  const [fila] = await crearDb()
+    .select({ total: count() })
+    .from(schema.intentoFallido)
+    .where(
+      and(
+        eq(schema.intentoFallido.clave, `${prefijoConfiableDe(email)}${sitio(ip)}`),
+        gt(schema.intentoFallido.creadoEn, new Date(ahora.getTime() - CONSERVAR_MS)),
+      ),
+    );
+  return (fila?.total ?? 0) > 0;
+}
+
+/** Tras entrar bien: este sitio es del dueño durante un dia. */
+export async function marcarSitioDeConfianza(email: string, ip: string | null): Promise<void> {
+  const clave = `${prefijoConfiableDe(email)}${sitio(ip)}`;
+  const db = crearDb();
+  await db.delete(schema.intentoFallido).where(eq(schema.intentoFallido.clave, clave));
+  await db.insert(schema.intentoFallido).values({ clave });
+}
+
+/** Todo lo que se guarda de un correo: fallos desde cualquier sitio y marcas. */
+export async function olvidarCorreo(email: string): Promise<void> {
+  await olvidarFallosQueEmpiezan(prefijoLoginDe(email));
+  await olvidarFallosQueEmpiezan(prefijoConfiableDe(email));
+  await olvidarFallos([claves.loginCuenta(email)]);
+}
+
+/**
+ * Si algo revienta tras la reserva (la base, no la contraseña), lo apuntado no
+ * era un fallo: se suelta y se relanza el error.
+ */
+export async function conReserva<T>(reserva: { ids: string[] }, trabajo: () => Promise<T>): Promise<T> {
+  try {
+    return await trabajo();
+  } catch (error) {
+    await liberarIntento(reserva).catch(() => undefined);
+    throw error;
+  }
 }
 
 /** Salio bien: lo apuntado no era un fallo. */

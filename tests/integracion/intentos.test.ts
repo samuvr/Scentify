@@ -3,14 +3,13 @@
  * Contra PostgreSQL; se salta solo sin `DATABASE_URL`.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { and, eq, gte, like } from 'drizzle-orm';
+import { eq, like } from 'drizzle-orm';
 import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 const R = crypto.randomUUID().slice(0, 8);
 const CLAVE = 'una-clave-larga-de-prueba';
 // IPs de documentacion (RFC 5737) con la ronda, para no chocar con otras corridas.
-const inicio = new Date();
 const ip = (n: number) => `192.0.2.${n}-${R}`;
 
 async function pedir(
@@ -92,10 +91,7 @@ cuando('Freno de intentos', () => {
     await crearDb()
       .delete(schema.intentoFallido)
       .where(like(schema.intentoFallido.clave, `%${userId}%`));
-    // Lo que este test sumo al limite global del registro.
-    await crearDb()
-      .delete(schema.intentoFallido)
-      .where(and(eq(schema.intentoFallido.clave, 'registro:todos'), gte(schema.intentoFallido.creadoEn, inicio)));
+    await crearDb().delete(schema.intentoFallido).where(like(schema.intentoFallido.clave, `%${email}%`));
     await borrarUsuarioDePruebas(userId);
   });
 
@@ -204,7 +200,37 @@ cuando('Freno de intentos', () => {
     expect(await fallosDe(`login:correo-ip:${fila!.email}:${ip(8)}`)).toBe(1);
     expect(await borrarCuenta(otro, CLAVE)).toEqual({ resultado: 'borrada' });
     expect(await fallosDe(`login:correo-ip:${fila!.email}:${ip(8)}`)).toBe(0);
+    expect(await fallosDe(`login:cuenta:${fila!.email}`)).toBe(0);
     expect(await fallosDe(`cuenta:${otro}`)).toBe(0);
+  });
+
+  it('una cuenta probada desde muchos sitios frena, salvo donde el dueño ya entro', async () => {
+    // El dueño entra desde casa: ese sitio queda de confianza.
+    expect((await pedir(sesion.POST, { email, password: CLAVE }, { 'x-real-ip': ip(9) })).estado).toBe(201);
+    expect(await fallosDe(`login:confiable:${email}:${ip(9)}`)).toBe(1);
+    // 50 fallos, cada 5 desde un sitio distinto (ninguno pasa su limite propio).
+    for (let i = 0; i < 50; i++) {
+      await pedir(sesion.POST, { email, password: `mal-${i}` }, { 'x-real-ip': ip(200 + Math.floor(i / 5)) });
+    }
+    const nuevo = await pedir(sesion.POST, { email, password: CLAVE }, { 'x-real-ip': ip(10) });
+    expect(nuevo.estado).toBe(429);
+    // Desde casa, el dueño sigue entrando.
+    expect((await pedir(sesion.POST, { email, password: CLAVE }, { 'x-real-ip': ip(9) })).estado).toBe(201);
+    const { olvidarFallos, claves } = await import('@/servicios/intentos');
+    await olvidarFallos([claves.loginCuenta(email)]);
+  });
+
+  it('si algo revienta tras la reserva, no cuenta como fallo', async () => {
+    const { conReserva, reservarIntento, LIMITES } = await import('@/servicios/intentos');
+    const clave = `revienta:${R}`;
+    const reserva = await reservarIntento([[clave, LIMITES.cuenta]]);
+    if ('esperar' in reserva) throw new Error('no deberia esperar');
+    await expect(
+      conReserva(reserva, async () => {
+        throw new Error('la base se ha caido');
+      }),
+    ).rejects.toThrow('la base se ha caido');
+    expect(await fallosDe(clave)).toBe(0);
   });
 
   it('el cron borra los fallos de hace mas de un dia', async () => {

@@ -379,7 +379,10 @@ Entrar, registrarse y borrar la cuenta frenan tras muchos fallos seguidos, en la
 y en la API (`src/servicios/intentos.ts`, tabla `intento_fallido`; límites en
 `docs/api-v1.md`). La IP sale de `x-real-ip` / `x-forwarded-for`, que en Vercel pone
 el propio Vercel; sin ellas (en local), al entrar todas cuentan como la misma y el
-registro no tiene freno.
+registro no tiene freno. El registro no tiene tope global (cualquiera podría
+cerrarlo a todos fallando a propósito desde unas pocas IP), así que
+`SCENTIFY_CODIGO_INVITACION` debe ser largo y aleatorio: con 16 caracteres no se
+adivina a 10 intentos por hora y por IP.
 
 ### Privacidad y borrado de cuenta
 
