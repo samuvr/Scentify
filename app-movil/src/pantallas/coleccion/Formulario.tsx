@@ -1,0 +1,1024 @@
+/**
+ * Alta y edicion de un perfume, en una sola pantalla que se desplaza (la web
+ * va por pasos; en el movil, una hoja con secciones se recorre con el pulgar
+ * y se ve todo lo marcado). Lo comun de la ficha (nombre, marca, notas,
+ * familias, concentracion, año) es de todas las cuentas: elegir una ficha del
+ * catalogo lo rellena y deja solo lo personal. «Rellenar con IA» comparte el
+ * prompt con el agente que se use y lee su respuesta pegada.
+ */
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { router, Stack, usePreventRemove } from 'expo-router';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  KeyboardAvoidingView,
+  Platform,
+  Pressable,
+  ScrollView,
+  Share,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { Image } from 'expo-image';
+import { leerRespuestaFicha, promptFichaManual, type FichaDePrompt } from '@/dominio/ficha-por-prompt';
+import { familiasDeAcordes } from '@/dominio/familias';
+import { promptSugerencia } from '@/dominio/sugerencia-contextos';
+import { normalizar } from '@/dominio/texto';
+import { ErrorApi, esSinConexion } from '~/api/cliente';
+import { haptico } from '~/componentes/hapticos';
+import { Aviso, Boton, Campo, Chip, FilaChips, Parrafo } from '~/componentes/ui';
+import { abrirMenu, confirmar } from './acciones';
+import { actualizarPerfume, crearPerfume, fichaDelCatalogo, useCatalogo } from './datos';
+import { elegirFoto, type Origen } from './foto';
+import { FotoFrasco, Segmentado, TextoCabecera } from './piezas';
+import {
+  CONCENTRACIONES,
+  esDecant,
+  ESTACIONES,
+  hoyIso,
+  NIVELES,
+  NOMBRE_ESTACION,
+  NOMBRE_MOMENTO,
+  TEXTO_ESTADO,
+} from './textos';
+import type {
+  Concentracion,
+  CuerpoPerfume,
+  Estacion,
+  EstadoPerfume,
+  FichaParaAlta,
+  Momento,
+  Nivel,
+  Vocabulario,
+} from './tipos';
+import { color, espacio, TACTIL, texto } from '~/tema';
+
+export interface Valores {
+  nombre: string;
+  marca: string;
+  concentracion: Concentracion | '';
+  anioLanzamiento: string;
+  volumenMl: string;
+  fechaCompra: string;
+  estado: EstadoPerfume;
+  valoracion: number | null;
+  notasPersonales: string;
+  fragranticaUrl: string;
+  notas: { nombre: string; nivel: Nivel }[];
+  familiaIds: string[];
+  contextoIds: string[];
+  estaciones: Estacion[];
+  momentos: Momento[];
+}
+
+export const VALORES_VACIOS: Valores = {
+  nombre: '',
+  marca: '',
+  concentracion: '',
+  anioLanzamiento: '',
+  volumenMl: '',
+  fechaCompra: '',
+  estado: 'LO_TENGO',
+  valoracion: null,
+  notasPersonales: '',
+  fragranticaUrl: '',
+  notas: [],
+  familiaIds: [],
+  contextoIds: [],
+  estaciones: [],
+  momentos: [],
+};
+
+const alternar = <T,>(lista: T[], valor: T): T[] =>
+  lista.includes(valor) ? lista.filter((v) => v !== valor) : [...lista, valor];
+
+/** «Bergamota, Pimienta rosa, Oud» son tres notas, no una. */
+const partirNotas = (t: string) =>
+  t
+    .split(/[,;\n]/)
+    .map((n) => n.trim())
+    .filter(Boolean);
+
+/**
+ * Vuelca una ficha del catalogo en el formulario. Lo de la ficha se sustituye
+ * entero; las estaciones y los momentos, que son personales, solo se proponen
+ * si todavia no hay nada marcado.
+ */
+function conFicha(previo: Valores, ficha: FichaParaAlta): Valores {
+  return {
+    ...previo,
+    nombre: ficha.nombre,
+    marca: ficha.marca,
+    concentracion: ficha.concentracion ?? '',
+    anioLanzamiento: ficha.anioLanzamiento?.toString() ?? '',
+    fragranticaUrl: ficha.fragranticaUrl ?? previo.fragranticaUrl,
+    notas: ficha.notas,
+    familiaIds: ficha.familiaIds,
+    estaciones: previo.estaciones.length > 0 ? previo.estaciones : ficha.estaciones,
+    momentos: previo.momentos.length > 0 ? previo.momentos : ficha.momentos,
+  };
+}
+
+export function FormularioPerfume({
+  vocabulario,
+  perfumeId,
+  iniciales,
+  fichaInicial,
+  compartidaCon = 0,
+  abrirConIa = false,
+  recienComprado = false,
+  deseoId,
+  fotoActual = null,
+  fotoPropia = false,
+}: {
+  vocabulario: Vocabulario;
+  /** Al editar. */
+  perfumeId?: string;
+  iniciales: Valores;
+  /** La ficha del catalogo elegida antes de abrir el alta. */
+  fichaInicial?: FichaParaAlta | null;
+  /** Al editar: cuantas personas mas tienen este perfume y veran la ficha. */
+  compartidaCon?: number;
+  /** «Rehacer la ficha con IA»: abre con esa seccion delante. */
+  abrirConIa?: boolean;
+  /** «Lo he comprado» desde un decant: pasa a frasco con la compra de hoy. */
+  recienComprado?: boolean;
+  /** Alta desde un deseo de la wishlist: al guardar, el deseo sale de ella. */
+  deseoId?: string;
+  /** Al editar: la foto que se ve ahora (propia o del catalogo). */
+  fotoActual?: string | null;
+  /** Al editar: si la que se ve es una foto propia (se puede quitar). */
+  fotoPropia?: boolean;
+}) {
+  const { contextos, familias } = vocabulario;
+  const editando = Boolean(perfumeId);
+  const [v, setV] = useState<Valores>(() => (fichaInicial ? conFicha(iniciales, fichaInicial) : iniciales));
+  const [fichaId, setFichaId] = useState<string | null>(fichaInicial?.id ?? null);
+  const [fotoDeFicha, setFotoDeFicha] = useState<string | null>(fichaInicial?.fotoUrl ?? null);
+  /** Foto propia: undefined si no se ha tocado, null para quitarla. */
+  const [foto, setFoto] = useState<string | null | undefined>(undefined);
+  const [pendientes, setPendientesEstado] = useState<Record<Nivel, string>>({ SALIDA: '', CORAZON: '', FONDO: '' });
+  // Lo escrito, tambien en una ref: al pulsar Intro y perder el foco seguidos,
+  // la segunda llamada ya no debe volver a añadir lo mismo.
+  const pendientesRef = useRef(pendientes);
+  const setPendientes = (f: Record<Nivel, string> | ((p: Record<Nivel, string>) => Record<Nivel, string>)) => {
+    const nuevo = typeof f === 'function' ? f(pendientesRef.current) : f;
+    pendientesRef.current = nuevo;
+    setPendientesEstado(nuevo);
+  };
+  const [fichaPrompt, setFichaPrompt] = useState<FichaDePrompt | null>(null);
+  const [respuesta, setRespuesta] = useState('');
+  const [errorIa, setErrorIa] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [guardando, setGuardando] = useState(false);
+  const [cargandoFicha, setCargandoFicha] = useState(false);
+  const cambiar = (parcial: Partial<Valores>) => setV((p) => ({ ...p, ...parcial }));
+
+  // Cambios sin guardar: se pregunta antes de cerrar.
+  const inicial = useRef(JSON.stringify(v));
+  const [guardado, setGuardado] = useState(false);
+  const sucio =
+    !guardado &&
+    (JSON.stringify(v) !== inicial.current || foto !== undefined || Object.values(pendientes).some((p) => p.trim()));
+  usePreventRemove(sucio, ({ repeat }) => {
+    void confirmar(
+      editando ? '¿Descartar los cambios?' : '¿Descartar este perfume?',
+      'Lo que has escrito no se ha guardado.',
+      'Descartar',
+      true,
+    ).then((si) => {
+      if (si) repeat();
+    });
+  });
+
+  // Salir tras guardar: se navega cuando ya se ha pintado `guardado`, para
+  // que la pregunta de descartar no salte (un setTimeout no lo garantiza).
+  const [salida, setSalida] = useState<(() => void) | null>(null);
+  useEffect(() => {
+    salida?.();
+  }, [salida]);
+  const salirCon = (ir: () => void) => {
+    setGuardado(true);
+    setSalida(() => ir);
+  };
+
+  /* --------------------------------------------- busqueda en el catalogo */
+
+  // Mientras se escribe el nombre se mira si ya esta en Scentify (y si ya lo tengo).
+  const [nombreBuscado, setNombreBuscado] = useState('');
+  useEffect(() => {
+    const espera = setTimeout(() => setNombreBuscado(editando || fichaId ? '' : v.nombre), 300);
+    return () => clearTimeout(espera);
+  }, [v.nombre, editando, fichaId]);
+  const catalogo = useCatalogo(nombreBuscado);
+  const coincidencias = nombreBuscado.trim().length >= 3 ? (catalogo.data?.resultados ?? []) : [];
+  const yaLoTengo = !editando ? coincidencias.find((c) => c.miPerfumeId) : undefined;
+
+  const usarFicha = async (id: string) => {
+    setCargandoFicha(true);
+    setError(null);
+    try {
+      const ficha = await fichaDelCatalogo(id);
+      setV((p) => conFicha(p, ficha));
+      setFichaId(id);
+      setFotoDeFicha(ficha.fotoUrl);
+      haptico.exito();
+    } catch {
+      setError('No se ha podido cargar la ficha. Sigue a mano o inténtalo otra vez.');
+    } finally {
+      setCargandoFicha(false);
+    }
+  };
+
+  /* --------------------------------------------------------------- notas */
+
+  const añadirNotas = (nivel: Nivel, textoNotas?: string) => {
+    const nuevas = partirNotas(textoNotas ?? pendientesRef.current[nivel]);
+    setPendientes((p) => ({ ...p, [nivel]: '' }));
+    if (nuevas.length === 0) return;
+    haptico.seleccion();
+    setV((p) => ({ ...p, notas: [...p.notas, ...nuevas.map((nombre) => ({ nombre, nivel }))] }));
+  };
+
+  /** Las notas con lo que quede escrito sin añadir. */
+  const notasFinales = () => [
+    ...v.notas,
+    ...NIVELES.flatMap(({ clave }) => partirNotas(pendientes[clave]).map((nombre) => ({ nombre, nivel: clave }))),
+  ];
+
+  /* ----------------------------------------------------------------- IA */
+
+  const listoParaIa = v.nombre.trim() !== '' && v.marca.trim() !== '';
+  const compartirPrompt = async (prompt: string) => {
+    haptico.toque();
+    try {
+      await Share.share({ message: prompt });
+    } catch {
+      // Cancelado: no pasa nada.
+    }
+  };
+
+  const aplicarFichaDePrompt = (f: FichaDePrompt) => {
+    setFichaPrompt(f);
+    setPendientes({ SALIDA: '', CORAZON: '', FONDO: '' });
+    setV((p) => ({
+      ...p,
+      nombre: p.nombre.trim() || f.nombre || '',
+      marca: p.marca.trim() || f.marca || '',
+      concentracion: f.concentracion ?? p.concentracion,
+      anioLanzamiento: f.anio ? String(f.anio) : p.anioLanzamiento,
+      notas: f.notas.length > 0 ? f.notas : p.notas,
+      familiaIds: f.familiaIds.length > 0 ? f.familiaIds : p.familiaIds,
+      estaciones: f.estaciones.length > 0 ? f.estaciones : p.estaciones,
+      momentos: f.momentos.length > 0 ? f.momentos : p.momentos,
+      contextoIds: f.contextoIds.length > 0 ? f.contextoIds : p.contextoIds,
+    }));
+  };
+
+  const leerRespuesta = () => {
+    const lectura = leerRespuestaFicha(respuesta, familias, contextos);
+    if (!lectura.ok) {
+      haptico.error();
+      setErrorIa(lectura.mensaje);
+      return;
+    }
+    setErrorIa(null);
+    setRespuesta('');
+    aplicarFichaDePrompt(lectura.ficha);
+    haptico.exito();
+  };
+
+  /* --------------------------------------------------------------- foto */
+
+  const menuFoto = () =>
+    abrirMenu({
+      titulo: 'Foto del frasco',
+      mensaje: 'Tu foto solo la ves tú; sin ella se usa la del catálogo.',
+      opciones: [
+        { texto: 'Hacer una foto', accion: () => void tomarFoto('camara') },
+        { texto: 'Elegir de la galería', accion: () => void tomarFoto('galeria') },
+        ...(foto || (foto === undefined && fotoPropia)
+          ? [{ texto: 'Quitar mi foto', destructiva: true, accion: () => setFoto(null) }]
+          : []),
+      ],
+    });
+  const tomarFoto = async (origen: Origen) => {
+    try {
+      const nueva = await elegirFoto(origen);
+      if (nueva) {
+        setFoto(nueva);
+        haptico.exito();
+      }
+    } catch (e) {
+      haptico.error();
+      setError(e instanceof Error ? e.message : 'No se ha podido usar la foto.');
+    }
+  };
+
+  /* ------------------------------------------------------------- guardar */
+
+  const faltan = [
+    v.nombre.trim() === '' || v.marca.trim() === '' ? 'nombre y marca' : null,
+    v.estaciones.length === 0 ? 'una estación' : null,
+    v.momentos.length === 0 ? 'un momento' : null,
+    v.contextoIds.length === 0 ? 'un contexto' : null,
+  ].filter((f): f is string => f !== null);
+
+  const numero = (t: string) => {
+    const n = Number.parseInt(t, 10);
+    return Number.isFinite(n) ? n : null;
+  };
+
+  const guardar = async (confirmarDuplicado = false) => {
+    if (faltan.length > 0) {
+      haptico.error();
+      setError(`Falta marcar ${faltan.join(', ')}.`);
+      return;
+    }
+    if (v.fechaCompra && !/^\d{4}-\d{2}-\d{2}$/.test(v.fechaCompra)) {
+      haptico.error();
+      setError('La fecha de compra va en AAAA-MM-DD.');
+      return;
+    }
+    setGuardando(true);
+    setError(null);
+    const notas = notasFinales();
+    const cuerpo: CuerpoPerfume = {
+      fichaId,
+      nombre: v.nombre.trim(),
+      marca: v.marca.trim(),
+      concentracion: v.concentracion || null,
+      anioLanzamiento: numero(v.anioLanzamiento),
+      volumenMl: numero(v.volumenMl),
+      fechaCompra: v.fechaCompra || null,
+      estado: v.estado,
+      valoracion: v.valoracion,
+      notasPersonales: v.notasPersonales.trim() || null,
+      ...(foto !== undefined ? { foto } : {}),
+      fragranticaUrl: v.fragranticaUrl || null,
+      // Solo si la respuesta de la IA los trae: si no, se quedan los que hubiera.
+      ...(fichaPrompt && fichaPrompt.parecidos.length > 0 ? { parecidos: fichaPrompt.parecidos } : {}),
+      notas: notas.map((n, orden) => ({ nombre: n.nombre.slice(0, 80), nivel: n.nivel, orden })),
+      familiaIds: v.familiaIds,
+      contextoIds: v.contextoIds,
+      estaciones: v.estaciones,
+      momentos: v.momentos,
+      ...(confirmarDuplicado ? { confirmarDuplicado: true } : {}),
+      ...(deseoId ? { deseoId } : {}),
+    };
+    try {
+      if (perfumeId) {
+        await actualizarPerfume(perfumeId, cuerpo);
+        haptico.exito();
+        // La ficha de debajo se refresca sola.
+        salirCon(() => (router.canGoBack() ? router.back() : router.replace(`/coleccion/${perfumeId}`)));
+      } else {
+        const r = await crearPerfume(cuerpo);
+        haptico.exito();
+        salirCon(() => router.replace(`/coleccion/${r.id}`));
+      }
+    } catch (e) {
+      haptico.error();
+      if (e instanceof ErrorApi && e.codigo === 'DUPLICADO') {
+        const suyo = typeof e.extra.perfumeId === 'string' ? e.extra.perfumeId : null;
+        abrirMenu({
+          titulo: 'Ya tienes este perfume en tu colección',
+          opciones: [
+            ...(suyo
+              ? [
+                  {
+                    texto: 'Ver el que tengo',
+                    accion: () => salirCon(() => router.replace(`/coleccion/${suyo}`)),
+                  },
+                ]
+              : []),
+            { texto: 'Es otro frasco, añadirlo', accion: () => void guardar(true) },
+          ],
+        });
+      } else if (esSinConexion(e)) {
+        setError('Sin conexión: no se ha guardado. Tus datos siguen aquí; vuelve a pulsar cuando tengas cobertura.');
+      } else {
+        setError(e instanceof Error ? e.message : 'No se ha podido guardar. Inténtalo otra vez.');
+      }
+    } finally {
+      setGuardando(false);
+    }
+  };
+
+  /* --------------------------------------------------------------- vista */
+
+  const decant = esDecant(v.estado);
+  const estadosPosibles: EstadoPerfume[] = decant ? ['DECANT', 'DECANT_GASTADO'] : ['LO_TENGO', 'LO_TUVE'];
+  const textoGuardar = editando ? 'Guardar' : 'Añadir';
+  const textoFinal = editando ? 'Guardar cambios' : decant ? 'Añadir a mis decants' : 'Añadir a la colección';
+  const verFoto = foto === null ? (fotoDeFicha ?? null) : (foto ?? fotoActual ?? fotoDeFicha);
+  const seccionIa = fichaId && !editando ? null : (
+    <Seccion titulo="Rellenar con IA" detalle="Opcional">
+      <Parrafo tenue style={{ fontSize: 14 }}>
+        Envía el prompt a tu agente de IA (ChatGPT, Claude, Gemini…) con la búsqueda en internet activada, copia
+        su respuesta y pégala aquí: se rellenan las notas, las familias, las estaciones, el momento y los contextos.
+      </Parrafo>
+      <Boton
+        titulo="Enviar el prompt al agente"
+        variante="secundario"
+        desactivado={!listoParaIa}
+        icono={<Ionicons name="share-outline" size={18} color={color.texto} />}
+        alPulsar={() =>
+          void compartirPrompt(
+            promptFichaManual(
+              { nombre: v.nombre, marca: v.marca, concentracion: v.concentracion || undefined },
+              familias,
+              contextos.map((c) => c.nombre),
+            ),
+          )
+        }
+      />
+      {!listoParaIa ? <Parrafo tenue style={{ fontSize: 13 }}>Escribe antes el nombre y la marca.</Parrafo> : null}
+      <Campo
+        value={respuesta}
+        onChangeText={(t) => {
+          setRespuesta(t);
+          setErrorIa(null);
+        }}
+        multiline
+        placeholder={'Pega aquí la respuesta: ```json { "nombre": … } ```'}
+        accessibilityLabel="Respuesta del agente de IA"
+        style={estilos.areaTexto}
+        error={errorIa}
+        autoCorrect={false}
+        autoCapitalize="none"
+      />
+      <Boton titulo="Rellenar con la respuesta" desactivado={!respuesta.trim()} alPulsar={leerRespuesta} />
+      {fichaPrompt ? <ResumenDePrompt ficha={fichaPrompt} familias={familias} /> : null}
+    </Seccion>
+  );
+
+  return (
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: color.fondo }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <Stack.Screen
+        options={{
+          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => router.back()} />,
+          headerRight: () => (
+            <TextoCabecera
+              titulo={guardando ? 'Guardando…' : textoGuardar}
+              fuerte
+              desactivado={guardando}
+              alPulsar={() => void guardar()}
+            />
+          ),
+        }}
+      />
+      <ScrollView
+        contentInsetAdjustmentBehavior="automatic"
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="interactive"
+        contentContainerStyle={estilos.contenido}
+      >
+        {recienComprado ? (
+          <Aviso tipo="hecho">Enhorabuena. Revisa lo marcado, añade el volumen o la valoración si quieres, y guárdalo.</Aviso>
+        ) : null}
+
+        <Segmentado
+          opciones={[
+            { valor: 'frasco', titulo: 'Frasco' },
+            { valor: 'decant', titulo: 'Decant' },
+          ]}
+          valor={decant ? 'decant' : 'frasco'}
+          alCambiar={(t) => cambiar({ estado: t === 'decant' ? 'DECANT' : 'LO_TENGO' })}
+          etiquetaAccesible="Frasco o decant"
+        />
+
+        {editando && compartidaCon > 0 ? (
+          <Aviso>
+            {compartidaCon === 1 ? 'Otra persona tiene' : `Otras ${compartidaCon} personas tienen`} este perfume. Lo
+            que cambies en nombre, marca, notas, familias, concentración o año lo verán también; tus estaciones,
+            momentos, contextos e inventario son solo tuyos.
+          </Aviso>
+        ) : null}
+
+        {!editando && fichaId ? (
+          <View style={[estilos.tarjeta, { borderColor: color.idTotal }]}>
+            <Parrafo>
+              Usando la ficha de Scentify de <Text style={{ fontWeight: '700' }}>{v.nombre}</Text>. Solo te queda lo
+              tuyo: estaciones, momentos, contextos e inventario.
+            </Parrafo>
+            <Boton
+              titulo="No es este"
+              variante="fantasma"
+              alPulsar={() => {
+                setFichaId(null);
+                setFotoDeFicha(null);
+              }}
+            />
+          </View>
+        ) : null}
+
+        {abrirConIa ? seccionIa : null}
+
+        <Seccion titulo="Perfume">
+          <Campo
+            etiqueta="Nombre"
+            accessibilityLabel="Nombre"
+            value={v.nombre}
+            onChangeText={(nombre) => cambiar({ nombre })}
+            editable={!fichaId || editando}
+            autoCapitalize="words"
+            returnKeyType="next"
+            placeholder="Sauvage"
+          />
+          <Campo
+            etiqueta="Marca"
+            accessibilityLabel="Marca"
+            value={v.marca}
+            onChangeText={(marca) => cambiar({ marca })}
+            editable={!fichaId || editando}
+            autoCapitalize="words"
+            placeholder="Dior"
+          />
+          <Sugerencias
+            texto={v.marca}
+            opciones={vocabulario.marcas}
+            alElegir={(marca) => cambiar({ marca })}
+          />
+          {yaLoTengo?.miPerfumeId ? (
+            <Aviso>
+              Ya tienes {yaLoTengo.nombre} ({[yaLoTengo.marca, yaLoTengo.concentracion].filter(Boolean).join(' · ')}).
+            </Aviso>
+          ) : null}
+          {coincidencias.length > 0 ? (
+            <View style={estilos.tarjeta}>
+              <Text style={[texto.cuerpo, { fontWeight: '600' }]}>Ya está en Scentify</Text>
+              {coincidencias.map((c) => (
+                <Pressable
+                  key={c.id}
+                  accessibilityRole="button"
+                  disabled={cargandoFicha}
+                  onPress={() => {
+                    haptico.seleccion();
+                    if (c.miPerfumeId) router.push(`/coleccion/${c.miPerfumeId}`);
+                    else void usarFicha(c.id);
+                  }}
+                  style={({ pressed }) => [estilos.filaCatalogo, pressed && { backgroundColor: color.superficieAlta }]}
+                >
+                  <FotoFrasco url={c.fotoUrl} nombre={c.nombre} ancho={36} alto={48} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={texto.cuerpo} numberOfLines={1}>
+                      {c.nombre}
+                    </Text>
+                    <Text style={texto.tenue} numberOfLines={1}>
+                      {[c.marca, c.concentracion, c.anioLanzamiento].filter(Boolean).join(' · ')}
+                    </Text>
+                  </View>
+                  <Text style={{ color: color.acento, fontSize: 15 }}>{c.miPerfumeId ? 'Ya lo tienes' : 'Usar'}</Text>
+                </Pressable>
+              ))}
+              <Parrafo tenue style={{ fontSize: 13 }}>
+                Si no es ninguno, sigue: se creará una ficha nueva.
+              </Parrafo>
+            </View>
+          ) : null}
+        </Seccion>
+
+        {abrirConIa ? null : seccionIa}
+
+        <Seccion titulo="Notas" detalle="Varias a la vez separadas por comas">
+          {NIVELES.map(({ clave, titulo }) => (
+            <EditorNotas
+              key={clave}
+              titulo={titulo}
+              notas={v.notas.map((n, i) => ({ ...n, i })).filter((n) => n.nivel === clave)}
+              pendiente={pendientes[clave]}
+              conocidas={vocabulario.notas}
+              alEscribir={(t) => setPendientes((p) => ({ ...p, [clave]: t }))}
+              alAñadir={(t) => añadirNotas(clave, t)}
+              alQuitar={(i) => cambiar({ notas: v.notas.filter((_, j) => j !== i) })}
+            />
+          ))}
+        </Seccion>
+
+        <Seccion titulo="Familias">
+          <FilaChips>
+            {familias.map((f) => (
+              <Chip
+                key={f.id}
+                titulo={f.nombre}
+                activo={v.familiaIds.includes(f.id)}
+                alPulsar={() => cambiar({ familiaIds: alternar(v.familiaIds, f.id) })}
+              />
+            ))}
+          </FilaChips>
+        </Seccion>
+
+        <Seccion titulo="Estaciones" detalle="Mínimo una">
+          <FilaChips>
+            {ESTACIONES.map((e) => (
+              <Chip
+                key={e}
+                titulo={NOMBRE_ESTACION[e]}
+                activo={v.estaciones.includes(e)}
+                alPulsar={() => cambiar({ estaciones: alternar(v.estaciones, e) })}
+              />
+            ))}
+          </FilaChips>
+        </Seccion>
+
+        <Seccion titulo="Momento" detalle="Día, noche o ambos">
+          <FilaChips>
+            {(['DIA', 'NOCHE'] as const).map((m) => (
+              <Chip
+                key={m}
+                titulo={NOMBRE_MOMENTO[m]}
+                activo={v.momentos.includes(m)}
+                alPulsar={() => cambiar({ momentos: alternar(v.momentos, m) })}
+              />
+            ))}
+          </FilaChips>
+        </Seccion>
+
+        <Seccion titulo="Contextos" detalle="Mínimo uno, los que quieras">
+          <FilaChips>
+            {contextos.map((c) => (
+              <Chip
+                key={c.id}
+                titulo={c.nombre}
+                activo={v.contextoIds.includes(c.id)}
+                alPulsar={() => cambiar({ contextoIds: alternar(v.contextoIds, c.id) })}
+              />
+            ))}
+          </FilaChips>
+          <Boton
+            titulo="Sugerir contextos con IA"
+            variante="fantasma"
+            icono={<Ionicons name="sparkles-outline" size={18} color={color.acento} />}
+            alPulsar={() =>
+              void compartirPrompt(
+                promptSugerencia(
+                  {
+                    nombre: v.nombre,
+                    marca: v.marca,
+                    concentracion: v.concentracion || undefined,
+                    anio: v.anioLanzamiento || undefined,
+                    notas: notasFinales(),
+                    familias: familias.filter((f) => v.familiaIds.includes(f.id)).map((f) => f.nombre),
+                  },
+                  contextos.map((c) => c.nombre),
+                ),
+              )
+            }
+          />
+        </Seccion>
+
+        <Seccion titulo="Foto">
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Cambiar la foto del frasco"
+            onPress={menuFoto}
+            style={({ pressed }) => [estilos.filaFoto, pressed && { opacity: 0.7 }]}
+          >
+            {foto ? (
+              <Image source={{ uri: foto }} style={{ width: 72, height: 96 }} contentFit="cover" />
+            ) : (
+              <FotoFrasco url={verFoto} nombre={v.nombre || '?'} ancho={72} alto={96} />
+            )}
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={texto.cuerpo}>{foto ? 'Foto nueva' : foto === null ? 'Sin foto propia' : 'Tu foto del frasco'}</Text>
+              <Text style={texto.tenue}>
+                {foto === undefined && !fotoActual && !fotoDeFicha
+                  ? 'Hazle una foto o elige una de la galería.'
+                  : 'Toca para cambiarla.'}
+              </Text>
+            </View>
+            <Ionicons name="camera-outline" size={22} color={color.acento} />
+          </Pressable>
+        </Seccion>
+
+        <Seccion titulo="Inventario y valoración" detalle="Opcional">
+          <Text style={texto.tenue}>Estado</Text>
+          <Segmentado
+            opciones={estadosPosibles.map((e) => ({ valor: e, titulo: TEXTO_ESTADO[e] }))}
+            valor={v.estado}
+            alCambiar={(estado) => cambiar({ estado })}
+            etiquetaAccesible="Estado"
+          />
+          <Text style={texto.tenue}>Concentración</Text>
+          <FilaChips>
+            {CONCENTRACIONES.map((c) => (
+              <Chip
+                key={c}
+                titulo={c}
+                activo={v.concentracion === c}
+                alPulsar={() => cambiar({ concentracion: v.concentracion === c ? '' : c })}
+              />
+            ))}
+          </FilaChips>
+          <View style={{ flexDirection: 'row', gap: espacio.m }}>
+            <View style={{ flex: 1 }}>
+              <Campo
+                etiqueta="Volumen (ml)"
+                accessibilityLabel="Volumen (ml)"
+                value={v.volumenMl}
+                onChangeText={(t) => cambiar({ volumenMl: t.replace(/\D/g, '') })}
+                keyboardType="number-pad"
+                inputMode="numeric"
+              />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Campo
+                etiqueta="Año"
+                accessibilityLabel="Año"
+                value={v.anioLanzamiento}
+                onChangeText={(t) => cambiar({ anioLanzamiento: t.replace(/\D/g, '').slice(0, 4) })}
+                keyboardType="number-pad"
+                inputMode="numeric"
+                editable={!fichaId || editando}
+              />
+            </View>
+          </View>
+          <View style={{ flexDirection: 'row', gap: espacio.m, alignItems: 'flex-end' }}>
+            <View style={{ flex: 1 }}>
+              <Campo
+                etiqueta="Fecha de compra"
+                accessibilityLabel="Fecha de compra"
+                value={v.fechaCompra}
+                onChangeText={(t) => cambiar({ fechaCompra: t.replace(/[^\d-]/g, '').slice(0, 10) })}
+                placeholder="AAAA-MM-DD"
+                keyboardType="numbers-and-punctuation"
+              />
+            </View>
+            <Chip titulo="Hoy" activo={v.fechaCompra === hoyIso()} alPulsar={() => cambiar({ fechaCompra: hoyIso() })} />
+          </View>
+          <Text style={texto.tenue}>Valoración</Text>
+          <View style={{ flexDirection: 'row', gap: espacio.s }}>
+            {[1, 2, 3, 4, 5].map((n) => {
+              const activo = (v.valoracion ?? 0) >= n;
+              return (
+                <Pressable
+                  key={n}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${n} de 5`}
+                  accessibilityState={{ selected: v.valoracion === n }}
+                  onPress={() => {
+                    haptico.seleccion();
+                    cambiar({ valoracion: v.valoracion === n ? null : n });
+                  }}
+                  style={({ pressed }) => [estilos.estrella, activo && estilos.estrellaActiva, pressed && { opacity: 0.7 }]}
+                >
+                  <Ionicons name={activo ? 'star' : 'star-outline'} size={20} color={activo ? color.sobreAcento : color.textoTenue} />
+                </Pressable>
+              );
+            })}
+          </View>
+          <Campo
+            etiqueta="Notas personales"
+            accessibilityLabel="Notas personales"
+            value={v.notasPersonales}
+            onChangeText={(notasPersonales) => cambiar({ notasPersonales })}
+            multiline
+            style={estilos.areaTexto}
+          />
+        </Seccion>
+
+        {error ? <Aviso tipo="error">{error}</Aviso> : null}
+        <View style={{ gap: espacio.s }}>
+          <Boton titulo={guardando ? 'Guardando…' : textoFinal} cargando={guardando} alPulsar={() => void guardar()} />
+          {faltan.length > 0 ? (
+            <Parrafo tenue style={{ textAlign: 'center', fontSize: 14 }}>
+              Falta marcar {faltan.join(', ')}.
+            </Parrafo>
+          ) : null}
+        </View>
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+/* ----------------------------------------------------------------- piezas */
+
+function Seccion({ titulo, detalle, children }: { titulo: string; detalle?: string; children: ReactNode }) {
+  return (
+    <View style={{ gap: espacio.m }}>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: espacio.s }}>
+        <Text accessibilityRole="header" style={texto.subtitulo}>
+          {titulo}
+        </Text>
+        {detalle ? <Text style={[texto.tenue, { fontSize: 13 }]}>{detalle}</Text> : null}
+      </View>
+      {children}
+    </View>
+  );
+}
+
+/** Autocompletado sencillo: hasta seis opciones que empiezan por lo escrito. */
+function Sugerencias({ texto: escrito, opciones, alElegir }: { texto: string; opciones: string[]; alElegir: (v: string) => void }) {
+  const buscado = normalizar(escrito);
+  const lista = useMemo(() => {
+    if (buscado.length < 2) return [];
+    return opciones
+      .filter((o) => {
+        const n = normalizar(o);
+        return n !== buscado && (n.startsWith(buscado) || n.includes(` ${buscado}`));
+      })
+      .slice(0, 6);
+  }, [buscado, opciones]);
+  if (lista.length === 0) return null;
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="handled" contentContainerStyle={{ gap: espacio.s }}>
+      {lista.map((o) => (
+        <Pressable
+          key={o}
+          accessibilityRole="button"
+          accessibilityLabel={`Usar ${o}`}
+          hitSlop={4}
+          onPress={() => {
+            haptico.seleccion();
+            alElegir(o);
+          }}
+          style={({ pressed }) => [estilos.sugerencia, pressed && { backgroundColor: color.superficieAlta }]}
+        >
+          <Text style={{ color: color.texto, fontSize: 15 }}>{o}</Text>
+        </Pressable>
+      ))}
+    </ScrollView>
+  );
+}
+
+function EditorNotas({
+  titulo,
+  notas,
+  pendiente,
+  conocidas,
+  alEscribir,
+  alAñadir,
+  alQuitar,
+}: {
+  titulo: string;
+  notas: { nombre: string; i: number }[];
+  pendiente: string;
+  conocidas: { id: string; nombre: string }[];
+  alEscribir: (t: string) => void;
+  alAñadir: (t?: string) => void;
+  alQuitar: (i: number) => void;
+}) {
+  const nombres = useMemo(() => conocidas.map((n) => n.nombre), [conocidas]);
+  const ultimo = pendiente.split(/[,;]/).pop() ?? '';
+  return (
+    <View style={{ gap: espacio.s }}>
+      <Text style={[texto.cuerpo, { fontWeight: '600' }]}>{titulo}</Text>
+      {notas.length > 0 ? (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: espacio.s }}>
+          {notas.map((n) => (
+            <Pressable
+              key={`${n.nombre}-${n.i}`}
+              accessibilityRole="button"
+              accessibilityLabel={`Quitar ${n.nombre}`}
+              hitSlop={4}
+              onPress={() => {
+                haptico.seleccion();
+                alQuitar(n.i);
+              }}
+              style={({ pressed }) => [estilos.nota, pressed && { opacity: 0.7 }]}
+            >
+              <Text style={{ color: color.sobreAcento, fontSize: 15 }}>{n.nombre}</Text>
+              <Ionicons name="close" size={15} color={color.sobreAcento} />
+            </Pressable>
+          ))}
+        </View>
+      ) : null}
+      <View style={{ flexDirection: 'row', gap: espacio.s }}>
+        <TextInput
+          value={pendiente}
+          onChangeText={alEscribir}
+          onSubmitEditing={() => alAñadir()}
+          onBlur={() => alAñadir()}
+          submitBehavior="submit"
+          returnKeyType="done"
+          placeholder={`Añadir nota de ${titulo.toLowerCase()}…`}
+          placeholderTextColor={color.textoTenue}
+          selectionColor={color.acento}
+          keyboardAppearance="dark"
+          accessibilityLabel={`Añadir nota de ${titulo.toLowerCase()}`}
+          style={estilos.campoNota}
+        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={`Añadir a ${titulo.toLowerCase()}`}
+          disabled={!pendiente.trim()}
+          onPress={() => alAñadir()}
+          style={({ pressed }) => [estilos.botonMas, !pendiente.trim() && { opacity: 0.4 }, pressed && { opacity: 0.6 }]}
+        >
+          <Ionicons name="add" size={22} color={color.texto} />
+        </Pressable>
+      </View>
+      <Sugerencias
+        texto={ultimo.trim()}
+        opciones={nombres}
+        alElegir={(nombre) => {
+          const previas = pendiente.split(/[,;]/).slice(0, -1).join(',');
+          alAñadir(previas ? `${previas},${nombre}` : nombre);
+        }}
+      />
+    </View>
+  );
+}
+
+/** Lo que cuenta el agente, de donde lo saca y lo que no se ha podido usar. */
+function ResumenDePrompt({ ficha, familias }: { ficha: FichaDePrompt; familias: { id: string; slug: string; nombre: string }[] }) {
+  const sinFamilia = ficha.acordes.filter((a) => familiasDeAcordes([a], familias).length === 0);
+  const hosts = ficha.fuentes
+    .map((u) => {
+      try {
+        return new URL(u).hostname.replace(/^www\./, '');
+      } catch {
+        return null;
+      }
+    })
+    .filter(Boolean);
+  return (
+    <View style={[estilos.tarjeta, { borderColor: color.idTotal }]}>
+      <Text style={[texto.cuerpo, { fontWeight: '600' }]}>Rellenado con la respuesta de tu agente de IA</Text>
+      <Parrafo tenue style={{ fontSize: 14 }}>Revísalo antes de guardar.</Parrafo>
+      {ficha.resumen ? <Parrafo style={{ fontSize: 15 }}>{ficha.resumen}</Parrafo> : null}
+      {ficha.acordes.length > 0 ? (
+        <Parrafo tenue style={{ fontSize: 13 }}>
+          Acordes: {ficha.acordes.join(', ')}.{sinFamilia.length > 0 ? ` Sin familia en Scentify: ${sinFamilia.join(', ')}.` : ''}
+        </Parrafo>
+      ) : null}
+      {ficha.parecidos.length > 0 ? (
+        <Parrafo tenue style={{ fontSize: 13 }}>
+          Me recuerda a: {ficha.parecidos.map((p) => (p.marca ? `${p.nombre} (${p.marca})` : p.nombre)).join(', ')}
+        </Parrafo>
+      ) : null}
+      {hosts.length > 0 ? <Parrafo tenue style={{ fontSize: 13 }}>Fuentes: {hosts.join(', ')}</Parrafo> : null}
+      {ficha.descartado.length > 0 ? (
+        <Parrafo tenue style={{ fontSize: 13 }}>No se ha usado: {ficha.descartado.join(', ')}.</Parrafo>
+      ) : null}
+    </View>
+  );
+}
+
+const estilos = StyleSheet.create({
+  contenido: { padding: espacio.l, gap: espacio.xxl, paddingBottom: espacio.xxl * 3 },
+  tarjeta: {
+    backgroundColor: color.superficie,
+    borderWidth: 1,
+    borderColor: color.borde,
+    padding: espacio.l,
+    gap: espacio.s,
+  },
+  areaTexto: { minHeight: 110, textAlignVertical: 'top' },
+  filaCatalogo: { flexDirection: 'row', alignItems: 'center', gap: espacio.m, minHeight: TACTIL + 8, paddingVertical: espacio.xs },
+  filaFoto: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: espacio.l,
+    backgroundColor: color.superficie,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: color.borde,
+    padding: espacio.m,
+  },
+  sugerencia: {
+    minHeight: 40,
+    paddingHorizontal: espacio.m,
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: color.bordeControl,
+  },
+  nota: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    minHeight: 40,
+    paddingHorizontal: espacio.m,
+    backgroundColor: color.acento,
+  },
+  campoNota: {
+    flex: 1,
+    minHeight: TACTIL,
+    borderWidth: 1,
+    borderColor: color.bordeControl,
+    backgroundColor: color.superficie,
+    color: color.texto,
+    paddingHorizontal: espacio.l,
+    fontSize: 16,
+  },
+  botonMas: {
+    width: TACTIL,
+    height: TACTIL,
+    borderWidth: 1,
+    borderColor: color.bordeControl,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  estrella: {
+    flex: 1,
+    minHeight: TACTIL,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1,
+    borderColor: color.bordeControl,
+  },
+  estrellaActiva: { backgroundColor: color.acento, borderColor: color.acento },
+});
+

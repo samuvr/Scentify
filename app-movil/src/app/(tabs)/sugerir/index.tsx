@@ -1,9 +1,5 @@
-import { Pantalla, Parrafo } from '~/componentes/ui';
+import { PantallaSugerir } from '~/pantallas/sugerir/PantallaSugerir';
 
-export default function Inicio() {
-  return (
-    <Pantalla bordes={[]}>
-      <Parrafo tenue>Pantalla en construcción.</Parrafo>
-    </Pantalla>
-  );
+export default function Sugerir() {
+  return <PantallaSugerir />;
 }
