@@ -140,7 +140,6 @@ cuando('registro de cuentas nuevas', () => {
     let perfumes: typeof import('@/servicios/perfumes');
     let usos: typeof import('@/servicios/usos');
     let consultas: typeof import('@/servicios/consultas');
-    let datos: typeof import('@/servicios/datos');
     let wishlist: typeof import('@/servicios/wishlist');
     let yo: string;
     let otra: string;
@@ -163,7 +162,6 @@ cuando('registro de cuentas nuevas', () => {
       perfumes = await import('@/servicios/perfumes');
       usos = await import('@/servicios/usos');
       consultas = await import('@/servicios/consultas');
-      datos = await import('@/servicios/datos');
       wishlist = await import('@/servicios/wishlist');
 
       const a = await registrar(correo('yo'));
@@ -243,48 +241,6 @@ cuando('registro de cuentas nuevas', () => {
         notasFondo: ['Cuero'],
       });
       expect(await wishlist.notasFondoDeDeseo(deseo)).toEqual(['Ámbar']);
-    });
-
-    it('una copia manipulada no mete filas en los perfumes de otra cuenta', async () => {
-      const copia = await datos.copiaCompleta(yo);
-      // La copia solo lleva lo propio.
-      expect(copia.perfumes.every((p) => p.userId === yo)).toBe(true);
-      expect(copia.perfumes.some((p) => p.id === suPerfume)).toBe(false);
-
-      const [suFrasco] = await db
-        .select()
-        .from(esquema.perfume)
-        .where(orm.eq(esquema.perfume.id, suPerfume));
-      const [vetiver] = await db
-        .select()
-        .from(esquema.nota)
-        .where(orm.eq(esquema.nota.nombreNormalizado, 'vetiver'));
-      const manipulada = {
-        ...copia,
-        // Filas que apuntan al frasco y a la ficha de la otra cuenta.
-        fichaNota: [
-          ...copia.fichaNota,
-          { fichaId: suFrasco!.fichaId, notaId: vetiver!.id, nivel: 'SALIDA' as const, orden: 9 },
-        ],
-        perfumeEstacion: [...copia.perfumeEstacion, { perfumeId: suPerfume, estacion: 'VERANO' as const }],
-        perfumeContexto: [...copia.perfumeContexto, { perfumeId: suPerfume, contextoId: suContexto }],
-      };
-      await datos.restaurarCopia(yo, manipulada);
-
-      const suyas = await db
-        .select()
-        .from(esquema.perfumeEstacion)
-        .where(orm.eq(esquema.perfumeEstacion.perfumeId, suPerfume));
-      expect(suyas.map((f) => f.estacion)).toEqual(['OTONO']);
-      const notas = await db
-        .select()
-        .from(esquema.fichaNota)
-        .where(orm.eq(esquema.fichaNota.fichaId, suFrasco!.fichaId));
-      expect(notas.map((n) => n.nivel)).toEqual(['FONDO']);
-
-      // Y lo propio vuelve entero.
-      const tras = await consultas.listarColeccion(yo);
-      expect(tras.map((p) => p.nombre).sort()).toEqual([`El mío ${RONDA}`, `Otro mío ${RONDA}`]);
     });
   });
 });

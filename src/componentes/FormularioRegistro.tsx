@@ -691,9 +691,6 @@ export function FormularioRegistro({
                 >
                   Añadirlo
                 </Link>
-                <Link href="/importar" className="boton-fantasma px-3 text-sm">
-                  Desde Fragrantica
-                </Link>
                 <Link
                   href={fechaFija ? `/decant?fecha=${fechaFija}` : '/decant'}
                   className="boton-fantasma px-3 text-sm"

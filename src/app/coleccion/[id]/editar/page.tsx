@@ -1,6 +1,6 @@
 /**
  * Edicion de la ficha: abre en la revision de una pantalla, con los pasos a
- * mano para corregir. Con ?fragrantica=1 vuelve a leer la ficha guardada.
+ * mano para corregir. Con ?ia=1 abre en el paso de rehacer la ficha con IA.
  */
 import { urlDeFotoPropia } from '@/dominio/foto';
 import { notFound, redirect } from 'next/navigation';
@@ -38,13 +38,13 @@ export default async function PaginaEditar({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ fragrantica?: string; comprado?: string }>;
+  searchParams: Promise<{ ia?: string; comprado?: string }>;
 }) {
   const userId = await usuarioActual();
   if (!userId) redirect('/login');
 
   const { id } = await params;
-  const { fragrantica, comprado } = await searchParams;
+  const { ia, comprado } = await searchParams;
   if (!esUuid(id)) notFound();
   const [ficha, contextos, familias, notas] = await Promise.all([
     fichaDePerfume(userId, id),
@@ -86,7 +86,7 @@ export default async function PaginaEditar({
         contextos={contextos.map((c) => ({ id: c.id, nombre: c.nombre }))}
         familias={familias.map((f) => ({ id: f.id, slug: f.slug, nombre: f.nombre }))}
         notasConocidas={notas.map((n) => n.nombre)}
-        consultarAlAbrir={fragrantica === '1' && Boolean(iniciales.fragranticaUrl)}
+        abrirConIa={ia === '1'}
         recienComprado={recienComprado}
         fotoActual={
           ficha.perfume.tieneFoto

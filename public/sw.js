@@ -9,9 +9,9 @@
  *  3. Reenviar la cola de registros de usos cuando vuelve la cobertura.
  *  4. Enseñar el recordatorio diario que manda el servidor (seccion 10.4).
  *
- * Lo que NO hace: cachear la consulta a Fragrantica ni la de idoneidad. La
- * primera no tiene sentido sin red y la segunda debe fallar limpiamente para
- * que el formulario diga que no ha podido calcularla.
+ * Lo que NO hace: cachear la consulta de idoneidad ni las exportaciones. La
+ * idoneidad debe fallar limpiamente sin red para que el formulario diga que no
+ * ha podido calcularla, y las exportaciones son la cuenta entera en un fichero.
  */
 
 /**
@@ -39,8 +39,10 @@
  *     con el codigo viejo.
  * v11: tampoco se guarda el editor con ?fragrantica=1, que vuelve a leer la
  *     ficha al abrirse: una copia vieja lo hacia con el codigo anterior.
+ * v13: fuera la lectura de Fragrantica y el importador. El alta y Evaluar
+ *     con ?respuesta= (lo compartido desde el agente de IA) van a la red.
  */
-const VERSION = 'v12';
+const VERSION = 'v14';
 const CACHE_ARMAZON = `scentify-armazon-${VERSION}`;
 const CACHE_DATOS = `scentify-datos-${VERSION}`;
 const ETIQUETA_SYNC = 'sincronizar-usos';
@@ -166,11 +168,10 @@ self.addEventListener('fetch', (evento) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Estos dos tienen que fallar de verdad cuando no hay red, no dar una
+  // La idoneidad tiene que fallar de verdad cuando no hay red, no dar una
   // respuesta vieja que confunda. Las exportaciones, incluida la copia
   // completa, no se guardan: son la cuenta entera en un fichero.
   if (
-    url.pathname.startsWith('/api/fragrantica') ||
     url.pathname.startsWith('/api/idoneidad') ||
     url.pathname.startsWith('/api/exportar')
   ) {
@@ -187,12 +188,14 @@ self.addEventListener('fetch', (evento) => {
     return;
   }
 
-  // El alta con lo que llega de Fragrantica es de un solo uso: lo que trae
-  // depende del catalogo de ese momento, y una copia vieja lo enseñaria mal.
-  // Igual con el decant nuevo.
+  // El alta con parametros (lo compartido desde el agente de IA, un deseo)
+  // es de un solo uso: depende del catalogo de ese momento, y una copia vieja
+  // lo enseñaria mal. Igual con el decant nuevo y Evaluar.
   if (
     request.mode === 'navigate' &&
     (url.pathname === '/coleccion/nuevo' ||
+      url.pathname === '/coleccion/varios' ||
+      url.pathname === '/evaluar' ||
       url.pathname === '/decant' ||
       url.pathname === '/muestra' ||
       /^\/coleccion\/[^/]+\/editar$/.test(url.pathname)) &&

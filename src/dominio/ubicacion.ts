@@ -56,13 +56,35 @@ function nombrePais(codigo: string): string {
 }
 
 /**
- * Ubicacion aproximada a partir de las cabeceras `x-vercel-ip-*`. Devuelve
- * null fuera de Vercel (en local, en los tests, en el cron) o si faltan las
- * coordenadas.
+ * Ubicacion aproximada de la peticion: la del movil si la app la manda y, si
+ * no, la de la IP en las cabeceras `x-vercel-ip-*`. Devuelve null fuera de
+ * Vercel (en local, en los tests, en el cron) o si faltan las coordenadas.
  */
 export function ubicacionDesdeCabeceras(
   leer: (nombre: string) => string | null | undefined,
 ): Ubicacion | null {
+  return ubicacionDelMovil(leer('x-ubicacion')) ?? ubicacionDeLaIp(leer);
+}
+
+/**
+ * La que manda la app nativa en `X-Ubicacion: lat,lon[,etiqueta]` (etiqueta
+ * codificada como URI), mucho mejor que la de la IP. Se redondea a dos
+ * decimales, ~1 km: para el tiempo basta y no se guarda nada mas fino.
+ */
+export function ubicacionDelMovil(valor: string | null | undefined): Ubicacion | null {
+  if (!valor) return null;
+  const [latTexto, lonTexto, ...resto] = valor.split(',');
+  const lat = Number(latTexto);
+  const lon = Number(lonTexto);
+  if (!latTexto?.trim() || !lonTexto?.trim()) return null;
+  if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
+  if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+  const redondear = (n: number) => Math.round(n * 100) / 100;
+  const etiqueta = resto.length > 0 ? decodificar(resto.join(',')).trim().slice(0, 120) : '';
+  return { lat: redondear(lat), lon: redondear(lon), etiqueta: etiqueta || 'Tu ubicación' };
+}
+
+function ubicacionDeLaIp(leer: (nombre: string) => string | null | undefined): Ubicacion | null {
   const lat = Number(leer('x-vercel-ip-latitude'));
   const lon = Number(leer('x-vercel-ip-longitude'));
   if (!leer('x-vercel-ip-latitude') || !leer('x-vercel-ip-longitude')) return null;

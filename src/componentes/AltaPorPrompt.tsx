@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * «Añadir mediante prompt»: para los perfumes que no estan en Fragrantica.
+ * «Ficha con IA»: la forma de rellenar la ficha de un perfume.
  *
  * Dos tiempos en la misma tarjeta: primero el prompt para copiarlo a
  * cualquier agente de IA con busqueda en internet; despues, un cuadro donde
@@ -12,19 +12,22 @@ import { useState } from 'react';
 import type { FichaDePrompt, LecturaRespuesta } from '@/dominio/ficha-por-prompt';
 
 export function AltaPorPrompt({
+  abiertoAlInicio = false,
   listo,
   generar,
   leer,
   aplicar,
 }: {
+  /** En su propio paso del alta se abre ya con el prompt, sin un toque de mas. */
+  abiertoAlInicio?: boolean;
   /** Sin nombre y marca no hay perfume que buscar. */
   listo: boolean;
   generar: () => string;
   leer: (texto: string) => LecturaRespuesta;
   aplicar: (ficha: FichaDePrompt) => void;
 }) {
-  const [abierto, setAbierto] = useState(false);
-  const [prompt, setPrompt] = useState('');
+  const [abierto, setAbierto] = useState(abiertoAlInicio && listo);
+  const [prompt, setPrompt] = useState(() => (abiertoAlInicio && listo ? generar() : ''));
   const [copiado, setCopiado] = useState<'no' | 'si' | 'error'>('no');
   const [respuesta, setRespuesta] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -52,9 +55,9 @@ export function AltaPorPrompt({
     return (
       <div className="tarjeta space-y-3">
         <div>
-          <p className="font-medium">¿No está en Fragrantica?</p>
+          <p className="font-medium">Rellenar con IA</p>
           <p className="mt-1 text-sm text-texto-tenue">
-            Te damos un prompt para tu agente de IA (Claude, ChatGPT, Gemini…). Busca el perfume en
+            Te damos un prompt para tu agente de IA (ChatGPT, Claude, Gemini…). Busca el perfume en
             internet y te devuelve la ficha; la pegas aquí y se rellena todo.
           </p>
         </div>
@@ -68,7 +71,7 @@ export function AltaPorPrompt({
           }}
           className="boton-secundario w-full"
         >
-          Añadir mediante prompt
+          Preparar el prompt
         </button>
         {!listo ? (
           <p className="text-xs text-texto-tenue">Escribe antes el nombre y la marca.</p>
@@ -83,6 +86,8 @@ export function AltaPorPrompt({
         <p className="font-medium">1. Copia el prompt</p>
         <p className="text-texto-tenue">
           Pégalo en una conversación nueva de tu agente de IA, con la búsqueda en internet activada.
+          En el móvil, cuando conteste, puedes compartir su respuesta hacia Scentify en vez de
+          copiarla.
         </p>
         <textarea
           readOnly

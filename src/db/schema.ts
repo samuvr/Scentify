@@ -542,6 +542,33 @@ export const recomendacionDescarte = pgTable(
 );
 
 /**
+ * Sesiones de la app nativa (API `/api/v1`). La web sigue con su cookie
+ * firmada; la app guarda un token en el llavero del sistema y lo manda en
+ * `Authorization: Bearer`.
+ *
+ * Solo se guarda el SHA-256 del token: quien lea la base no puede entrar con
+ * lo que ve. Una fila por dispositivo, para poder cerrar la sesion de uno sin
+ * tocar los demas (y todas al borrar la cuenta, por la cascada).
+ */
+export const tokenApi = pgTable(
+  'token_api',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => usuario.id, { onDelete: 'cascade' }),
+    hash: text('hash').notNull().unique(),
+    /** Lo que la app diga de si misma («iPhone de Ana»), para reconocerlo. */
+    dispositivo: text('dispositivo'),
+    creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+    /** Se actualiza como mucho una vez al dia: basta para ver los abandonados. */
+    usadoEn: timestamp('usado_en', { withTimezone: true }).notNull().defaultNow(),
+    caducaEn: timestamp('caduca_en', { withTimezone: true }).notNull(),
+  },
+  (t) => [index('idx_token_api_usuario').on(t.userId)],
+);
+
+/**
  * Suscripcion de avisos del navegador (seccion 10.4).
  *
  * Un mismo usuario puede tener varias: el movil, la tablet, el escritorio. El

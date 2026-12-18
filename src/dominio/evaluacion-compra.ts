@@ -21,7 +21,7 @@
  * 4. Con 0,6 o mas, merece la pena; con 0,3 o mas, aporta algo; por debajo,
  *    es prescindible.
  * 5. Si se parece a uno que ya tengo (por la piramide entera, salida,
- *    corazon y fondo, ver parecido-notas; o porque Fragrantica dice que
+ *    corazon y fondo, ver parecido-notas; o porque su ficha dice que
  *    recuerda a el), baja un escalon: puede caer en una casilla floja y aun
  *    asi ser casi el mismo frasco.
  *
@@ -53,12 +53,12 @@ export interface PerfumeParecido {
   perfumeId: string;
   nombre: string;
   marca: string;
-  /** Notas comunes por nivel; vacias si solo lo dice Fragrantica. */
+  /** Notas comunes por nivel; vacias si solo lo dice la ficha. */
   comunes: Record<NivelNota, string[]>;
-  /** Puntos sobre las notas del mas corto, de 0 a 1; null si solo lo dice Fragrantica. */
+  /** Puntos sobre las notas del mas corto, de 0 a 1; null si solo lo dice la ficha. */
   proporcion: number | null;
-  /** Fragrantica lo pone en «Esta fragancia me recuerda a». */
-  segunFragrantica: boolean;
+  /** La ficha del candidato lo pone en «Me recuerda a». */
+  segunFicha: boolean;
 }
 
 export interface Competidor {
@@ -145,8 +145,8 @@ function cubre(
 
 /**
  * Los perfumes de la coleccion que se parecen al candidato: los de notas
- * comunes (ya calculados con parecidosPorNotas) y los que Fragrantica pone en
- * «me recuerda a», buscados por nombre (y marca, si la trae).
+ * comunes (ya calculados con parecidosPorNotas) y los que la ficha del candidato
+ * pone en «me recuerda a», buscados por nombre (y marca, si la trae).
  */
 export function parecidosEnLaColeccion(
   porNotas: ParecidoPorNotas[],
@@ -161,7 +161,7 @@ export function parecidosEnLaColeccion(
       marca: s.marca,
       comunes: s.comunes,
       proporcion: s.proporcion,
-      segunFragrantica: false,
+      segunFicha: false,
     });
   }
   const mios = coleccion.filter((p) => p.estado === 'LO_TENGO' && !p.archivado);
@@ -173,7 +173,7 @@ export function parecidosEnLaColeccion(
       if (normalizar(p.nombre) !== nombre) continue;
       if (marca && normalizar(p.marca) !== marca) continue;
       const previo = porId.get(p.id);
-      if (previo) previo.segunFragrantica = true;
+      if (previo) previo.segunFicha = true;
       else {
         porId.set(p.id, {
           perfumeId: p.id,
@@ -181,14 +181,14 @@ export function parecidosEnLaColeccion(
           marca: p.marca,
           comunes: { SALIDA: [], CORAZON: [], FONDO: [] },
           proporcion: null,
-          segunFragrantica: true,
+          segunFicha: true,
         });
       }
     }
   }
   return [...porId.values()].sort(
     (a, b) =>
-      Number(b.segunFragrantica) - Number(a.segunFragrantica) ||
+      Number(b.segunFicha) - Number(a.segunFicha) ||
       (b.proporcion ?? 0) - (a.proporcion ?? 0) ||
       a.nombre.localeCompare(b.nombre, 'es'),
   );

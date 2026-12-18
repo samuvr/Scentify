@@ -2,7 +2,7 @@
 import 'server-only';
 import { and, eq, inArray } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
-import { detectarSolapamiento, type Solapamiento } from '@/dominio/solapamiento';
+import { detectarSolapamiento, explicarSolapamiento, type Solapamiento } from '@/dominio/solapamiento';
 import { normalizar } from '@/dominio/texto';
 
 export interface DatosDeseo {
@@ -42,7 +42,7 @@ export async function actualizarDeseo(
   userId: string,
   id: string,
   datos: DatosDeseo,
-): Promise<void> {
+): Promise<boolean> {
   const db = crearDb();
   const actualizados = await db
     .update(schema.wishlist)
@@ -51,15 +51,19 @@ export async function actualizarDeseo(
     .returning({ id: schema.wishlist.id });
 
   // Las notas de fondo no llevan `user_id`: solo se tocan si el deseo es suyo.
-  if (actualizados.length === 0) return;
+  if (actualizados.length === 0) return false;
   await guardarNotasFondo(id, datos.notasFondo ?? []);
+  return true;
 }
 
-export async function borrarDeseo(userId: string, id: string): Promise<void> {
+/** Devuelve si habia un deseo suyo que borrar. */
+export async function borrarDeseo(userId: string, id: string): Promise<boolean> {
   const db = crearDb();
-  await db
+  const borrados = await db
     .delete(schema.wishlist)
-    .where(and(eq(schema.wishlist.userId, userId), eq(schema.wishlist.id, id)));
+    .where(and(eq(schema.wishlist.userId, userId), eq(schema.wishlist.id, id)))
+    .returning({ id: schema.wishlist.id });
+  return borrados.length > 0;
 }
 
 /** "Convertir en coleccion": marca el deseo como convertido (4.5). */
@@ -176,4 +180,15 @@ export async function solapamientoConLaColeccion(
   }
 
   return detectarSolapamiento(notasFondo, [...porPerfume.values()]);
+}
+
+/**
+ * El aviso de la seccion 10.2 en una frase, o null si el deseo no se parece a
+ * nada de la coleccion. No bloquea: el deseo ya esta guardado.
+ */
+export async function avisoDeSolapamiento(userId: string, notasFondo: string[]): Promise<string | null> {
+  const solapamientos = await solapamientoConLaColeccion(userId, notasFondo);
+  if (solapamientos.length === 0) return null;
+  const detalle = solapamientos.map((s) => `${s.nombre} (${s.comunes.join(', ')})`).join(' · ');
+  return `${explicarSolapamiento(solapamientos)} ${detalle}`;
 }

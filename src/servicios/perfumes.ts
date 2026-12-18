@@ -16,6 +16,7 @@
 import 'server-only';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
+import { decodificarFoto } from '@/dominio/foto';
 import type { ParecidosLeidos } from '@/dominio/parecidos';
 import { claveBusqueda, normalizar } from '@/dominio/texto';
 import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
@@ -46,7 +47,7 @@ export interface DatosPerfume {
   notasPersonales?: string | null;
   /**
    * Foto propia del frasco como data URL. Sin el campo, la que hubiera se
-   * queda (el CSV y las copias no la traen); con null, se quita.
+   * queda (el formulario no la manda si no se toca); con null, se quita.
    */
   foto?: string | null;
   fragranticaUrl?: string | null;
@@ -181,6 +182,29 @@ async function fichaConLaMismaClave(datos: DatosFicha): Promise<string | null> {
   return fila?.id ?? null;
 }
 
+/** La foto propia de un frasco, solo para su dueño, o null. */
+export async function fotoPropia(
+  userId: string,
+  perfumeId: string,
+): Promise<{ bytes: Buffer; tipo: string } | null> {
+  const [fila] = await crearDb()
+    .select({ foto: schema.perfume.foto })
+    .from(schema.perfume)
+    .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)))
+    .limit(1);
+  return fila?.foto ? decodificarFoto(fila.foto) : null;
+}
+
+/**
+ * La ficha del catalogo con la misma clave (nombre + marca + concentracion),
+ * si ya existe. Para avisar antes de un alta de que ya se tiene.
+ */
+export async function fichaPorClave(
+  datos: Pick<DatosFicha, 'nombre' | 'marca' | 'concentracion'>,
+): Promise<string | null> {
+  return fichaConLaMismaClave({ ...datos, notas: [], familiaIds: [] });
+}
+
 /** Reescribe la piramide y las familias de una ficha. Siempre a la vez. */
 async function sincronizarFicha(fichaId: string, datos: DatosFicha): Promise<void> {
   const db = crearDb();
@@ -309,7 +333,7 @@ async function sobrescribirFicha(fichaId: string, datos: DatosFicha): Promise<st
 
 /**
  * Busca la ficha por su clave y, si no existe, la crea. Si existe solo rellena
- * lo que le falte. Es la via del alta a mano, del CSV y de las copias.
+ * lo que le falte. Es la via del alta.
  */
 export async function resolverFicha(userId: string, datos: DatosFicha): Promise<string> {
   const existente = await fichaConLaMismaClave(datos);
@@ -333,27 +357,6 @@ export async function resolverFicha(userId: string, datos: DatosFicha): Promise<
   }
   await sincronizarFicha(creada.id, datos);
   return creada.id;
-}
-
-/**
- * Refresca «Esta fragancia me recuerda a» de una ficha con lo que trae el
- * boton «Enviar a Scentify» sobre un perfume que ya se tiene. Si la ficha no
- * tenia URL de Fragrantica, se queda con esta: la proxima vez se reconoce a
- * la primera.
- */
-export async function guardarParecidos(
-  fichaId: string,
-  parecidos: ParecidosLeidos,
-  fragranticaUrl: string,
-): Promise<void> {
-  const db = crearDb();
-  await db
-    .update(schema.ficha)
-    .set({
-      parecidos,
-      fragranticaUrl: sql`coalesce(${schema.ficha.fragranticaUrl}, ${fragranticaUrl})`,
-    })
-    .where(eq(schema.ficha.id, fichaId));
 }
 
 /** Una ficha sin ningun frasco que ha dejado de hacer falta tras moverlo. */
@@ -630,58 +633,4 @@ export async function cambiarConcentracion(
       .where(eq(schema.perfume.id, perfumeId));
     await borrarFichaSiHuerfana(fichaId);
   }
-}
-
-/* -------------------------------------------- actualizacion desde CSV */
-
-/** Lo que una fila de CSV puede cambiar de un frasco que ya existe. */
-export interface CambiosFrascoImportado {
-  contextoIds: string[];
-  estaciones: Estacion[];
-  momentos: Momento[];
-  /** Solo se tocan los que vengan: `undefined` deja lo que hubiera. */
-  estado?: EstadoPerfume;
-  volumenMl?: number;
-  fechaCompra?: string;
-  valoracion?: number;
-  notasPersonales?: string;
-  /** La ficha solo se completa: lo que ya tenga no se pisa. */
-  ficha: DatosFicha;
-}
-
-/**
- * Recategoriza un frasco propio con lo que trae una fila de CSV.
- *
- * Contextos, estaciones y momentos se reescriben, que es para lo que existe:
- * corregir la categorizacion de muchos frascos de una vez. Del resto del
- * frasco solo cambia lo que venga relleno, y la ficha, que es de todos, solo
- * se completa con lo que le falte, como en un alta por CSV.
- */
-export async function actualizarFrascoImportado(
-  userId: string,
-  perfumeId: string,
-  cambios: CambiosFrascoImportado,
-): Promise<void> {
-  if (cambios.contextoIds.length === 0) throw new ErrorValidacion('Marca al menos un contexto.');
-  if (cambios.estaciones.length === 0) throw new ErrorValidacion('Marca al menos una estación.');
-  if (cambios.momentos.length === 0) throw new ErrorValidacion('Marca al menos un momento del día.');
-  await comprobarContextos(userId, cambios.contextoIds);
-
-  const db = crearDb();
-  const [frasco] = await db
-    .update(schema.perfume)
-    .set({
-      estado: cambios.estado,
-      volumenMl: cambios.volumenMl,
-      fechaCompra: cambios.fechaCompra,
-      valoracion: cambios.valoracion,
-      notasPersonales: cambios.notasPersonales,
-      actualizadoEn: new Date(),
-    })
-    .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)))
-    .returning({ fichaId: schema.perfume.fichaId });
-  if (!frasco) throw new ErrorValidacion('Perfume no encontrado.');
-
-  await sincronizarFrasco(perfumeId, cambios);
-  await completarFicha(frasco.fichaId, cambios.ficha);
 }

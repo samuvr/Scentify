@@ -13,22 +13,18 @@ import {
   listarFamilias,
   marcasDeLaColeccion,
   notasDeLaColeccion,
-  type FiltrosColeccion,
 } from '@/servicios/consultas';
+import { filtrosDeColeccion } from '@/servicios/pantallas';
 import { formatearFecha } from '@/componentes/BloquePromedios';
 import { tonoDePerfume } from '@/componentes/tono-familia';
 import { FotoFrasco } from '@/componentes/FotoFrasco';
 import { fotoDePerfume } from '@/dominio/foto';
 import { Filtros } from './Filtros';
-import { uuidOVacio } from '@/dominio/navegacion';
-import { esDecant, ESTADOS_PERFUME } from '@/dominio/tipos';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Colección' };
 
 export const dynamic = 'force-dynamic';
-
-const ORDENES = ['nombre', 'marca', 'ultimo-uso', 'mas-usado'] as const;
 
 export default async function PaginaColeccion({
   searchParams,
@@ -40,24 +36,7 @@ export default async function PaginaColeccion({
 
   const p = await searchParams;
   const decants = p.tipo === 'decants';
-  const filtros: FiltrosColeccion = {
-    texto: p.q,
-    tipo: decants ? 'decants' : 'frascos',
-    estado: ESTADOS_PERFUME.find((e) => e === p.estado && esDecant(e) === decants),
-    marca: p.marca,
-    familiaId: uuidOVacio(p.familia),
-    notaId: uuidOVacio(p.nota),
-    contextoId: uuidOVacio(p.contexto),
-    // Un valor desconocido en la URL se ignora: antes tumbaba la pantalla.
-    estacion: (['PRIMAVERA', 'VERANO', 'OTONO', 'INVIERNO'] as const).find((e) => e === p.estacion),
-    momento: (['DIA', 'NOCHE'] as const).find((m) => m === p.momento),
-    valoracionMinima: Number(p.valoracion) >= 1 ? Math.min(5, Number(p.valoracion)) : undefined,
-    incluirArchivados: p.archivados === '1',
-    orden: (ORDENES as readonly string[]).includes(p.orden ?? '')
-      ? (p.orden as FiltrosColeccion['orden'])
-      : 'nombre',
-    sentido: (['asc', 'desc'] as const).find((d) => d === p.dir),
-  };
+  const filtros = filtrosDeColeccion(p);
 
   const [perfumes, marcas, familias, contextos, notas] = await Promise.all([
     listarColeccion(userId, filtros),
@@ -117,9 +96,14 @@ export default async function PaginaColeccion({
     <div className="space-y-5">
       <header className="flex items-center justify-between gap-3">
         <h1 className="titulo">Colección</h1>
-        <Link href={altaNueva} className="boton-primario px-4 text-sm">
-          + Añadir
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/coleccion/varios" className="boton-secundario px-4 text-sm">
+            Varios
+          </Link>
+          <Link href={altaNueva} className="boton-primario px-4 text-sm">
+            + Añadir
+          </Link>
+        </div>
       </header>
 
       <nav aria-label="Frascos o decants" className="flex gap-2">

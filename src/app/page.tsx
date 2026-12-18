@@ -10,36 +10,14 @@ import { redirect } from 'next/navigation';
 import { FormularioRegistro } from '@/componentes/FormularioRegistro';
 import { TarjetaUso } from '@/componentes/TarjetaUso';
 import { usuarioActual } from '@/servicios/auth';
+import { datosDeHoy } from '@/servicios/pantallas';
 import { zonaDelUsuario } from '@/servicios/zona';
-import { contextoParaMomento } from '@/dominio/contextos';
 import { esUuid } from '@/dominio/navegacion';
-import {
-  candidatosParaRecomendar,
-  coleccionParaRegistro,
-  contextoHabitual,
-  descartesDeHoy,
-  listarContextos,
-  usadosRecientemente,
-  usoDeAyer,
-} from '@/servicios/consultas';
-import {
-  desplazarDias,
-  esFinDeSemana,
-  ESPERA_CLIMA_PANTALLA_MS,
-  estacionEfectivaDe,
-  hoyIso,
-  momentoDeAhora,
-  usosDelDia,
-} from '@/servicios/usos';
-import { recomendar } from '@/dominio/recomendacion';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Hoy' };
 
 export const dynamic = 'force-dynamic';
-
-/** Cuantas sugerencias se traen: «↻» va pasando a la siguiente sin recargar. */
-const SUGERENCIAS = 5;
 
 export default async function PaginaHoy({
   searchParams,
@@ -50,67 +28,19 @@ export default async function PaginaHoy({
   if (!userId) redirect('/login');
 
   const { registrado, toque, cierre, elegir } = await searchParams;
-  const zona = await zonaDelUsuario();
-  const hoy = hoyIso(zona);
-  const momento = momentoDeAhora(zona);
-  const finde = esFinDeSemana(hoy);
-  const [
+  const {
+    hoy,
+    momento,
+    estacion,
     contextos,
     coleccion,
     recientes,
     ayer,
     registrados,
-    estacion,
-    habitualDia,
-    habitualNoche,
-    candidatos,
-    descartados,
-  ] = await Promise.all([
-    listarContextos(userId),
-    coleccionParaRegistro(userId),
-    usadosRecientemente(userId),
-    usoDeAyer(userId, desplazarDias(hoy, -1)),
-    usosDelDia(userId, hoy),
-    estacionEfectivaDe(userId, hoy, momento, undefined, {
-      esperaMaximaMs: ESPERA_CLIMA_PANTALLA_MS,
-    }),
-    contextoHabitual(userId, 'DIA', finde),
-    contextoHabitual(userId, 'NOCHE', finde),
-    candidatosParaRecomendar(userId),
-    descartesDeHoy(userId, hoy),
-  ]);
-
-  // La sugerencia del dia: el mismo motor que Sugerir, con el momento por la
-  // hora y el contexto que el registro de un toque va a guardar. Sin lo que ya
-  // se ha puesto hoy ni lo descartado con «Otro».
-  // Solo entre los que existen ahora: de noche, nunca la oficina.
-  const contextoAhora = contextoParaMomento(
-    contextos,
-    momento,
-    momento === 'DIA' ? habitualDia : habitualNoche,
-  );
-  const yaHoy = new Set(registrados.map((u) => u.perfumeId));
-  const sugerencias = contextoAhora
-    ? recomendar({
-        coleccion: candidatos,
-        momento,
-        contextoId: contextoAhora.id,
-        estacionesCompatibles: estacion.estaciones,
-        contextoAtemporal: contextoAhora.atemporal,
-        hoy,
-        descartados: [...descartados, ...yaHoy],
-        nombreContexto: contextoAhora.nombre,
-        limite: SUGERENCIAS,
-      }).recomendaciones.map((r) => ({
-        perfume: {
-          id: r.perfume.id,
-          nombre: r.perfume.nombre,
-          marca: r.perfume.marca,
-          spraysHabituales: r.perfume.promedios?.spraysHabituales ?? null,
-        },
-        motivo: r.motivo,
-      }))
-    : [];
+    yaHoy,
+    contextoPorMomento,
+    sugerencias,
+  } = await datosDeHoy(userId, await zonaDelUsuario());
 
   // Por la noche, o llegando desde el aviso, la tarjeta pregunta «¿Qué tal?».
   const preguntar = momento === 'NOCHE' || cierre === '1';
@@ -168,24 +98,14 @@ export default async function PaginaHoy({
         <section className="space-y-3">
           {registrados.length > 0 ? <h2 className="subtitulo">¿Te pones otro?</h2> : null}
           <FormularioRegistro
-            contextos={contextos.map((c) => ({
-              id: c.id,
-              nombre: c.nombre,
-              atemporal: c.atemporal,
-              momentos: c.momentos,
-            }))}
+            contextos={contextos}
             coleccion={coleccion}
-            recientes={recientes.map((p) => ({
-              id: p.id,
-              nombre: p.nombre,
-              marca: p.marca,
-              spraysHabituales: p.spraysHabituales,
-            }))}
+            recientes={recientes}
             ayer={ayer}
             hoy={hoy}
             momentoInicial={momento}
-            contextoPorMomento={{ DIA: habitualDia, NOCHE: habitualNoche }}
-            registrados={[...yaHoy]}
+            contextoPorMomento={contextoPorMomento}
+            registrados={yaHoy}
             sugerencias={sugerencias}
             toque={toque}
             elegir={esUuid(elegir) ? elegir : undefined}

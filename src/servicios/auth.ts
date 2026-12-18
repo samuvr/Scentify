@@ -63,6 +63,17 @@ export async function passwordCorrecta(clave: string, hash: string): Promise<boo
 let hashDeRelleno: Promise<string> | undefined;
 
 export async function iniciarSesion(email: string, clave: string): Promise<boolean> {
+  const userId = await comprobarCredenciales(email, clave);
+  if (!userId) return false;
+  await abrirSesion(userId);
+  return true;
+}
+
+/**
+ * El id del usuario si el correo y la contrasenia casan, o null. Sin tocar
+ * cookies: la API de la app abre su sesion con un token (`servicios/tokens.ts`).
+ */
+export async function comprobarCredenciales(email: string, clave: string): Promise<string | null> {
   const db = crearDb();
   const [usuario] = await db
     .select()
@@ -73,12 +84,9 @@ export async function iniciarSesion(email: string, clave: string): Promise<boole
   if (!usuario) {
     hashDeRelleno ??= hashearPassword(randomBytes(16).toString('hex'));
     await passwordCorrecta(clave, await hashDeRelleno);
-    return false;
+    return null;
   }
-  if (!(await passwordCorrecta(clave, usuario.passwordHash))) return false;
-
-  await abrirSesion(usuario.id);
-  return true;
+  return (await passwordCorrecta(clave, usuario.passwordHash)) ? usuario.id : null;
 }
 
 async function abrirSesion(userId: string): Promise<void> {
@@ -127,6 +135,8 @@ export async function registrarUsuario(
   email: string,
   clave: string,
   codigo: string,
+  /** La API no usa cookie: abre su sesion con un token. */
+  { conCookie = true }: { conCookie?: boolean } = {},
 ): Promise<ResultadoRegistro> {
   if (!registroAbierto()) return { ok: false, motivo: 'CERRADO' };
   if (!codigoInvitacionValido(codigo)) return { ok: false, motivo: 'CODIGO' };
@@ -148,7 +158,7 @@ export async function registrarUsuario(
     await db.delete(schema.usuario).where(eq(schema.usuario.id, creado.id));
     throw error;
   }
-  await abrirSesion(creado.id);
+  if (conCookie) await abrirSesion(creado.id);
   return { ok: true, userId: creado.id };
 }
 
@@ -170,6 +180,16 @@ export async function usuarioActual(): Promise<string | null> {
   const [userId, expira] = carga.split('.');
   if (!userId || !expira || Number(expira) < Date.now()) return null;
   return userId;
+}
+
+/** El correo de la cuenta, o null si ya no existe. */
+export async function datosDeUsuario(userId: string): Promise<{ id: string; email: string } | null> {
+  const [fila] = await crearDb()
+    .select({ id: schema.usuario.id, email: schema.usuario.email })
+    .from(schema.usuario)
+    .where(eq(schema.usuario.id, userId))
+    .limit(1);
+  return fila ?? null;
 }
 
 /** Igual que `usuarioActual` pero lanza. Para paginas y acciones protegidas. */

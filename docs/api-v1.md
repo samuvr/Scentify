@@ -1,0 +1,124 @@
+# API v1 de la app nativa
+
+La app de Android/iOS habla con el mismo Next.js que sirve la web, por
+`/api/v1`. Por debajo usa los mismos servicios (`src/servicios`), las mismas
+reglas (`src/dominio`) y los mismos esquemas de validación
+(`src/dominio/esquemas.ts`) que las server actions de la web. Así, la web y la
+app ven siempre los mismos datos y calculan lo mismo.
+
+Todo va en JSON (salvo la foto). Ninguna respuesta se cachea
+(`cache-control: no-store`).
+
+## Sesión
+
+La app no usa la cookie de la web. Usa un token propio por dispositivo:
+
+```http
+POST /api/v1/sesion
+{ "email": "…", "password": "…", "dispositivo": "iPhone de Ana" }
+
+201 { "token": "sct_…", "caducaEn": "2027-06-16T…", "usuario": { "id", "email" } }
+```
+
+- Cada petición lleva el token en `Authorization: Bearer sct_…`. La app lo
+  guarda en el llavero (SecureStore).
+- En la base de datos solo se guarda su SHA-256. Si se pierde, se inicia
+  sesión otra vez.
+- Caduca a los **180 días sin usarse**: cada uso lo renueva (como mucho una
+  vez al día). Si caduca o se revoca, la respuesta es 401 `NO_AUTENTICADO` y
+  la app vuelve a la pantalla de entrada.
+- `DELETE /api/v1/sesion` cierra la sesión de ese dispositivo.
+  `DELETE /api/v1/sesion?todas=1` cierra la de todos. Las dos responden 204.
+- El cron diario borra los tokens caducados.
+
+`POST /api/v1/registro` crea la cuenta con
+`{ email, password, codigo?, dispositivo? }` y responde lo mismo que el inicio de sesión
+(201 con token). Hay dos casos de error:
+
+- 409 `CONFLICTO` si el email ya tiene cuenta.
+- 403 `REGISTRO_CERRADO` o `CODIGO_INVITACION`, según cómo esté configurado
+  el registro.
+
+`GET /api/v1/yo` → `{ id, email }`.
+
+## Cabeceras del móvil
+
+| Cabecera | Ejemplo | Para qué |
+| --- | --- | --- |
+| `X-Zona-Horaria` | `Europe/Madrid` | Decide qué día es «hoy», el momento (día/noche) y la hora del recordatorio. Si falta o no es válida, se usa la zona de la IP (Vercel) y, si tampoco hay, la de por defecto. |
+| `X-Ubicacion` | `40.42,-3.70,Madrid` | Ubicación aproximada para el tiempo (y, con él, la estación efectiva). El servidor la redondea a 2 decimales (~1 km) antes de usarla. La etiqueta es opcional y va codificada como URI. Tiene prioridad sobre la ubicación de la IP. |
+
+La app manda las dos en cada petición. La ubicación es aproximada a propósito:
+la app pide permiso de ubicación «aproximada», no «precisa».
+
+## Errores
+
+Todos los errores tienen la misma forma:
+
+```json
+{ "error": { "codigo": "DATOS_NO_VALIDOS", "mensaje": "La fecha va en AAAA-MM-DD.", "campo": "fecha" } }
+```
+
+`mensaje` ya está en español y se puede mostrar al usuario tal cual.
+
+| Estado | `codigo` | Cuándo |
+| --- | --- | --- |
+| 400 | `DATOS_NO_VALIDOS` | El cuerpo o la consulta no cumplen el esquema (`campo` dice cuál), o el cuerpo no es JSON. |
+| 401 | `NO_AUTENTICADO` / `CREDENCIALES_INCORRECTAS` | Falta el token o no vale, o el email y la contraseña no coinciden. |
+| 403 | `REGISTRO_CERRADO` / `CODIGO_INVITACION` / `PROHIBIDO` | |
+| 404 | `NO_ENCONTRADO` | No existe **o no es de esta cuenta**: nunca se distingue entre los dos casos. |
+| 409 | `DUPLICADO` / `CONFLICTO` | En un perfume duplicado, la respuesta trae el `perfumeId` del que ya tienes. |
+| 422 | `DATOS_NO_VALIDOS` | El formato es válido pero la regla de negocio no se cumple (p. ej., umbrales desordenados; `motivo` dice cuál). |
+| 500 | `ERROR_INTERNO` | Se registra en el servidor; el mensaje es genérico. |
+
+## Pantallas (lectura)
+
+| Ruta | Devuelve |
+| --- | --- |
+| `GET /hoy` | La pantalla Hoy: `hoy`, `momento`, `estacion`, `contextos`, `coleccion`, `recientes`, `ayer`, `registrados`, `yaHoy`, `contextoPorMomento`, `sugerencias`. |
+| `GET /recomendacion?momento&contextoId&estaciones=OTONO,INVIERNO&manana=1` | Sugerir: `recomendaciones`, `sinRecomendacion` (el motivo cuando no hay ninguna), el contexto elegido o habitual y las estaciones. |
+| `GET /perfumes?tipo=frascos\|decants&q&estado&marca&familia&nota&contexto&estacion&momento&valoracion&archivados=1&orden=nombre\|marca\|ultimo-uso\|mas-usado&dir` | Colección: `perfumes` (con `fotoUrl`), y `archivadosQueCoinciden` cuando no sale nada. |
+| `GET /perfumes/:id` | La ficha completa con `fotoUrl` y las `propuestas` (de archivar, etc.). |
+| `GET /perfumes/:id/foto?v=` | La foto propia (imagen; se cachea un año, y la `v` cambia al subir otra). Las fichas antiguas traen en `fotoUrl` la URL externa del frasco. |
+| `GET /vocabulario` | `contextos`, `familias`, `notas`, `marcas`: los desplegables y autocompletados del alta. |
+| `GET /catalogo?q=` · `GET /catalogo?id=` | Buscar en el catálogo común (con «ya lo tengo»), o una ficha entera para rellenar el alta. |
+| `GET /idoneidad?perfumeId&fecha&momento&contextoId&estacionesForzadas` | Vista previa de la idoneidad mientras se rellena un uso. |
+| `GET /estadisticas?periodo=30d\|90d\|anio-en-curso\|365d\|personalizado&desde&hasta&momento&contexto` | `rango`, `estadisticas`, `propuestas`. |
+| `GET /wishlist?orden=prioridad\|antiguedad` | `deseos` (con `notasFondo`) y `conseguidos`. |
+| `GET /ajustes` | Umbrales, contextos (con uso semanal y % de noche) y recordatorio (con `horaMaxima`). |
+
+## Escrituras
+
+| Ruta | Cuerpo | Respuesta |
+| --- | --- | --- |
+| `POST /perfumes` | El mismo que el alta de la web, con `deseoId?` opcional. | 201 `{ id, deseoConvertido }`; 409 `DUPLICADO` (repetir con `confirmarDuplicado: true`). |
+| `PUT /perfumes/:id` | La ficha entera (edición). | `{ id }` |
+| `PATCH /perfumes/:id` | `{ estado?: LO_TENGO\|LO_TUVE, archivado?, decantGastado? }` | `{ id }`; 422 si `decantGastado` se aplica a algo que no es un decant. |
+| `POST /perfumes/:id/marcas` | `{ eje, valor, accion: añadir\|quitar\|rechazar }` | 204 |
+| `POST /perfumes/lote` | De 1 a 12 fichas (la respuesta del prompt de varios). | `{ resultados }`, uno por ficha. |
+| `POST /perfumes/ya-tengo` | `[{ nombre, marca, concentracion }]` (las fichas del lote) | `{ perfumes }`: uno por ficha, en el mismo orden: `{ id, estado }` si ya la tengo, o `null`. |
+| `POST /usos` | El uso, con `id` generado en el móvil (para que se pueda reintentar). | 201, o 200 si ese `id` ya existía. |
+| `PATCH /usos/:id` | `{ sprays?, duracionPercibida?, valoracionDia?, comentario? }` | 204 |
+| `PUT /usos/:id` | El uso entero (reemplaza al de ese día y momento). | 201 |
+| `DELETE /usos/:id` | | 204 |
+| `POST /descartes` | `{ perfumeId, para: hoy\|manana, contextoId?, momento? }` | 204 |
+| `POST /wishlist` | `{ nombre, marca, prioridad, precioObjetivo?, notas?, notasFondo? }` | 201 `{ id, aviso? }` (`aviso` si se parece a algo que ya tienes). |
+| `PUT /wishlist/:id` | Como el `POST`. | `{ id, aviso? }` |
+| `DELETE /wishlist/:id` | | 204 |
+| `PUT /ajustes/umbrales` | Los umbrales de temperatura. | 204; 422 con `motivo` si no están en orden. |
+| `PUT /ajustes/contextos` | `[{ id, atemporal, momentos, usosSemana, pctNoche }]` | 204 |
+| `PATCH /ajustes/recordatorio` | `{ activo?, hora?, cierre? }` | El recordatorio guardado, con la zona de la cabecera. |
+
+## Pruebas
+
+`tests/integracion/api-*.test.ts` llaman a los manejadores de las rutas
+directamente, contra PostgreSQL, con dos cuentas para comprobar que una no
+ve ni toca lo de la otra. Se saltan solas si no hay `DATABASE_URL`.
+
+## Pendiente
+
+- Calendario, huecos/reparto, viaje y evaluar compra: se añadirán cuando la
+  app llegue a esas pantallas.
+- Limitar los intentos de inicio de sesión (ahora solo frena el coste de
+  scrypt).
+- Tokens de push nativos (Expo/FCM) para el recordatorio.

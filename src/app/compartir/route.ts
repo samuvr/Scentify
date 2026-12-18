@@ -1,27 +1,18 @@
 /**
  * Destino de «Compartir → Scentify» (Web Share Target).
  *
- * Dos formas de llegar, y las dos importan:
+ * Lo que se comparte es la respuesta del agente de IA al prompt de la ficha,
+ * desde su app: ahorra copiarla, cambiar de aplicacion y pegarla. Ver
+ * `servicios/compartido.ts`.
  *
- *  1. Compartir la PAGINA desde Fragrantica. Llega la direccion, y de ella
- *     salen la marca y el nombre. La lectura automatica se intenta luego en
- *     el formulario, aunque Cloudflare suele bloquearla desde Vercel.
- *  2. Seleccionar todo el texto y compartir LA SELECCION. Llega la pagina
- *     entera como texto y se parsea aqui mismo, que es lo unico que funciona
- *     de verdad con el bloqueo puesto. Ahorra el baile de copiar, cambiar de
- *     aplicacion y pegar.
- *
- * Es POST con multipart, no GET, porque el caso 2 manda decenas de miles de
- * caracteres y no caben en una query.
- *
- * Chrome no reparte los campos igual segun desde donde se comparta: la URL
- * puede venir en `url`, dentro de `text`, o pegada al titulo. Se miran los
- * tres.
+ * Es POST con multipart, no GET: la respuesta entera puede pasar de lo que
+ * cabe comodamente en una query.
  */
 import { NextResponse } from 'next/server';
 import { usuarioActual } from '@/servicios/auth';
-import { urlDeFichaEn } from '@/dominio/fragrantica';
-import { destinoDeCompartido } from '@/servicios/compartido';
+import { jsonDeRespuesta } from '@/dominio/ficha-por-prompt';
+import { destinoDeCompartido, respuestaDeVarios } from '@/servicios/compartido';
+import { CLAVE_RESPUESTA_VARIOS } from '@/dominio/navegacion';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,8 +33,7 @@ async function manejar(peticion: Request): Promise<Response> {
     text = leer('text');
     url = leer('url');
   } else {
-    // Una instalacion anterior puede seguir compartiendo por GET hasta que el
-    // navegador se quede con el manifest nuevo.
+    // Tras el login, lo compartido vuelve por GET.
     title = origen.searchParams.get('title') ?? undefined;
     text = origen.searchParams.get('text') ?? undefined;
     url = origen.searchParams.get('url') ?? undefined;
@@ -53,18 +43,32 @@ async function manejar(peticion: Request): Promise<Response> {
 
   const userId = await usuarioActual();
   if (!userId) {
-    // Sin sesion no se pierde lo compartido... salvo el texto largo, que no
-    // cabe en una URL de vuelta. Chrome en Android deja `url` vacio y manda
-    // el enlace dentro de `text`, asi que se busca en los tres campos.
-    const enlace = urlDeFichaEn([url, text, title]) ?? url;
-    const pendiente = new URLSearchParams();
-    if (enlace) pendiente.set('url', enlace);
-    if (title) pendiente.set('title', title);
-    const destino = `/compartir?${pendiente}`;
+    // Sin sesion no se pierde lo compartido: viaja solo el JSON, compacto,
+    // por el login, y vuelve aqui por GET.
+    const json = jsonDeRespuesta(text ?? '') ?? jsonDeRespuesta(title ?? '');
+    const destino = json ? `/compartir?${new URLSearchParams({ text: json })}` : '/compartir';
     return a(`/login?siguiente=${encodeURIComponent(destino)}`);
   }
 
-  return a(await destinoDeCompartido(userId, { title, text, url }));
+  const varios = respuestaDeVarios({ title, text });
+  if (varios) return entregarVarios(varios);
+
+  return a(destinoDeCompartido({ title, text, url }));
+}
+
+/**
+ * Varios perfumes son demasiado para una URL: una pagina minima deja el JSON
+ * en `sessionStorage` y salta a «Varios a la vez», que lo lee al abrirse.
+ */
+function entregarVarios(json: string): Response {
+  // JSON.stringify dos veces: una cadena JS segura; `<` escapado para que
+  // nada dentro cierre el <script>.
+  const literal = JSON.stringify(json).replace(/</g, '\\u003c');
+  const clave = JSON.stringify(CLAVE_RESPUESTA_VARIOS);
+  const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Scentify</title><script>try{sessionStorage.setItem(${clave},${literal})}catch(e){}location.replace('/coleccion/varios?compartido=1')</script>`;
+  return new Response(html, {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+  });
 }
 
 export async function POST(peticion: Request) {

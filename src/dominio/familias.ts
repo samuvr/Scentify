@@ -1,8 +1,9 @@
 /**
- * De los acordes principales de Fragrantica a las familias de Scentify.
+ * De los acordes principales de un perfume a las familias de Scentify.
  *
- * Fragrantica los escribe a su manera: en plural a veces («florales»,
- * «afrutados»), en ingles en la ficha inglesa («woody», «fresh spicy») y con
+ * Los acordes llegan escritos de muchas maneras (los da el agente de IA en el
+ * alta, o venian de fichas antiguas): en plural a veces («florales»,
+ * «afrutados»), en ingles («woody», «fresh spicy») y con
  * nombres que aqui llevan barra («marino» es «Marino / Acuático»). Se busca la
  * coincidencia exacta tras normalizar, nunca por contener: «cálido especiado»
  * tiene su propia familia y no debe marcar ademas «Especiado».

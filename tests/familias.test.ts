@@ -1,14 +1,13 @@
 /**
- * Familias marcadas a partir de los acordes de Fragrantica.
+ * Familias marcadas a partir de los acordes (los que devuelve la IA en el alta
+ * por prompt, escritos como suelen escribirse en las fichas de perfumes).
  *
- * Las familias se leen de las propias migraciones y los acordes de las fichas
- * reales de `tests/fixtures/`: si alguien cambia un slug o Fragrantica cambia
- * como escribe un acorde, el test lo dice.
+ * Las familias se leen de las propias migraciones: si alguien cambia un slug,
+ * el test lo dice. Los acordes son los de fichas reales, plurales incluidos.
  */
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { familiasDeAcordes, type FamiliaConocida } from '@/dominio/familias';
-import { leerFichaFragrantica } from '@/dominio/fragrantica';
 
 function familiasSembradas(): FamiliaConocida[] {
   return ['drizzle/0001_semillas.sql', 'drizzle/0004_familias_frescas.sql'].flatMap((fichero) => {
@@ -24,8 +23,11 @@ function familiasSembradas(): FamiliaConocida[] {
 }
 
 const FAMILIAS = familiasSembradas();
-const acordesDe = (fixture: string) =>
-  leerFichaFragrantica(readFileSync(`tests/fixtures/${fixture}`, 'utf8')).acordes;
+const ACORDES = {
+  popular: ['ámbar', 'aromático', 'cítrico', 'fresco especiado', 'almizclado', 'amaderado', 'lavanda', 'especiado suave', 'cálido especiado', 'herbal'],
+  nicho: ['florales', 'almizclado', 'atalcado', 'violeta', 'amaderado', 'afrutados', 'cítrico', 'ámbar', 'dulce', 'animálico'],
+  fresco: ['aromático', 'fresco especiado', 'amaderado', 'afrutados', 'fresco', 'cítrico', 'lavanda', 'verde', 'herbal', 'ámbar'],
+};
 
 describe('familias a partir de los acordes', () => {
   it('las semillas incluyen Fresco, Fresco especiado y Cálido especiado', () => {
@@ -37,7 +39,7 @@ describe('familias a partir de los acordes', () => {
   it('marca las familias de una ficha real, en el orden de los acordes', () => {
     // ámbar, aromático, cítrico, fresco especiado, almizclado, amaderado,
     // lavanda, especiado suave, cálido especiado, herbal
-    expect(familiasDeAcordes(acordesDe('fragrantica-popular.html'), FAMILIAS)).toEqual([
+    expect(familiasDeAcordes(ACORDES.popular, FAMILIAS)).toEqual([
       'ambar',
       'aromatico',
       'citrico',
@@ -49,10 +51,10 @@ describe('familias a partir de los acordes', () => {
     ]);
   });
 
-  it('entiende los plurales de Fragrantica', () => {
+  it('entiende los plurales', () => {
     // florales, almizclado, atalcado, violeta, amaderado, afrutados, cítrico,
     // ámbar, dulce, animálico
-    expect(familiasDeAcordes(acordesDe('fragrantica-nicho.html'), FAMILIAS)).toEqual([
+    expect(familiasDeAcordes(ACORDES.nicho, FAMILIAS)).toEqual([
       'floral',
       'almizclado',
       'atalcado',
@@ -65,7 +67,7 @@ describe('familias a partir de los acordes', () => {
   });
 
   it('«Fresco» a secas es su propia familia', () => {
-    expect(familiasDeAcordes(acordesDe('fragrantica-pegado-ruidoso.txt'), FAMILIAS)).toContain(
+    expect(familiasDeAcordes(ACORDES.fresco, FAMILIAS)).toContain(
       'fresco',
     );
   });

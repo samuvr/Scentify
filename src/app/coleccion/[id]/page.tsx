@@ -7,7 +7,7 @@ import { BloquePromedios, DURACION_LEGIBLE, formatearFecha } from '@/componentes
 import { DesgloseIdoneidad, InsigniaIdoneidad } from '@/componentes/Idoneidad';
 import { accionArchivar, accionCambiarEstado, accionMarcarDecant } from '@/app/acciones';
 import { CompletarUso } from '@/componentes/CompletarUso';
-import { ParecidosFragrantica } from '@/componentes/ParecidosFragrantica';
+import { Parecidos } from '@/componentes/Parecidos';
 import { PropuestasMarcas } from '@/componentes/PropuestasMarcas';
 import { VolverAColeccion } from '@/componentes/VolverAColeccion';
 import { FotoFrasco } from '@/componentes/FotoFrasco';
@@ -80,23 +80,15 @@ export default async function PaginaFicha({
     <div className="space-y-6">
       <header className="space-y-2">
         <VolverAColeccion />
-        {guardado === 'sin-parecidos' ? (
-          <p className="aviso-atencion" role="status">
-            Ya lo tienes en tu colección, pero en lo enviado no venía «Esta fragancia me recuerda
-            a». Puede que aún no se hubiera cargado: en Fragrantica, baja hasta ese bloque y vuelve
-            a pulsar «Enviar a Scentify».
-          </p>
-        ) : guardado ? (
+        {guardado ? (
           <p className="aviso-hecho" role="status">
             {guardado === 'deseo'
               ? 'Añadido a tu colección y quitado de la wishlist.'
-              : guardado === 'parecidos'
-                ? 'Ya lo tenías: se ha actualizado «Esta fragancia me recuerda a».'
-                : 'Cambios guardados.'}
+              : 'Cambios guardados.'}
           </p>
         ) : null}
         <div className="flex items-start gap-4">
-          {/* Sin foto propia ni de Fragrantica, un hueco vacio tan grande sobra. */}
+          {/* Sin ninguna foto, un hueco vacio tan grande sobra. */}
           {foto ? <FotoFrasco src={foto} className="h-32 w-24" /> : null}
           <div className="min-w-0 flex-1">
             <h1 className="titulo">{perfume.nombre}</h1>
@@ -187,10 +179,10 @@ export default async function PaginaFicha({
 
       {parecidos ? (
         <section className="space-y-2">
-          <h2 className="subtitulo">Esta fragancia me recuerda a</h2>
-          <ParecidosFragrantica
+          <h2 className="subtitulo">Me recuerda a</h2>
+          <Parecidos
             perfumes={parecidos.perfumes}
-            leidosEl={fechaEnZona(zona, new Date(parecidos.leidosEn))}
+            guardadosEl={fechaEnZona(zona, new Date(parecidos.leidosEn))}
           />
         </section>
       ) : null}
@@ -231,14 +223,9 @@ export default async function PaginaFicha({
             {ficha.contextos.map(nombreContexto).join(', ') || '—'}
           </p>
         </div>
-        {perfume.fragranticaUrl ? (
-          <Link
-            href={`/coleccion/${perfume.id}/editar?fragrantica=1`}
-            className="boton-secundario w-full text-sm"
-          >
-            Volver a consultar Fragrantica
-          </Link>
-        ) : null}
+        <Link href={`/coleccion/${perfume.id}/editar?ia=1`} className="boton-secundario w-full text-sm">
+          Rehacer la ficha con IA
+        </Link>
       </section>
 
       {perfume.notasPersonales ? (

@@ -72,7 +72,8 @@ cuando('completar los detalles de un uso', () => {
     });
   });
 
-  it('sin nada que cambiar no falla', async () => {
-    await expect(usos.completarUso(USUARIO, usoId, {})).resolves.toBeUndefined();
+  it('sin nada que cambiar no falla, y dice si el uso existe', async () => {
+    await expect(usos.completarUso(USUARIO, usoId, {})).resolves.toBe(true);
+    await expect(usos.completarUso(USUARIO, crypto.randomUUID(), {})).resolves.toBe(false);
   });
 });

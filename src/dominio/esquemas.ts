@@ -1,0 +1,163 @@
+/**
+ * Esquemas de entrada, compartidos por las acciones de la web y la API de la
+ * app nativa (`/api/v1`): lo que vale en una vale en la otra.
+ *
+ * Son zod puro, sin nada del servidor, asi que la app tambien puede usarlos
+ * para validar antes de mandar.
+ */
+import { z } from 'zod';
+import { MAXIMO_FOTO } from './foto';
+import { esquemaParecido, MAXIMO_PARECIDOS } from './parecidos';
+
+export const esquemaRegistro = z.object({
+  email: z.string().trim().email('Ese correo no es válido.').max(200),
+  password: z
+    .string()
+    .min(8, 'La contraseña necesita al menos 8 caracteres.')
+    .max(200, 'La contraseña es demasiado larga.'),
+  codigo: z.string().trim().min(1, 'Falta el código de invitación.').max(200),
+});
+
+export const MENSAJES_REGISTRO = {
+  CERRADO: 'El registro está cerrado.',
+  CODIGO: 'El código de invitación no es correcto.',
+  EXISTE: 'Ya hay una cuenta con ese correo. Entra con tu contraseña.',
+} as const;
+
+/* ------------------------------------------------------------------ usos */
+
+export const ESTACIONES = ['PRIMAVERA', 'VERANO', 'OTONO', 'INVIERNO'] as const;
+
+export const MOMENTOS = ['DIA', 'NOCHE'] as const;
+
+export const DURACIONES = ['MENOS_2H', 'DE_2_4H', 'DE_4_6H', 'DE_6_8H', 'MAS_8H'] as const;
+
+export const esquemaUso = z.object({
+  id: z.string().uuid().optional(),
+  perfumeId: z.string().uuid(),
+  fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  momento: z.enum(MOMENTOS),
+  contextoId: z.string().uuid(),
+  sprays: z.coerce.number().int().min(0).max(100).nullable().optional(),
+  duracionPercibida: z.enum(DURACIONES).nullable().optional(),
+  valoracionDia: z.coerce.number().int().min(1).max(5).nullable().optional(),
+  comentario: z.string().max(2000).nullable().optional(),
+  estacionesForzadas: z.array(z.enum(ESTACIONES)).optional(),
+});
+
+export const esquemaValoracionRapida = z
+  .object({
+    valoracionDia: z.number().int().min(1).max(5).nullable().optional(),
+    duracionPercibida: z.enum(DURACIONES).nullable().optional(),
+  })
+  .strict();
+
+export const esquemaPerfume = z.object({
+  /** Ficha del catalogo elegida al dar de alta, si se ha elegido una. */
+  fichaId: z.string().uuid().nullable().optional(),
+  nombre: z.string().min(1).max(200),
+  marca: z.string().min(1).max(200),
+  concentracion: z
+    .enum(['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'])
+    .nullable()
+    .optional(),
+  anioLanzamiento: z.coerce.number().int().min(1700).max(2200).nullable().optional(),
+  volumenMl: z.coerce.number().int().positive().nullable().optional(),
+  fechaCompra: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
+  estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
+  valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
+  notasPersonales: z.string().max(4000).nullable().optional(),
+  /**
+   * Foto propia del frasco, ya reducida en el navegador (ver `reducirFoto`).
+   * El tope deja margen sobre lo que sale de ahi y frena un envio a mano de
+   * una foto entera, que se serviria en cada visita a la ficha.
+   */
+  foto: z
+    .string()
+    .max(MAXIMO_FOTO, 'La foto es demasiado grande.')
+    .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/, 'La foto no es válida.')
+    .nullable()
+    .optional(),
+  fragranticaUrl: z.string().url().max(500).nullable().optional(),
+  /**
+   * «Me recuerda a», si la respuesta de la IA lo trae en este alta o
+   * edicion. La fecha la pone el servidor. Si no tiene la forma esperada se
+   * descarta y se guarda lo demas: nunca bloquea un alta.
+   */
+  parecidos: z
+    .unknown()
+    .optional()
+    .transform((crudo) => {
+      const analisis = z.array(esquemaParecido).max(MAXIMO_PARECIDOS).safeParse(crudo);
+      return analisis.success && analisis.data.length > 0
+        ? { leidosEn: new Date().toISOString(), perfumes: analisis.data }
+        : undefined;
+    }),
+  notas: z.array(
+    z.object({
+      nombre: z.string().min(1).max(80),
+      nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']),
+      orden: z.number().int().optional(),
+    }),
+  ),
+  familiaIds: z.array(z.string().uuid()),
+  contextoIds: z.array(z.string().uuid()).min(1, 'Marca al menos un contexto.'),
+  estaciones: z.array(z.enum(ESTACIONES)).min(1, 'Marca al menos una estación.'),
+  momentos: z.array(z.enum(MOMENTOS)).min(1, 'Marca al menos un momento del día.'),
+  confirmarDuplicado: z.boolean().optional(),
+  /** El deseo de la wishlist del que viene el alta: se marca como conseguido. */
+  deseoId: z.string().uuid().nullable().optional(),
+});
+
+export const esquemaPropuesta = z.object({
+  perfumeId: z.string().uuid(),
+  eje: z.enum(['contexto', 'momento', 'estacion']),
+  valor: z.string().min(1).max(64),
+  accion: z.enum(['añadir', 'quitar']).optional(),
+});
+
+export const esquemaDeseo = z.object({
+  nombre: z.string().min(1).max(200),
+  marca: z.string().min(1).max(200),
+  prioridad: z.enum(['EN_EL_RADAR', 'LO_QUIERO', 'LO_NECESITO']),
+  precioObjetivo: z.coerce.number().min(0).nullable().optional(),
+  notas: z.string().max(2000).nullable().optional(),
+  fragranticaUrl: z.string().url().max(500).nullable().optional(),
+  notasFondo: z.array(z.string().min(1).max(80)).max(30).optional(),
+});
+
+export const esquemaEvaluacion = z.object({
+  nombre: z.string().max(200),
+  marca: z.string().max(200),
+  contextoIds: z.array(z.string().uuid()).min(1, 'Marca al menos un contexto.'),
+  estaciones: z.array(z.enum(ESTACIONES)).min(1, 'Marca al menos una estación.'),
+  momentos: z.array(z.enum(MOMENTOS)).min(1, 'Marca al menos un momento del día.'),
+  /** La piramide entera: el parecido mira salida, corazon y fondo. */
+  notas: z
+    .array(z.object({ nombre: z.string().min(1).max(80), nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']) }))
+    .max(90),
+  /** «Me recuerda a», segun la respuesta de la IA. */
+  recuerdaA: z.array(esquemaParecido).max(MAXIMO_PARECIDOS),
+});
+
+/** Cada perfume del lote: a la coleccion (frasco o decant) o a la wishlist. */
+export const esquemaDelLote = z.discriminatedUnion('destino', [
+  z.object({ destino: z.literal('COLECCION'), perfume: z.unknown() }),
+  z.object({
+    destino: z.literal('WISHLIST'),
+    deseo: esquemaDeseo.pick({ nombre: true, marca: true, notas: true, notasFondo: true }),
+  }),
+]);
+
+/**
+ * Los campos del cierre del dia, sueltos: solo cambia lo que llega, y null lo
+ * deja en blanco. Para la app, que los manda de uno en uno.
+ */
+export const esquemaCamposUso = z
+  .object({
+    sprays: z.number().int().min(0).max(100).nullable().optional(),
+    duracionPercibida: z.enum(DURACIONES).nullable().optional(),
+    valoracionDia: z.number().int().min(1).max(5).nullable().optional(),
+    comentario: z.string().max(2000).nullable().optional(),
+  })
+  .strict();

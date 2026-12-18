@@ -208,7 +208,7 @@ export function ResultadoEvaluacion({
                   ·{' '}
                   {[
                     textoComunes(p.comunes),
-                    p.segunFragrantica ? 'Fragrantica dice que lo recuerda' : null,
+                    p.segunFicha ? 'Su ficha dice que lo recuerda' : null,
                   ]
                     .filter(Boolean)
                     .join(' · ')}

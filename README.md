@@ -19,7 +19,7 @@ restricciones de la sección 11.
 | Base de datos | **PostgreSQL alojado en Neon** | Relacional de verdad, capa gratuita permanente, accesible desde el móvil fuera de casa. |
 | Acceso a datos | **Drizzle ORM** | Esquema tipado en TypeScript y migraciones SQL versionadas en el repo, no mágicas. |
 | Migraciones | **drizzle-kit** (`drizzle/*.sql` + `meta/_journal.json`) | Ficheros SQL numerados desde el primer commit, aplicables en cualquier entorno. |
-| Validación | **Zod** | Un único esquema valida el formulario, la Server Action y la importación CSV. |
+| Validación | **Zod** | Un único esquema valida el formulario, la Server Action y la respuesta de la IA. |
 | Offline | **Service Worker propio + IndexedDB** | Cola de usos offline con Background Sync; sin depender de plugins que envuelven el build. |
 | Tiempo | **Open-Meteo** (`forecast` con `past_days`) | Gratuita, sin API key ni registro; una llamada al día, cacheada en servidor. |
 | Tests | **Vitest** | Arranque inmediato, misma resolución de módulos y alias que la app. |
@@ -57,7 +57,7 @@ Para la **PWA con cola offline** se escribe un service worker propio en lugar de
 un plugin: la cola de la sección 11 no es un caché de lectura, es escritura diferida con
 reintento, y necesita control fino sobre qué se encola (registros de uso), qué se sirve
 desde caché (la colección y la última estación efectiva conocida) y qué falla limpiamente
-(la consulta a Fragrantica, que por diseño nunca bloquea nada). Los usos pendientes se
+(la vista previa de idoneidad, que por diseño nunca bloquea nada). Los usos pendientes se
 guardan en IndexedDB y se reenvían con Background Sync, con reintento al volver la
 conexión; el `id` del uso se genera como UUID en el cliente para que un reenvío duplicado
 sea idempotente en el servidor. Esa misma lógica offline es la que obliga a que el cálculo
@@ -101,10 +101,10 @@ Y dos más, menores, que aparecieron al implementar:
    que la cuenta salga como salga, no falta ninguno. Dime si por «cinco umbrales»
    entendías otra cosa.
 
-7. **La importación CSV exige lo mismo que el alta manual**: nombre, marca y al menos un
-   contexto, una estación y un momento. Un perfume a medio categorizar no sirve para el
-   motor de recomendación, así que la fila se rechaza en la previsualización, con su
-   número de línea y el motivo, en vez de entrar coja.
+7. **La importación CSV, la copia JSON y la hoja Excel se retiraron** al preparar las
+   apps nativas: los datos viven en la base (con una rama de Neon antes de cada
+   migración) y las altas en lote irán por el prompt de varios perfumes. Se exporta la
+   colección y los usos en CSV, y la colección en JSON para IA.
 
 ---
 
@@ -155,11 +155,10 @@ MVP y fase 2 completos.
 | Esquema, migraciones y semillas (secc. 3 y 11) | Hecho |
 | Idoneidad, estación efectiva y recomendación (secc. 6.2, 7.1, 7.2) | Hecho, con tests |
 | Colección: listado, filtros, ficha y alta en pasos (secc. 4) | Hecho |
-| Integración Fragrantica con sus dos fallbacks (secc. 5) | Hecho, con tests sobre fichas reales |
-| «Esta fragancia me recuerda a» en la ficha (secc. 5.3) | Hecho, con tests sobre bloques sintéticos |
+| Alta de fichas con IA (prompt) y «Me recuerda a» (sustituye a la secc. 5) | Hecho, con tests |
 | Registro diario (secc. 6) | Hecho |
 | Estadísticas (secc. 8) | Hecho, con tests |
-| Importar, exportar y copia de seguridad (secc. 9) | Hecho, con tests |
+| Exportar colección y usos en CSV, y JSON para IA (secc. 9) | Hecho, con tests |
 | PWA: manifest, service worker, cola offline (secc. 11) | Hecho |
 | Detección de huecos (secc. 10.1) | Hecho, con tests |
 | Solapamiento en wishlist (secc. 10.2) | Hecho, con tests |
@@ -261,10 +260,6 @@ Para que tus amigos puedan crearse cuenta hace falta además
 `SCENTIFY_CODIGO_INVITACION` (ver «Cuentas para amigos»). Sin ella el registro está
 cerrado y la app sigue siendo solo tuya.
 
-Para dar de alta un perfume pegando solo el enlace de Fragrantica hace falta
-`ZENROWS_API_KEY` (ver «Leer la ficha con solo el enlace»). Sin ella la app funciona
-igual, pero la lectura por enlace casi siempre choca con Cloudflare.
-
 Para el recordatorio diario hacen falta además `VAPID_PUBLIC_KEY`,
 `VAPID_PRIVATE_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_SUBJECT` y `CRON_SECRET`
 (ver «El recordatorio diario»). Sin ellas el resto de la app funciona igual.
@@ -279,9 +274,9 @@ src/cliente/        Cola offline en IndexedDB
 src/componentes/    Componentes compartidos
 src/db/             Esquema Drizzle, migración y semillas
 src/dominio/        Lógica pura: idoneidad, estación, recomendación, CSV,
-                    parser de Fragrantica, estadísticas, huecos,
+                    prompts para la IA, estadísticas, huecos,
                     solapamiento y cobertura del modo viaje
-src/servicios/      Acceso a datos, auth, clima, Fragrantica, importación
+src/servicios/      Acceso a datos, auth, clima, exportación
 tests/              Tests de dominio; tests/integracion/ contra PostgreSQL
 ```
 
@@ -309,7 +304,7 @@ en la base.
 
 Con la app de un solo usuario no importaba que una consulta se fiara del id que
 mandaba el cliente. Con varias cuentas sí, y se ha cerrado: registrar un uso, dar de
-alta o editar un perfume, editar un deseo, restaurar una copia y borrar una
+alta o editar un perfume, editar un deseo y borrar una
 suscripción de avisos comprueban que los perfumes, contextos y deseos que llegan son
 de la cuenta de la sesión. `tests/integracion/registro.test.ts` lo fija con dos
 cuentas reales.
@@ -322,7 +317,7 @@ colección son dos cosas:
 | Ficha: común a todos | Frasco: solo tuyo |
 |---|---|
 | Nombre, marca, concentración, año | Lo tengo / lo tuve, archivado |
-| URL de Fragrantica | Valoración, volumen, fecha de compra |
+| «Me recuerda a» (y la URL de Fragrantica de las antiguas) | Valoración, volumen, fecha de compra |
 | Pirámide de notas y familias | Notas personales |
 | | Estaciones, momentos y contextos |
 
@@ -334,14 +329,11 @@ le parezca de invierno no te lo tiene que quitar a ti del verano.
   las fichas que coinciden. «Usar esta ficha» rellena de golpe lo común y te lleva a
   lo tuyo, con las estaciones y los momentos de quien la dio de alta ya marcados
   como punto de partida. Si ya lo tienes, te lleva a tu frasco.
-- **Compartir desde Fragrantica** una ficha que alguien ya dio de alta la usa
-  directamente, sin volver a leerla.
 - **Editar la ficha la edita para todos.** La pantalla de edición avisa cuando
   alguien más tiene el perfume. Si al corregir la concentración resulta que esa
   ficha ya existe (lo metiste como EDT y era EDP), tu frasco pasa a la ficha que
   ya existía, en vez de dar error.
-- **Dar de alta a mano algo que ya existe**, sin elegirlo de la lista, o importarlo
-  por CSV, lo engancha a la ficha que ya hay y solo rellena lo que le falte. Quien
+- **Dar de alta a mano algo que ya existe**, sin elegirlo de la lista, lo engancha a la ficha que ya hay y solo rellena lo que le falte. Quien
   lo escribe no ha visto la ficha, y así no puede dejar sin notas a los demás.
 
 La clave de una ficha es nombre + marca + concentración, sin distinguir tildes ni
@@ -350,9 +342,7 @@ distinto.
 
 La migración `0003_fichas_compartidas` convierte los perfumes que ya hubiera en
 fichas + frascos sin perder nada: los ids de los perfumes no cambian, así que los
-usos, los descartes y la wishlist siguen apuntando donde estaban. La copia de
-seguridad pasa a la versión 2, con las fichas dentro, y restaurar una copia de la
-versión 1 sigue funcionando.
+usos, los descartes y la wishlist siguen apuntando donde estaban.
 
 ### El recordatorio diario
 
@@ -394,222 +384,48 @@ externo (cron-job.org o similar) a esa misma URL con la cabecera
   pantalla, y al abrir la app con conexión se vacía lo que quedara.
 - **Las cachés del service worker no distinguen cuentas**, así que al llegar al login
   (tras cerrar sesión o con la sesión caducada) se borran las páginas y los datos
-  guardados; los estáticos y la cola se quedan. Las exportaciones, copia completa
-  incluida, no se cachean nunca.
+  guardados; los estáticos y la cola se quedan. Las exportaciones no se cachean
+  nunca.
 
-### Sobre el parser de Fragrantica
+### Alta de fichas con IA
 
-Los tests corren contra dos fragmentos **reales** de fragrantica.es guardados en
-`tests/fixtures/`: un superventas con miles de votos y una novedad con pocos, que es
-lo que pide la sección 5.3. No son las páginas enteras, solo los bloques que el parser
-mira, y hay una comprobación de que el recorte da exactamente el mismo resultado que
-la página completa de la que salió.
+La app ya no lee Fragrantica: ni el servidor (antes, a través de ZenRows) ni el
+navegador (el botón «Enviar a Scentify» y el Atajo de iOS). Las fichas nuevas se
+rellenan con un **prompt que se copia a cualquier agente de IA** con búsqueda en
+internet (ChatGPT, Claude, Gemini…), sin llamar a ninguna API
+(`src/dominio/ficha-por-prompt.ts`):
 
-Lo que la ficha real hace y no era evidente:
+- El paso 2 del alta, «Ficha con IA», enseña el prompt con el nombre y la marca, las
+  familias por identificador y los contextos de la cuenta. El agente contesta con un
+  bloque JSON de forma fija, que se pega de vuelta y rellena el formulario entero:
+  año, concentración, pirámide, familias, estaciones, momento, contextos y «Me
+  recuerda a». Todo pasa por la pantalla de revisión antes de guardarse.
+- La respuesta se lee con manga ancha: el JSON se busca dentro de lo pegado, sobran
+  claves, y lo que no encaja se descarta (y se dice) en vez de tirar la respuesta.
+- **En el móvil, Compartir → Scentify**: en vez de copiar la respuesta, se comparte
+  desde la app del agente. `/compartir` saca solo el JSON y abre el alta con él
+  (`src/servicios/compartido.ts`); si no hay sesión, viaja por el login.
+- Al editar, «Rehacer la ficha con IA» abre ese mismo paso.
+- **Varios a la vez** (`/coleccion/varios`, botón «Varios» en Colección): se pega
+  una lista, un perfume por línea (hasta 12 por tanda), y sale un solo prompt que
+  pide una ficha por perfume. La revisión enseña una tarjeta por perfume para elegir
+  frasco, decant, wishlist o nada, y retocar estaciones, momento y contextos; los que
+  ya tienes salen avisados y fuera. Se guarda todo de una vez y cada perfume va por
+  su cuenta: si uno falla, los demás se guardan. Compartida desde el móvil, la
+  respuesta no cabe en una URL y llega por `sessionStorage`.
+- Las familias salen de los acordes si la IA no da ninguna válida
+  (`src/dominio/familias.ts`), comparando enteros y con alias: «cálido especiado»
+  tiene familia propia y no marca además «Especiado».
 
-- Los recuentos vienen abreviados: `2.8k` son 2800 votos, `140K` son 140000.
-- Los niveles de la pirámide se titulan «Notas de Salida», «Corazón» y «Base», y ese
-  «Base» aparece también dentro de clases CSS como `text-base`, así que los rótulos se
-  buscan como nodos de texto completos y no como palabras sueltas.
-- «Notas de Salida» sale además en el `<meta description>` y en la prosa del resumen,
-  mucho antes que la pirámide de verdad; por eso la búsqueda se ancla al contenedor
-  `id="pyramid"`.
-- Entre el rótulo de una nota y la siguiente hay miles de caracteres de SVG e
-  imágenes, así que cualquier tope por longitud tiene que ser holgado.
-- La ficha en español dice «se lanzó en 2022», no «launched in».
-- La maquetación no es una sola: hay fichas donde la pirámide va al final, detrás de
-  las fotos y las reseñas, y donde no aparece «Votar por ingredientes» por ningún
-  lado. Cualquier instrucción al usuario que nombre rótulos concretos se rompe en
-  alguna ficha, así que la pantalla pide la página entera y es el parser quien acota.
-- Buscar las etiquetas de voto por toda la fuente es una trampa. En una ficha real, el
-  titular «9 PM NIGHT OUT Afnan» de las noticias del pie daba «night» con un 9 al
-  lado, que ganaba a los 3.300 votos reales de noche: el eje quedaba en 100 % día y
-  0 % noche, un número rotundo y falso. Por eso los votos se buscan solo dentro del
-  bloque «Cuándo usarlo», igual que la pirámide se ancla a su contenedor. El fixture
-  `fragrantica-pegado-ruidoso.txt` es esa página entera y lo fija.
-- La misma trampa vuelve con el HTML sin pintar, que es el que sirve el servidor: el
-  bloque «Cuándo usarlo» está, pero vacío, y el respaldo que busca por toda la página
-  encontraba «night» o «fall» junto a un número de una reseña, o la valoración
-  «4.34» justo detrás de «Noche»: 100 % de noche otra vez. Así que si el componente
-  de los votos sigue sin pintar (`<seasons-rating-new>`) no hay votos, y en HTML el
-  respaldo tiene que encontrar dato en dos etiquetas por lo menos: una ficha con
-  votos los pinta todos.
-- La misma página repite cada nota dos veces y el bloque de votos entero otra vez más;
-  el parser deduplica y se queda con el primer bloque.
-- Los acordes principales marcan solas las familias que coinciden
-  (`src/dominio/familias.ts`). Fragrantica los escribe en plural a veces
-  («florales», «afrutados») y en inglés en la ficha inglesa, así que se comparan en
-  singular y con una tabla de alias, pero siempre enteros: «cálido especiado» tiene
-  familia propia y no marca además «Especiado». Lo que no tiene familia en Scentify
-  (lavanda, herbal…) se dice debajo en vez de inventar una.
+**«Me recuerda a»** se guarda en `ficha.parecidos`, común a todas las cuentas. Los de
+la IA no llevan votos; los de fichas antiguas traen los de Fragrantica y se siguen
+enseñando con su porcentaje. Un alta que no los trae no borra los que hubiera, y lo
+que llega se valida antes de guardarse (`src/dominio/parecidos.ts`).
 
-**En el móvil: Compartir → Scentify.** Seleccionar y copiar texto en un teléfono es
-incómodo, así que la app se registra como destino de compartir (`share_target` del
-manifest), y admite las dos formas de compartir que ofrece Android:
-
-- **La página.** Llega la dirección y se intenta la lectura automática.
-- **La selección de texto.** Seleccionar todo y compartir *la selección* manda la
-  página entera como texto; se parsea en el servidor y el formulario se abre con las
-  notas, los acordes y los votos ya puestos. Con Cloudflare bloqueando, este es el
-  camino que de verdad funciona, y evita el baile de copiar, cambiar de aplicación y
-  pegar.
-
-Por eso el `share_target` es POST con `multipart/form-data`: el texto de una ficha
-ronda los 17 kB y no cabe en una query. Lo que viaja del destino de compartir al
-formulario no es ese texto sino la ficha ya leída, unos 700 caracteres, validada al
-llegar en `desempaquetarFicha()` porque va por la URL.
-
-De la propia URL salen además la marca y el nombre, porque las fichas siguen siempre
-el patrón `/perfume/<Marca>/<Nombre>-<id>.html`. Eso vale aunque Cloudflare bloquee la
-lectura: la dirección la tenemos siempre. Si no hay sesión, se pide la contraseña y se
-vuelve a lo compartido en vez de perderlo; el destino de vuelta se filtra en
-`destinoSeguro()` para que el login no acabe siendo un redirector abierto.
-
-Es de Android: Safari en iOS no implementa Web Share Target para webapps.
-
-**En cualquier navegador: el botón «Enviar a Scentify».** Es un marcador que se pulsa
-con la ficha abierta en Fragrantica (se instala desde «Más → Botón de Fragrantica»).
-Corre en el navegador del usuario, que ya ha pasado Cloudflare, así que el bloqueo
-deja de importar: coge la dirección y el texto visible de la página, lo mismo que
-copiar con Ctrl+A, y abre `/importar` con los dos detrás del `#`. En el iPhone lo
-mismo se hace con un Atajo de iOS desde el menú Compartir de Safari, que cubre el
-hueco de Web Share Target.
-
-- **Por qué el `#` y no un POST.** La cookie de sesión es `SameSite=Lax`, y el
-  navegador no la manda en un POST que sale de fragrantica.com: lo compartido
-  acabaría en el login y se perdería. El fragmento no sale del navegador; `/importar`
-  lo lee, lo guarda en `sessionStorage` (por si hay que pasar por el login) y lo
-  manda a `/api/importar` desde el propio sitio, con la sesión.
-- `/api/importar` y `/compartir` comparten `destinoDeCompartido()`
-  (`src/servicios/compartido.ts`): los dos acaban en el mismo alta con la ficha
-  leída.
-- React 19 no deja poner `javascript:` en un `href`, así que el enlace del marcador
-  se escribe en el DOM después de montar.
-
-Con la ficha leída (o elegida del catálogo), el alta ya no son ocho pasos: es una
-**pantalla de revisión** con lo común resumido, las estaciones, el momento y los
-contextos a la vista, y el inventario plegado. «Marcar según Fragrantica» pone las
-casillas que se acercan a la opción más votada (`src/dominio/votos.ts`); es una
-propuesta que se ve marcada y se cambia a mano, y los votos siguen sin guardarse.
-
-**«Esta fragancia me recuerda a».** De ese bloque se leen los tres primeros perfumes,
-con sus votos a favor y en contra, y la ficha los enseña con el porcentaje a favor
-sobre el total de cada uno. Es la única excepción a «los votos no se persisten»: no
-ayuda a marcar casillas, se enseña en la ficha, y ninguna lógica decide con ello. Se
-guarda en `ficha.parecidos` (JSON, con la fecha de lectura, porque en Fragrantica los
-votos siguen moviéndose) y es común a todas las cuentas, como la pirámide.
-
-- Fragrantica lo pinta en el navegador después de cargar, así que la petición
-  directa del servidor no suele traerlo; el botón «Enviar a Scentify», compartir la
-  selección y pegar el texto, sí. A través de ZenRows tampoco suele llegar: está en
-  una sección que la página carga al acercarse con el scroll, y la lectura no hace
-  scroll. Por eso se lee por líneas de texto, que es lo que tienen en común
-  el HTML y lo pegado.
-- Cada tarjeta es marca, nombre y los dos recuentos. Los votos son los dos **últimos**
-  números antes de la tarjeta siguiente: hay perfumes que se llaman con un número
-  («212», «28»), y ese va con el nombre.
-- Una lectura que no lo trae no borra el de una lectura anterior, y un alta a mano
-  sobre una ficha ajena solo lo rellena si faltaba. Lo que entra por una copia de
-  seguridad subida a mano se valida (`src/dominio/parecidos.ts`) antes de llegar a una
-  ficha que ven otras personas.
-- Ninguna de las capturas reales de `tests/fixtures/` trae el bloque, así que los
-  tests usan tarjetas sintéticas con la forma de las vecinas («A los usuarios que les
-  gusta…»), metidas en la página real pegada para que lo que las rodea sea de verdad.
-
-**Los perfumes que ya estaban** se completan uno a uno, porque en lote no se puede: la
-sección 5.1 prohíbe recorrer Fragrantica, Cloudflare bloquea al servidor y, aunque no
-lo hiciera, el bloque no viene en el HTML. Lo que sí hay:
-
-- Pulsar «Enviar a Scentify» (o compartir la selección) con la ficha de un perfume que
-  ya tienes no abre un alta: guarda «Esta fragancia me recuerda a» en su ficha y lleva
-  a ella. Si lo enviado no traía el bloque, lo dice. El perfume se reconoce por el
-  número de la ficha de Fragrantica, que es el mismo en `.es` y en `.com`; si se guardó
-  sin URL, por el nombre y la marca de la URL, solo si no hay duda, y entonces la
-  ficha se queda con la URL.
-- «Más → Botón de Fragrantica» lista los que faltan, cada uno con su enlace a
-  Fragrantica (o a una búsqueda, si no tiene URL), y van saliendo según se completan.
-
-**Descartado: la captura de pantalla.** Medida a 390 px, una ficha real ocupa 58.022 px
-de alto, unas 69 pantallas de móvil, y los tres datos que hacen falta están en las
-pantallas 4 (acordes), 9 (votos) y 20 (pirámide). Harían falta tres capturas apuntadas
-a mano y luego leer por OCR recuentos como `1.8k`, donde confundirlo con `18k` cambia
-el porcentaje por completo. Más trabajo que copiar el texto, y menos fiable.
-
-### Leer la ficha con solo el enlace
-
-Fragrantica está detrás de Cloudflare Turnstile, que corta las IP de centro de datos:
-la petición directa desde Vercel casi nunca pasa. Con `ZENROWS_API_KEY` la ficha se
-pide a través de [ZenRows](https://www.zenrows.com), que la abre en un navegador con
-IP residencial y devuelve el HTML una vez pintado. Lo lee el parser de siempre, sin
-un camino aparte.
-
-1. Cuenta gratis en [zenrows.com](https://www.zenrows.com), sin tarjeta.
-2. Copia la clave de la API del panel y ponla en Vercel como `ZENROWS_API_KEY`.
-3. Vuelve a desplegar.
-
-Desde entonces, en «Añadir perfume» basta con pegar el enlace en el primer paso:
-se reconoce al pegarlo, el nombre y la marca salen de la dirección, y la ficha se
-lee sola (la pirámide, los acordes, que marcan las familias, el año y los votos de
-estación y momento) hasta la pantalla de revisión. Si alguien ya dio de alta esa
-misma ficha, se usa la del catálogo y no se gasta ninguna lectura. Compartir la
-página desde el móvil (Android) entra por el mismo camino.
-
-- **Coste.** Cada ficha son 25 créditos (navegador 5 × proxy residencial), y el plan
-  gratuito trae 5.000 al mes: unas 200 fichas. ZenRows no cobra las que fallan.
-- **Se piden los dos parámetros.** Sin el proxy residencial, Turnstile corta igual.
-  Sin el navegador no hay votos: el HTML que sirve Fragrantica trae la pirámide y los
-  acordes, pero los votos de estación y momento son un componente de Vue vacío
-  (`<seasons-rating-new :perfume_id=…>`) que solo se pinta en el navegador. Los
-  fixtures son del DOM ya pintado (estilos serializados por el navegador, marcadores
-  `<!---->` de Vue), por eso traen las barras.
-- **Se espera a los votos, no un tiempo fijo.** Con `wait=2000` llegaban las notas y
-  las familias pero no los votos: a los dos segundos el componente seguía sin pintar.
-  Ahora la petición lleva `js_instructions=[{"wait_for":"div[index] span.tabular-nums"},
-  {"wait":1000}]`: espera a que aparezcan los seis recuentos (cuatro estaciones, día y
-  noche), que en el HTML del servidor no están. Va dentro de `js_instructions` y no
-  como el `wait_for` de primer nivel a propósito: si el selector no aparece (una
-  ficha sin votos todavía), el de primer nivel acaba en un 422 y se pierde la página
-  entera, notas incluidas; dentro de las instrucciones, ZenRows da ese paso por
-  fallido a los 10 s y devuelve la página igual. No suma créditos.
-- **Si el plan no admite las instrucciones.** Desde diciembre de 2026 el plan Free de
-  ZenRows las rechaza con `402 AUTH010` («feature not available in your plan»), y
-  esas peticiones ni aparecen en su registro de actividad. Ante eso (o un 400) se
-  repite con el `wait_for` de primer nivel; si los votos no salen (422), con
-  `wait=10000` a ciegas: mejor la ficha sin votos que sin nada. Lo rechazado se
-  recuerda mientras dure la instancia, para no gastar un viaje en cada lectura.
-- **Tarda.** Abrir la página en un navegador y esperar a los votos lleva sus buenos
-  segundos. La consulta entera tiene un plazo de 100 s, la ruta `maxDuration = 120`
-  (como el asistente) y la pantalla avisa de que puede tardar. Si se agota con
-  ZenRows, no se gasta lo que queda en la petición directa, que desde Vercel no pasa.
-- **Si ZenRows falla** (sin créditos, la clave mal o caído), se prueba la petición
-  directa, que no cuesta nada. Si tampoco pasa, quedan los dos fallbacks de la 5.2:
-  pegar el texto o el botón del navegador.
-- **El aviso dice qué arreglar.** Sin la clave, que falta `ZENROWS_API_KEY`. Con
-  ella, lo que ha contestado ZenRows, con su código de error (`ZenRows 422 RESP001`,
-  `ZenRows 402 …`), que es lo que se busca en su documentación. El mismo detalle
-  queda en los logs de la función en Vercel, nunca con la clave. Antes, «Fragrantica
-  ha bloqueado la petición» salía igual con la clave que sin ella.
-- **Una línea en el log por lectura.** Cada ficha leída a través de ZenRows deja en
-  los logs de la función (Vercel → Logs, buscar `[fragrantica] ZenRows`) una línea
-  como esta, sin la clave:
-
-  ```
-  [fragrantica] ZenRows <url> votos <x-request-id> <coste> <url final> {"ms":14200,
-  "vue":true,"votosSinPintar":false,"items":6,"recuentos":6,"estaciones":"INVIERNO:2300|78.76 …",…}
-  ```
-
-  Se lee así: con `items` 6 y `estaciones` puestas, todo bien. Con `votosSinPintar`
-  a `true` y `vue` a `false`, Vue no llegó a montar la página en el navegador de
-  ZenRows: lo siguiente que probar es `block_resources=none`. Con `vue` a `true`
-  pero sin `items`, el componente se montó sin datos. Con `items` 6 y sin
-  `estaciones`, es un fallo del parser: esa página es un fixture nuevo. `ms` es lo
-  que tarda de verdad, para ajustar el plazo.
-- **A ZenRows solo le llegan fichas de Fragrantica**: la URL se valida antes con
-  `esUrlDeFichaValida()`, que exige la ruta entera de una ficha
-  (`/perfume/<Marca>/<Nombre>-<id>.html`), igual que la petición directa.
-
-Sin la clave todo sigue como antes: se intenta la petición directa, que fallará a
-menudo, y quedan los dos fallbacks de la 5.2, implementados y probados.
+De Fragrantica solo queda la URL guardada en las fichas antiguas
+(`src/dominio/fragrantica.ts`): su número sirve para casar un deseo de la wishlist con su ficha y,
+durante la beta cerrada, para enseñar la foto del frasco. No se hace ninguna
+petición a su web desde el servidor.
 
 ### Sobre el modo viaje
 

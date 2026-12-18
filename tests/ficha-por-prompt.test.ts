@@ -28,12 +28,17 @@ describe('prompt del alta manual', () => {
     expect(texto).toContain('```json');
     expect(texto).toContain('"estaciones"');
     expect(texto).toContain('PRIMAVERA, VERANO, OTONO, INVIERNO');
+    expect(texto).toContain('"parecidos"');
+    expect(texto).not.toContain('Fragrantica');
   });
 
   it('el ejemplo del formato se lee con el propio lector', () => {
     const ejemplo = texto.slice(texto.indexOf('```json'));
     const lectura = leerRespuestaFicha(ejemplo, FAMILIAS, CONTEXTOS);
     expect(lectura.ok).toBe(true);
+    expect(lectura.ok && lectura.ficha.parecidos).toEqual([
+      { nombre: 'Nombre de otro perfume', marca: 'Su marca' },
+    ]);
   });
 });
 
@@ -53,6 +58,7 @@ describe('lectura de la respuesta del agente', () => {
   "estaciones": ["OTOÑO", "Invierno", "monzón"],
   "momentos": ["NOCHE"],
   "contextos": ["cita", "Boda"],
+  "parecidos": [{ "nombre": "Eros", "marca": "Versace" }, "Khamrah de Lattafa", { "nombre": "Eros", "marca": "Versace" }, { "marca": "Sin nombre" }],
   "resumen": "Cálido y cremoso.",
   "fuentes": ["https://casapequena.example/rare-blend", "no es una url"]
 }
@@ -76,6 +82,10 @@ Espero que te sirva.`;
     expect(f.momentos).toEqual(['NOCHE']);
     expect(f.contextoIds).toEqual(['c-cita']);
     expect(f.fuentes).toEqual(['https://casapequena.example/rare-blend']);
+    expect(f.parecidos).toEqual([
+      { nombre: 'Eros', marca: 'Versace' },
+      { nombre: 'Khamrah de Lattafa', marca: null },
+    ]);
     expect(f.descartado).toEqual(['familia «gourmand»', 'contexto «Boda»', 'estación «monzón»']);
   });
 

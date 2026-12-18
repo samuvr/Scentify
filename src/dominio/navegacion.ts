@@ -61,3 +61,9 @@ export function esFechaIso(valor: unknown): valor is string {
 export function fechaOVacia(valor: unknown): string | undefined {
   return esFechaIso(valor) ? valor : undefined;
 }
+
+/**
+ * Donde deja «Compartir → Scentify» la respuesta de varios perfumes para que
+ * la recoja «Varios a la vez»: no cabe en la URL.
+ */
+export const CLAVE_RESPUESTA_VARIOS = 'scentify:respuesta-varios';

@@ -278,19 +278,27 @@ export async function completarUso(
     valoracionDia?: number | null;
     comentario?: string | null;
   },
-): Promise<void> {
-  // Un UPDATE sin columnas no es nada que hacer, y Drizzle lo rechaza.
-  if (Object.values(campos).every((valor) => valor === undefined)) return;
+): Promise<boolean> {
   const db = crearDb();
-  await db
-    .update(schema.uso)
-    .set(campos)
-    .where(and(eq(schema.uso.userId, userId), eq(schema.uso.id, usoId)));
+  const delUsuario = and(eq(schema.uso.userId, userId), eq(schema.uso.id, usoId));
+  // Un UPDATE sin columnas no es nada que hacer, y Drizzle lo rechaza: solo
+  // se mira si el uso existe.
+  if (Object.values(campos).every((valor) => valor === undefined)) {
+    const [fila] = await db.select({ id: schema.uso.id }).from(schema.uso).where(delUsuario).limit(1);
+    return Boolean(fila);
+  }
+  const filas = await db.update(schema.uso).set(campos).where(delUsuario).returning({ id: schema.uso.id });
+  return filas.length > 0;
 }
 
-export async function borrarUso(userId: string, usoId: string): Promise<void> {
+/** Devuelve si habia un uso suyo que borrar. */
+export async function borrarUso(userId: string, usoId: string): Promise<boolean> {
   const db = crearDb();
-  await db.delete(schema.uso).where(and(eq(schema.uso.userId, userId), eq(schema.uso.id, usoId)));
+  const filas = await db
+    .delete(schema.uso)
+    .where(and(eq(schema.uso.userId, userId), eq(schema.uso.id, usoId)))
+    .returning({ id: schema.uso.id });
+  return filas.length > 0;
 }
 
 /** Boton "Otro": descarta la sugerencia durante el resto del dia (o para mañana). */

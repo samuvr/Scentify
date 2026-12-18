@@ -88,15 +88,6 @@ export async function leerConfiguracion(userId: string): Promise<Configuracion> 
   };
 }
 
-/** Cuando se descargo la ultima copia completa (ISO), para el recordatorio. */
-export const CLAVE_ULTIMA_COPIA = 'ultima_copia';
-
-/** La fecha de la ultima copia completa, o null si nunca se ha descargado. */
-export async function leerUltimaCopia(userId: string): Promise<string | null> {
-  const valor = await leerAjuste(userId, CLAVE_ULTIMA_COPIA);
-  return typeof valor === 'string' ? valor : null;
-}
-
 /** El valor de una clave, o null si no esta guardada. */
 export async function leerAjuste(userId: string, clave: string): Promise<unknown> {
   const db = crearDb();

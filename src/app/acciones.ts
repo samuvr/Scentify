@@ -7,10 +7,26 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { esModoDuplicados, type ModoDuplicados } from '@/dominio/csv';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
-import { esquemaParecido, MAXIMO_PARECIDOS } from '@/dominio/parecidos';
-import { MAXIMO_FOTO } from '@/dominio/foto';
+import {
+  DURACIONES,
+  ESTACIONES,
+  esquemaDeseo,
+  esquemaEvaluacion,
+  esquemaPerfume,
+  esquemaPropuesta,
+  esquemaRegistro,
+  esquemaUso,
+  esquemaValoracionRapida,
+  MENSAJES_REGISTRO,
+} from '@/dominio/esquemas';
+import type { EstadoPerfume } from '@/dominio/tipos';
+import {
+  esquemaConsultaLote,
+  guardarLote,
+  loQueYaTengo,
+  type ResultadoDelLote,
+} from '@/servicios/lote';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
 import {
   actualizarPerfume,
@@ -27,6 +43,7 @@ import {
   actualizarDeseo,
   borrarDeseo,
   marcarConvertido,
+  avisoDeSolapamiento,
   solapamientoConLaColeccion,
 } from '@/servicios/wishlist';
 import {
@@ -41,20 +58,6 @@ import {
   type EvaluacionCompra,
 } from '@/dominio/evaluacion-compra';
 import { guardarSuscripcion, borrarSuscripcion, leerRecordatorio } from '@/servicios/recordatorio';
-import {
-  importarColeccion,
-  previsualizarImportacion,
-  restaurarCopia,
-  type Copia,
-  type PrevisualizacionImportacion,
-  type ResultadoImportacionFinal,
-} from '@/servicios/datos';
-import {
-  aplicarHoja,
-  previsualizarHoja,
-  type ResultadoActualizacion,
-} from '@/servicios/hoja-actualizacion';
-import type { AnalisisHoja } from '@/dominio/hoja-actualizacion';
 import { guardarAjuste, guardarContextos, guardarUmbrales } from '@/servicios/ajustes';
 import { leerAjusteContexto, type AjusteContexto } from '@/dominio/contextos';
 import { ajustarMarca, rechazarPropuesta } from '@/servicios/recategorizacion';
@@ -74,22 +77,7 @@ import {
   type DatosUso,
 } from '@/servicios/usos';
 
-const ESTACIONES = ['PRIMAVERA', 'VERANO', 'OTONO', 'INVIERNO'] as const;
-const MOMENTOS = ['DIA', 'NOCHE'] as const;
-const DURACIONES = ['MENOS_2H', 'DE_2_4H', 'DE_4_6H', 'DE_6_8H', 'MAS_8H'] as const;
 
-const esquemaUso = z.object({
-  id: z.string().uuid().optional(),
-  perfumeId: z.string().uuid(),
-  fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-  momento: z.enum(MOMENTOS),
-  contextoId: z.string().uuid(),
-  sprays: z.coerce.number().int().min(0).max(100).nullable().optional(),
-  duracionPercibida: z.enum(DURACIONES).nullable().optional(),
-  valoracionDia: z.coerce.number().int().min(1).max(5).nullable().optional(),
-  comentario: z.string().max(2000).nullable().optional(),
-  estacionesForzadas: z.array(z.enum(ESTACIONES)).optional(),
-});
 
 /** Convierte un FormData en objeto, tratando los vacios como ausentes. */
 function desdeFormulario(datos: FormData): Record<string, unknown> {
@@ -111,21 +99,6 @@ export async function accionIniciarSesion(_previo: string | null, datos: FormDat
   if (!(await iniciarSesion(email, clave))) return 'Correo o contraseña incorrectos.';
   redirect(destinoSeguro(datos.get('siguiente')));
 }
-
-const esquemaRegistro = z.object({
-  email: z.string().trim().email('Ese correo no es válido.').max(200),
-  password: z
-    .string()
-    .min(8, 'La contraseña necesita al menos 8 caracteres.')
-    .max(200, 'La contraseña es demasiado larga.'),
-  codigo: z.string().trim().min(1, 'Falta el código de invitación.').max(200),
-});
-
-const MENSAJES_REGISTRO = {
-  CERRADO: 'El registro está cerrado.',
-  CODIGO: 'El código de invitación no es correcto.',
-  EXISTE: 'Ya hay una cuenta con ese correo. Entra con tu contraseña.',
-} as const;
 
 /**
  * Devuelve el correo y el codigo junto al error porque React vacia el
@@ -261,12 +234,6 @@ export async function accionReemplazarUso(
   }
 }
 
-const esquemaValoracionRapida = z
-  .object({
-    valoracionDia: z.number().int().min(1).max(5).nullable().optional(),
-    duracionPercibida: z.enum(DURACIONES).nullable().optional(),
-  })
-  .strict();
 
 /**
  * Cierre del dia de un toque: guarda solo el campo que se ha tocado, sin
@@ -385,63 +352,6 @@ export async function accionGuardarContextos(datos: FormData) {
 
 /* --------------------------------------------------------------- perfumes */
 
-const esquemaPerfume = z.object({
-  /** Ficha del catalogo elegida al dar de alta, si se ha elegido una. */
-  fichaId: z.string().uuid().nullable().optional(),
-  nombre: z.string().min(1).max(200),
-  marca: z.string().min(1).max(200),
-  concentracion: z
-    .enum(['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'])
-    .nullable()
-    .optional(),
-  anioLanzamiento: z.coerce.number().int().min(1700).max(2200).nullable().optional(),
-  volumenMl: z.coerce.number().int().positive().nullable().optional(),
-  fechaCompra: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
-  estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
-  valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
-  notasPersonales: z.string().max(4000).nullable().optional(),
-  /**
-   * Foto propia del frasco, ya reducida en el navegador (ver `reducirFoto`).
-   * El tope deja margen sobre lo que sale de ahi y frena un envio a mano de
-   * una foto entera, que se serviria en cada visita a la ficha.
-   */
-  foto: z
-    .string()
-    .max(MAXIMO_FOTO, 'La foto es demasiado grande.')
-    .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/, 'La foto no es válida.')
-    .nullable()
-    .optional(),
-  fragranticaUrl: z.string().url().max(500).nullable().optional(),
-  /**
-   * «Esta fragancia me recuerda a», si se ha leido la ficha en este alta o
-   * edicion. La fecha de lectura la pone el servidor. Si no tiene la forma
-   * esperada se descarta y se guarda lo demas: Fragrantica no bloquea nunca
-   * un alta (5.2).
-   */
-  parecidos: z
-    .unknown()
-    .optional()
-    .transform((crudo) => {
-      const analisis = z.array(esquemaParecido).max(MAXIMO_PARECIDOS).safeParse(crudo);
-      return analisis.success && analisis.data.length > 0
-        ? { leidosEn: new Date().toISOString(), perfumes: analisis.data }
-        : undefined;
-    }),
-  notas: z.array(
-    z.object({
-      nombre: z.string().min(1).max(80),
-      nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']),
-      orden: z.number().int().optional(),
-    }),
-  ),
-  familiaIds: z.array(z.string().uuid()),
-  contextoIds: z.array(z.string().uuid()).min(1, 'Marca al menos un contexto.'),
-  estaciones: z.array(z.enum(ESTACIONES)).min(1, 'Marca al menos una estación.'),
-  momentos: z.array(z.enum(MOMENTOS)).min(1, 'Marca al menos un momento del día.'),
-  confirmarDuplicado: z.boolean().optional(),
-  /** El deseo de la wishlist del que viene el alta: se marca como conseguido. */
-  deseoId: z.string().uuid().nullable().optional(),
-});
 
 export type RespuestaPerfume =
   | { ok: true; id: string; deseoConvertido?: boolean }
@@ -516,12 +426,6 @@ export async function accionMarcarDecant(datos: FormData): Promise<void> {
 
 /* ------------------------------------------------------ recategorizacion */
 
-const esquemaPropuesta = z.object({
-  perfumeId: z.string().uuid(),
-  eje: z.enum(['contexto', 'momento', 'estacion']),
-  valor: z.string().min(1).max(64),
-  accion: z.enum(['añadir', 'quitar']).optional(),
-});
 
 function revalidarMarcas(perfumeId: string) {
   revalidatePath(`/coleccion/${perfumeId}`);
@@ -559,15 +463,6 @@ export async function accionRechazarPropuesta(datos: FormData) {
 
 /* --------------------------------------------------------------- wishlist */
 
-const esquemaDeseo = z.object({
-  nombre: z.string().min(1).max(200),
-  marca: z.string().min(1).max(200),
-  prioridad: z.enum(['EN_EL_RADAR', 'LO_QUIERO', 'LO_NECESITO']),
-  precioObjetivo: z.coerce.number().min(0).nullable().optional(),
-  notas: z.string().max(2000).nullable().optional(),
-  fragranticaUrl: z.string().url().max(500).nullable().optional(),
-  notasFondo: z.array(z.string().min(1).max(80)).max(30).optional(),
-});
 
 export interface RespuestaDeseo {
   ok: boolean;
@@ -590,14 +485,8 @@ export async function accionGuardarDeseo(
   else await crearDeseo(userId, analisis.data);
   revalidatePath('/mas/wishlist');
 
-  const solapamientos = await solapamientoConLaColeccion(userId, analisis.data.notasFondo ?? []);
-  if (solapamientos.length === 0) return { ok: true };
-
-  const { explicarSolapamiento } = await import('@/dominio/solapamiento');
-  const detalle = solapamientos
-    .map((s) => `${s.nombre} (${s.comunes.join(', ')})`)
-    .join(' · ');
-  return { ok: true, aviso: `${explicarSolapamiento(solapamientos)} ${detalle}` };
+  const aviso = await avisoDeSolapamiento(userId, analisis.data.notasFondo ?? []);
+  return aviso ? { ok: true, aviso } : { ok: true };
 }
 
 /** Comprueba el solapamiento antes de guardar, mientras se escribe el deseo. */
@@ -615,19 +504,6 @@ export async function accionBorrarDeseo(datos: FormData) {
 
 /* --------------------------------------------------------- evaluar compra */
 
-const esquemaEvaluacion = z.object({
-  nombre: z.string().max(200),
-  marca: z.string().max(200),
-  contextoIds: z.array(z.string().uuid()).min(1, 'Marca al menos un contexto.'),
-  estaciones: z.array(z.enum(ESTACIONES)).min(1, 'Marca al menos una estación.'),
-  momentos: z.array(z.enum(MOMENTOS)).min(1, 'Marca al menos un momento del día.'),
-  /** La piramide entera: el parecido mira salida, corazon y fondo. */
-  notas: z
-    .array(z.object({ nombre: z.string().min(1).max(80), nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']) }))
-    .max(90),
-  /** «Esta fragancia me recuerda a», recien leido de Fragrantica. */
-  recuerdaA: z.array(esquemaParecido).max(MAXIMO_PARECIDOS),
-});
 
 export type RespuestaEvaluacion =
   | {
@@ -677,74 +553,24 @@ export async function accionEvaluarCompra(entrada: unknown): Promise<RespuestaEv
   };
 }
 
-/* ------------------------------------------------------------------ datos */
+/* ------------------------------------------------------ varios a la vez */
 
-export async function accionPrevisualizarImportacion(
-  texto: string,
-): Promise<PrevisualizacionImportacion> {
+/** Lo que ya tengo de cada perfume del lote, para avisar antes de guardar. */
+export async function accionYaTengo(
+  entrada: unknown,
+): Promise<({ id: string; estado: EstadoPerfume } | null)[]> {
   const userId = await exigirUsuario();
-  return previsualizarImportacion(userId, texto);
+  const lista = esquemaConsultaLote.safeParse(entrada);
+  return lista.success ? loQueYaTengo(userId, lista.data) : [];
 }
 
-export async function accionImportar(
-  texto: string,
-  modo: ModoDuplicados,
-): Promise<ResultadoImportacionFinal> {
+/** Guarda de una vez lo revisado en «Varios a la vez» (ver `servicios/lote.ts`). */
+export async function accionGuardarLote(entrada: unknown): Promise<ResultadoDelLote[]> {
   const userId = await exigirUsuario();
-  // Llega del cliente: un valor raro se queda en lo que no toca nada.
-  const modoSeguro = esModoDuplicados(modo) ? modo : 'omitir';
-  const previa = await previsualizarImportacion(userId, texto);
-  const resultado = await importarColeccion(userId, previa.filas, { modo: modoSeguro });
+  const resultados = await guardarLote(userId, entrada);
   revalidatePath('/coleccion');
-  revalidatePath('/estadisticas');
-  return resultado;
-}
-
-/** El Excel llega como fichero en un FormData, bajo la clave `hoja`. */
-async function ficheroDeHoja(datos: FormData): Promise<ArrayBuffer> {
-  const fichero = datos.get('hoja');
-  if (!(fichero instanceof File) || fichero.size === 0) throw new Error('Elige un fichero.');
-  return fichero.arrayBuffer();
-}
-
-export async function accionPrevisualizarHoja(
-  datos: FormData,
-): Promise<{ ok: true; analisis: AnalisisHoja } | { ok: false; error: string }> {
-  const userId = await exigirUsuario();
-  try {
-    return { ok: true, analisis: await previsualizarHoja(userId, await ficheroDeHoja(datos)) };
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : 'Fichero no válido.' };
-  }
-}
-
-export async function accionAplicarHoja(
-  datos: FormData,
-): Promise<{ ok: true; resultado: ResultadoActualizacion } | { ok: false; error: string }> {
-  const userId = await exigirUsuario();
-  try {
-    const resultado = await aplicarHoja(userId, await ficheroDeHoja(datos));
-    revalidatePath('/coleccion', 'layout');
-    revalidatePath('/estadisticas');
-    revalidatePath('/recomendacion');
-    return { ok: true, resultado };
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : 'Fichero no válido.' };
-  }
-}
-
-export async function accionRestaurarCopia(json: string): Promise<{ ok: boolean; error?: string }> {
-  const userId = await exigirUsuario();
-  try {
-    const copia = JSON.parse(json) as Copia;
-    await restaurarCopia(userId, copia);
-    revalidatePath('/');
-    revalidatePath('/coleccion');
-    revalidatePath('/estadisticas');
-    return { ok: true };
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : 'Copia no válida.' };
-  }
+  revalidatePath('/mas/wishlist');
+  return resultados;
 }
 
 /* ------------------------------------------------------- recordatorio */
