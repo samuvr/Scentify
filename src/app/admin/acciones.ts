@@ -1,0 +1,73 @@
+'use server';
+
+/**
+ * Acciones del portal de administracion. Cada una comprueba el permiso por su
+ * cuenta: una accion de servidor se puede llamar sin pasar por la pagina.
+ */
+import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
+import { esUuid } from '@/dominio/navegacion';
+import { esquemaFoto } from '@/dominio/esquemas';
+import {
+  borrarFichaSinFrascos,
+  exigirAdmin,
+  marcarRevisada,
+  ponerFotoDeFicha,
+} from '@/servicios/admin';
+
+type ResultadoFoto = { ok: true } | { ok: false; error: string };
+
+/** Pone (data URL) o quita (null) la foto de una ficha. */
+export async function accionFotoDeFicha(
+  fichaId: string,
+  foto: string | null,
+): Promise<ResultadoFoto> {
+  await exigirAdmin();
+  if (!esUuid(fichaId)) return { ok: false, error: 'Esa ficha no existe.' };
+  const analisis = esquemaFoto.nullable().safeParse(foto);
+  if (!analisis.success) {
+    return { ok: false, error: analisis.error.issues[0]?.message ?? 'La foto no es válida.' };
+  }
+  try {
+    if (!(await ponerFotoDeFicha(fichaId, analisis.data))) {
+      return { ok: false, error: 'Esa ficha no existe.' };
+    }
+  } catch {
+    return { ok: false, error: 'La foto no es válida.' };
+  }
+  revalidatePath('/admin');
+  revalidatePath(`/admin/fichas/${fichaId}`);
+  // La foto se ve en las colecciones de quien tenga el perfume.
+  revalidatePath('/coleccion', 'layout');
+  return { ok: true };
+}
+
+const esquemaRevisada = z.object({
+  fichaId: z.string().uuid(),
+  revisada: z.enum(['1', '0']),
+  /** A donde volver: la siguiente de la lista o la propia ficha. */
+  siguiente: z.string().uuid().optional().or(z.literal('')),
+  lista: z.enum(['nuevas', 'sin-foto']).optional(),
+});
+
+export async function accionMarcarRevisada(formData: FormData): Promise<void> {
+  await exigirAdmin();
+  const analisis = esquemaRevisada.safeParse(Object.fromEntries(formData));
+  if (!analisis.success) redirect('/admin');
+  const { fichaId, revisada, siguiente, lista = 'nuevas' } = analisis.data;
+  await marcarRevisada(fichaId, revisada === '1');
+  revalidatePath('/admin');
+  revalidatePath(`/admin/fichas/${fichaId}`);
+  redirect(`/admin/fichas/${siguiente || fichaId}?lista=${lista}`);
+}
+
+export async function accionBorrarFicha(formData: FormData): Promise<void> {
+  await exigirAdmin();
+  const fichaId = String(formData.get('fichaId') ?? '');
+  if (!esUuid(fichaId)) redirect('/admin');
+  const resultado = await borrarFichaSinFrascos(fichaId);
+  if (resultado === 'con-frascos') redirect(`/admin/fichas/${fichaId}?error=con-frascos`);
+  revalidatePath('/admin');
+  redirect('/admin?borrada=1');
+}

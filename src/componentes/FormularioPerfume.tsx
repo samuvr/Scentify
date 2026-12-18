@@ -117,9 +117,12 @@ export function FormularioPerfume({
   fechaUso,
   recienComprado = false,
   fotoActual = null,
+  hayFotoDeFicha = false,
 }: {
   /** Al editar: la foto propia ya guardada, si la hay. */
   fotoActual?: string | null;
+  /** La ficha del catalogo tiene foto: es la que se ve sin una propia. */
+  hayFotoDeFicha?: boolean;
   perfumeId?: string;
   /**
    * «Decant nuevo» desde Hoy o el calendario: los mismos pasos que el alta,
@@ -786,7 +789,13 @@ export function FormularioPerfume({
     <SelectorFoto
       valor={foto}
       actual={fotoActual}
-      deFragrantica={Boolean(v.fragranticaUrl)}
+      respaldo={
+        hayFotoDeFicha || fichaCatalogo?.fotoEn
+          ? 'ficha'
+          : v.fragranticaUrl
+            ? 'fragrantica'
+            : null
+      }
       onCambio={setFoto}
     />
   );

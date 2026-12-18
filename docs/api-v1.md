@@ -79,9 +79,15 @@ Todos los errores tienen la misma forma:
 | `GET /recomendacion?momento&contextoId&estaciones=OTONO,INVIERNO&manana=1` | Sugerir: `recomendaciones`, `sinRecomendacion` (el motivo cuando no hay ninguna), el contexto elegido o habitual y las estaciones. |
 | `GET /perfumes?tipo=frascos\|decants&q&estado&marca&familia&nota&contexto&estacion&momento&valoracion&archivados=1&orden=nombre\|marca\|ultimo-uso\|mas-usado&dir` | Colección: `perfumes` (con `fotoUrl`), y `archivadosQueCoinciden` cuando no sale nada. |
 | `GET /perfumes/:id` | La ficha completa con `fotoUrl` y las `propuestas` (de archivar, etc.). |
-| `GET /perfumes/:id/foto?v=` | La foto propia (imagen; se cachea un año, y la `v` cambia al subir otra). Las fichas antiguas traen en `fotoUrl` la URL externa del frasco. |
+| `GET /perfumes/:id/foto?v=` | La foto propia (imagen; se cachea un año, y la `v` cambia al subir otra). |
+| `GET /api/fichas/:id/foto?v=` | La foto de la ficha del catálogo. **Pública**, sin token, y fuera de `/api/v1`: es la misma para la web y la app. |
+
+`fotoUrl` sigue este orden: la propia del frasco (`/api/v1/perfumes/:id/foto`, con
+token) → la de la ficha (`/api/fichas/:id/foto`, pública) → la de Fragrantica (URL
+externa, solo durante la beta) → `null`, y la app pinta el hueco. Las dos primeras
+son relativas al servidor.
 | `GET /vocabulario` | `contextos`, `familias`, `notas`, `marcas`: los desplegables y autocompletados del alta. |
-| `GET /catalogo?q=` · `GET /catalogo?id=` | Buscar en el catálogo común (con «ya lo tengo»), o una ficha entera para rellenar el alta. |
+| `GET /catalogo?q=` · `GET /catalogo?id=` | Buscar en el catálogo común (con «ya lo tengo»), o una ficha entera para rellenar el alta. Cada ficha con su `fotoUrl` (la de la ficha o la de Fragrantica). |
 | `GET /idoneidad?perfumeId&fecha&momento&contextoId&estacionesForzadas` | Vista previa de la idoneidad mientras se rellena un uso. |
 | `GET /estadisticas?periodo=30d\|90d\|anio-en-curso\|365d\|personalizado&desde&hasta&momento&contexto` | `rango`, `estadisticas`, `propuestas`. |
 | `GET /wishlist?orden=prioridad\|antiguedad` | `deseos` (con `notasFondo`) y `conseguidos`. |

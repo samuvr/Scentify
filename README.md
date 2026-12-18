@@ -344,6 +344,23 @@ La migración `0003_fichas_compartidas` convierte los perfumes que ya hubiera en
 fichas + frascos sin perder nada: los ids de los perfumes no cambian, así que los
 usos, los descartes y la wishlist siguen apuntando donde estaban.
 
+### Portal de administración y fotos de ficha
+
+`/admin` es para quien administra (los correos de `SCENTIFY_ADMINS`, separados por
+comas; para el resto la página no existe). Tiene dos listas:
+
+- **Nuevas**: las fichas dadas de alta a mano que nadie ha revisado, de la más
+  reciente. «Revisada, a la siguiente» las va despachando.
+- **Sin foto**: las que no tienen foto de catálogo, primero las que más gente tiene.
+
+En cada ficha se le pone, cambia o quita la **foto del catálogo**, que ven todos los
+que tengan ese perfume. Se reduce en el navegador igual que la foto propia (JPEG de
+600 px) y se guarda en `ficha.foto`; se sirve pública en `/api/fichas/:id/foto`. Una
+ficha que nadie tiene (una prueba, un duplicado mal escrito) se puede borrar.
+
+La foto que se enseña de un frasco va por este orden: **la propia → la de la ficha →
+la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el hueco.
+
 ### El recordatorio diario
 
 La sección 10.4 necesita tres cosas en producción, todas gratuitas:

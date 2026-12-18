@@ -1,0 +1,183 @@
+/**
+ * Portal de administracion: permiso por correo, listas, foto de ficha y su
+ * orden frente a la propia y la de Fragrantica. Contra PostgreSQL; se salta
+ * sola sin `DATABASE_URL`.
+ */
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { eq } from 'drizzle-orm';
+import { llamar } from './api-v1';
+import { borrarUsuarioDePruebas, crearUsuarioDePruebas } from './usuario';
+
+const cuando = process.env.DATABASE_URL ? describe : describe.skip;
+const RONDA = crypto.randomUUID().slice(0, 8);
+// Un JPEG minimo valido (1×1) en data URL.
+const JPEG =
+  'data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
+
+cuando('Portal de administración', () => {
+  let userId = '';
+  let perfumeId = '';
+  let fichaId = '';
+  let huerfana = '';
+  let token = '';
+
+  beforeAll(async () => {
+    const { crearDb, schema } = await import('@/db');
+    const { crearToken } = await import('@/servicios/tokens');
+    const { listarContextos } = await import('@/servicios/consultas');
+    const { crearPerfume } = await import('@/servicios/perfumes');
+    userId = await crearUsuarioDePruebas('admin');
+    token = (await crearToken(userId)).token;
+    const contextos = await listarContextos(userId);
+    perfumeId = await crearPerfume(userId, {
+      nombre: `Revisable ${RONDA}`,
+      marca: 'Casa Portal',
+      concentracion: 'EDP',
+      fragranticaUrl: 'https://www.fragrantica.es/perfume/Casa/Revisable-99999.html',
+      estado: 'LO_TENGO',
+      notas: [{ nombre: 'Bergamota', nivel: 'SALIDA' }],
+      familiaIds: [],
+      contextoIds: [contextos[0]!.id],
+      estaciones: ['VERANO'],
+      momentos: ['DIA'],
+    });
+    const db = crearDb();
+    const [p] = await db
+      .select({ fichaId: schema.perfume.fichaId })
+      .from(schema.perfume)
+      .where(eq(schema.perfume.id, perfumeId));
+    fichaId = p!.fichaId;
+    const [h] = await db
+      .insert(schema.ficha)
+      .values({ nombre: `Huérfana ${RONDA}`, marca: 'Casa Portal', busquedaNormalizada: `huerfana ${RONDA} casa portal` })
+      .returning({ id: schema.ficha.id });
+    huerfana = h!.id;
+  });
+
+  afterAll(async () => {
+    const { crearDb, schema } = await import('@/db');
+    await crearDb().delete(schema.ficha).where(eq(schema.ficha.id, huerfana));
+    await borrarUsuarioDePruebas(userId);
+  });
+
+  it('el permiso va por correo, sin distinguir mayúsculas', async () => {
+    const { correosAdmin, esAdmin } = await import('@/servicios/admin');
+    const { datosDeUsuario } = await import('@/servicios/auth');
+    expect([...correosAdmin(' A@b.com, ,c@D.com ')]).toEqual(['a@b.com', 'c@d.com']);
+    expect(correosAdmin(undefined).size).toBe(0);
+
+    const antes = process.env.SCENTIFY_ADMINS;
+    try {
+      delete process.env.SCENTIFY_ADMINS;
+      expect(await esAdmin(userId)).toBe(false);
+      const { email } = (await datosDeUsuario(userId))!;
+      process.env.SCENTIFY_ADMINS = `otra@ejemplo.com,${email.toUpperCase()}`;
+      expect(await esAdmin(userId)).toBe(true);
+      process.env.SCENTIFY_ADMINS = 'otra@ejemplo.com';
+      expect(await esAdmin(userId)).toBe(false);
+    } finally {
+      if (antes === undefined) delete process.env.SCENTIFY_ADMINS;
+      else process.env.SCENTIFY_ADMINS = antes;
+    }
+  });
+
+  it('la ficha dada de alta a mano sale en nuevas hasta revisarla', async () => {
+    const { fichasNuevas, marcarRevisada, resumenDelPortal } = await import('@/servicios/admin');
+    const nuevas = await fichasNuevas();
+    const mia = nuevas.find((f) => f.id === fichaId);
+    expect(mia).toMatchObject({ frascos: 1, deCatalogo: false, fotoEn: null });
+    const antes = await resumenDelPortal();
+
+    expect(await marcarRevisada(fichaId)).toBe(true);
+    expect((await fichasNuevas()).some((f) => f.id === fichaId)).toBe(false);
+    expect((await resumenDelPortal()).nuevas).toBe(antes.nuevas - 1);
+
+    // Y se puede deshacer.
+    await marcarRevisada(fichaId, false);
+    expect((await fichasNuevas()).some((f) => f.id === fichaId)).toBe(true);
+    expect(await marcarRevisada(crypto.randomUUID())).toBe(false);
+  });
+
+  it('foto de ficha: se pone, se sirve en público y manda sobre Fragrantica', async () => {
+    const { fichasSinFoto, ponerFotoDeFicha, fichaParaRevisar } = await import('@/servicios/admin');
+    const { listarColeccion, fichaDePerfume } = await import('@/servicios/consultas');
+    const { fotoDePerfume } = await import('@/dominio/foto');
+    const ruta = await import('@/app/api/fichas/[id]/foto/route');
+
+    expect((await fichasSinFoto()).length).toBeGreaterThan(0);
+    // Sin foto de ficha: la de Fragrantica.
+    let [enLista] = (await listarColeccion(userId)).filter((p) => p.id === perfumeId);
+    expect(fotoDePerfume(enLista!, 'miniatura')).toContain('99999');
+
+    await expect(ponerFotoDeFicha(fichaId, 'data:image/jpeg;base64,!!')).rejects.toThrow();
+    expect(await ponerFotoDeFicha(crypto.randomUUID(), JPEG)).toBe(false);
+    expect(await ponerFotoDeFicha(fichaId, JPEG)).toBe(true);
+
+    [enLista] = (await listarColeccion(userId)).filter((p) => p.id === perfumeId);
+    const url = fotoDePerfume(enLista!, 'miniatura', 'app');
+    expect(url).toMatch(new RegExp(`^/api/fichas/${fichaId}/foto\\?v=\\d+$`));
+    const ficha = await fichaDePerfume(userId, perfumeId);
+    expect(fotoDePerfume(ficha!.perfume, 'grande')).toBe(url);
+    expect((await fichaParaRevisar(fichaId))?.fotoEn).not.toBeNull();
+    expect((await fichasSinFoto()).some((f) => f.id === fichaId)).toBe(false);
+
+    // La ruta es publica: sin cookie ni token.
+    const respuesta = await ruta.GET(new Request(`http://localhost${url}`), {
+      params: Promise.resolve({ id: fichaId }),
+    });
+    expect(respuesta.status).toBe(200);
+    expect(respuesta.headers.get('content-type')).toBe('image/jpeg');
+    expect(respuesta.headers.get('cache-control')).toContain('public');
+    expect(new Uint8Array(await respuesta.arrayBuffer())[0]).toBe(0xff);
+    const otra = await ruta.GET(new Request('http://localhost/x'), {
+      params: Promise.resolve({ id: huerfana }),
+    });
+    expect(otra.status).toBe(404);
+    const rara = await ruta.GET(new Request('http://localhost/x'), {
+      params: Promise.resolve({ id: 'no-es-un-id' }),
+    });
+    expect(rara.status).toBe(404);
+
+    // La API de la app la da igual en la coleccion.
+    const lista = await import('@/app/api/v1/perfumes/route');
+    const r = await llamar(lista.GET, { token });
+    expect(r.datos.perfumes.find((p: { id: string }) => p.id === perfumeId)?.fotoUrl).toBe(url);
+  });
+
+  it('la foto propia del frasco manda sobre la de la ficha', async () => {
+    const { actualizarPerfume } = await import('@/servicios/perfumes');
+    const { fichaDePerfume } = await import('@/servicios/consultas');
+    const { fotoDePerfume } = await import('@/dominio/foto');
+    const { listarContextos } = await import('@/servicios/consultas');
+    const contextos = await listarContextos(userId);
+    await actualizarPerfume(userId, perfumeId, {
+      nombre: `Revisable ${RONDA}`,
+      marca: 'Casa Portal',
+      concentracion: 'EDP',
+      estado: 'LO_TENGO',
+      foto: JPEG,
+      notas: [{ nombre: 'Bergamota', nivel: 'SALIDA' }],
+      familiaIds: [],
+      contextoIds: [contextos[0]!.id],
+      estaciones: ['VERANO'],
+      momentos: ['DIA'],
+    });
+    const ficha = await fichaDePerfume(userId, perfumeId);
+    expect(fotoDePerfume(ficha!.perfume, 'grande')).toMatch(`/api/perfumes/${perfumeId}/foto`);
+  });
+
+  it('quitar la foto de ficha vuelve a Fragrantica', async () => {
+    const { ponerFotoDeFicha, fichaParaRevisar } = await import('@/servicios/admin');
+    expect(await ponerFotoDeFicha(fichaId, null)).toBe(true);
+    expect((await fichaParaRevisar(fichaId))?.fotoEn).toBeNull();
+  });
+
+  it('solo se borran fichas sin frascos', async () => {
+    const { borrarFichaSinFrascos, fichaParaRevisar } = await import('@/servicios/admin');
+    expect(await borrarFichaSinFrascos(fichaId)).toBe('con-frascos');
+    expect(await fichaParaRevisar(fichaId)).not.toBeNull();
+    expect(await borrarFichaSinFrascos(huerfana)).toBe('borrada');
+    expect(await fichaParaRevisar(huerfana)).toBeNull();
+    expect(await borrarFichaSinFrascos(huerfana)).toBe('no-existe');
+  });
+});

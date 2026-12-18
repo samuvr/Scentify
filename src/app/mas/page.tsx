@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { esAdmin } from '@/servicios/admin';
 import { usuarioActual } from '@/servicios/auth';
 import { accionCerrarSesion } from '../acciones';
 import type { Metadata } from 'next';
@@ -26,6 +27,7 @@ const SECCIONES = [
 export default async function PaginaMas() {
   const userId = await usuarioActual();
   if (!userId) redirect('/login');
+  const admin = await esAdmin(userId);
 
   return (
     <div className="space-y-6">
@@ -39,6 +41,14 @@ export default async function PaginaMas() {
             </Link>
           </li>
         ))}
+        {admin ? (
+          <li>
+            <Link href="/admin" className="tarjeta block">
+              <p className="font-semibold">Administración</p>
+              <p className="text-sm text-texto-tenue">Revisar fichas nuevas y ponerles foto</p>
+            </Link>
+          </li>
+        ) : null}
       </ul>
       <form action={accionCerrarSesion}>
         <button type="submit" className="boton-secundario w-full">

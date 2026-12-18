@@ -233,6 +233,20 @@ export const ficha = pgTable(
      * Volver a cargarlo solo toca estas fichas, nunca una dada de alta a mano.
      */
     deCatalogo: boolean('de_catalogo').notNull().default(false),
+    /**
+     * Foto de la ficha, como data URL (el mismo JPEG reducido que la propia de
+     * un frasco). La sube un administrador desde `/admin` y la ven todos los
+     * que tengan el perfume. Nunca se lee en los listados: se sirve en
+     * `/api/fichas/[id]/foto`.
+     */
+    foto: text('foto'),
+    /** Cuando se puso la foto: va en la direccion para no servir la cacheada. */
+    fotoEn: timestamp('foto_en', { withTimezone: true }),
+    /**
+     * Cuando la reviso un administrador. Las dadas de alta a mano entran sin
+     * revisar y salen en la lista de «nuevas» del portal hasta que se miran.
+     */
+    revisadaEn: timestamp('revisada_en', { withTimezone: true }),
     /** Quien la dio de alta. Si esa cuenta desaparece, la ficha sigue. */
     creadaPor: uuid('creada_por').references(() => usuario.id, { onDelete: 'set null' }),
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
