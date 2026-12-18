@@ -24,7 +24,11 @@ interface RespuestaSesion {
   usuario: Usuario;
 }
 
-type Estado = { fase: 'cargando' } | { fase: 'fuera' } | { fase: 'dentro' };
+type Estado =
+  | { fase: 'cargando' }
+  /** `motivo: 'caducada'`: el servidor la cerro (401); la entrada lo explica. */
+  | { fase: 'fuera'; motivo?: 'caducada' }
+  | { fase: 'dentro' };
 
 interface Sesion {
   estado: Estado;
@@ -57,12 +61,12 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
    * Sesion caducada o revocada (401): fuera, pero lo pendiente de la cola se
    * conserva por si vuelve a entrar la misma cuenta (`asignarCola`).
    */
-  const perderSesion = useCallback(async () => {
+  const perderSesion = useCallback(async (motivo?: 'caducada') => {
     await borrarToken().catch(() => undefined);
     await olvidarCache().catch(() => undefined);
     reiniciarFiltros();
     olvidarRecordados();
-    setEstado({ fase: 'fuera' });
+    setEstado(motivo ? { fase: 'fuera', motivo } : { fase: 'fuera' });
   }, []);
 
   useEffect(() => {
@@ -96,7 +100,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
           void perderSesion();
         });
     void leer();
-    cuandoSePierdaLaSesion(() => void perderSesion());
+    cuandoSePierdaLaSesion(() => void perderSesion('caducada'));
     return () => {
       vivo = false;
       sub?.remove();

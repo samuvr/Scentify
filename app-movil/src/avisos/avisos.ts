@@ -1,8 +1,8 @@
 /**
  * Avisos nativos (Expo → APNs/FCM). El servidor manda el recordatorio diario
  * con `categoryId` y en `data` las acciones (ver «Avisos» en docs/api-v1.md):
- * - un boton con `registrar` apunta ese uso sin abrir la app (POST /usos, con
- *   la cola si no hay red);
+ * - un boton con `registrar` apunta ese uso (POST /usos, con
+ *   la cola si no hay red) y lleva a Hoy, donde se ve;
  * - uno con `completar` pone la duracion (PATCH /usos/:id);
  * - tocar el aviso abre Hoy en el estado que diga `url`.
  *
@@ -17,6 +17,7 @@ import { router } from 'expo-router';
 import { useEffect } from 'react';
 import { Platform } from 'react-native';
 import { api } from '~/api/cliente';
+import { haptico } from '~/componentes/hapticos';
 import { enviarOEncolar } from '~/datos/cola';
 import { color } from '~/tema';
 
@@ -132,6 +133,24 @@ async function idDeRespuesta(respuesta: Notifications.NotificationResponse): Pro
   return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${variante}${h.slice(17, 20)}-${h.slice(20, 32)}`;
 }
 
+/**
+ * El boton del aviso abre la app (ver `declararCategorias`): se lleva a Hoy,
+ * donde se ve el uso nuevo o pendiente, y se confirma con un haptico. Si no
+ * se ha podido guardar, se dice (`?aviso=error`) en vez de callarlo.
+ */
+function confirmarAccion(envio: Promise<{ encolado: boolean }>): Promise<void> {
+  return envio.then(
+    ({ encolado }) => {
+      haptico.exito();
+      router.navigate(`/hoy?aviso=${encolado ? 'pendiente' : 'guardado'}` as '/hoy');
+    },
+    () => {
+      haptico.error();
+      router.navigate('/hoy?aviso=error' as '/hoy');
+    },
+  );
+}
+
 /** Lo que pasa al tocar un boton del aviso o el aviso mismo. */
 async function responder(respuesta: Notifications.NotificationResponse) {
   const datos = (respuesta.notification.request.content.data ?? {}) as DatosAviso;
@@ -141,31 +160,35 @@ async function responder(respuesta: Notifications.NotificationResponse) {
     const r = accion.registrar;
     // El mismo id en la cola y en el servidor: reintentar no duplica.
     const id = await idDeRespuesta(respuesta);
-    await enviarOEncolar({
-      id,
-      metodo: 'POST',
-      ruta: '/usos',
-      cuerpo: {
+    await confirmarAccion(
+      enviarOEncolar({
         id,
-        perfumeId: r.perfumeId,
-        fecha: r.fecha,
-        momento: r.momento,
-        contextoId: r.contextoId,
-        sprays: r.sprays,
-      },
-      descripcion: `${r.nombre} · ${r.momento === 'DIA' ? 'Día' : 'Noche'} · ${r.contexto}`,
-    }).catch(() => undefined);
+        metodo: 'POST',
+        ruta: '/usos',
+        cuerpo: {
+          id,
+          perfumeId: r.perfumeId,
+          fecha: r.fecha,
+          momento: r.momento,
+          contextoId: r.contextoId,
+          sprays: r.sprays,
+        },
+        descripcion: `${r.nombre} · ${r.momento === 'DIA' ? 'Día' : 'Noche'} · ${r.contexto}`,
+      }),
+    );
     return;
   }
   if (accion?.completar) {
     const c = accion.completar;
-    await enviarOEncolar({
-      id: `completar-${c.usoId}`,
-      metodo: 'PATCH',
-      ruta: `/usos/${c.usoId}`,
-      cuerpo: { duracionPercibida: c.duracionPercibida },
-      descripcion: 'Duración del día',
-    }).catch(() => undefined);
+    await confirmarAccion(
+      enviarOEncolar({
+        id: `completar-${c.usoId}`,
+        metodo: 'PATCH',
+        ruta: `/usos/${c.usoId}`,
+        cuerpo: { duracionPercibida: c.duracionPercibida },
+        descripcion: 'Duración del día',
+      }),
+    );
     return;
   }
   // Toque en el aviso: sin botones (o en iOS sin desplegarlo) vale lo de

@@ -26,6 +26,8 @@ export function Segmentado<T extends string>({
             key={o.valor}
             accessibilityRole="tab"
             accessibilityState={{ selected: activo }}
+            // El toque llega hasta el borde de la barra: 48 de alto en total.
+            hitSlop={{ top: 3, bottom: 3 }}
             onPress={() => {
               if (activo) return;
               haptico.seleccion();
@@ -50,7 +52,7 @@ const estilos = StyleSheet.create({
     padding: 2,
     gap: 2,
   },
-  segmento: { flex: 1, minHeight: TACTIL - 6, alignItems: 'center', justifyContent: 'center' },
+  segmento: { flex: 1, minHeight: TACTIL - 4, alignItems: 'center', justifyContent: 'center' },
   activo: { backgroundColor: color.acento },
   pulsado: { backgroundColor: color.superficieAlta },
   texto: { fontSize: 15, fontWeight: '500', color: color.texto },

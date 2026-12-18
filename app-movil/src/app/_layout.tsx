@@ -47,9 +47,11 @@ function Navegacion() {
 }
 
 export default function Raiz() {
-  const [fuentes] = useFonts({ Fraunces_400Regular, Fraunces_600SemiBold });
+  const [fuentes, errorFuentes] = useFonts({ Fraunces_400Regular, Fraunces_600SemiBold });
   useEffect(() => vigilarPrimerPlano(), []);
-  if (!fuentes) return null;
+  // Si la fuente no carga se sigue con la del sistema: sin esto la pantalla
+  // de inicio no se ocultaria nunca.
+  if (!fuentes && !errorFuentes) return null;
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: color.fondo }}>
       <SafeAreaProvider>

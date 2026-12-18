@@ -11,7 +11,7 @@ import { entregarPrompt } from '~/componentes/prompt';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, usePreventRemove } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import {
   leerRespuestaVarias,
   lineasDeLista,
@@ -28,7 +28,7 @@ import { guardarLote, loQueYaTengo, useVocabulario } from '~/pantallas/coleccion
 import { Segmentado, TextoCabecera } from '~/pantallas/coleccion/piezas';
 import { esDecant, ESTACIONES, NIVELES, NOMBRE_ESTACION, NOMBRE_MOMENTO } from '~/pantallas/coleccion/textos';
 import type { Estacion, EstadoPerfume, Momento, ResultadoDelLote } from '~/pantallas/coleccion/tipos';
-import { color, espacio, fuente, texto } from '~/tema';
+import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 
 type Destino = 'FRASCO' | 'DECANT' | 'WISHLIST' | 'NO';
 type Paso = 'lista' | 'prompt' | 'revision' | 'hecho';
@@ -263,11 +263,15 @@ export default function Varios() {
   }
 
   return (
-    <KeyboardAvoidingView style={estilos.raiz} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    // Sin KeyboardAvoidingView: en la hoja modal no contaba el hueco de arriba
+    // ni la cabecera y el final quedaba bajo el teclado. En iOS lo ajusta el
+    // ScrollView; en Android, la ventana (adjustResize).
+    <View style={estilos.raiz}>
       {cabecera}
       <ScrollView
         ref={desplazable}
         contentInsetAdjustmentBehavior="automatic"
+        automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         contentContainerStyle={estilos.contenido}
@@ -411,7 +415,7 @@ export default function Varios() {
           />
         ) : null}
       </ScrollView>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -468,7 +472,7 @@ function TarjetaDelLote({
       {t.yaTengo ? (
         <Pressable
           accessibilityRole="link"
-          onPress={() => router.push(`/coleccion/${t.yaTengo!.id}`)}
+          onPress={() => router.push({ pathname: '/coleccion/[id]', params: { id: t.yaTengo!.id, desde: 'modal' } })}
           style={({ pressed }) => [estilos.yaTengo, pressed && { opacity: 0.7 }]}
         >
           <Text style={texto.cuerpo}>
@@ -497,7 +501,13 @@ function TarjetaDelLote({
         </Text>
       ) : null}
       {f.resumen ? (
-        <Pressable accessibilityRole="button" onPress={() => setVerResumen((v) => !v)} hitSlop={6}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityState={{ expanded: verResumen }}
+          accessibilityHint={verResumen ? undefined : 'Muestra el resumen del agente'}
+          onPress={() => setVerResumen((v) => !v)}
+          style={{ minHeight: TACTIL, justifyContent: 'center' }}
+        >
           <Text style={[texto.tenue, { fontSize: 13 }]}>
             {verResumen ? f.resumen : 'Lo que dice el agente ›'}
           </Text>
@@ -557,13 +567,13 @@ function Resultados({
               r.destino === 'WISHLIST' ? (
                 <Text style={texto.tenue}>En la wishlist.</Text>
               ) : (
-                <Boton titulo="Ver en la colección" variante="secundario" alPulsar={() => router.push(`/coleccion/${r.id}`)} />
+                <Boton titulo="Ver en la colección" variante="secundario" alPulsar={() => router.push({ pathname: '/coleccion/[id]', params: { id: r.id, desde: 'modal' } })} />
               )
             ) : (
               <>
                 <Text style={{ color: color.idNula }}>{r.error}</Text>
                 {r.duplicado ? (
-                  <Boton titulo="Ver el que tienes" variante="secundario" alPulsar={() => router.push(`/coleccion/${r.duplicado}`)} />
+                  <Boton titulo="Ver el que tienes" variante="secundario" alPulsar={() => router.push({ pathname: '/coleccion/[id]', params: { id: r.duplicado!, desde: 'modal' } })} />
                 ) : null}
               </>
             )}

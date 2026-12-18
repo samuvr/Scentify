@@ -211,7 +211,8 @@ function BotonOrden({ filtros }: { filtros: Filtros }) {
       accessibilityRole="button"
       accessibilityLabel={`Ordenar: ${TEXTO_ORDEN[filtros.orden]}, ${TEXTO_SENTIDO[filtros.orden][sentido]}`}
       hitSlop={6}
-      onPress={() =>
+      onPress={() => {
+        haptico.toque();
         abrirMenu({
           titulo: 'Ordenar por',
           mensaje: TEXTO_SENTIDO[filtros.orden][sentido],
@@ -223,8 +224,8 @@ function BotonOrden({ filtros }: { filtros: Filtros }) {
             })),
             { texto: 'Invertir el orden', accion: () => cambiarFiltros({ dir: sentido === 'asc' ? 'desc' : 'asc' }) },
           ],
-        })
-      }
+        });
+      }}
       style={({ pressed }) => [estilos.orden, pressed && { opacity: 0.6 }]}
     >
       <Text style={{ color: color.acento, fontSize: 15 }}>{TEXTO_ORDEN[filtros.orden]}</Text>

@@ -10,16 +10,16 @@ import { CampoFecha } from '~/componentes/CampoFecha';
 import { entregarPrompt } from '~/componentes/prompt';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, usePreventRemove } from 'expo-router';
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ComponentRef, type ReactNode } from 'react';
 import {
-  KeyboardAvoidingView,
-  Platform,
+  AccessibilityInfo,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
   TextInput,
   View,
+  type ScrollViewInstance,
 } from 'react-native';
 import { Image } from 'expo-image';
 import { leerRespuestaFicha, promptFichaManual, type FichaDePrompt } from '@/dominio/ficha-por-prompt';
@@ -173,6 +173,21 @@ export function FormularioPerfume({
   const [errorIa, setErrorIa] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [guardando, setGuardando] = useState(false);
+  // Los errores de guardar se pintan al final de la hoja; si se pulso
+  // «Añadir» en la cabecera, se baja hasta ellos para que se vean.
+  const scrollRef = useRef<ScrollViewInstance>(null);
+  const marcaRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const [verError, setVerError] = useState(0);
+  useEffect(() => {
+    if (verError > 0) scrollRef.current?.scrollToEnd({ animated: true });
+  }, [verError]);
+  const fallarAlGuardar = (mensaje: string) => {
+    haptico.error();
+    // El Aviso se anuncia solo cuando cambia de texto: el mismo error otra vez se anuncia aqui.
+    if (mensaje === error) AccessibilityInfo.announceForAccessibility(mensaje);
+    setError(mensaje);
+    setVerError((n) => n + 1);
+  };
   const [cargandoFicha, setCargandoFicha] = useState(false);
   const cambiar = (parcial: Partial<Valores>) => setV((p) => ({ ...p, ...parcial }));
 
@@ -326,30 +341,25 @@ export function FormularioPerfume({
 
   const guardar = async (confirmarDuplicado = false) => {
     if (faltan.length > 0) {
-      haptico.error();
-      setError(`Falta marcar ${faltan.join(', ')}.`);
+      fallarAlGuardar(`Falta marcar ${faltan.join(', ')}.`);
       return;
     }
     if (v.fechaCompra && !/^\d{4}-\d{2}-\d{2}$/.test(v.fechaCompra)) {
-      haptico.error();
-      setError('La fecha de compra va en AAAA-MM-DD.');
+      fallarAlGuardar('La fecha de compra va en AAAA-MM-DD.');
       return;
     }
     if (v.fechaCompra && !fechaExiste(v.fechaCompra)) {
-      haptico.error();
-      setError('Esa fecha de compra no existe.');
+      fallarAlGuardar('Esa fecha de compra no existe.');
       return;
     }
     const anio = numero(v.anioLanzamiento);
     if (anio !== null && (anio < 1700 || anio > 2200)) {
-      haptico.error();
-      setError('El año de lanzamiento va entre 1700 y 2200.');
+      fallarAlGuardar('El año de lanzamiento va entre 1700 y 2200.');
       return;
     }
     const ml = numero(v.volumenMl);
     if (ml !== null && ml <= 0) {
-      haptico.error();
-      setError('Los ml tienen que ser más de 0.');
+      fallarAlGuardar('Los ml tienen que ser más de 0.');
       return;
     }
     setGuardando(true);
@@ -390,8 +400,8 @@ export function FormularioPerfume({
         salirCon(() => router.replace(`/coleccion/${r.id}`));
       }
     } catch (e) {
-      haptico.error();
       if (e instanceof ErrorApi && e.codigo === 'DUPLICADO') {
+        haptico.error();
         const suyo = typeof e.extra.perfumeId === 'string' ? e.extra.perfumeId : null;
         abrirMenu({
           titulo: 'Ya tienes este perfume en tu colección',
@@ -408,9 +418,9 @@ export function FormularioPerfume({
           ],
         });
       } else if (esSinConexion(e)) {
-        setError('Sin conexión: no se ha guardado. Tus datos siguen aquí; vuelve a pulsar cuando tengas cobertura.');
+        fallarAlGuardar('Sin conexión: no se ha guardado. Tus datos siguen aquí; vuelve a pulsar cuando tengas cobertura.');
       } else {
-        setError(e instanceof Error ? e.message : 'No se ha podido guardar. Inténtalo otra vez.');
+        fallarAlGuardar(e instanceof Error ? e.message : 'No se ha podido guardar. Inténtalo otra vez.');
       }
     } finally {
       setGuardando(false);
@@ -466,7 +476,11 @@ export function FormularioPerfume({
   );
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: color.fondo }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    // Sin KeyboardAvoidingView: en una hoja modal bajo cabecera no cuenta el
+    // hueco de arriba y el final quedaba tapado. En iOS el ScrollView ajusta
+    // sus margenes al teclado (UIKit convierte bien las coordenadas); en
+    // Android la ventana se redimensiona (adjustResize).
+    <View style={{ flex: 1, backgroundColor: color.fondo }}>
       <Stack.Screen
         options={{
           headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => router.back()} />,
@@ -481,7 +495,9 @@ export function FormularioPerfume({
         }}
       />
       <ScrollView
+        ref={scrollRef}
         contentInsetAdjustmentBehavior="automatic"
+        automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
         contentContainerStyle={estilos.contenido}
@@ -535,16 +551,24 @@ export function FormularioPerfume({
             onChangeText={(nombre) => cambiar({ nombre })}
             editable={!fichaId || editando}
             autoCapitalize="words"
+            autoCorrect={false}
+            spellCheck={false}
             returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => marcaRef.current?.focus()}
             placeholder="Sauvage"
           />
           <Campo
+            ref={marcaRef}
             etiqueta="Marca"
             accessibilityLabel="Marca"
             value={v.marca}
             onChangeText={(marca) => cambiar({ marca })}
             editable={!fichaId || editando}
             autoCapitalize="words"
+            autoCorrect={false}
+            spellCheck={false}
+            returnKeyType="done"
             placeholder="Dior"
           />
           <Sugerencias
@@ -567,7 +591,7 @@ export function FormularioPerfume({
                   disabled={cargandoFicha}
                   onPress={() => {
                     haptico.seleccion();
-                    if (c.miPerfumeId) router.push(`/coleccion/${c.miPerfumeId}`);
+                    if (c.miPerfumeId) router.push({ pathname: '/coleccion/[id]', params: { id: c.miPerfumeId, desde: 'modal' } });
                     else void usarFicha(c.id);
                   }}
                   style={({ pressed }) => [estilos.filaCatalogo, pressed && { backgroundColor: color.superficieAlta }]}
@@ -684,7 +708,10 @@ export function FormularioPerfume({
           <Pressable
             accessibilityRole="button"
             accessibilityLabel="Cambiar la foto del frasco"
-            onPress={menuFoto}
+            onPress={() => {
+              haptico.toque();
+              menuFoto();
+            }}
             style={({ pressed }) => [estilos.filaFoto, pressed && { opacity: 0.7 }]}
           >
             {foto ? (
@@ -799,7 +826,7 @@ export function FormularioPerfume({
           ) : null}
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </View>
   );
 }
 
@@ -903,6 +930,8 @@ function EditorNotas({
           onBlur={() => alAñadir()}
           submitBehavior="submit"
           returnKeyType="done"
+          autoCorrect={false}
+          spellCheck={false}
           placeholder={`Añadir nota de ${titulo.toLowerCase()}…`}
           placeholderTextColor={color.textoTenue}
           selectionColor={color.acento}

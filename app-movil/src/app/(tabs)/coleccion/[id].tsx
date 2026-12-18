@@ -49,9 +49,16 @@ import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 
 /** Los ultimos usos que se ven sin pedirlo, como en la web. */
 const USOS_A_LA_VISTA = 10;
+/** Los que se añaden cada vez que se pide ver mas. */
+const USOS_POR_TANDA = 30;
 
 export default function Ficha() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const { id, desde } = useLocalSearchParams<{ id: string; desde?: string }>();
+  // Abierta desde el alta, la edicion o «Varios a la vez», la ficha sube como
+  // otra hoja modal (expo-router la presenta asi encima de un modal) y en iOS
+  // no tendria boton para volver: se le pone «Cerrar».
+  const cerrarHoja =
+    desde === 'modal' ? { headerLeft: () => <TextoCabecera titulo="Cerrar" alPulsar={() => router.back()} /> } : {};
   const valido = esUuid(id);
   const consulta = useFicha(valido ? id : undefined);
   const vocabulario = useVocabulario();
@@ -122,7 +129,7 @@ export default function Ficha() {
 
   const compartir = async () => {
     if (!ficha) return;
-    haptico.toque();
+    // El haptico lo pone el boton que lo abre (cabecera o fila).
     try {
       await Share.share({ message: textoParaCompartir(ficha), title: ficha.perfume.nombre });
     } catch {
@@ -133,6 +140,7 @@ export default function Ficha() {
   const cabecera = useMemo(
     () => ({
       title: ficha?.perfume.nombre ?? '',
+      ...cerrarHoja,
       headerRight: ficha
         ? () => (
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
@@ -143,7 +151,7 @@ export default function Ficha() {
         : undefined,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [ficha],
+    [ficha, desde],
   );
 
   if (!valido) {
@@ -156,7 +164,7 @@ export default function Ficha() {
   if (!ficha) {
     return (
       <View style={estilos.raiz}>
-        <Stack.Screen options={{ title: '' }} />
+        <Stack.Screen options={{ title: '', ...cerrarHoja }} />
         <View style={estilos.relleno}>
           {consulta.isError ? (
             <ErrorConReintento error={consulta.error} alReintentar={() => void consulta.refetch()} />
@@ -224,7 +232,10 @@ export default function Ficha() {
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={perfume.tieneFoto ? 'Cambiar la foto' : 'Poner una foto'}
-            onPress={menuFoto}
+            onPress={() => {
+              haptico.toque();
+              menuFoto();
+            }}
             disabled={subiendo}
             style={({ pressed }) => [pressed && { opacity: 0.7 }]}
           >
@@ -496,9 +507,12 @@ const ESCALA: Record<number, { etiqueta: string; color: string }> = {
 };
 
 function Historial({ historial }: { historial: UsoDelHistorial[] }) {
-  const [todo, setTodo] = useState(false);
+  // Por tandas: con cientos de usos, montarlos todos de golpe en el
+  // ScrollView de la ficha congela la pantalla un momento.
+  const [cuantos, setCuantos] = useState(USOS_A_LA_VISTA);
   const [abierto, setAbierto] = useState<string | null>(null);
-  const visibles = todo ? historial : historial.slice(0, USOS_A_LA_VISTA);
+  const visibles = historial.slice(0, cuantos);
+  const quedan = historial.length - visibles.length;
   return (
     <Bloque titulo={`Historial (${historial.length})`}>
       {historial.length === 0 ? (
@@ -562,8 +576,12 @@ function Historial({ historial }: { historial: UsoDelHistorial[] }) {
           })}
         </View>
       )}
-      {historial.length > visibles.length ? (
-        <Boton titulo={`Ver los ${historial.length}`} variante="fantasma" alPulsar={() => setTodo(true)} />
+      {quedan > 0 ? (
+        <Boton
+          titulo={quedan <= USOS_POR_TANDA ? `Ver los ${quedan} que faltan` : `Ver ${USOS_POR_TANDA} más (quedan ${quedan})`}
+          variante="fantasma"
+          alPulsar={() => setCuantos((n) => n + USOS_POR_TANDA)}
+        />
       ) : null}
     </Bloque>
   );

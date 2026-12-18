@@ -30,7 +30,7 @@ npx expo start          # abre en un development build o en el simulador
 | `src/sesion/` | Token en Keychain/Keystore y estado de la sesión. |
 | `src/datos/` | TanStack Query con caché persistida (se abre al instante y sin red) y la cola de escrituras pendientes (registrar sin cobertura). |
 | `src/ubicacion/` | Ubicación aproximada con permiso «cuando se usa»; si se niega, la ciudad que elija el usuario. |
-| `src/avisos/` | Push de Expo: categorías con botones (repetir, lo de siempre, duración) que se resuelven sin abrir la app. |
+| `src/avisos/` | Push de Expo: categorías con botones (repetir, lo de siempre, duración) que abren la app, guardan y llevan a Hoy con la confirmación. |
 | `src/componentes/` | Piezas de UI con el tema de la web (`src/tema.ts`) y hápticos. |
 
 La lógica de dominio pura se comparte con la web desde `../src/dominio`

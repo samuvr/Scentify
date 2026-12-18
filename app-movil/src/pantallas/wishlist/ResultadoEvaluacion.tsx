@@ -55,14 +55,7 @@ const abrirPerfume = (id: string) => {
   router.push(`/coleccion/${id}`, { withAnchor: true });
 };
 
-function Enlace({ titulo, id }: { titulo: string; id: string }) {
-  return (
-    <Text accessibilityRole="link" onPress={() => abrirPerfume(id)} style={estilos.enlace}>
-      {titulo}
-    </Text>
-  );
-}
-
+/** Cada competidor, un botón de al menos el área táctil mínima (no un enlace dentro de la frase). */
 function Competidores({ casillas }: { casillas: Casilla[] }) {
   const vistos = new Map<string, { id: string; nombre: string }>();
   for (const c of casillas) for (const p of c.competidores) vistos.set(p.id, p);
@@ -71,16 +64,25 @@ function Competidores({ casillas }: { casillas: Casilla[] }) {
   const MAXIMO = 5;
   const vistosAhora = lista.slice(0, MAXIMO);
   return (
-    <Text style={[texto.tenue, { fontSize: 13 }]}>
-      Compite con{' '}
-      {vistosAhora.map((p, i) => (
-        <Text key={p.id}>
-          {i > 0 ? (i === vistosAhora.length - 1 && lista.length <= MAXIMO ? ' y ' : ', ') : ''}
-          <Enlace titulo={p.nombre} id={p.id} />
-        </Text>
-      ))}
-      {lista.length > MAXIMO ? ` y ${lista.length - MAXIMO} más` : ''}.
-    </Text>
+    <View style={{ gap: espacio.xs }}>
+      <Text style={[texto.tenue, { fontSize: 13 }]}>Compite con:</Text>
+      <View style={estilos.filaCompetidores}>
+        {vistosAhora.map((p) => (
+          <Pressable
+            key={p.id}
+            accessibilityRole="link"
+            accessibilityLabel={`${p.nombre}, ver en la colección`}
+            onPress={() => abrirPerfume(p.id)}
+            style={({ pressed }) => [estilos.competidor, pressed && { opacity: 0.7 }]}
+          >
+            <Text style={estilos.textoCompetidor}>{p.nombre}</Text>
+          </Pressable>
+        ))}
+        {lista.length > MAXIMO ? (
+          <Text style={[texto.tenue, { fontSize: 13, alignSelf: 'center' }]}>y {lista.length - MAXIMO} más</Text>
+        ) : null}
+      </View>
+    </View>
   );
 }
 
@@ -213,6 +215,16 @@ const estilos = StyleSheet.create({
   },
   filaParecido: { minHeight: TACTIL, justifyContent: 'center', gap: 2 },
   enlace: { fontSize: 16, fontWeight: '600', color: color.acento },
+  filaCompetidores: { flexDirection: 'row', flexWrap: 'wrap', gap: espacio.s },
+  competidor: {
+    minHeight: 44,
+    justifyContent: 'center',
+    paddingHorizontal: espacio.m,
+    borderWidth: StyleSheet.hairlineWidth,
+    borderColor: color.borde,
+    backgroundColor: color.superficieAlta,
+  },
+  textoCompetidor: { fontSize: 14, fontWeight: '600', color: color.acento },
   grupo: { gap: espacio.s },
   filaCasillas: { flexDirection: 'row', flexWrap: 'wrap', gap: espacio.s },
   casilla: {

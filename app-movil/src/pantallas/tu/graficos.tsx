@@ -4,11 +4,11 @@
  */
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
 import { explicarPropuesta, nombreDeValor } from '@/dominio/recategorizacion';
 import { haptico } from '~/componentes/hapticos';
 import { Boton } from '~/componentes/ui';
-import { color, espacio, fuente, texto } from '~/tema';
+import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { avisarConAlerta, mensajeDeEscritura } from './acciones';
 import { ajustarMarca } from './datos';
 import { fechaConDia, sumarDias } from './fechas';
@@ -189,17 +189,25 @@ export function TarjetaPropuesta({
     <View style={[estilos.tarjeta, hecho && { opacity: 0.5 }]}>
       <Text style={texto.cuerpo}>
         {prefijo ? (
-          <Text
-            style={{ fontFamily: fuente.display, color: color.acentoTenue }}
-            onPress={() => router.push(`/coleccion/${propuesta.perfumeId}`, { withAnchor: true })}
-            accessibilityRole="link"
-          >
+          <Text style={{ fontFamily: fuente.display, color: color.acentoTenue }}>
             {prefijo}
             {': '}
           </Text>
         ) : null}
         {frase}
       </Text>
+      {prefijo ? (
+        // El enlace a la ficha, fuera del parrafo: un texto anidado solo se
+        // puede tocar en sus letras (22 pt) y no admite hitSlop.
+        <Pressable
+          accessibilityRole="link"
+          accessibilityLabel={`Ver ficha de ${prefijo}`}
+          onPress={() => router.push(`/coleccion/${propuesta.perfumeId}`, { withAnchor: true })}
+          style={({ pressed }) => [estilos.enlaceFicha, pressed && { opacity: 0.6 }]}
+        >
+          <Text style={{ color: color.acento, fontSize: 15, fontWeight: '600' }}>Ver ficha</Text>
+        </Pressable>
+      ) : null}
       {hecho ? (
         <Text style={[texto.tenue, { color: color.idTotal }]}>Hecho.</Text>
       ) : (
@@ -225,6 +233,7 @@ export function TarjetaPropuesta({
 }
 
 const estilos = StyleSheet.create({
+  enlaceFicha: { minHeight: TACTIL, alignSelf: 'flex-start', justifyContent: 'center' },
   indicador: {
     flex: 1,
     backgroundColor: color.superficie,

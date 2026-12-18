@@ -12,8 +12,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { contextoParaMomento } from '@/dominio/contextos';
 import { esFechaIso } from '@/dominio/navegacion';
 import { normalizar } from '@/dominio/texto';
@@ -24,6 +25,7 @@ import { haptico } from '~/componentes/hapticos';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { cerrarHoja } from '~/pantallas/hoy/cerrar';
 import { abrirAcciones, HojaAcciones } from '~/pantallas/hoy/acciones';
+import { EvitarTeclado } from '~/pantallas/hoy/EvitarTeclado';
 import { useHoy } from '~/pantallas/hoy/datos';
 import { ESTACIONES, hoyDelMovil, momentoDelMovil, textoMomento } from '~/pantallas/hoy/fechas';
 import { Segmentos } from '~/pantallas/hoy/piezas';
@@ -42,6 +44,8 @@ export default function NuevaFragancia() {
   const fecha = esFechaIso(p.fecha) ? p.fecha : undefined;
   const hoy = useHoy();
   const datos = hoy.data;
+  const margen = useSafeAreaInsets();
+  const refMarca = useRef<ComponentRef<typeof TextInput>>(null);
 
   const [tipo, setTipo] = useState<Tipo>(p.tipo === 'frasco' ? 'frasco' : 'decant');
   const [nombre, setNombre] = useState((p.nombre ?? '').slice(0, 200));
@@ -171,201 +175,224 @@ export default function NuevaFragancia() {
   const resultados = !ficha && busqueda.length >= MINIMO ? (catalogo.data?.resultados ?? []) : [];
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: color.fondo }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-      <Stack.Screen
-        options={{
-          headerLeft: () => (
-            <Pressable accessibilityRole="button" onPress={() => cerrarHoja()} style={estilos.botonCabecera} hitSlop={6}>
-              <Text style={{ color: color.acento, fontSize: 17 }}>Cancelar</Text>
-            </Pressable>
-          ),
-        }}
-      />
-      <ScrollView contentContainerStyle={estilos.contenido} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
-        <Text style={texto.tenue}>
-          Un frasco recién comprado, o un decant, una muestra o el probador de una tienda. Al guardarlo pasas a
-          registrar el uso. Un decant te lo sugeriré hasta que se acabe.
-        </Text>
-
-        <Segmentos
-          etiqueta="Qué es"
-          valor={tipo}
-          alCambiar={setTipo}
-          opciones={[
-            { valor: 'decant', texto: 'Decant o muestra' },
-            { valor: 'frasco', texto: 'Frasco' },
-          ]}
-        />
-
-        {ficha ? (
-          <View style={estilos.tarjeta}>
-            <FotoPerfume url={ficha.fotoUrl} nombre={ficha.nombre} tamano={64} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={estilos.nombre}>{ficha.nombre}</Text>
-              <Text style={texto.tenue}>
-                {[ficha.marca, ficha.concentracion, ficha.anioLanzamiento].filter(Boolean).join(' · ')}
-              </Text>
-              {ficha.notas.length > 0 ? (
-                <Text style={[texto.tenue, { fontSize: 13 }]} numberOfLines={2}>
-                  {ficha.notas.map((n) => n.nombre).join(', ')}
-                </Text>
-              ) : null}
-            </View>
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel="Quitar la ficha del catálogo"
-              onPress={() => {
-                haptico.seleccion();
-                setFicha(null);
-                setMiPerfumeDeFicha(null);
-              }}
-              style={estilos.quitar}
-            >
-              <Ionicons name="close" size={22} color={color.textoTenue} />
-            </Pressable>
-          </View>
-        ) : (
-          <View style={{ gap: espacio.m }}>
-            <Campo
-              etiqueta="Nombre"
-              value={nombre}
-              onChangeText={setNombre}
-              placeholder="Busca en el catálogo o escríbelo"
-              autoCorrect={false}
-              autoFocus={!nombre}
-              maxLength={200}
-              returnKeyType="next"
-            />
-            {cargandoFicha ? <ActivityIndicator color={color.acento} /> : null}
-            {resultados.length > 0 ? (
-              <View style={{ gap: espacio.xs }}>
-                <Etiqueta>En el catálogo</Etiqueta>
-                <View style={estilos.lista}>
-                  {resultados.map((r, i) => (
-                    <Pressable
-                      key={r.id}
-                      accessibilityRole="button"
-                      accessibilityLabel={`${r.nombre}, ${r.marca}`}
-                      onPress={() => void elegirFicha(r)}
-                      android_ripple={{ color: color.superficieAlta }}
-                      style={({ pressed }) => [
-                        estilos.fila,
-                        i > 0 && estilos.separada,
-                        pressed && { backgroundColor: color.superficieAlta },
-                      ]}
-                    >
-                      <FotoPerfume url={r.fotoUrl} nombre={r.nombre} tamano={44} />
-                      <View style={{ flex: 1, minWidth: 0 }}>
-                        <Text style={estilos.nombreFila} numberOfLines={1}>
-                          {r.nombre}
-                        </Text>
-                        <Text style={texto.tenue} numberOfLines={1}>
-                          {[r.marca, r.concentracion].filter(Boolean).join(' · ')}
-                          {r.miPerfumeId ? ' · ya lo tienes' : ''}
-                        </Text>
-                      </View>
-                      <Ionicons name="chevron-forward" size={18} color={color.textoTenue} />
-                    </Pressable>
-                  ))}
-                </View>
-              </View>
-            ) : busqueda.length >= MINIMO && catalogo.isFetched && !catalogo.isFetching ? (
-              <Text style={texto.tenue}>No está en el catálogo: escribe la marca y sigue.</Text>
-            ) : null}
-            <Campo
-              etiqueta="Marca"
-              value={marca}
-              onChangeText={setMarca}
-              placeholder="Lattafa, Dior, Zara…"
-              autoCorrect={false}
-              maxLength={200}
-            />
-          </View>
-        )}
-
-        {yaLoTengo ? (
-          <View style={{ gap: espacio.m }}>
-            <Aviso>
-              {yaComoDecant ? 'Ya lo tienes en tus decants.' : 'Este perfume ya está en tu colección, como frasco.'}
-            </Aviso>
-            <Boton titulo="Registrar el uso" alPulsar={() => registrar(yaLoTengo)} />
-          </View>
-        ) : (
-          <>
-            <View style={{ gap: espacio.s }}>
-              <Etiqueta>¿Cuándo te lo pondrías?</Etiqueta>
-              <FilaChips>
-                {(['DIA', 'NOCHE'] as const).map((m) => (
-                  <Chip
-                    key={m}
-                    titulo={textoMomento(m)}
-                    activo={momentos.includes(m)}
-                    alPulsar={() => {
-                      setTocado(true);
-                      setMomentos((l) => alternar(l, m));
-                    }}
-                  />
-                ))}
-              </FilaChips>
-            </View>
-            <View style={{ gap: espacio.s }}>
-              <Etiqueta>Estaciones</Etiqueta>
-              <FilaChips>
-                {ESTACIONES.map((e) => (
-                  <Chip
-                    key={e.valor}
-                    titulo={e.texto}
-                    activo={estaciones.includes(e.valor)}
-                    alPulsar={() => {
-                      setTocado(true);
-                      setEstaciones((l) => alternar(l, e.valor));
-                    }}
-                  />
-                ))}
-              </FilaChips>
-            </View>
-            <View style={{ gap: espacio.s }}>
-              <Etiqueta>Contextos</Etiqueta>
-              <FilaChips>
-                {(datos?.contextos ?? []).map((c) => (
-                  <Chip
-                    key={c.id}
-                    titulo={c.nombre}
-                    activo={contextoIds.includes(c.id)}
-                    alPulsar={() => {
-                      setTocado(true);
-                      setContextoIds((l) => alternar(l, c.id));
-                    }}
-                  />
-                ))}
-              </FilaChips>
-            </View>
-            <Text style={[texto.tenue, { fontSize: 13 }]}>
-              Las notas, la foto y el resto de la ficha se completan después desde Colección.
-            </Text>
-          </>
-        )}
-      </ScrollView>
-
-      {yaLoTengo ? null : (
-        <View style={estilos.pie}>
-          {error ? (
-            <Text accessibilityRole="alert" style={[texto.tenue, { color: color.idNula }]}>
-              {error}
-            </Text>
-          ) : faltan.length > 0 && (nombre || marca) ? (
-            <Text style={texto.tenue}>Falta {faltan.join(', ')}.</Text>
-          ) : null}
-          <Boton
-            titulo="Guardar y registrar el uso"
-            cargando={guardando}
-            desactivado={faltan.length > 0}
-            alPulsar={() => void guardar()}
+    <EvitarTeclado style={{ backgroundColor: color.fondo }}>
+      {(tecladoArriba) => (
+        <>
+          <Stack.Screen
+            options={{
+              headerLeft: () => (
+                <Pressable accessibilityRole="button" onPress={() => cerrarHoja()} style={estilos.botonCabecera} hitSlop={6}>
+                  <Text style={{ color: color.acento, fontSize: 17 }}>Cancelar</Text>
+                </Pressable>
+              ),
+            }}
           />
-        </View>
+          <ScrollView contentContainerStyle={estilos.contenido} keyboardShouldPersistTaps="handled" keyboardDismissMode="interactive">
+            <Text style={texto.tenue}>
+              Un frasco recién comprado, o un decant, una muestra o el probador de una tienda. Al guardarlo pasas a
+              registrar el uso. Un decant te lo sugeriré hasta que se acabe.
+            </Text>
+
+            <Segmentos
+              etiqueta="Qué es"
+              valor={tipo}
+              alCambiar={setTipo}
+              opciones={[
+                { valor: 'decant', texto: 'Decant o muestra' },
+                { valor: 'frasco', texto: 'Frasco' },
+              ]}
+            />
+
+            {ficha ? (
+              <View style={estilos.tarjeta}>
+                <FotoPerfume url={ficha.fotoUrl} nombre={ficha.nombre} tamano={64} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={estilos.nombre}>{ficha.nombre}</Text>
+                  <Text style={texto.tenue}>
+                    {[ficha.marca, ficha.concentracion, ficha.anioLanzamiento].filter(Boolean).join(' · ')}
+                  </Text>
+                  {ficha.notas.length > 0 ? (
+                    <Text style={[texto.tenue, { fontSize: 13 }]} numberOfLines={2}>
+                      {ficha.notas.map((n) => n.nombre).join(', ')}
+                    </Text>
+                  ) : null}
+                </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel="Quitar la ficha del catálogo"
+                  onPress={() => {
+                    haptico.seleccion();
+                    setFicha(null);
+                    setMiPerfumeDeFicha(null);
+                  }}
+                  style={estilos.quitar}
+                >
+                  <Ionicons name="close" size={22} color={color.textoTenue} />
+                </Pressable>
+              </View>
+            ) : (
+              <View style={{ gap: espacio.m }}>
+                <Campo
+                  etiqueta="Nombre"
+                  value={nombre}
+                  onChangeText={setNombre}
+                  placeholder="Busca en el catálogo o escríbelo"
+                  autoCorrect={false}
+                  autoFocus={!nombre}
+                  maxLength={200}
+                  returnKeyType="next"
+                  submitBehavior="submit"
+                  onSubmitEditing={() => refMarca.current?.focus()}
+                />
+                {cargandoFicha || (catalogo.isFetching && busqueda.length >= MINIMO && resultados.length === 0) ? (
+                  <ActivityIndicator color={color.acento} accessibilityLabel="Buscando en el catálogo" />
+                ) : null}
+                {resultados.length > 0 ? (
+                  <View style={{ gap: espacio.xs }}>
+                    <Etiqueta>En el catálogo</Etiqueta>
+                    <View style={estilos.lista}>
+                      {resultados.map((r, i) => (
+                        <Pressable
+                          key={r.id}
+                          accessibilityRole="button"
+                          accessibilityLabel={`${r.nombre}, ${r.marca}`}
+                          onPress={() => void elegirFicha(r)}
+                          android_ripple={{ color: color.superficieAlta }}
+                          style={({ pressed }) => [
+                            estilos.fila,
+                            i > 0 && estilos.separada,
+                            pressed && { backgroundColor: color.superficieAlta },
+                          ]}
+                        >
+                          <FotoPerfume url={r.fotoUrl} nombre={r.nombre} tamano={44} />
+                          <View style={{ flex: 1, minWidth: 0 }}>
+                            <Text style={estilos.nombreFila} numberOfLines={1}>
+                              {r.nombre}
+                            </Text>
+                            <Text style={texto.tenue} numberOfLines={1}>
+                              {[r.marca, r.concentracion].filter(Boolean).join(' · ')}
+                              {r.miPerfumeId ? ' · ya lo tienes' : ''}
+                            </Text>
+                          </View>
+                          <Ionicons name="chevron-forward" size={18} color={color.textoTenue} />
+                        </Pressable>
+                      ))}
+                    </View>
+                  </View>
+                ) : busqueda.length >= MINIMO && catalogo.isError && !catalogo.isFetching ? (
+                  <View style={{ gap: espacio.xs }}>
+                    <Text style={texto.tenue}>No se ha podido buscar en el catálogo. Puedes escribir la marca y seguir.</Text>
+                    <Pressable
+                      accessibilityRole="button"
+                      onPress={() => void catalogo.refetch()}
+                      style={{ minHeight: TACTIL, justifyContent: 'center', alignSelf: 'flex-start' }}
+                    >
+                      <Text style={{ color: color.acento, fontWeight: '600', fontSize: 15 }}>Reintentar</Text>
+                    </Pressable>
+                  </View>
+                ) : busqueda.length >= MINIMO && catalogo.fetchStatus === 'paused' && !catalogo.data ? (
+                  <Text style={texto.tenue}>Sin conexión no se puede buscar en el catálogo: escribe la marca y sigue.</Text>
+                ) : busqueda.length >= MINIMO && catalogo.isSuccess && !catalogo.isFetching ? (
+                  <Text style={texto.tenue}>No está en el catálogo: escribe la marca y sigue.</Text>
+                ) : null}
+                <Campo
+                  ref={refMarca}
+                  etiqueta="Marca"
+                  value={marca}
+                  onChangeText={setMarca}
+                  placeholder="Lattafa, Dior, Zara…"
+                  autoCorrect={false}
+                  maxLength={200}
+                  returnKeyType="done"
+                />
+              </View>
+            )}
+
+            {yaLoTengo ? (
+              <View style={{ gap: espacio.m }}>
+                <Aviso>
+                  {yaComoDecant ? 'Ya lo tienes en tus decants.' : 'Este perfume ya está en tu colección, como frasco.'}
+                </Aviso>
+                <Boton titulo="Registrar el uso" alPulsar={() => registrar(yaLoTengo)} />
+              </View>
+            ) : (
+              <>
+                <View style={{ gap: espacio.s }}>
+                  <Etiqueta>¿Cuándo te lo pondrías?</Etiqueta>
+                  <FilaChips>
+                    {(['DIA', 'NOCHE'] as const).map((m) => (
+                      <Chip
+                        key={m}
+                        titulo={textoMomento(m)}
+                        activo={momentos.includes(m)}
+                        alPulsar={() => {
+                          setTocado(true);
+                          setMomentos((l) => alternar(l, m));
+                        }}
+                      />
+                    ))}
+                  </FilaChips>
+                </View>
+                <View style={{ gap: espacio.s }}>
+                  <Etiqueta>Estaciones</Etiqueta>
+                  <FilaChips>
+                    {ESTACIONES.map((e) => (
+                      <Chip
+                        key={e.valor}
+                        titulo={e.texto}
+                        activo={estaciones.includes(e.valor)}
+                        alPulsar={() => {
+                          setTocado(true);
+                          setEstaciones((l) => alternar(l, e.valor));
+                        }}
+                      />
+                    ))}
+                  </FilaChips>
+                </View>
+                <View style={{ gap: espacio.s }}>
+                  <Etiqueta>Contextos</Etiqueta>
+                  <FilaChips>
+                    {(datos?.contextos ?? []).map((c) => (
+                      <Chip
+                        key={c.id}
+                        titulo={c.nombre}
+                        activo={contextoIds.includes(c.id)}
+                        alPulsar={() => {
+                          setTocado(true);
+                          setContextoIds((l) => alternar(l, c.id));
+                        }}
+                      />
+                    ))}
+                  </FilaChips>
+                </View>
+                <Text style={[texto.tenue, { fontSize: 13 }]}>
+                  Las notas, la foto y el resto de la ficha se completan después desde Colección.
+                </Text>
+              </>
+            )}
+          </ScrollView>
+
+          {yaLoTengo ? null : (
+            <View style={[estilos.pie, { paddingBottom: tecladoArriba ? espacio.l : Math.max(margen.bottom, espacio.l) }]}>
+              {error ? (
+                <Text accessibilityRole="alert" style={[texto.tenue, { color: color.idNula }]}>
+                  {error}
+                </Text>
+              ) : faltan.length > 0 && (nombre || marca) ? (
+                <Text style={texto.tenue}>Falta {faltan.join(', ')}.</Text>
+              ) : null}
+              <Boton
+                titulo="Guardar y registrar el uso"
+                cargando={guardando}
+                desactivado={faltan.length > 0}
+                alPulsar={() => void guardar()}
+              />
+            </View>
+          )}
+          <HojaAcciones />
+        </>
       )}
-      <HojaAcciones />
-    </KeyboardAvoidingView>
+    </EvitarTeclado>
   );
 }
 

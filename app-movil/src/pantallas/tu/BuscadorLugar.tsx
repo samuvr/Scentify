@@ -4,7 +4,7 @@
  * llegan ya redondeadas a ~1 km.
  */
 import { useState } from 'react';
-import { View } from 'react-native';
+import { Keyboard, View } from 'react-native';
 import { ErrorApi, esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Boton, Campo, Parrafo } from '~/componentes/ui';
@@ -30,6 +30,9 @@ export function BuscadorLugar({
   async function buscar() {
     const q = busqueda.trim();
     if (q.length < 2 || buscando) return;
+    // El boton «Buscar» no quita el foco del campo (el lienzo deja pasar los
+    // toques): sin esto el teclado tapa los resultados, que salen debajo.
+    Keyboard.dismiss();
     setBuscando(true);
     setAviso(null);
     try {
@@ -82,6 +85,7 @@ export function BuscadorLugar({
               titulo={l.etiqueta}
               accesorio="nada"
               alPulsar={() => {
+                Keyboard.dismiss();
                 haptico.exito();
                 setLugares(null);
                 setAviso(null);

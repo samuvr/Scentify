@@ -4,8 +4,9 @@
  * se explica. La respuesta es la misma haya o no cuenta con ese correo.
  */
 import { router, useLocalSearchParams } from 'expo-router';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, View } from 'react-native';
+import { KeyboardAvoidingView, View } from 'react-native';
 import { api, ErrorApi } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Pantalla, Parrafo } from '~/componentes/ui';
@@ -18,6 +19,10 @@ function espera(segundos: number): string {
 
 export default function Recuperar() {
   const params = useLocalSearchParams<{ email?: string }>();
+  // El KeyboardAvoidingView mide su posicion respecto a su padre, no a la
+  // ventana: sin restar la cabecera nativa se queda corto y el boton queda
+  // bajo el teclado.
+  const alturaCabecera = useHeaderHeight();
   const [email, setEmail] = useState(params.email ?? '');
   const [error, setError] = useState<string | null>(null);
   const [mensaje, setMensaje] = useState<string | null>(null);
@@ -55,7 +60,7 @@ export default function Recuperar() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" keyboardVerticalOffset={alturaCabecera}>
       <Pantalla bordes={['bottom']}>
         <View style={{ gap: espacio.l }}>
           {mensaje ? (

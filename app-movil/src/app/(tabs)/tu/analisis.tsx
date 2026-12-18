@@ -182,7 +182,7 @@ function VistaHuecos({ h }: { h: Huecos }) {
                             accessibilityRole="button"
                             accessibilityLabel={c.descripcion}
                             onPress={() => apuntarEnWishlist(c.descripcion, c.textoWishlist)}
-                            style={({ pressed }) => [estilos.chip, pressed && { backgroundColor: color.superficieAlta }]}
+                            style={({ pressed }) => [estilos.chip, estilos.chipPulsable, pressed && { backgroundColor: color.superficieAlta }]}
                           >
                             <Text style={{ color: color.texto, fontSize: 14 }}>{c.etiqueta}</Text>
                           </Pressable>
@@ -369,7 +369,7 @@ function TablaContexto({ c }: { c: ContextoReparto }) {
           </View>
           {ESTACIONES.map((e) => (
             <View key={e} style={estilos.filaTabla}>
-              <Text style={[texto.cuerpo, { flex: 1, fontSize: 15 }]} numberOfLines={1}>
+              <Text style={[texto.cuerpo, { flex: 1, fontSize: 15 }]} numberOfLines={2}>
                 {NOMBRE_ESTACION[e]}
               </Text>
               {c.momentos.map((m) => {
@@ -440,8 +440,11 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderColor: color.bordeControl,
   },
+  // Los chips que se pulsan, a la medida tactil del tema (no a 40).
+  chipPulsable: { minHeight: TACTIL },
   filaTabla: { flexDirection: 'row', alignItems: 'center', gap: espacio.s },
-  columna: { width: 104 },
+  // Columnas que reparten el ancho: con letra grande la estacion no se trunca.
+  columna: { flex: 1, minWidth: 88 },
   casilla: {
     minHeight: TACTIL,
     justifyContent: 'center',

@@ -129,7 +129,16 @@ export function SelectorDuracion({
             }}
             style={({ pressed }) => [estilos.opcion, { flex: 1 }, activo && estilos.opcionActiva, pressed && { opacity: 0.7 }]}
           >
-            <Text numberOfLines={1} style={[estilos.textoOpcion, activo && { color: color.sobreAcento }]}>{d.corto}</Text>
+            {/* Cinco en una fila fija: con letra muy grande se truncarian («2-…»). */}
+            <Text
+              numberOfLines={1}
+              maxFontSizeMultiplier={1.3}
+              adjustsFontSizeToFit
+              minimumFontScale={0.7}
+              style={[estilos.textoOpcion, activo && { color: color.sobreAcento }]}
+            >
+              {d.corto}
+            </Text>
           </Pressable>
         );
       })}

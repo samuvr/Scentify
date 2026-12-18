@@ -35,6 +35,11 @@ import type { PerfumeBreve, UsoRegistrado } from '~/pantallas/hoy/tipos';
 /** Toques ya atendidos en esta sesion de la app: un aviso tocado dos veces no apunta dos. */
 const toquesHechos = new Set<string>();
 const SIN_USOS: UsoRegistrado[] = [];
+const TEXTO_DEL_BOTON: Record<string, string> = {
+  guardado: 'Apuntado desde el aviso.',
+  pendiente: 'Guardado en el móvil; se enviará cuando haya conexión.',
+  error: 'No se ha podido guardar lo que marcaste en el aviso. Apúntalo aquí.',
+};
 
 /** La fecha y el momento del reloj, al día al volver a la pantalla o a la app. */
 function useReloj() {
@@ -53,12 +58,24 @@ function useReloj() {
 }
 
 export default function Hoy() {
-  const { toque, cierre } = useLocalSearchParams<{ toque?: string; cierre?: string }>();
+  const { toque, cierre, aviso: avisoDelBoton } = useLocalSearchParams<{
+    toque?: string;
+    cierre?: string;
+    aviso?: string;
+  }>();
   const consulta = useHoy();
   const pendientes = usePendientes();
   const { fecha, momento } = useReloj();
   const [refrescando, alRefrescar] = useRefresco(consulta.refetch);
   const [aviso, setAviso] = useState<string | null>(null);
+
+  // Lo que paso al pulsar un boton del aviso (ver `src/avisos/avisos.ts`).
+  useEffect(() => {
+    const texto = TEXTO_DEL_BOTON[avisoDelBoton ?? ''];
+    if (!texto) return;
+    setAviso(texto);
+    router.setParams({ aviso: undefined });
+  }, [avisoDelBoton]);
 
   const datos = consulta.data;
   // Lo de la cache puede ser de otro dia (la app abierta desde ayer): lo de

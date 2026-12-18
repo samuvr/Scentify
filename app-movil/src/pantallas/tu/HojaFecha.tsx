@@ -7,7 +7,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DIAS_SEMANA, desplazarMes, diasDelMes, nombreMes } from '@/dominio/calendario';
+import { DIAS_SEMANA, desplazarMes, diasDelMes, fechaLarga, nombreMes } from '@/dominio/calendario';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
 import { hoyMovil } from './fechas';
@@ -84,7 +84,8 @@ export function HojaFecha({
                 <Pressable
                   key={fecha}
                   accessibilityRole="button"
-                  accessibilityLabel={fecha}
+                  // «viernes, 18 de diciembre», no el ISO deletreado con guiones.
+                  accessibilityLabel={`${fecha === hoy ? 'Hoy, ' : ''}${fechaLarga(fecha)}`}
                   accessibilityState={{ selected: elegida, disabled: !!fuera }}
                   disabled={!!fuera}
                   onPress={() => {
@@ -98,6 +99,7 @@ export function HojaFecha({
                   ]}
                 >
                   <Text
+                    maxFontSizeMultiplier={1.6}
                     style={[
                       texto.cuerpo,
                       fecha === hoy && !elegida && { color: color.acento, fontWeight: '700' },
@@ -167,6 +169,6 @@ const estilos = StyleSheet.create({
   mes: { flexDirection: 'row', alignItems: 'center', marginBottom: espacio.s },
   flecha: { width: TACTIL, height: TACTIL, alignItems: 'center', justifyContent: 'center' },
   semana: { flexDirection: 'row' },
-  celda: { flex: 1, height: TACTIL, alignItems: 'center', justifyContent: 'center' },
+  celda: { flex: 1, minHeight: TACTIL, alignItems: 'center', justifyContent: 'center' },
   celdaTexto: { flex: 1, textAlign: 'center', paddingVertical: espacio.xs },
 });

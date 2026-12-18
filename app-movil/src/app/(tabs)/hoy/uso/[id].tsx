@@ -6,7 +6,7 @@
  */
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { KeyboardAvoidingView, Platform, Pressable, Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 import { esFechaIso } from '@/dominio/navegacion';
 import { useQueryClient } from '@tanstack/react-query';
 import { Boton, Campo, Cargando, Pantalla, Vacio } from '~/componentes/ui';
@@ -21,6 +21,7 @@ import { InsigniaIdoneidad, SelectorDuracion, SelectorValoracion } from '~/panta
 import { preguntarYBorrar } from '~/pantallas/hoy/TarjetaUso';
 import type { DatosHoy, DuracionPercibida, UsoRegistrado } from '~/pantallas/hoy/tipos';
 import { HojaAcciones } from '~/pantallas/hoy/acciones';
+import { EvitarTeclado } from '~/pantallas/hoy/EvitarTeclado';
 
 export default function EditarUso() {
   const { id, fecha: crudo } = useLocalSearchParams<{ id: string; fecha?: string }>();
@@ -101,7 +102,7 @@ function Formulario({ uso, fecha }: { uso: UsoRegistrado; fecha: string }) {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <EvitarTeclado>
       <Stack.Screen
         options={{
           headerLeft: () => (
@@ -176,6 +177,6 @@ function Formulario({ uso, fecha }: { uso: UsoRegistrado; fecha: string }) {
         </View>
       </Pantalla>
       <HojaAcciones />
-    </KeyboardAvoidingView>
+    </EvitarTeclado>
   );
 }

@@ -17,7 +17,6 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
-  KeyboardAvoidingView,
   Platform,
   Pressable,
   ScrollView,
@@ -35,6 +34,7 @@ import { Aviso, Boton, Cargando, Chip, ErrorConReintento, Etiqueta, FilaChips, V
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { cerrarHoja } from '~/pantallas/hoy/cerrar';
+import { EvitarTeclado } from '~/pantallas/hoy/EvitarTeclado';
 import { registrarUso, reemplazarUso, useDia, useHoy } from '~/pantallas/hoy/datos';
 import {
   DURACION_LEGIBLE,
@@ -189,7 +189,7 @@ function Buscador({
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <EvitarTeclado>
       <View style={estilos.cajaBusqueda}>
         <Ionicons name="search" size={18} color={color.textoTenue} />
         <TextInput
@@ -208,7 +208,12 @@ function Buscador({
           style={estilos.entradaBusqueda}
         />
         {busqueda && Platform.OS !== 'ios' ? (
-          <Pressable accessibilityLabel="Borrar la búsqueda" onPress={() => setBusqueda('')} hitSlop={8}>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel="Borrar la búsqueda"
+            onPress={() => setBusqueda('')}
+            style={estilos.borrarBusqueda}
+          >
             <Ionicons name="close-circle" size={18} color={color.textoTenue} />
           </Pressable>
         ) : null}
@@ -286,7 +291,7 @@ function Buscador({
           ) : undefined
         }
       />
-    </KeyboardAvoidingView>
+    </EvitarTeclado>
   );
 }
 
@@ -396,7 +401,7 @@ function Formulario({
     : [];
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <EvitarTeclado>
       <ScrollView
         contentContainerStyle={estilos.formulario}
         keyboardShouldPersistTaps="handled"
@@ -538,7 +543,7 @@ function Formulario({
           alPulsar={() => void guardar()}
         />
       </View>
-    </KeyboardAvoidingView>
+    </EvitarTeclado>
   );
 }
 
@@ -596,6 +601,7 @@ const estilos = StyleSheet.create({
     borderWidth: 1,
     borderColor: color.bordeControl,
   },
+  borrarBusqueda: { width: TACTIL, height: TACTIL, alignItems: 'center', justifyContent: 'center', marginRight: -espacio.m },
   entradaBusqueda: { flex: 1, color: color.texto, fontSize: 17, paddingVertical: espacio.m },
   cabeceraLista: { paddingHorizontal: espacio.l, paddingBottom: espacio.s },
   fila: {

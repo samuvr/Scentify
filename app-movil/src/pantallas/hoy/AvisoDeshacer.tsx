@@ -1,12 +1,15 @@
 /**
  * El aviso flotante de lo que se acaba de registrar, con «Deshacer» y
  * «Ajustar». Sale ya mientras se guarda (con red lenta la pantalla no se queda
- * muda) y se va solo a los ocho segundos: es una red, no un paso mas.
+ * muda) y se va solo a los ocho segundos: es una red, no un paso mas. Con un
+ * lector de pantalla se anuncia y aguanta un minuto (en ocho segundos no da
+ * tiempo a llegar a «Deshacer» recorriendo la pantalla); el gesto de escape
+ * de VoiceOver lo quita antes.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Animated, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
@@ -16,12 +19,29 @@ import { avisarConAlerta } from './acciones';
 import { ocultarReciente, useReciente } from './reciente';
 
 const SEGUNDOS = 8;
+const SEGUNDOS_CON_LECTOR = 60;
+
+/** Si hay un lector de pantalla (VoiceOver, TalkBack) activo ahora mismo. */
+function useLectorDePantalla(): boolean {
+  const [activo, setActivo] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    void AccessibilityInfo.isScreenReaderEnabled().then((v) => vivo && setActivo(v));
+    const sub = AccessibilityInfo.addEventListener('screenReaderChanged', setActivo);
+    return () => {
+      vivo = false;
+      sub.remove();
+    };
+  }, []);
+  return activo;
+}
 
 export function AvisoDeshacer() {
   const reciente = useReciente();
   const margen = useSafeAreaInsets();
   const entrada = useRef(new Animated.Value(0)).current;
   const [visible, setVisible] = useState<typeof reciente>(null);
+  const lector = useLectorDePantalla();
 
   // Se queda con el ultimo para animar la salida con su texto.
   useEffect(() => {
@@ -38,8 +58,20 @@ export function AvisoDeshacer() {
 
   useEffect(() => {
     if (!reciente || reciente.estado === 'guardando') return;
-    const t = setTimeout(() => ocultarReciente(reciente.usoId), SEGUNDOS * 1000);
+    const t = setTimeout(() => ocultarReciente(reciente.usoId), (lector ? SEGUNDOS_CON_LECTOR : SEGUNDOS) * 1000);
     return () => clearTimeout(t);
+  }, [reciente, lector]);
+
+  // El rol 'alert' no hace que VoiceOver lea nada: se anuncia a mano, una vez
+  // por registro (al quedar guardado o en cola). En Android ya lo lee TalkBack
+  // por la region viva; anunciarlo tambien lo diria dos veces.
+  const anunciado = useRef<string | null>(null);
+  useEffect(() => {
+    if (Platform.OS !== 'ios' || !reciente || reciente.estado === 'guardando' || anunciado.current === reciente.usoId) return;
+    anunciado.current = reciente.usoId;
+    AccessibilityInfo.announceForAccessibility(
+      `${reciente.nombre} registrado${reciente.estado === 'encolado' ? ', se enviará al tener red' : ''}. Puedes deshacerlo o ajustarlo abajo.`,
+    );
   }, [reciente]);
 
   if (!visible) return null;
@@ -87,7 +119,12 @@ export function AvisoDeshacer() {
         },
       ]}
     >
-      <View style={estilos.aviso} accessibilityRole="alert" accessibilityLiveRegion="polite">
+      <View
+        style={estilos.aviso}
+        accessibilityRole="alert"
+        accessibilityLiveRegion="polite"
+        onAccessibilityEscape={() => ocultarReciente(r.usoId)}
+      >
         {guardando ? (
           <ActivityIndicator color={color.acento} size="small" />
         ) : (

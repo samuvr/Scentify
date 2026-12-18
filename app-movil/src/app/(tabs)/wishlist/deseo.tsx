@@ -7,7 +7,7 @@
  */
 import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, type TextInputInstance } from 'react-native';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Cargando, Etiqueta } from '~/componentes/ui';
 import { avisarConAlerta, confirmar } from '~/pantallas/wishlist/acciones';
@@ -62,6 +62,7 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
   const [precio, setPrecio] = useState(precioParaCampo(deseo?.precioObjetivo ?? null));
   const [notasFondo, setNotasFondo] = useState<string[]>(deseo?.notasFondo ?? []);
   const pendiente = useRef('');
+  const campoMarca = useRef<TextInputInstance>(null);
   const notasIniciales = deseo?.notas ?? (hueco ? `Para el hueco ${hueco}.` : '');
   const [notas, setNotas] = useState(notasIniciales);
   const [guardando, setGuardando] = useState(false);
@@ -187,7 +188,13 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
           onChangeText={setNombre}
           autoFocus={!deseo}
           autoCapitalize="words"
+          // Nombres de perfume y de casa: el corrector los cambiaría por palabras del diccionario.
+          autoCorrect={false}
+          spellCheck={false}
+          autoComplete="off"
           returnKeyType="next"
+          submitBehavior="submit"
+          onSubmitEditing={() => campoMarca.current?.focus()}
           error={intentado ? errores.nombre : null}
           accessibilityLabel="Nombre"
         />
@@ -195,8 +202,12 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
           etiqueta="Marca"
           value={marca}
           onChangeText={setMarca}
+          ref={campoMarca}
           autoCapitalize="words"
-          returnKeyType="next"
+          autoCorrect={false}
+          spellCheck={false}
+          autoComplete="off"
+          returnKeyType="done"
           error={intentado ? errores.marca : null}
           accessibilityLabel="Marca"
         />
@@ -230,6 +241,7 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
             alCambiar={setNotasFondo}
             conocidas={conocidas}
             marcador="Añadir nota y pulsar Intro…"
+            etiqueta="Notas de fondo"
             alPendiente={(t) => {
               pendiente.current = t;
             }}
