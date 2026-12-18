@@ -2,12 +2,18 @@
  * La respuesta de `GET /api/v1/recomendacion` (ver `datosDeRecomendacion` en
  * src/servicios/pantallas.ts). Las recomendaciones y el motivo cuando no sale
  * ninguna son los tipos del dominio tal cual: viajan en JSON sin fechas.
+ * Cada perfume recomendado trae ademas su `fotoUrl`.
  */
 import type { ResultadoEstacionEfectiva } from '@/dominio/estacion';
-import type { Recomendacion, SinRecomendacion } from '@/dominio/recomendacion';
+import type { Recomendacion as RecomendacionDominio, SinRecomendacion } from '@/dominio/recomendacion';
 import type { Estacion, Momento } from '@/dominio/tipos';
 
-export type { Estacion, Momento, Recomendacion, SinRecomendacion };
+export type { Estacion, Momento, SinRecomendacion };
+
+/** La del dominio, con la foto del perfume (la propia pide el token). */
+export type Recomendacion = Omit<RecomendacionDominio, 'perfume'> & {
+  perfume: RecomendacionDominio['perfume'] & { fotoUrl: string | null };
+};
 
 export interface ContextoSugerir {
   id: string;
@@ -36,11 +42,6 @@ export interface PeticionSugerir {
   momento: Momento | null;
   contextoId: string | null;
   estaciones: Estacion[] | null;
-}
-
-/** Solo lo que hace falta de `GET /perfumes` para poner la foto. */
-export interface RespuestaFotos {
-  perfumes: { id: string; fotoUrl: string | null }[];
 }
 
 export const ESTACIONES: Estacion[] = ['PRIMAVERA', 'VERANO', 'OTONO', 'INVIERNO'];

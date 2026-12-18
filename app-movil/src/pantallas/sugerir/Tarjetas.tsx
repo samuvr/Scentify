@@ -8,12 +8,11 @@
  * acciones (registrar con detalles incluido).
  */
 import { ActionSheetIOS, Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { Boton, Etiqueta } from '~/componentes/ui';
+import { Boton, Etiqueta, FotoPerfume } from '~/componentes/ui';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, fuente } from '~/tema';
 import type { DuracionPercibida, PromediosPerfume } from '@/dominio/tipos';
 import type { EstadoTarjeta } from './acciones';
-import { FotoSugerida } from './FotoSugerida';
 import { InsigniaIdoneidad } from './Insignia';
 import type { Recomendacion } from './tipos';
 
@@ -128,7 +127,7 @@ function Botones({ a, compacto }: { a: AccionesTarjeta; compacto?: boolean }) {
   );
 }
 
-export function TarjetaPrincipal({ r, foto, a }: { r: Recomendacion; foto: string | null | undefined; a: AccionesTarjeta }) {
+export function TarjetaPrincipal({ r, a }: { r: Recomendacion; a: AccionesTarjeta }) {
   const promedios = promediosEnLinea(r.perfume.promedios);
   return (
     <View style={[estilos.tarjeta, r.parcial ? estilos.tarjetaParcial : estilos.tarjetaPrincipal]}>
@@ -149,7 +148,7 @@ export function TarjetaPrincipal({ r, foto, a }: { r: Recomendacion; foto: strin
           <InsigniaIdoneidad idoneidad={r.idoneidad} />
         </View>
         <View style={estilos.filaFoto}>
-          <FotoSugerida url={foto} nombre={r.perfume.nombre} tamano={88} />
+          <FotoPerfume url={r.perfume.fotoUrl} nombre={r.perfume.nombre} tamano={88} />
           <NombreYMarca r={r} grande />
         </View>
         <AvisoParcial r={r} />
@@ -161,7 +160,7 @@ export function TarjetaPrincipal({ r, foto, a }: { r: Recomendacion; foto: strin
   );
 }
 
-export function FilaRecomendacion({ r, foto, a }: { r: Recomendacion; foto: string | null | undefined; a: AccionesTarjeta }) {
+export function FilaRecomendacion({ r, a }: { r: Recomendacion; a: AccionesTarjeta }) {
   const promedios = promediosEnLinea(r.perfume.promedios);
   return (
     <View style={estilos.fila}>
@@ -178,7 +177,7 @@ export function FilaRecomendacion({ r, foto, a }: { r: Recomendacion; foto: stri
         style={({ pressed }) => [{ gap: espacio.s }, pressed && { opacity: 0.75 }]}
       >
         <View style={estilos.filaFoto}>
-          <FotoSugerida url={foto} nombre={r.perfume.nombre} tamano={56} />
+          <FotoPerfume url={r.perfume.fotoUrl} nombre={r.perfume.nombre} tamano={56} />
           <View style={{ flex: 1, gap: espacio.xs }}>
             <NombreYMarca r={r} />
             <InsigniaIdoneidad idoneidad={r.idoneidad} />

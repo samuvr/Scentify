@@ -1,14 +1,13 @@
 /**
  * Datos de Sugerir: la recomendacion (con la cache persistida, para que la
- * pestaña abra al instante con lo ultimo que se vio) y las fotos de la
- * coleccion, que la respuesta de la recomendacion no trae.
+ * pestaña abra al instante con lo ultimo que se vio). Cada perfume ya trae su
+ * foto, asi que no hace falta pedir la coleccion aparte.
  */
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useMemo } from 'react';
 import { consulta, get, zonaDelMovil } from '~/api/cliente';
 import { claves } from '~/datos/consultas';
 import { elegirZona, fechaEnZona } from '@/dominio/zona';
-import type { PeticionSugerir, RespuestaFotos, RespuestaRecomendacion } from './tipos';
+import type { PeticionSugerir, RespuestaRecomendacion } from './tipos';
 
 /** La clave estable de una peticion: siempre las mismas claves, en el mismo orden. */
 export function claveSugerir(p: PeticionSugerir) {
@@ -37,34 +36,6 @@ export function useRecomendacion(p: PeticionSugerir) {
     // nuevo: nada de pantallazo en blanco entre opcion y opcion.
     placeholderData: keepPreviousData,
   });
-}
-
-const CINCO_MINUTOS = 5 * 60 * 1000;
-
-/**
- * id del perfume → `fotoUrl`, de frascos y decants. Solo se pide si hay algo
- * que pintar; las fotos cambian poco, asi que no se repide en cada visita.
- */
-export function useFotos(activo: boolean): Map<string, string | null> {
-  const frascos = useQuery({
-    queryKey: claves.perfumes({ uso: 'fotos-sugerir', tipo: 'frascos' }),
-    queryFn: () => get<RespuestaFotos>('/perfumes'),
-    enabled: activo,
-    staleTime: CINCO_MINUTOS,
-  });
-  const decants = useQuery({
-    queryKey: claves.perfumes({ uso: 'fotos-sugerir', tipo: 'decants' }),
-    queryFn: () => get<RespuestaFotos>('/perfumes?tipo=decants'),
-    enabled: activo,
-    staleTime: CINCO_MINUTOS,
-  });
-  return useMemo(() => {
-    const mapa = new Map<string, string | null>();
-    for (const p of [...(frascos.data?.perfumes ?? []), ...(decants.data?.perfumes ?? [])]) {
-      mapa.set(p.id, p.fotoUrl);
-    }
-    return mapa;
-  }, [frascos.data, decants.data]);
 }
 
 /** «Hoy» segun el reloj del movil, al pulsar (no el de la pantalla, que puede ser de anoche). */

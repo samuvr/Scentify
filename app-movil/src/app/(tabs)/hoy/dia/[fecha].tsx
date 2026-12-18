@@ -136,6 +136,7 @@ export default function DiaDelCalendario() {
                 yaRegistrados={yaRegistrados}
                 conSugerencia={false}
                 conAyer={false}
+                conHabitual={false}
                 cuando={esHoy ? 'hoy' : 'ese día'}
               />
               <View style={{ gap: espacio.s }}>

@@ -55,6 +55,20 @@ export interface UsoDeAyer {
   sprays: number | null;
 }
 
+/**
+ * «Lo de siempre» (`perfumeHabitual`): el perfume mas usado en los ultimos 30
+ * dias, con su momento, contexto y sprays mas habituales. Lo mismo que ofrece
+ * el boton «Lo de siempre» del aviso de la mañana.
+ */
+export interface UsoHabitual {
+  perfumeId: string;
+  nombre: string;
+  momento: Momento;
+  contextoId: string;
+  contexto: string;
+  sprays: number | null;
+}
+
 /** Un uso ya guardado, con la forma de la tarjeta de la web. */
 export interface UsoRegistrado {
   id: string;
@@ -91,6 +105,8 @@ export interface DatosHoy {
   yaHoy: string[];
   contextoPorMomento: Record<Momento, string | null>;
   sugerencias: SugerenciaHoy[];
+  /** Sin historial, null. Falta en la cache de versiones anteriores. */
+  habitual?: UsoHabitual | null;
 }
 
 /** `GET /calendario?mes=`. */

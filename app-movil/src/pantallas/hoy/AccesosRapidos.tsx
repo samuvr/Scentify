@@ -1,6 +1,6 @@
 /**
- * «Un toque y listo»: la sugerencia del dia, repetir el de ayer y los usados
- * hace poco. Un toque registra con el momento de ahora, el contexto habitual y
+ * «Un toque y listo»: la sugerencia del dia, repetir el de ayer, lo de siempre
+ * y los usados hace poco. Un toque registra con el momento de ahora, el contexto habitual y
  * la media de sprays, y deja el aviso con «Deshacer» y «Ajustar». Mantener
  * pulsado abre la hoja de registrar con ese perfume, para cambiar algo antes.
  */
@@ -8,14 +8,14 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { contextoParaMomento } from '@/dominio/contextos';
+import { admiteMomento, contextoParaMomento } from '@/dominio/contextos';
 import { Etiqueta } from '~/componentes/ui';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { avisarConAlerta } from './acciones';
 import { descartarSugerencia, registrarUso } from './datos';
 import { textoMomento } from './fechas';
-import type { ContextoHoy, DatosHoy, Momento, PerfumeBreve, UsoDeAyer } from './tipos';
+import type { ContextoHoy, DatosHoy, Momento, PerfumeBreve, UsoDeAyer, UsoHabitual } from './tipos';
 
 /** Pregunta antes de registrar dos veces lo mismo el mismo dia. */
 function confirmarRepetido(nombre: string, cuando: string): Promise<boolean> {
@@ -76,6 +76,14 @@ export const desdeAyer = (a: UsoDeAyer): PerfumeBreve => ({
   spraysHabituales: a.sprays,
 });
 
+/** El habitual no trae la marca: sale de la coleccion, si sigue ahi. */
+export const desdeHabitual = (h: UsoHabitual, coleccion: readonly PerfumeBreve[]): PerfumeBreve => ({
+  id: h.perfumeId,
+  nombre: h.nombre,
+  marca: coleccion.find((p) => p.id === h.perfumeId)?.marca ?? '',
+  spraysHabituales: h.sprays,
+});
+
 export function abrirRegistro(params: {
   perfumeId?: string;
   fecha?: string;
@@ -93,14 +101,19 @@ export function AccesosRapidos({
   yaRegistrados,
   conSugerencia = true,
   conAyer = true,
+  conHabitual = true,
   cuando = 'hoy',
 }: {
-  datos: Pick<DatosHoy, 'contextos' | 'recientes' | 'ayer' | 'sugerencias' | 'contextoPorMomento'>;
+  datos: Pick<
+    DatosHoy,
+    'contextos' | 'coleccion' | 'recientes' | 'ayer' | 'sugerencias' | 'contextoPorMomento' | 'habitual'
+  >;
   fecha: string;
   momento: Momento;
   yaRegistrados: Set<string>;
   conSugerencia?: boolean;
   conAyer?: boolean;
+  conHabitual?: boolean;
   cuando?: string;
 }) {
   // Lo descartado con «Otro» en esta sesion. No vale un indice: al refrescar,
@@ -112,6 +125,21 @@ export function AccesosRapidos({
     ? (datos.sugerencias.find((s) => !descartados.has(s.perfume.id)) ?? null)
     : null;
   const ayer = conAyer ? datos.ayer : null;
+  // «Lo de siempre», con las mismas reglas que el boton del aviso: no si es el
+  // de ayer (ya sale como «Repetir»). Tampoco si ya esta puesto hoy, ni si su
+  // contexto ya no existe o no admite su momento (lo han cambiado en Ajustes).
+  const candidatoHabitual = conHabitual ? (datos.habitual ?? null) : null;
+  const ctxHabitual = candidatoHabitual
+    ? datos.contextos.find((c) => c.id === candidatoHabitual.contextoId)
+    : undefined;
+  const habitual =
+    candidatoHabitual &&
+    candidatoHabitual.perfumeId !== ayer?.perfumeId &&
+    !yaRegistrados.has(candidatoHabitual.perfumeId) &&
+    ctxHabitual &&
+    admiteMomento(ctxHabitual, candidatoHabitual.momento)
+      ? candidatoHabitual
+      : null;
   const opciones: OpcionesToque = { contextos: datos.contextos, fecha, yaRegistrados, cuando };
 
   async function tocar(perfume: PerfumeBreve, m: Momento, ctx: string | null | undefined) {
@@ -127,16 +155,28 @@ export function AccesosRapidos({
 
   // En un orden estable para que la mano aprenda donde esta cada uno, y sin
   // repetir lo que ya sale arriba.
-  const deArriba = new Set([ayer?.perfumeId, sugerencia?.perfume.id].filter(Boolean));
+  // El habitual recien registrado tampoco vuelve como chip: ya esta en
+  // «Registrado hoy», y asi no salta de un sitio a otro al tocarlo.
+  const habitualPuesto =
+    candidatoHabitual && yaRegistrados.has(candidatoHabitual.perfumeId) ? candidatoHabitual.perfumeId : null;
+  const deArriba = new Set(
+    [ayer?.perfumeId, sugerencia?.perfume.id, habitual?.perfumeId, habitualPuesto].filter(Boolean),
+  );
   const chips = [...datos.recientes]
     .filter((p) => !deArriba.has(p.id))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
-  if (!sugerencia && !ayer && chips.length === 0) return null;
+  if (!sugerencia && !ayer && !habitual && chips.length === 0) return null;
 
   const nombreCtx = (id: string) => datos.contextos.find((c) => c.id === id)?.nombre ?? '';
   const ayerDistinto =
     ayer && (ayer.momento !== momento || ayer.contextoId !== ctxAhora?.id)
       ? ` · ${textoMomento(ayer.momento)} · ${nombreCtx(ayer.contextoId)}`
+      : '';
+  // Como en «Repetir el de ayer»: se guarda con su momento y su contexto, y si
+  // no son los de ahora se dice antes de pulsar.
+  const habitualDistinto =
+    habitual && (habitual.momento !== momento || habitual.contextoId !== ctxAhora?.id)
+      ? ` · ${textoMomento(habitual.momento)} · ${ctxHabitual?.nombre ?? habitual.contexto}`
       : '';
   const marca = (id: string) => (yaRegistrados.has(id) ? ` ✓ ${cuando === 'hoy' ? 'hoy' : 'ya'}` : '');
 
@@ -207,6 +247,29 @@ export function AccesosRapidos({
             <Text style={[texto.tenue, { fontSize: 12 }]}>
               como ayer{ayerDistinto}
               {marca(ayer.perfumeId)}
+            </Text>
+          </Pressable>
+        ) : null}
+        {habitual ? (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`Lo de siempre: ${habitual.nombre}`}
+            disabled={ocupado}
+            onPress={() => void tocar(desdeHabitual(habitual, datos.coleccion), habitual.momento, habitual.contextoId)}
+            onLongPress={() =>
+              abrirRegistro({
+                perfumeId: habitual.perfumeId,
+                fecha,
+                momento: habitual.momento,
+                contextoId: habitual.contextoId,
+              })
+            }
+            style={({ pressed }) => [estilos.chip, estilos.chipAyer, pressed && { opacity: 0.7 }]}
+          >
+            <Ionicons name="infinite" size={18} color={color.acento} />
+            <Text style={[estilos.textoChip, { color: color.acento }]}>{habitual.nombre}</Text>
+            <Text style={[texto.tenue, { fontSize: 12 }]}>
+              lo de siempre{habitualDistinto}
             </Text>
           </Pressable>
         ) : null}

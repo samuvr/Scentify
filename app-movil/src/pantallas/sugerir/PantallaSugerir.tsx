@@ -13,7 +13,7 @@ import { ErrorApi, esSinConexion } from '~/api/cliente';
 import { Aviso, Boton, Cargando, ErrorConReintento, Etiqueta, Vacio } from '~/componentes/ui';
 import { color, espacio } from '~/tema';
 import { useAccionesSugerir } from './acciones';
-import { useFotos, useRecomendacion } from './datos';
+import { useRecomendacion } from './datos';
 import { EstadoVacio } from './EstadoVacio';
 import { SelectorPeticion } from './SelectorPeticion';
 import { FilaRecomendacion, TarjetaPrincipal, type AccionesTarjeta } from './Tarjetas';
@@ -35,7 +35,6 @@ export function PantallaSugerir() {
   const [peticion, setPeticion] = useState<PeticionSugerir>(INICIAL);
   const consulta = useRecomendacion(peticion);
   const datos = consulta.data;
-  const fotos = useFotos((datos?.recomendaciones.length ?? 0) > 0);
   const acciones = useAccionesSugerir(peticion, datos);
   const [refrescando, setRefrescando] = useState(false);
   const { setAviso } = acciones;
@@ -138,11 +137,11 @@ export function PantallaSugerir() {
       ListEmptyComponent={vacio}
       renderItem={({ item, index }) =>
         index === 0 ? (
-          <TarjetaPrincipal r={item} foto={fotos.get(item.perfume.id)} a={accionesDe(item)} />
+          <TarjetaPrincipal r={item} a={accionesDe(item)} />
         ) : (
           <View>
             {index === 1 ? <Etiqueta style={estilos.siNo}>Si no, también encajan</Etiqueta> : null}
-            <FilaRecomendacion r={item} foto={fotos.get(item.perfume.id)} a={accionesDe(item)} />
+            <FilaRecomendacion r={item} a={accionesDe(item)} />
           </View>
         )
       }

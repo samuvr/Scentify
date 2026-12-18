@@ -187,7 +187,7 @@ export default function Hoy() {
         <View style={{ gap: espacio.l }}>
           {registrados.length > 0 ? <Text style={texto.subtitulo}>¿Te pones otro?</Text> : null}
           <AccesosRapidos
-            datos={alDia ? datos : { ...datos, ayer: null, sugerencias: [] }}
+            datos={alDia ? datos : { ...datos, ayer: null, sugerencias: [], habitual: null }}
             fecha={fecha}
             momento={momento}
             yaRegistrados={yaRegistrados}
