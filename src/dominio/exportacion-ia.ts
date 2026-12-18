@@ -1,9 +1,7 @@
 /**
  * Exportacion de la coleccion para pegarsela a un asistente de IA.
  *
- * La copia completa de la seccion 9 es para restaurar: lleva ids, enums en
- * mayusculas y todo lo necesario para reconstruir la base de datos. Aqui es al
- * reves: solo lo que sirve para razonar sobre la coleccion, con etiquetas en
+ * Solo lo que sirve para razonar sobre la coleccion, con etiquetas en
  * castellano legible, sin ids, y con una cabecera que explica cada campo para
  * que el modelo no tenga que adivinar que significa `momentos` o `contextos`.
  *

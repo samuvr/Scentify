@@ -51,9 +51,8 @@ function clave(texto: string): string {
 }
 
 /**
- * Tono de una familia: por su slug y, si no, por su nombre. Las familias no
- * solo nacen en las migraciones (una copia restaurada trae las suyas, con el
- * slug que traiga), así que el nombre es la segunda oportunidad.
+ * Tono de una familia: por su slug y, si no, por su nombre. Por si una familia
+ * llega con otro slug, el nombre es la segunda oportunidad.
  */
 export function tonoDeFamilia(familia: FamiliaConTono | null | undefined): string | null {
   if (!familia) return null;

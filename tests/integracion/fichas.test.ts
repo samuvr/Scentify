@@ -18,7 +18,6 @@ cuando('fichas compartidas', () => {
   let orm: typeof import('drizzle-orm');
   let perfumes: typeof import('@/servicios/perfumes');
   let consultas: typeof import('@/servicios/consultas');
-  let datos: typeof import('@/servicios/datos');
   const cuentas: string[] = [];
 
   async function cuenta(nombre: string) {
@@ -66,7 +65,6 @@ cuando('fichas compartidas', () => {
     orm = await import('drizzle-orm');
     perfumes = await import('@/servicios/perfumes');
     consultas = await import('@/servicios/consultas');
-    datos = await import('@/servicios/datos');
     ana = await cuenta('ana');
     bea = await cuenta('bea');
     deAna = await perfumes.crearPerfume(ana.id, alta(ana.contexto));
@@ -185,75 +183,5 @@ cuando('fichas compartidas', () => {
     // ...y la ficha equivocada, que ya no tenia a nadie, desaparece.
     const restos = await db.select().from(esquema.ficha).where(orm.eq(esquema.ficha.id, suFicha));
     expect(restos).toHaveLength(0);
-  });
-
-  it('una copia de antes de las fichas se restaura enganchándose al catálogo', async () => {
-    const eva = await cuenta('eva');
-    const [contexto] = await db
-      .select()
-      .from(esquema.contexto)
-      .where(orm.eq(esquema.contexto.id, eva.contexto));
-    const nueva = crypto.randomUUID();
-    const conocida = crypto.randomUUID();
-    const [ambar] = await db
-      .select()
-      .from(esquema.nota)
-      .where(orm.eq(esquema.nota.nombreNormalizado, 'ambar'));
-    const frasco = (id: string, nombre: string) => ({
-      id,
-      userId: eva.id,
-      nombre,
-      marca: 'Dior',
-      concentracion: 'EDT' as const,
-      anioLanzamiento: null,
-      fragranticaUrl: null,
-      volumenMl: 100,
-      fechaCompra: null,
-      estado: 'LO_TENGO' as const,
-      valoracion: 4,
-      notasPersonales: null,
-      archivado: false,
-      creadoEn: new Date(),
-      actualizadoEn: new Date(),
-    });
-
-    await datos.restaurarCopia(eva.id, {
-      version: 1,
-      generado: new Date().toISOString(),
-      perfumes: [frasco(conocida, `Sauvage ${RONDA}`), frasco(nueva, `Fahrenheit ${RONDA}`)],
-      contextos: [contexto!],
-      usos: [],
-      wishlist: [],
-      ajustes: [],
-      notas: [ambar!],
-      familias: [],
-      perfumeNota: [
-        { perfumeId: conocida, notaId: ambar!.id, nivel: 'FONDO', orden: 0 },
-        { perfumeId: nueva, notaId: ambar!.id, nivel: 'FONDO', orden: 0 },
-      ],
-      perfumeFamilia: [],
-      perfumeContexto: [
-        { perfumeId: conocida, contextoId: contexto!.id },
-        { perfumeId: nueva, contextoId: contexto!.id },
-      ],
-      perfumeEstacion: [
-        { perfumeId: conocida, estacion: 'OTONO' },
-        { perfumeId: nueva, estacion: 'OTONO' },
-      ],
-      perfumeMomento: [
-        { perfumeId: conocida, momento: 'DIA' },
-        { perfumeId: nueva, momento: 'DIA' },
-      ],
-    });
-
-    // El que ya estaba en el catalogo comparte la ficha y no la pisa.
-    expect(await fichaDe(conocida)).toBe(await fichaDe(deAna));
-    const deAnaFicha = await consultas.fichaDePerfume(ana.id, deAna);
-    expect(deAnaFicha?.notas.map((n) => n.nombre)).toEqual(['Bergamota', 'Pimienta', 'Ambroxán']);
-    // El nuevo crea la suya, con su piramide.
-    const nuevo = await consultas.fichaDePerfume(eva.id, nueva);
-    expect(nuevo?.perfume.nombre).toBe(`Fahrenheit ${RONDA}`);
-    expect(nuevo?.notas.map((n) => n.nombre)).toEqual(['Ámbar']);
-    expect(nuevo?.perfume.valoracion).toBe(4);
   });
 });

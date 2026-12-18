@@ -9,8 +9,8 @@
  * No es una ayuda para marcar casillas: se enseña en la ficha del perfume y
  * entra en «¿Merece la pena?». Se guarda con fecha.
  *
- * Lo leido lo puede escribir cualquiera (el formulario, una copia subida a
- * mano), y la ficha es de todas las cuentas: un objeto mal formado romperia la
+ * Lo leido lo puede escribir cualquiera (el formulario, la respuesta pegada
+ * de una IA), y la ficha es de todas las cuentas: un objeto mal formado romperia la
  * pagina a quien tenga el perfume. Por eso todo pasa por estos esquemas antes
  * de llegar a la base de datos.
  */

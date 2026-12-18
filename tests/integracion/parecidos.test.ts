@@ -2,8 +2,7 @@
  * «Me recuerda a», guardado en la ficha, contra PostgreSQL. Se salta solo si
  * no hay `DATABASE_URL`.
  *
- * La ficha es de todas las cuentas: un alta que no lo trae no lo borra, y lo
- * que llega de una copia subida a mano se valida antes de entrar. Los de las
+ * La ficha es de todas las cuentas: un alta que no lo trae no lo borra. Los de las
  * fichas antiguas llevan votos; los de la IA, no.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
@@ -25,7 +24,6 @@ cuando('«Esta fragancia me recuerda a» en la ficha', () => {
   let orm: typeof import('drizzle-orm');
   let perfumes: typeof import('@/servicios/perfumes');
   let consultas: typeof import('@/servicios/consultas');
-  let datos: typeof import('@/servicios/datos');
   const cuentas: string[] = [];
 
   async function cuenta(nombre: string) {
@@ -73,7 +71,6 @@ cuando('«Esta fragancia me recuerda a» en la ficha', () => {
     orm = await import('drizzle-orm');
     perfumes = await import('@/servicios/perfumes');
     consultas = await import('@/servicios/consultas');
-    datos = await import('@/servicios/datos');
     ana = await cuenta('ana');
     bea = await cuenta('bea');
   });
@@ -138,35 +135,5 @@ cuando('«Esta fragancia me recuerda a» en la ficha', () => {
       alta(elena.contexto, { nombre: `Fakhar Rose ${RONDA}`, parecidos: leidos([EROS]) }),
     );
     expect((await parecidosDe(dani.id, sinParecidos))?.perfumes).toEqual([EROS]);
-  });
-
-  it('la copia los lleva, y al restaurar se queda fuera lo mal formado', async () => {
-    const fede = await cuenta('fede');
-    await perfumes.crearPerfume(
-      fede.id,
-      alta(fede.contexto, { nombre: `Fakhar Gold ${RONDA}`, parecidos: leidos([HAWAS, EROS]) }),
-    );
-    await perfumes.crearPerfume(fede.id, alta(fede.contexto, { nombre: `Fakhar Silver ${RONDA}` }));
-
-    // Lo que hace la pantalla: descargar el fichero y volver a subirlo.
-    const copia = JSON.parse(JSON.stringify(await datos.copiaCompleta(fede.id)));
-    const gold = copia.fichas.find((f: { nombre: string }) => f.nombre.startsWith('Fakhar Gold'));
-    const silver = copia.fichas.find((f: { nombre: string }) => f.nombre.startsWith('Fakhar Silver'));
-    expect(gold.parecidos.perfumes).toEqual([HAWAS, EROS]);
-
-    // Se renombran para que la restauracion cree fichas nuevas en vez de
-    // engancharse a las que ya existen, y una trae parecidos manipulados.
-    gold.nombre = `Fakhar Gold Restaurado ${RONDA}`;
-    silver.nombre = `Fakhar Silver Restaurado ${RONDA}`;
-    silver.parecidos = { leidosEn: 'ayer', perfumes: [{ nombre: 'Eros', positivos: 'muchos' }] };
-    await datos.restaurarCopia(fede.id, copia);
-
-    const fichas = await db
-      .select({ nombre: esquema.ficha.nombre, parecidos: esquema.ficha.parecidos })
-      .from(esquema.ficha)
-      .where(orm.like(esquema.ficha.nombre, `% Restaurado ${RONDA}`));
-    const porNombre = new Map(fichas.map((f) => [f.nombre, f.parecidos]));
-    expect(porNombre.get(`Fakhar Gold Restaurado ${RONDA}`)?.perfumes).toEqual([HAWAS, EROS]);
-    expect(porNombre.get(`Fakhar Silver Restaurado ${RONDA}`)).toBeNull();
   });
 });

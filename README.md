@@ -19,7 +19,7 @@ restricciones de la sección 11.
 | Base de datos | **PostgreSQL alojado en Neon** | Relacional de verdad, capa gratuita permanente, accesible desde el móvil fuera de casa. |
 | Acceso a datos | **Drizzle ORM** | Esquema tipado en TypeScript y migraciones SQL versionadas en el repo, no mágicas. |
 | Migraciones | **drizzle-kit** (`drizzle/*.sql` + `meta/_journal.json`) | Ficheros SQL numerados desde el primer commit, aplicables en cualquier entorno. |
-| Validación | **Zod** | Un único esquema valida el formulario, la Server Action y la importación CSV. |
+| Validación | **Zod** | Un único esquema valida el formulario, la Server Action y la respuesta de la IA. |
 | Offline | **Service Worker propio + IndexedDB** | Cola de usos offline con Background Sync; sin depender de plugins que envuelven el build. |
 | Tiempo | **Open-Meteo** (`forecast` con `past_days`) | Gratuita, sin API key ni registro; una llamada al día, cacheada en servidor. |
 | Tests | **Vitest** | Arranque inmediato, misma resolución de módulos y alias que la app. |
@@ -101,10 +101,10 @@ Y dos más, menores, que aparecieron al implementar:
    que la cuenta salga como salga, no falta ninguno. Dime si por «cinco umbrales»
    entendías otra cosa.
 
-7. **La importación CSV exige lo mismo que el alta manual**: nombre, marca y al menos un
-   contexto, una estación y un momento. Un perfume a medio categorizar no sirve para el
-   motor de recomendación, así que la fila se rechaza en la previsualización, con su
-   número de línea y el motivo, en vez de entrar coja.
+7. **La importación CSV, la copia JSON y la hoja Excel se retiraron** al preparar las
+   apps nativas: los datos viven en la base (con una rama de Neon antes de cada
+   migración) y las altas en lote irán por el prompt de varios perfumes. Se exporta la
+   colección y los usos en CSV, y la colección en JSON para IA.
 
 ---
 
@@ -158,7 +158,7 @@ MVP y fase 2 completos.
 | Alta de fichas con IA (prompt) y «Me recuerda a» (sustituye a la secc. 5) | Hecho, con tests |
 | Registro diario (secc. 6) | Hecho |
 | Estadísticas (secc. 8) | Hecho, con tests |
-| Importar, exportar y copia de seguridad (secc. 9) | Hecho, con tests |
+| Exportar colección y usos en CSV, y JSON para IA (secc. 9) | Hecho, con tests |
 | PWA: manifest, service worker, cola offline (secc. 11) | Hecho |
 | Detección de huecos (secc. 10.1) | Hecho, con tests |
 | Solapamiento en wishlist (secc. 10.2) | Hecho, con tests |
@@ -276,7 +276,7 @@ src/db/             Esquema Drizzle, migración y semillas
 src/dominio/        Lógica pura: idoneidad, estación, recomendación, CSV,
                     prompts para la IA, estadísticas, huecos,
                     solapamiento y cobertura del modo viaje
-src/servicios/      Acceso a datos, auth, clima, importación
+src/servicios/      Acceso a datos, auth, clima, exportación
 tests/              Tests de dominio; tests/integracion/ contra PostgreSQL
 ```
 
@@ -304,7 +304,7 @@ en la base.
 
 Con la app de un solo usuario no importaba que una consulta se fiara del id que
 mandaba el cliente. Con varias cuentas sí, y se ha cerrado: registrar un uso, dar de
-alta o editar un perfume, editar un deseo, restaurar una copia y borrar una
+alta o editar un perfume, editar un deseo y borrar una
 suscripción de avisos comprueban que los perfumes, contextos y deseos que llegan son
 de la cuenta de la sesión. `tests/integracion/registro.test.ts` lo fija con dos
 cuentas reales.
@@ -333,8 +333,7 @@ le parezca de invierno no te lo tiene que quitar a ti del verano.
   alguien más tiene el perfume. Si al corregir la concentración resulta que esa
   ficha ya existe (lo metiste como EDT y era EDP), tu frasco pasa a la ficha que
   ya existía, en vez de dar error.
-- **Dar de alta a mano algo que ya existe**, sin elegirlo de la lista, o importarlo
-  por CSV, lo engancha a la ficha que ya hay y solo rellena lo que le falte. Quien
+- **Dar de alta a mano algo que ya existe**, sin elegirlo de la lista, lo engancha a la ficha que ya hay y solo rellena lo que le falte. Quien
   lo escribe no ha visto la ficha, y así no puede dejar sin notas a los demás.
 
 La clave de una ficha es nombre + marca + concentración, sin distinguir tildes ni
@@ -343,9 +342,7 @@ distinto.
 
 La migración `0003_fichas_compartidas` convierte los perfumes que ya hubiera en
 fichas + frascos sin perder nada: los ids de los perfumes no cambian, así que los
-usos, los descartes y la wishlist siguen apuntando donde estaban. La copia de
-seguridad pasa a la versión 2, con las fichas dentro, y restaurar una copia de la
-versión 1 sigue funcionando.
+usos, los descartes y la wishlist siguen apuntando donde estaban.
 
 ### El recordatorio diario
 
@@ -387,8 +384,8 @@ externo (cron-job.org o similar) a esa misma URL con la cabecera
   pantalla, y al abrir la app con conexión se vacía lo que quedara.
 - **Las cachés del service worker no distinguen cuentas**, así que al llegar al login
   (tras cerrar sesión o con la sesión caducada) se borran las páginas y los datos
-  guardados; los estáticos y la cola se quedan. Las exportaciones, copia completa
-  incluida, no se cachean nunca.
+  guardados; los estáticos y la cola se quedan. Las exportaciones no se cachean
+  nunca.
 
 ### Alta de fichas con IA
 
@@ -416,10 +413,10 @@ internet (ChatGPT, Claude, Gemini…), sin llamar a ninguna API
 **«Me recuerda a»** se guarda en `ficha.parecidos`, común a todas las cuentas. Los de
 la IA no llevan votos; los de fichas antiguas traen los de Fragrantica y se siguen
 enseñando con su porcentaje. Un alta que no los trae no borra los que hubiera, y lo
-que entra por una copia subida a mano se valida (`src/dominio/parecidos.ts`).
+que llega se valida antes de guardarse (`src/dominio/parecidos.ts`).
 
 De Fragrantica solo queda la URL guardada en las fichas antiguas
-(`src/dominio/fragrantica.ts`): su número sirve para casar perfumes al importar y,
+(`src/dominio/fragrantica.ts`): su número sirve para casar un deseo de la wishlist con su ficha y,
 durante la beta cerrada, para enseñar la foto del frasco. No se hace ninguna
 petición a su web desde el servidor.
 

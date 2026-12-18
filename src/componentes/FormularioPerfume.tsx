@@ -23,7 +23,7 @@ import {
   type RespuestaPerfume,
 } from '@/app/acciones';
 import { ResultadoEvaluacion } from '@/componentes/ResultadoEvaluacion';
-import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
+import { esDecant, type Estacion, type EstadoPerfume } from '@/dominio/tipos';
 import { familiasDeAcordes } from '@/dominio/familias';
 import type { FichaParaAlta } from '@/servicios/consultas';
 import { promptSugerencia } from '@/dominio/sugerencia-contextos';

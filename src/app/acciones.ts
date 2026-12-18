@@ -7,7 +7,6 @@
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
-import { esModoDuplicados, type ModoDuplicados } from '@/dominio/csv';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
 import { esquemaParecido, MAXIMO_PARECIDOS } from '@/dominio/parecidos';
 import { MAXIMO_FOTO } from '@/dominio/foto';
@@ -41,20 +40,6 @@ import {
   type EvaluacionCompra,
 } from '@/dominio/evaluacion-compra';
 import { guardarSuscripcion, borrarSuscripcion, leerRecordatorio } from '@/servicios/recordatorio';
-import {
-  importarColeccion,
-  previsualizarImportacion,
-  restaurarCopia,
-  type Copia,
-  type PrevisualizacionImportacion,
-  type ResultadoImportacionFinal,
-} from '@/servicios/datos';
-import {
-  aplicarHoja,
-  previsualizarHoja,
-  type ResultadoActualizacion,
-} from '@/servicios/hoja-actualizacion';
-import type { AnalisisHoja } from '@/dominio/hoja-actualizacion';
 import { guardarAjuste, guardarContextos, guardarUmbrales } from '@/servicios/ajustes';
 import { leerAjusteContexto, type AjusteContexto } from '@/dominio/contextos';
 import { ajustarMarca, rechazarPropuesta } from '@/servicios/recategorizacion';
@@ -674,76 +659,6 @@ export async function accionEvaluarCompra(entrada: unknown): Promise<RespuestaEv
     evaluacion,
     nombres: Object.fromEntries(contextos.map((c) => [c.id, c.nombre])),
   };
-}
-
-/* ------------------------------------------------------------------ datos */
-
-export async function accionPrevisualizarImportacion(
-  texto: string,
-): Promise<PrevisualizacionImportacion> {
-  const userId = await exigirUsuario();
-  return previsualizarImportacion(userId, texto);
-}
-
-export async function accionImportar(
-  texto: string,
-  modo: ModoDuplicados,
-): Promise<ResultadoImportacionFinal> {
-  const userId = await exigirUsuario();
-  // Llega del cliente: un valor raro se queda en lo que no toca nada.
-  const modoSeguro = esModoDuplicados(modo) ? modo : 'omitir';
-  const previa = await previsualizarImportacion(userId, texto);
-  const resultado = await importarColeccion(userId, previa.filas, { modo: modoSeguro });
-  revalidatePath('/coleccion');
-  revalidatePath('/estadisticas');
-  return resultado;
-}
-
-/** El Excel llega como fichero en un FormData, bajo la clave `hoja`. */
-async function ficheroDeHoja(datos: FormData): Promise<ArrayBuffer> {
-  const fichero = datos.get('hoja');
-  if (!(fichero instanceof File) || fichero.size === 0) throw new Error('Elige un fichero.');
-  return fichero.arrayBuffer();
-}
-
-export async function accionPrevisualizarHoja(
-  datos: FormData,
-): Promise<{ ok: true; analisis: AnalisisHoja } | { ok: false; error: string }> {
-  const userId = await exigirUsuario();
-  try {
-    return { ok: true, analisis: await previsualizarHoja(userId, await ficheroDeHoja(datos)) };
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : 'Fichero no válido.' };
-  }
-}
-
-export async function accionAplicarHoja(
-  datos: FormData,
-): Promise<{ ok: true; resultado: ResultadoActualizacion } | { ok: false; error: string }> {
-  const userId = await exigirUsuario();
-  try {
-    const resultado = await aplicarHoja(userId, await ficheroDeHoja(datos));
-    revalidatePath('/coleccion', 'layout');
-    revalidatePath('/estadisticas');
-    revalidatePath('/recomendacion');
-    return { ok: true, resultado };
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : 'Fichero no válido.' };
-  }
-}
-
-export async function accionRestaurarCopia(json: string): Promise<{ ok: boolean; error?: string }> {
-  const userId = await exigirUsuario();
-  try {
-    const copia = JSON.parse(json) as Copia;
-    await restaurarCopia(userId, copia);
-    revalidatePath('/');
-    revalidatePath('/coleccion');
-    revalidatePath('/estadisticas');
-    return { ok: true };
-  } catch (error) {
-    return { ok: false, error: error instanceof Error ? error.message : 'Copia no válida.' };
-  }
 }
 
 /* ------------------------------------------------------- recordatorio */

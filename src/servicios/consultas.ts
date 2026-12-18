@@ -6,7 +6,7 @@
  * conocer el esquema.
  */
 import 'server-only';
-import { and, asc, desc, eq, gte, ilike, inArray, isNull, like, lte, ne, or, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, inArray, like, lte, ne, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import { idDeFichaFragrantica } from '@/dominio/fragrantica';
 import { parecidosValidos } from '@/dominio/parecidos';
@@ -30,7 +30,6 @@ import {
   type PromediosPerfume,
 } from '@/dominio/tipos';
 import {
-  claveBusqueda,
   MINIMO_CARACTERES_BUSQUEDA,
   normalizar,
   palabrasDeBusqueda,
