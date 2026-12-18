@@ -365,6 +365,12 @@ la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el h
 
 ### El recordatorio diario
 
+En la web va por Web Push; en la app nativa, el mismo aviso va por el servicio de
+avisos de Expo (`src/servicios/push-app.ts`, ver «Avisos» en `docs/api-v1.md`). Para
+la app no hace falta nada en el servidor: las credenciales de FCM y APNs se suben a
+Expo. Solo si en Expo se activa el envío con autenticación hay que poner
+`EXPO_ACCESS_TOKEN`.
+
 La sección 10.4 necesita tres cosas en producción, todas gratuitas:
 
 1. Un par de claves VAPID (`npx web-push generate-vapid-keys`) en

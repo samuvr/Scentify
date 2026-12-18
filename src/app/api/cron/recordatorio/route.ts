@@ -15,6 +15,7 @@
  */
 import { NextResponse } from 'next/server';
 import { enviarRecordatoriosPendientes, limpiarRecordatoriosViejos } from '@/servicios/recordatorio';
+import { comprobarRecibos } from '@/servicios/push-app';
 import { borrarTokensCaducados } from '@/servicios/tokens';
 
 export const dynamic = 'force-dynamic';
@@ -31,8 +32,12 @@ export async function GET(peticion: Request) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
 
+  // Primero los recibos de la pasada anterior: asi no se escribe a moviles
+  // que ya se sabe que no existen.
+  const recibos = await comprobarRecibos();
   const resultado = await enviarRecordatoriosPendientes();
   await limpiarRecordatoriosViejos();
+  // Con las sesiones caducadas se van tambien sus tokens de avisos.
   await borrarTokensCaducados();
-  return NextResponse.json(resultado);
+  return NextResponse.json({ ...resultado, recibos });
 }

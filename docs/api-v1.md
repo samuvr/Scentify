@@ -114,6 +114,34 @@ son relativas al servidor.
 | `PUT /ajustes/umbrales` | Los umbrales de temperatura. | 204; 422 con `motivo` si no están en orden. |
 | `PUT /ajustes/contextos` | `[{ id, atemporal, momentos, usosSemana, pctNoche }]` | 204 |
 | `PATCH /ajustes/recordatorio` | `{ activo?, hora?, cierre? }` | El recordatorio guardado, con la zona de la cabecera. |
+| `PUT /push` | `{ token: "ExponentPushToken[…]", plataforma: ios\|android }` | 204. Mandarlo en cada arranque: el token puede cambiar, y de paso se guarda la zona del móvil para la hora del recordatorio. |
+| `DELETE /push` | `{ token }` | 204. Al cerrar sesión no hace falta: el token se va con la sesión. |
+
+## Avisos
+
+El recordatorio diario llega a la app por el servicio de avisos de Expo (que
+entrega por FCM y APNs). El token cuelga de la sesión del móvil: cerrar sesión, o
+que caduque, lo da de baja; si el móvil entra con otra cuenta, pasa a la nueva.
+Expo dice qué móviles ya no existen (al enviar o en el recibo, que se mira en la
+pasada siguiente del cron) y esos tokens se borran.
+
+El aviso lleva en `data` lo mismo que el de la web: `tipo` (`registrar`\|`cerrar`),
+`url`, `urlSinAcciones` y `acciones`. Los botones se declaran en la app como
+categorías de Expo; el `categoryId` dice cuál toca y cada botón usa el `id` de su
+acción:
+
+| `categoryId` | Botones (`id` de la acción) |
+|---|---|
+| `registrar` | — |
+| `registrar-repetir` | `repetir` |
+| `registrar-habitual` | `habitual` |
+| `registrar-repetir-habitual` | `repetir`, `habitual` |
+| `cerrar` | — |
+| `cerrar-duracion` | `duracion-DE_4_6H`, `duracion-MAS_8H` |
+
+Una acción con `registrar` se guarda con `POST /usos` (el `id` lo genera la app); una
+con `completar`, con `PATCH /usos/:id` y su `duracionPercibida`. El canal de Android
+es `recordatorio`.
 
 ## Pruebas
 
@@ -127,4 +155,3 @@ ve ni toca lo de la otra. Se saltan solas si no hay `DATABASE_URL`.
   app llegue a esas pantallas.
 - Limitar los intentos de inicio de sesión (ahora solo frena el coste de
   scrypt).
-- Tokens de push nativos (Expo/FCM) para el recordatorio.

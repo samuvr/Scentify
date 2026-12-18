@@ -253,6 +253,13 @@
       "when": 1797610515191,
       "tag": "0035_ficha_foto",
       "breakpoints": true
+    },
+    {
+      "idx": 36,
+      "version": "7",
+      "when": 1797610982646,
+      "tag": "0036_push_token_app",
+      "breakpoints": true
     }
   ]
 }

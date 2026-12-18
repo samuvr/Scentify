@@ -2,8 +2,9 @@
  * Seccion 10.4 — Recordatorio diario.
  *
  * Si a cierta hora no hay ningun registro del dia, llega un aviso al movil.
- * Va por Web Push con VAPID, que no necesita ningun servicio de terceros ni
- * cuenta de pago: el navegador da un endpoint y el servidor le escribe.
+ * En la web va por Web Push con VAPID, que no necesita ningun servicio de
+ * terceros ni cuenta de pago: el navegador da un endpoint y el servidor le
+ * escribe. En la app nativa, el mismo aviso va por Expo (`push-app.ts`).
  *
  * La tarea programada puede dispararse mas de una vez (o reintentarse), asi que
  * el envio queda anotado en `recordatorio_enviado` y el segundo intento del
@@ -15,6 +16,8 @@ import webpush from 'web-push';
 import { crearDb, schema } from '@/db';
 import { elegirZona, ZONA_POR_DEFECTO } from '@/dominio/zona';
 import { decidirAviso } from '@/dominio/aviso-diario';
+import { mensajeExpo, type MensajeExpo } from '@/dominio/aviso-app';
+import { enviarAExpo, tokensAppDe } from './push-app';
 import { perfumeHabitual, usoDeAyer } from './consultas';
 import { desplazarDias, usosDelDia } from './usos';
 
@@ -113,7 +116,10 @@ export async function borrarSuscripcion(userId: string, endpoint: string): Promi
 
 export interface ResultadoRecordatorios {
   revisados: number;
+  /** A navegadores (Web Push). */
   enviados: number;
+  /** A la app nativa (Expo). */
+  enviadosApp: number;
   omitidos: string[];
 }
 
@@ -124,12 +130,19 @@ export interface ResultadoRecordatorios {
  */
 export async function enviarRecordatoriosPendientes(
   ahora = new Date(),
+  pedir: typeof fetch = fetch,
 ): Promise<ResultadoRecordatorios> {
-  const resultado: ResultadoRecordatorios = { revisados: 0, enviados: 0, omitidos: [] };
-  if (!configurarVapid()) {
-    resultado.omitidos.push('Sin claves VAPID configuradas.');
-    return resultado;
-  }
+  const resultado: ResultadoRecordatorios = {
+    revisados: 0,
+    enviados: 0,
+    enviadosApp: 0,
+    omitidos: [],
+  };
+  // Sin VAPID no hay avisos al navegador, pero la app nativa no lo necesita.
+  const conVapid = configurarVapid();
+  if (!conVapid) resultado.omitidos.push('Sin claves VAPID: no se avisa a los navegadores.');
+  // Los de la app se juntan y se envian al final, de cien en cien.
+  const mensajesApp: MensajeExpo[] = [];
 
   const db = crearDb();
   const configuraciones = await db
@@ -176,10 +189,14 @@ export async function enviarRecordatoriosPendientes(
       .returning({ fecha: schema.recordatorioEnviado.fecha });
     if (anotado.length === 0) continue;
 
-    const suscripciones = await db
-      .select()
-      .from(schema.pushSuscripcion)
-      .where(eq(schema.pushSuscripcion.userId, userId));
+    for (const token of await tokensAppDe(userId)) mensajesApp.push(mensajeExpo(token, aviso));
+
+    const suscripciones = conVapid
+      ? await db
+          .select()
+          .from(schema.pushSuscripcion)
+          .where(eq(schema.pushSuscripcion.userId, userId))
+      : [];
 
     for (const s of suscripciones) {
       try {
@@ -201,6 +218,12 @@ export async function enviarRecordatoriosPendientes(
         else resultado.omitidos.push(`${s.endpoint.slice(0, 40)}…: ${String(error)}`);
       }
     }
+  }
+
+  if (mensajesApp.length > 0) {
+    const app = await enviarAExpo(mensajesApp, pedir);
+    resultado.enviadosApp = app.enviados;
+    resultado.omitidos.push(...app.errores);
   }
 
   return resultado;

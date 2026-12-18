@@ -604,6 +604,45 @@ export const pushSuscripcion = pgTable(
 );
 
 /**
+ * Token de avisos de la app nativa (Expo, que los entrega por FCM y APNs).
+ *
+ * Cuelga de la sesion del dispositivo (`token_api`), no solo del usuario: al
+ * cerrar sesion en ese movil, o al caducar la sesion, deja de recibir avisos
+ * sin que la app tenga que acordarse de darlo de baja. Si el mismo movil
+ * entra con otra cuenta, el token pasa a la nueva.
+ */
+export const pushTokenApp = pgTable(
+  'push_token_app',
+  {
+    token: text('token').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => usuario.id, { onDelete: 'cascade' }),
+    sesionId: uuid('sesion_id')
+      .notNull()
+      .references(() => tokenApi.id, { onDelete: 'cascade' }),
+    plataforma: text('plataforma').notNull(),
+    creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+    actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('idx_push_token_app_usuario').on(t.userId),
+    check('ck_push_token_app_plataforma', sql`${t.plataforma} in ('ios', 'android')`),
+  ],
+);
+
+/**
+ * Envios a Expo cuyo recibo aun no se ha mirado. Expo confirma la entrega
+ * aparte, minutos despues; la siguiente pasada del cron pregunta por estos y
+ * borra los tokens de los moviles que ya no existen (app desinstalada).
+ */
+export const pushReciboPendiente = pgTable('push_recibo_pendiente', {
+  ticketId: text('ticket_id').primaryKey(),
+  token: text('token').notNull(),
+  creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
  * Avisos ya enviados, para no repetir el recordatorio del mismo dia si la tarea
  * programada se ejecuta mas de una vez.
  */
