@@ -13,7 +13,7 @@ import { promisify } from 'node:util';
 import { cookies } from 'next/headers';
 import { eq, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
-import { anotarFallo, claves, esperaPendiente, olvidarFallos } from './intentos';
+import { claves, liberarIntento, olvidarFallos, reservarIntento } from './intentos';
 
 const COOKIE = 'scentify_sesion';
 const DURACION_DIAS = 90;
@@ -78,15 +78,15 @@ export async function entrar(
   clave: string,
   ip: string | null,
 ): Promise<ResultadoEntrada> {
-  const limitadas = [claves.loginCorreo(email), ...claves.loginIp(ip)];
-  const esperar = await esperaPendiente(limitadas);
-  if (esperar) return { ok: false, esperar };
+  const deEsteSitio = claves.loginCorreoIp(email, ip);
+  const reserva = await reservarIntento([deEsteSitio, ...claves.loginIp(ip)]);
+  if ('esperar' in reserva) return { ok: false, esperar: reserva.esperar };
   const userId = await comprobarCredenciales(email, clave);
-  if (!userId) {
-    await anotarFallo(limitadas);
-    return { ok: false, esperar: null };
-  }
-  await olvidarFallos([claves.loginCorreo(email)]);
+  // Si falla, lo apuntado se queda como fallo.
+  if (!userId) return { ok: false, esperar: null };
+  // Las erratas de antes desde aqui eran del dueño; las de otros sitios, no.
+  await olvidarFallos([deEsteSitio]);
+  await liberarIntento(reserva);
   return { ok: true, userId };
 }
 
@@ -174,13 +174,10 @@ export async function registrarUsuario(
   { conCookie = true, ip = null }: { conCookie?: boolean; ip?: string | null } = {},
 ): Promise<ResultadoRegistro> {
   if (!registroAbierto()) return { ok: false, motivo: 'CERRADO' };
-  const limitadas = claves.registroIp(ip);
-  const esperar = await esperaPendiente(limitadas);
-  if (esperar) return { ok: false, motivo: 'ESPERA', esperar };
-  if (!codigoInvitacionValido(codigo)) {
-    await anotarFallo(limitadas);
-    return { ok: false, motivo: 'CODIGO' };
-  }
+  // Sin `ip` (los tests, `db:seed`) no hay freno.
+  const reserva = ip ? await reservarIntento(claves.registro(ip)) : { ids: [] };
+  if ('esperar' in reserva) return { ok: false, motivo: 'ESPERA', esperar: reserva.esperar };
+  if (!codigoInvitacionValido(codigo)) return { ok: false, motivo: 'CODIGO' };
 
   const db = crearDb();
   const [creado] = await db
@@ -188,10 +185,7 @@ export async function registrarUsuario(
     .values({ email: email.trim().toLowerCase(), passwordHash: await hashearPassword(clave) })
     .onConflictDoNothing({ target: schema.usuario.email })
     .returning({ id: schema.usuario.id });
-  if (!creado) {
-    await anotarFallo(limitadas);
-    return { ok: false, motivo: 'EXISTE' };
-  }
+  if (!creado) return { ok: false, motivo: 'EXISTE' };
 
   try {
     await db.execute(sql`select sembrar_usuario(${creado.id}::uuid)`);
@@ -202,6 +196,7 @@ export async function registrarUsuario(
     await db.delete(schema.usuario).where(eq(schema.usuario.id, creado.id));
     throw error;
   }
+  await liberarIntento(reserva);
   if (conCookie) await abrirSesion(creado.id);
   return { ok: true, userId: creado.id };
 }

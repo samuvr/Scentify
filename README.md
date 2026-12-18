@@ -378,7 +378,8 @@ elegido.
 Entrar, registrarse y borrar la cuenta frenan tras muchos fallos seguidos, en la web
 y en la API (`src/servicios/intentos.ts`, tabla `intento_fallido`; límites en
 `docs/api-v1.md`). La IP sale de `x-real-ip` / `x-forwarded-for`, que en Vercel pone
-el propio Vercel; sin ellas (en local) solo cuenta el límite por correo.
+el propio Vercel; sin ellas (en local), al entrar todas cuentan como la misma y el
+registro no tiene freno.
 
 ### Privacidad y borrado de cuenta
 

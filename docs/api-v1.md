@@ -159,16 +159,20 @@ ve ni toca lo de la otra. Se saltan solas si no hay `DATABASE_URL`.
 
 ## Límite de intentos
 
-`POST /sesion`, `POST /registro` y `DELETE /yo` cuentan los fallos
-(`src/servicios/intentos.ts`) y, pasado el límite, contestan 429 sin comprobar
-nada:
+`POST /sesion`, `POST /registro` y `DELETE /yo` apuntan cada intento antes de
+comprobarlo (`src/servicios/intentos.ts`; así no se cuelan muchos a la vez) y,
+pasado el límite, contestan 429 sin comprobar nada. Un intento rechazado no
+alarga la espera.
 
 | Qué | Clave | Límite |
 | --- | --- | --- |
-| Entrar | el correo | 10 fallos en 15 min (al acertar se olvidan) |
+| Entrar | el correo **y** la IP | 10 fallos en 15 min (al acertar desde ahí se olvidan). Por correo solo no: cualquiera podría dejar fuera al dueño. |
 | Entrar | la IP | 30 fallos en 15 min |
 | Registrarse | la IP | 10 códigos malos o correos ya usados en 1 h |
+| Registrarse | todos | 100 en 1 h, por si se prueba el código desde muchas IP |
 | Borrar la cuenta | la cuenta | 5 contraseñas malas en 15 min |
+
+Una IPv6 cuenta por su /64.
 
 La web aplica lo mismo a sus formularios. El cron borra los fallos de más de
 un día.

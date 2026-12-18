@@ -81,8 +81,9 @@ export default function PaginaPrivacidad() {
           <li>
             <strong>Ubicación aproximada</strong>: solo para saber qué tiempo hace y sugerirte un
             perfume adecuado. Siempre redondeada a unos 1 km: la del móvil, la que se deduce de tu
-            conexión o la ciudad que elijas. Si fijas una ubicación en los ajustes, o el destino de
-            un viaje, se guarda con tu cuenta (redondeada) hasta que la cambies. No se guarda un
+            conexión o la ciudad que elijas. Si fijas una ubicación en los ajustes, se guarda con
+            tu cuenta (redondeada) hasta que la cambies. El destino de un viaje no se guarda: va en
+            la dirección de la página mientras lo consultas. No se guarda un
             historial de dónde has estado: la del móvil se manda con cada consulta y lo único que
             queda es el tiempo de ese punto redondeado, sin relación con tu cuenta.
           </li>
@@ -91,6 +92,12 @@ export default function PaginaPrivacidad() {
             móvil (por ejemplo, «iPhone»), para que reconozcas tus sesiones; y, si activas los
             avisos, el identificador que da el sistema para enviarlos y la zona horaria del móvil.
             En la web, si activas los avisos, la suscripción que da el navegador para mandarlos.
+          </li>
+          <li>
+            <strong>Intentos fallidos de entrar</strong>: si te equivocas de contraseña o de código
+            de invitación, el correo que escribiste y la dirección IP desde la que se intentó, para
+            frenar a quien prueba contraseñas a ciegas. Se borran solos en un día como mucho, y al
+            entrar bien o borrar la cuenta.
           </li>
         </ul>
         <p>
@@ -104,8 +111,9 @@ export default function PaginaPrivacidad() {
         <h2 className="subtitulo">Para qué</h2>
         <p>
           Para enseñarte tu colección, sugerirte qué ponerte según el día, el tiempo y lo que sueles
-          usar, sacar tus estadísticas y mandarte el recordatorio diario si lo activas. Nada más.
-          No se usa para publicidad ni para perfiles de ningún tipo.
+          usar, sacar tus estadísticas, mandarte el recordatorio diario si lo activas y proteger tu
+          cuenta de quien prueba contraseñas. Nada más. No se usa para publicidad ni para perfiles
+          de ningún tipo.
         </p>
       </section>
 
@@ -145,9 +153,12 @@ export default function PaginaPrivacidad() {
         <h2 className="subtitulo">Con qué base</h2>
         <p>
           Tu cuenta, tu colección y tus registros se tratan porque son necesarios para darte el
-          servicio que pides al registrarte (art. 6.1.b del RGPD). La ubicación y los avisos, solo
-          con tu consentimiento: los activas tú y los puedes quitar cuando quieras desde los
-          ajustes del móvil o de la app.
+          servicio que pides al registrarte (art. 6.1.b del RGPD), y lo mismo la ubicación
+          aproximada que se deduce de tu conexión, que hace falta para saber qué tiempo hace (la
+          puedes sustituir por una ciudad fija en los ajustes). La ubicación del móvil y los avisos,
+          solo con tu consentimiento: los activas tú y los puedes quitar cuando quieras desde los
+          ajustes del móvil o de la app. Los intentos fallidos de entrar se guardan por interés
+          legítimo (art. 6.1.f): proteger tu cuenta.
         </p>
       </section>
 
