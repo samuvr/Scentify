@@ -28,8 +28,8 @@ export function CamposUbicacion({
     setAviso('Buscando…');
     navigator.geolocation.getCurrentPosition(
       ({ coords }) => {
-        setLat(coords.latitude.toFixed(4));
-        setLon(coords.longitude.toFixed(4));
+        setLat(coords.latitude.toFixed(2));
+        setLon(coords.longitude.toFixed(2));
         setEtiqueta((actual) => (actual === ubicacion.etiqueta ? 'Mi ubicación' : actual));
         setModo('fija');
         setAviso('Listo. Ponle un nombre y guarda.');

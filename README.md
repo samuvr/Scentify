@@ -383,6 +383,12 @@ elegido.
   contraseña. Se va todo lo de la cuenta en una transacción; las fichas del catálogo
   que también tiene otra persona se quedan, sin autor.
 - `SCENTIFY_CONTACTO`: el correo de contacto que enseñan las dos páginas públicas.
+- `SCENTIFY_RESPONSABLE`: el nombre del responsable de los datos que pide el RGPD.
+  Hay que ponerlo antes de publicar en las tiendas.
+- Las coordenadas se redondean a dos decimales (~1 km) en el servidor, vengan de
+  donde vengan (`redondearCoordenada` en `src/dominio/ubicacion.ts`): la política lo
+  promete.
+- «Cerrar sesión» en la web da de baja antes los avisos de ese navegador.
 
 ### El recordatorio diario
 

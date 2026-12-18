@@ -62,7 +62,7 @@ export function FormularioViaje({
   function elegirDestino(lugar: Ubicacion) {
     setLugares(null);
     setBusqueda(lugar.etiqueta);
-    poner({ lugar: lugar.etiqueta, lat: lugar.lat.toFixed(4), lon: lugar.lon.toFixed(4) });
+    poner({ lugar: lugar.etiqueta, lat: lugar.lat.toFixed(2), lon: lugar.lon.toFixed(2) });
   }
 
   /** Para cuando ya se esta alli. El permiso solo se pide al pulsar. */

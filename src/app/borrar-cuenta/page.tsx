@@ -43,6 +43,11 @@ export default async function PaginaBorrarCuenta({
           de alta y también tienen otras personas se quedan, sin tu nombre. El borrado es inmediato
           y no se puede deshacer.
         </p>
+        <p className="text-texto-tenue">
+          Las copias de seguridad que se hacen antes de cada actualización de la base de datos
+          (se guardan las tres últimas, solo para recuperar la app si algo sale mal) pueden
+          conservar tus datos hasta que se sustituyan por otras más nuevas.
+        </p>
       </section>
       <section className="tarjeta space-y-2">
         <h2 className="font-semibold">Cómo</h2>
@@ -55,7 +60,7 @@ export default async function PaginaBorrarCuenta({
           </li>
         </ol>
         <p>Te pedirá la contraseña para confirmar.</p>
-        <Link href="/login?siguiente=/mas/cuenta" className="boton-primario w-full">
+        <Link href="/mas/cuenta" className="boton-primario w-full">
           Iniciar sesión y borrar
         </Link>
       </section>

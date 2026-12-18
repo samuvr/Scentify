@@ -14,7 +14,7 @@
  * Todo en una transaccion: o se borra entero o no se borra nada.
  */
 import 'server-only';
-import { and, eq, notExists, sql } from 'drizzle-orm';
+import { and, eq, inArray, notExists, sql } from 'drizzle-orm';
 import { crearDb, enUnaTransaccion, schema } from '@/db';
 import { passwordCorrecta } from './auth';
 
@@ -56,6 +56,16 @@ export async function borrarTodoDe(userId: string): Promise<void> {
           ),
         ),
       ),
+    // Los recibos de Expo apuntan al token, no al usuario: no caen en cascada.
+    db.delete(schema.pushReciboPendiente).where(
+      inArray(
+        schema.pushReciboPendiente.token,
+        db
+          .select({ token: schema.pushTokenApp.token })
+          .from(schema.pushTokenApp)
+          .where(eq(schema.pushTokenApp.userId, userId)),
+      ),
+    ),
     db.delete(schema.usuario).where(eq(schema.usuario.id, userId)),
   ]);
 }

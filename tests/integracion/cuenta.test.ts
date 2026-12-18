@@ -65,6 +65,9 @@ cuando('Borrar la cuenta', () => {
     const { solo, compartido } = await sembrar(yo.id);
     yo.token = (await crearToken(yo.id, 'iPhone')).token;
     await guardarTokenApp((await sesionDeToken(yo.token))!, `ExponentPushToken[borrar${R}xx]`, 'ios');
+    await crearDb()
+      .insert(schema.pushReciboPendiente)
+      .values({ ticketId: `ticket-borrar-${R}`, token: `ExponentPushToken[borrar${R}xx]` });
 
     const db = crearDb();
     const ficha = async (perfumeId: string) =>
@@ -124,6 +127,11 @@ cuando('Borrar la cuenta', () => {
     expect(await contar(schema.ajuste, schema.ajuste.userId)).toBe(0);
     expect(await contar(schema.tokenApi, schema.tokenApi.userId)).toBe(0);
     expect(await contar(schema.pushTokenApp, schema.pushTokenApp.userId)).toBe(0);
+    const recibos = await db
+      .select()
+      .from(schema.pushReciboPendiente)
+      .where(eq(schema.pushReciboPendiente.ticketId, `ticket-borrar-${R}`));
+    expect(recibos).toHaveLength(0);
 
     const ficha = async (id: string) =>
       (await db.select({ creadaPor: schema.ficha.creadaPor }).from(schema.ficha).where(eq(schema.ficha.id, id)))[0];

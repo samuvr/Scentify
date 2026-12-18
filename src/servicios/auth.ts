@@ -183,6 +183,17 @@ export async function usuarioActual(): Promise<string | null> {
 }
 
 /** El correo de la cuenta, o null si ya no existe. */
+/**
+ * La sesion de la cookie solo si la cuenta sigue existiendo. La cookie no
+ * tiene tabla detras: tras borrar la cuenta desde otro navegador sigue siendo
+ * valida hasta caducar, y /login no debe mandar a Hoy a quien ya no existe.
+ */
+export async function usuarioConCuenta(): Promise<string | null> {
+  const userId = await usuarioActual();
+  if (!userId) return null;
+  return (await datosDeUsuario(userId)) ? userId : null;
+}
+
 export async function datosDeUsuario(userId: string): Promise<{ id: string; email: string } | null> {
   const [fila] = await crearDb()
     .select({ id: schema.usuario.id, email: schema.usuario.email })

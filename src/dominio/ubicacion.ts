@@ -25,6 +25,15 @@ export const UBICACION_POR_DEFECTO: Ubicacion = {
 const esNumero = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v);
 
 /**
+ * Dos decimales, ~1 km: para el tiempo basta y no se guarda ni se manda nada
+ * mas fino (la politica de privacidad lo promete). Vale para la del movil, la
+ * de la IP, la fija de los ajustes y la de un viaje.
+ */
+export function redondearCoordenada(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+/**
  * Interpreta el valor guardado. Las filas anteriores a los modos son una
  * ubicacion a secas ({lat, lon, etiqueta}) y se leen como fija.
  */
@@ -34,7 +43,8 @@ export function interpretarAjusteUbicacion(valor: unknown): AjusteUbicacion | nu
   if (v.modo === 'auto') return { modo: 'auto' };
   if (esNumero(v.lat) && esNumero(v.lon)) {
     const etiqueta = typeof v.etiqueta === 'string' && v.etiqueta.trim() ? v.etiqueta : 'Mi ubicación';
-    return { modo: 'fija', lat: v.lat, lon: v.lon, etiqueta };
+    // Las guardadas antes del redondeo pueden tener mas decimales.
+    return { modo: 'fija', lat: redondearCoordenada(v.lat), lon: redondearCoordenada(v.lon), etiqueta };
   }
   return null;
 }
@@ -79,9 +89,12 @@ export function ubicacionDelMovil(valor: string | null | undefined): Ubicacion |
   if (!latTexto?.trim() || !lonTexto?.trim()) return null;
   if (!Number.isFinite(lat) || !Number.isFinite(lon)) return null;
   if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
-  const redondear = (n: number) => Math.round(n * 100) / 100;
   const etiqueta = resto.length > 0 ? decodificar(resto.join(',')).trim().slice(0, 120) : '';
-  return { lat: redondear(lat), lon: redondear(lon), etiqueta: etiqueta || 'Tu ubicación' };
+  return {
+    lat: redondearCoordenada(lat),
+    lon: redondearCoordenada(lon),
+    etiqueta: etiqueta || 'Tu ubicación',
+  };
 }
 
 function ubicacionDeLaIp(leer: (nombre: string) => string | null | undefined): Ubicacion | null {
@@ -97,5 +110,9 @@ function ubicacionDeLaIp(leer: (nombre: string) => string | null | undefined): U
   const partes = [ciudad ? decodificar(ciudad) : null, pais ? nombrePais(pais) : null].filter(
     (p): p is string => Boolean(p),
   );
-  return { lat, lon, etiqueta: partes.length > 0 ? partes.join(', ') : 'Tu ubicación' };
+  return {
+    lat: redondearCoordenada(lat),
+    lon: redondearCoordenada(lon),
+    etiqueta: partes.length > 0 ? partes.join(', ') : 'Tu ubicación',
+  };
 }

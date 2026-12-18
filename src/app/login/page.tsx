@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { INICIO } from '@/dominio/navegacion';
-import { registroAbierto, usuarioActual } from '@/servicios/auth';
+import { registroAbierto, usuarioConCuenta } from '@/servicios/auth';
 import { FormularioLogin } from './FormularioLogin';
 import type { Metadata } from 'next';
 
@@ -13,16 +13,21 @@ export const dynamic = 'force-dynamic';
 export default async function PaginaLogin({
   searchParams,
 }: {
-  searchParams: Promise<{ siguiente?: string }>;
+  searchParams: Promise<{ siguiente?: string; borrada?: string }>;
 }) {
-  if (await usuarioActual()) redirect(INICIO);
-  const { siguiente } = await searchParams;
+  if (await usuarioConCuenta()) redirect(INICIO);
+  const { siguiente, borrada } = await searchParams;
   return (
     <div className="space-y-6 pt-10">
       <header className="space-y-1 text-center">
         <h1 className="font-display text-5xl font-semibold tracking-tight text-acento">Scentify</h1>
         <p className="text-sm text-texto-tenue">Mi colección de perfumes</p>
       </header>
+      {borrada ? (
+        <p className="aviso-hecho" role="status">
+          Tu cuenta y todos tus datos se han borrado.
+        </p>
+      ) : null}
       <FormularioLogin siguiente={siguiente} />
       {registroAbierto() ? (
         <p className="text-center text-sm text-texto-tenue">

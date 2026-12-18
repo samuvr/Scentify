@@ -5,7 +5,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { datosDeUsuario, usuarioActual } from '@/servicios/auth';
-import { accionCerrarSesion } from '../../acciones';
+import { BotonCerrarSesion } from '@/componentes/BotonCerrarSesion';
 import { FormularioBorrarCuenta } from './FormularioBorrarCuenta';
 import type { Metadata } from 'next';
 
@@ -41,11 +41,7 @@ export default async function PaginaCuenta() {
         </Link>
       </section>
 
-      <form action={accionCerrarSesion}>
-        <button type="submit" className="boton-secundario w-full">
-          Cerrar sesión
-        </button>
-      </form>
+      <BotonCerrarSesion />
 
       <section className="tarjeta space-y-3">
         <h2 className="font-semibold">Borrar la cuenta</h2>

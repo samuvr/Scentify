@@ -8,6 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
+import { redondearCoordenada } from '@/dominio/ubicacion';
 import {
   DURACIONES,
   ESTACIONES,
@@ -136,8 +137,8 @@ export async function accionCerrarSesion() {
 
 /**
  * Borra la cuenta entera tras pedir la contraseña y que se marque «entiendo
- * que no se puede deshacer». Sale con la sesion cerrada a la pagina publica
- * de borrado, que confirma que esta hecho.
+ * que no se puede deshacer». Sale con la sesion cerrada a /login, que
+ * confirma que esta hecho.
  */
 export async function accionBorrarCuenta(_previo: string | null, datos: FormData) {
   const userId = await exigirUsuario();
@@ -148,7 +149,9 @@ export async function accionBorrarCuenta(_previo: string | null, datos: FormData
     return 'La contraseña no es correcta.';
   }
   await cerrarSesion();
-  redirect('/borrar-cuenta?hecho=1');
+  // A /login y no a /borrar-cuenta: en /login el sincronizador offline olvida
+  // la cache y la cola de este navegador, que eran de la cuenta borrada.
+  redirect('/login?borrada=1');
 }
 
 /* -------------------------------------------------------------------- usos */
@@ -318,7 +321,12 @@ export async function accionGuardarConfiguracion(datos: FormData) {
   if (datos.get('modoUbicacion') === 'auto') {
     await guardarAjuste(userId, 'ubicacion', { modo: 'auto' });
   } else if (ubicacion.success) {
-    await guardarAjuste(userId, 'ubicacion', { modo: 'fija', ...ubicacion.data });
+    await guardarAjuste(userId, 'ubicacion', {
+      modo: 'fija',
+      ...ubicacion.data,
+      lat: redondearCoordenada(ubicacion.data.lat),
+      lon: redondearCoordenada(ubicacion.data.lon),
+    });
   }
 
   const umbrales = validarUmbrales(Object.fromEntries(datos.entries()));

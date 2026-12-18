@@ -5,6 +5,7 @@
  * justo el punto de la funcion, y para cada dia del viaje y cada momento: la
  * noche refresca, y en un viaje largo el tiempo cambia.
  */
+import { redondearCoordenada } from '@/dominio/ubicacion';
 import { redirect } from 'next/navigation';
 import { usuarioActual } from '@/servicios/auth';
 import { candidatosParaRecomendar, listarContextos } from '@/servicios/consultas';
@@ -100,7 +101,11 @@ export default async function PaginaViaje({
   // Ubicacion del destino, si se ha indicado; si no, la de casa.
   const destino =
     p.lat && p.lon && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lon))
-      ? { lat: Number(p.lat), lon: Number(p.lon), etiqueta: p.lugar || 'Destino' }
+      ? {
+          lat: redondearCoordenada(Number(p.lat)),
+          lon: redondearCoordenada(Number(p.lon)),
+          etiqueta: p.lugar || 'Destino',
+        }
       : configuracion.ubicacion;
 
   // Estacion de cada dia del viaje, de dia y de noche. El tiempo se pide solo

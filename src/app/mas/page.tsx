@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { esAdmin } from '@/servicios/admin';
 import { usuarioActual } from '@/servicios/auth';
-import { accionCerrarSesion } from '../acciones';
+import { BotonCerrarSesion } from '@/componentes/BotonCerrarSesion';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Más' };
@@ -51,11 +51,7 @@ export default async function PaginaMas() {
           </li>
         ) : null}
       </ul>
-      <form action={accionCerrarSesion}>
-        <button type="submit" className="boton-secundario w-full">
-          Cerrar sesión
-        </button>
-      </form>
+      <BotonCerrarSesion />
     </div>
   );
 }

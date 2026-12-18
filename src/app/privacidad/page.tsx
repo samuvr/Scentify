@@ -14,6 +14,17 @@ export const dynamic = 'force-dynamic';
 
 const ACTUALIZADA = '18 de diciembre de 2026';
 
+function Responsable() {
+  const nombre = process.env.SCENTIFY_RESPONSABLE?.trim();
+  return nombre ? (
+    <>
+      <strong>{nombre}</strong>, que desarrolla y mantiene Scentify
+    </>
+  ) : (
+    <>quien desarrolla y mantiene Scentify, que figura como desarrollador en la tienda</>
+  );
+}
+
 function Contacto() {
   const correo = process.env.SCENTIFY_CONTACTO?.trim();
   return correo ? (
@@ -40,6 +51,14 @@ export default function PaginaPrivacidad() {
       </p>
 
       <section className="space-y-2">
+        <h2 className="subtitulo">Quién es el responsable</h2>
+        <p>
+          El responsable de tus datos es <Responsable />. Puedes escribir a <Contacto /> para
+          cualquier cosa relacionada con ellos.
+        </p>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="subtitulo">Qué se guarda</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>
@@ -61,15 +80,17 @@ export default function PaginaPrivacidad() {
           </li>
           <li>
             <strong>Ubicación aproximada</strong>: solo para saber qué tiempo hace y sugerirte un
-            perfume adecuado. La app usa una posición redondeada a unos 1 km, o la ciudad que elijas,
-            o la que se deduce de tu conexión. No se guarda un historial de dónde has estado: la app
-            de móvil la manda con cada consulta, y lo único que queda es el tiempo de ese punto
-            redondeado, sin relación con tu cuenta.
+            perfume adecuado. Siempre redondeada a unos 1 km: la del móvil, la que se deduce de tu
+            conexión o la ciudad que elijas. Si fijas una ubicación en los ajustes, o el destino de
+            un viaje, se guarda con tu cuenta (redondeada) hasta que la cambies. No se guarda un
+            historial de dónde has estado: la del móvil se manda con cada consulta y lo único que
+            queda es el tiempo de ese punto redondeado, sin relación con tu cuenta.
           </li>
           <li>
             <strong>Tus dispositivos</strong>: al iniciar sesión en la app, el nombre que dé el
             móvil (por ejemplo, «iPhone»), para que reconozcas tus sesiones; y, si activas los
             avisos, el identificador que da el sistema para enviarlos y la zona horaria del móvil.
+            En la web, si activas los avisos, la suscripción que da el navegador para mandarlos.
           </li>
         </ul>
         <p>
@@ -106,6 +127,12 @@ export default function PaginaPrivacidad() {
             aviso, que puede incluir el nombre de un perfume, para entregarlo en tu móvil.
           </li>
           <li>
+            El servicio de avisos de tu navegador (de <strong>Google</strong>,{' '}
+            <strong>Mozilla</strong>, <strong>Apple</strong> o <strong>Microsoft</strong>, según
+            cuál uses), si activas los avisos en la web: le llega el aviso cifrado, que solo tu
+            navegador puede leer.
+          </li>
+          <li>
             Durante la beta, algunas fotos de perfumes se cargan directamente desde{' '}
             <strong>Fragrantica</strong>, que ve la petición de tu dispositivo como en cualquier
             web, sin saber desde qué página se hace.
@@ -115,11 +142,27 @@ export default function PaginaPrivacidad() {
       </section>
 
       <section className="space-y-2">
+        <h2 className="subtitulo">Con qué base</h2>
+        <p>
+          Tu cuenta, tu colección y tus registros se tratan porque son necesarios para darte el
+          servicio que pides al registrarte (art. 6.1.b del RGPD). La ubicación y los avisos, solo
+          con tu consentimiento: los activas tú y los puedes quitar cuando quieras desde los
+          ajustes del móvil o de la app.
+        </p>
+      </section>
+
+      <section className="space-y-2">
         <h2 className="subtitulo">Cuánto tiempo</h2>
         <p>
           Mientras tengas la cuenta. Las sesiones de la app caducan solas tras 180 días sin usarla,
           y los avisos se dan de baja al cerrar sesión. Si borras la cuenta se borra todo, salvo las
           fichas del catálogo que también tienen otras personas, que se quedan sin autor.
+        </p>
+        <p>
+          Antes de cada actualización de la base de datos se hace una copia de seguridad; se
+          guardan las tres últimas y solo se usan para recuperar la app si algo sale mal. Un
+          borrado reciente puede seguir en esas copias hasta que se sustituyan por otras más
+          nuevas.
         </p>
       </section>
 
