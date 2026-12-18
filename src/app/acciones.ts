@@ -8,6 +8,7 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
+import { esquemaRegistro, MENSAJES_REGISTRO } from '@/dominio/esquemas';
 import { esquemaParecido, MAXIMO_PARECIDOS } from '@/dominio/parecidos';
 import { MAXIMO_LOTE } from '@/dominio/ficha-por-prompt';
 import type { EstadoPerfume } from '@/dominio/tipos';
@@ -100,21 +101,6 @@ export async function accionIniciarSesion(_previo: string | null, datos: FormDat
   if (!(await iniciarSesion(email, clave))) return 'Correo o contraseña incorrectos.';
   redirect(destinoSeguro(datos.get('siguiente')));
 }
-
-const esquemaRegistro = z.object({
-  email: z.string().trim().email('Ese correo no es válido.').max(200),
-  password: z
-    .string()
-    .min(8, 'La contraseña necesita al menos 8 caracteres.')
-    .max(200, 'La contraseña es demasiado larga.'),
-  codigo: z.string().trim().min(1, 'Falta el código de invitación.').max(200),
-});
-
-const MENSAJES_REGISTRO = {
-  CERRADO: 'El registro está cerrado.',
-  CODIGO: 'El código de invitación no es correcto.',
-  EXISTE: 'Ya hay una cuenta con ese correo. Entra con tu contraseña.',
-} as const;
 
 /**
  * Devuelve el correo y el codigo junto al error porque React vacia el

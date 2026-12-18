@@ -15,6 +15,7 @@
  */
 import { NextResponse } from 'next/server';
 import { enviarRecordatoriosPendientes, limpiarRecordatoriosViejos } from '@/servicios/recordatorio';
+import { borrarTokensCaducados } from '@/servicios/tokens';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,5 +33,6 @@ export async function GET(peticion: Request) {
 
   const resultado = await enviarRecordatoriosPendientes();
   await limpiarRecordatoriosViejos();
+  await borrarTokensCaducados();
   return NextResponse.json(resultado);
 }
