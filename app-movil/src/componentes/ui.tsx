@@ -323,7 +323,8 @@ export function FotoPerfume({
   alto?: number;
 }) {
   const conToken = Boolean(url?.startsWith('/api/v1/'));
-  const [token, setToken] = useState<string | null | undefined>(() => (conToken ? tokenLeido() : null));
+  // Siempre desde memoria: la URL protegida puede llegar despues (otra respuesta).
+  const [token, setToken] = useState<string | null | undefined>(() => tokenLeido());
   const [fallo, setFallo] = useState(false);
   useEffect(() => {
     if (!conToken || token !== undefined) return;

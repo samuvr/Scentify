@@ -135,6 +135,8 @@ export function AccesosRapidos({
   const habitual =
     candidatoHabitual &&
     candidatoHabitual.perfumeId !== ayer?.perfumeId &&
+    // Si ya es la sugerencia del dia, una tarjeta basta.
+    candidatoHabitual.perfumeId !== sugerencia?.perfume.id &&
     !yaRegistrados.has(candidatoHabitual.perfumeId) &&
     ctxHabitual &&
     admiteMomento(ctxHabitual, candidatoHabitual.momento)

@@ -35,7 +35,7 @@ export const OPCIONES_PERSISTENCIA = {
   persister: persistidor,
   maxAge: SEMANA,
   // Cambiar este numero tira la cache vieja si cambia la forma de los datos.
-  buster: '1',
+  buster: '2',
 };
 
 /** Al volver a la app se refresca lo que haya caducado. */
