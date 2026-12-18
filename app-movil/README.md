@@ -38,13 +38,27 @@ La lógica de dominio pura se comparte con la web desde `../src/dominio`
 
 ## Compilar y publicar (EAS)
 
+`eas.json` trae tres perfiles:
+
+| Perfil | Para qué |
+|---|---|
+| `development` | Build con `expo-dev-client` para desarrollar en un móvil de verdad (hace falta por los módulos nativos: no vale Expo Go). |
+| `preview` | La beta de amigos y familia: distribución interna (APK en Android, ad hoc en iOS). |
+| `production` | Tiendas (TestFlight / Google Play), con el número de build gestionado por EAS. |
+
 Pendiente de la fase 0 (cuentas de Apple y Google):
 
-1. `npx eas init` — crea el proyecto y escribe `extra.eas.projectId` en
-   `app.json`. Sin él los avisos no se registran (en desarrollo no pasa nada).
+1. `npx eas-cli@latest init` — crea el proyecto y escribe `extra.eas.projectId`
+   en `app.json`. Sin él los avisos no se registran (en desarrollo no pasa nada).
 2. Cambiar `ios.bundleIdentifier` y `android.package` (ahora `app.scentify`,
    provisional) por los definitivos.
-3. Subir la clave de APNs y la de FCM con `eas credentials`; el servidor
-   manda los avisos por la API de Expo (`EXPO_ACCESS_TOKEN` en Vercel).
-4. `eas build --profile preview` y distribución por TestFlight / prueba
-   interna de Google Play.
+3. Subir la clave de APNs y la de FCM con `npx eas-cli@latest credentials`;
+   el servidor manda los avisos por la API de Expo (`EXPO_ACCESS_TOKEN` en Vercel).
+4. `EXPO_PUBLIC_API_URL` en el entorno de EAS (`eas env:create`) con la URL de
+   producción.
+5. `npx eas-cli@latest build --profile preview` y repartir el enlace; para las
+   tiendas, `--profile production` y `eas submit`.
+
+Los iconos (`assets/`) salen del de la web (`public/icono.svg`): el frasco
+ámbar sobre el fondo oscuro, con versión adaptativa y monocroma para Android y
+la silueta blanca para la barra de estado.
