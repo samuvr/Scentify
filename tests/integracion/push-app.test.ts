@@ -123,6 +123,27 @@ cuando('Avisos de la app nativa', () => {
     expect(await tokensAppDe(yo.id)).toEqual([TOKEN]);
   });
 
+  it('una sesión caducada no recibe avisos aunque su token siga en la tabla', async () => {
+    const { crearDb, schema } = await import('@/db');
+    const { guardarTokenApp, tokensAppDe } = await import('@/servicios/push-app');
+    const { crearToken, sesionDeToken } = await import('@/servicios/tokens');
+    const vieja = (await sesionDeToken((await crearToken(yo.id, 'Viejo')).token))!;
+    await guardarTokenApp(vieja, OTRO, 'android');
+    await crearDb()
+      .update(schema.tokenApi)
+      .set({ caducaEn: new Date(Date.now() - 1000) })
+      .where(eq(schema.tokenApi.id, vieja.tokenId));
+    expect(await tokensAppDe(yo.id)).toEqual([TOKEN]);
+    // La limpieza del cron se la lleva con la sesion.
+    const { borrarTokensCaducados } = await import('@/servicios/tokens');
+    await borrarTokensCaducados();
+    const [fila] = await crearDb()
+      .select()
+      .from(schema.pushTokenApp)
+      .where(eq(schema.pushTokenApp.token, OTRO));
+    expect(fila).toBeUndefined();
+  });
+
   it('envío: los ok quedan pendientes de recibo; los muertos se borran al momento', async () => {
     const { crearDb, schema } = await import('@/db');
     const { enviarAExpo, guardarTokenApp, tokensAppDe } = await import('@/servicios/push-app');
@@ -174,6 +195,36 @@ cuando('Avisos de la app nativa', () => {
       .from(schema.pushReciboPendiente)
       .where(eq(schema.pushReciboPendiente.ticketId, `ticket-${R}`));
     expect(quedan).toEqual([]);
+  });
+
+  it('sin claves VAPID y sin app no se anota el día como avisado', async () => {
+    const { crearDb, schema } = await import('@/db');
+    const { and } = await import('drizzle-orm');
+    const { guardarAjuste } = await import('@/servicios/ajustes');
+    const { enviarRecordatoriosPendientes } = await import('@/servicios/recordatorio');
+    // La otra cuenta no tiene la app: solo podria avisarsele en el navegador.
+    await guardarAjuste(otra.id, 'recordatorio', { activo: true, hora: 0, zona: 'Europe/Madrid' });
+    const vapid = [process.env.VAPID_PUBLIC_KEY, process.env.VAPID_PRIVATE_KEY];
+    delete process.env.VAPID_PUBLIC_KEY;
+    delete process.env.VAPID_PRIVATE_KEY;
+    try {
+      const expo = expoFalso((_to, i) => ({ status: 'ok', id: `nada-${R}-${i}` }));
+      await enviarRecordatoriosPendientes(new Date('2031-03-04T12:00:00Z'), expo.pedir);
+      const anotado = await crearDb()
+        .select()
+        .from(schema.recordatorioEnviado)
+        .where(
+          and(
+            eq(schema.recordatorioEnviado.userId, otra.id),
+            eq(schema.recordatorioEnviado.fecha, '2031-03-04'),
+          ),
+        );
+      expect(anotado).toEqual([]);
+    } finally {
+      if (vapid[0]) process.env.VAPID_PUBLIC_KEY = vapid[0];
+      if (vapid[1]) process.env.VAPID_PRIVATE_KEY = vapid[1];
+      await guardarAjuste(otra.id, 'recordatorio', { activo: false, hora: 21 });
+    }
   });
 
   it('el recordatorio llega a la app aunque no haya claves VAPID', async () => {

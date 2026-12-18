@@ -11,7 +11,7 @@
  *   envio con autenticacion («enhanced security for push notifications»).
  */
 import 'server-only';
-import { and, eq, inArray, lt } from 'drizzle-orm';
+import { and, eq, gt, inArray, lt } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import { enTrozos, tokenMuerto, type MensajeExpo, type TicketExpo } from '@/dominio/aviso-app';
 
@@ -53,11 +53,17 @@ export async function borrarTokenApp(userId: string, token: string): Promise<boo
   return filas.length > 0;
 }
 
-export async function tokensAppDe(userId: string): Promise<string[]> {
+/**
+ * Los tokens de los moviles con la sesion aun valida. Una sesion caducada se
+ * borra en la limpieza del cron, pero hasta entonces su token sigue en la
+ * tabla y no debe recibir nada.
+ */
+export async function tokensAppDe(userId: string, ahora = new Date()): Promise<string[]> {
   const filas = await crearDb()
     .select({ token: schema.pushTokenApp.token })
     .from(schema.pushTokenApp)
-    .where(eq(schema.pushTokenApp.userId, userId));
+    .innerJoin(schema.tokenApi, eq(schema.tokenApi.id, schema.pushTokenApp.sesionId))
+    .where(and(eq(schema.pushTokenApp.userId, userId), gt(schema.tokenApi.caducaEn, ahora)));
   return filas.map((f) => f.token);
 }
 

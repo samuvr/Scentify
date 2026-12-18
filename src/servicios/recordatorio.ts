@@ -150,80 +150,89 @@ export async function enviarRecordatoriosPendientes(
     .from(schema.ajuste)
     .where(eq(schema.ajuste.clave, 'recordatorio'));
 
-  for (const { userId, valor } of configuraciones) {
-    const ajuste = valor as Partial<AjusteRecordatorio> | null;
-    if (!ajuste?.activo) continue;
-    resultado.revisados += 1;
+  // Lo de la app se envia al final aunque la pasada se corte a medias: los
+  // usuarios ya anotados como avisados no se volverian a intentar hoy.
+  try {
+    for (const { userId, valor } of configuraciones) {
+      const ajuste = valor as Partial<AjusteRecordatorio> | null;
+      if (!ajuste?.activo) continue;
+      resultado.revisados += 1;
 
-    // Una hora guardada antes de existir el tope (22, 23) se trata como la
-    // ultima posible: mejor el aviso un poco antes que ninguno.
-    const hora = Math.min(
-      typeof ajuste.hora === 'number' ? ajuste.hora : RECORDATORIO_POR_DEFECTO.hora,
-      HORA_MAXIMA_RECORDATORIO,
-    );
-    const zona = elegirZona(ajuste.zona);
-    if (horaLocal(zona, ahora) < hora) continue;
+      // Una hora guardada antes de existir el tope (22, 23) se trata como la
+      // ultima posible: mejor el aviso un poco antes que ninguno.
+      const hora = Math.min(
+        typeof ajuste.hora === 'number' ? ajuste.hora : RECORDATORIO_POR_DEFECTO.hora,
+        HORA_MAXIMA_RECORDATORIO,
+      );
+      const zona = elegirZona(ajuste.zona);
+      if (horaLocal(zona, ahora) < hora) continue;
 
-    const hoy = fechaLocal(zona, ahora);
+      const hoy = fechaLocal(zona, ahora);
 
-    const [usosDeHoy, ayer, habitual] = await Promise.all([
-      usosDelDia(userId, hoy),
-      usoDeAyer(userId, desplazarDias(hoy, -1)),
-      perfumeHabitual(userId, desplazarDias(hoy, -DIAS_HABITUAL)),
-    ]);
-    const aviso = decidirAviso({
-      hoy,
-      usosDeHoy,
-      ayer,
-      habitual,
-      preguntarCierre: ajuste.cierre !== false,
-    });
-    if (!aviso) continue;
+      const [usosDeHoy, ayer, habitual] = await Promise.all([
+        usosDelDia(userId, hoy),
+        usoDeAyer(userId, desplazarDias(hoy, -1)),
+        perfumeHabitual(userId, desplazarDias(hoy, -DIAS_HABITUAL)),
+      ]);
+      const aviso = decidirAviso({
+        hoy,
+        usosDeHoy,
+        ayer,
+        habitual,
+        preguntarCierre: ajuste.cierre !== false,
+      });
+      if (!aviso) continue;
 
-    // Anotar antes de enviar: si el envio falla a medias, no se repite el aviso
-    // a las suscripciones que si lo recibieron.
-    const anotado = await db
-      .insert(schema.recordatorioEnviado)
-      .values({ userId, fecha: hoy })
-      .onConflictDoNothing()
-      .returning({ fecha: schema.recordatorioEnviado.fecha });
-    if (anotado.length === 0) continue;
+      // Sin claves VAPID, quien solo tiene navegadores no puede recibir nada:
+      // no se anota, y si se arreglan las claves una segunda pasada aun avisa.
+      const tokens = await tokensAppDe(userId);
+      if (!conVapid && tokens.length === 0) continue;
 
-    for (const token of await tokensAppDe(userId)) mensajesApp.push(mensajeExpo(token, aviso));
+      // Anotar antes de enviar: si el envio falla a medias, no se repite el aviso
+      // a las suscripciones que si lo recibieron.
+      const anotado = await db
+        .insert(schema.recordatorioEnviado)
+        .values({ userId, fecha: hoy })
+        .onConflictDoNothing()
+        .returning({ fecha: schema.recordatorioEnviado.fecha });
+      if (anotado.length === 0) continue;
 
-    const suscripciones = conVapid
-      ? await db
-          .select()
-          .from(schema.pushSuscripcion)
-          .where(eq(schema.pushSuscripcion.userId, userId))
-      : [];
+      for (const token of tokens) mensajesApp.push(mensajeExpo(token, aviso));
 
-    for (const s of suscripciones) {
-      try {
-        await webpush.sendNotification(
-          { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-          JSON.stringify({
-            titulo: aviso.titulo,
-            cuerpo: aviso.cuerpo,
-            url: aviso.url,
-            urlSinAcciones: aviso.urlSinAcciones,
-            acciones: aviso.acciones,
-          }),
-        );
-        resultado.enviados += 1;
-      } catch (error) {
-        // 404 y 410 significan que la suscripcion ya no vale: se limpia.
-        const estado = (error as { statusCode?: number }).statusCode;
-        if (estado === 404 || estado === 410) await borrarSuscripcion(userId, s.endpoint);
-        else resultado.omitidos.push(`${s.endpoint.slice(0, 40)}…: ${String(error)}`);
+      const suscripciones = conVapid
+        ? await db
+            .select()
+            .from(schema.pushSuscripcion)
+            .where(eq(schema.pushSuscripcion.userId, userId))
+        : [];
+
+      for (const s of suscripciones) {
+        try {
+          await webpush.sendNotification(
+            { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
+            JSON.stringify({
+              titulo: aviso.titulo,
+              cuerpo: aviso.cuerpo,
+              url: aviso.url,
+              urlSinAcciones: aviso.urlSinAcciones,
+              acciones: aviso.acciones,
+            }),
+          );
+          resultado.enviados += 1;
+        } catch (error) {
+          // 404 y 410 significan que la suscripcion ya no vale: se limpia.
+          const estado = (error as { statusCode?: number }).statusCode;
+          if (estado === 404 || estado === 410) await borrarSuscripcion(userId, s.endpoint);
+          else resultado.omitidos.push(`${s.endpoint.slice(0, 40)}…: ${String(error)}`);
+        }
       }
     }
-  }
-
-  if (mensajesApp.length > 0) {
-    const app = await enviarAExpo(mensajesApp, pedir);
-    resultado.enviadosApp = app.enviados;
-    resultado.omitidos.push(...app.errores);
+  } finally {
+    if (mensajesApp.length > 0) {
+      const app = await enviarAExpo(mensajesApp, pedir);
+      resultado.enviadosApp = app.enviados;
+      resultado.omitidos.push(...app.errores);
+    }
   }
 
   return resultado;

@@ -32,12 +32,12 @@ export async function GET(peticion: Request) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
 
-  // Primero los recibos de la pasada anterior: asi no se escribe a moviles
-  // que ya se sabe que no existen.
+  // Antes de enviar: las sesiones caducadas (y con ellas sus tokens de
+  // avisos) y los recibos de la pasada anterior, para no escribir a moviles
+  // que ya se sabe que no estan.
+  await borrarTokensCaducados();
   const recibos = await comprobarRecibos();
   const resultado = await enviarRecordatoriosPendientes();
   await limpiarRecordatoriosViejos();
-  // Con las sesiones caducadas se van tambien sus tokens de avisos.
-  await borrarTokensCaducados();
   return NextResponse.json({ ...resultado, recibos });
 }
