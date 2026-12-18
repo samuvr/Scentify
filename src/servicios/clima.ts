@@ -89,7 +89,7 @@ export async function obtenerClima(
 ): Promise<ClimaDia | null> {
   const iso = aIso(fecha);
   // Un dia que aun no ha llegado es prevision, no historia: cambia de un dia a
-  // otro y no se guarda, igual que en `previsionSinCache`.
+  // otro y no se guarda: la cache es para dias cerrados.
   if (diasDesde(iso) < 0) return consultarOpenMeteo(ubicacion, iso);
   const db = crearDb();
   const lat = ubicacion.lat.toFixed(5);
@@ -134,15 +134,6 @@ export async function obtenerClima(
     });
 
   return clima;
-}
-
-/**
- * Prevision de un dia sin pasar por la cache, para el asistente. La cache es
- * para dias cerrados: guardar la prevision de un sabado que aun no ha llegado
- * dejaria fijo un dato que cambia cada dia.
- */
-export async function previsionSinCache(ubicacion: Ubicacion, iso: string) {
-  return consultarOpenMeteo(ubicacion, iso);
 }
 
 interface RespuestaGeocodificacion {
