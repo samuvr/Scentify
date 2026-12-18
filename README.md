@@ -264,6 +264,10 @@ Para el recordatorio diario hacen falta además `VAPID_PUBLIC_KEY`,
 `VAPID_PRIVATE_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_SUBJECT` y `CRON_SECRET`
 (ver «El recordatorio diario»). Sin ellas el resto de la app funciona igual.
 
+Para que «¿Has olvidado la contraseña?» mande correos hacen falta `RESEND_API_KEY`,
+`SCENTIFY_CORREO_REMITENTE` y, en producción, `SCENTIFY_URL` (ver «Contraseña
+olvidada»).
+
 ## Estructura
 
 ```
@@ -299,8 +303,31 @@ El registro está en `/registro` y **solo funciona con código de invitación**:
 
 Para cerrar el registro, borra la variable y vuelve a desplegar; las cuentas que ya
 existan siguen funcionando. Cambiar el código invalida los enlaces que hayas pasado.
-No hay recuperación de contraseña: si alguien la olvida, hay que cambiársela a mano
-en la base.
+
+### Contraseña olvidada
+
+En `/login` (y en la entrada de la app) está «¿Has olvidado la contraseña?». Pide
+el correo y, si hay cuenta, manda un enlace a `/restablecer?token=…` que caduca en
+una hora y sirve una vez. La respuesta es la misma haya o no cuenta. Al cambiarla
+se cierran todas las sesiones de esa cuenta, en la web y en la app. Los detalles
+(límites, códigos de error) están en `docs/api-v1.md`.
+
+Los correos salen por la API HTTP de [Resend](https://resend.com):
+
+- `RESEND_API_KEY`: la clave de la API de Resend.
+- `SCENTIFY_CORREO_REMITENTE`: el remitente, de un dominio verificado en Resend
+  (`Scentify <hola@tu-dominio.com>`).
+- `SCENTIFY_URL`: la URL pública de la web, sin barra final
+  (`https://<tu-app>.vercel.app`). Es la base de los enlaces del correo. **En
+  producción es obligatoria**: sin ella no se manda el enlace (queda el error en el
+  log), porque sacar la base de la petición (`Host`, `Origin`) dejaría a cualquiera
+  hacer que el correo de otro llevase el token a su dominio. En desarrollo, sin ella
+  se usa el origen de la petición.
+
+Sin las dos primeras, en desarrollo el correo se escribe en la consola del servidor
+(con el enlace, para seguirlo a mano) y en producción el envío falla y queda en el
+log; quien lo pide ve el mismo mensaje de siempre. El cron diario borra los enlaces
+caducados.
 
 Con la app de un solo usuario no importaba que una consulta se fiara del id que
 mandaba el cliente. Con varias cuentas sí, y se ha cerrado: registrar un uso, dar de

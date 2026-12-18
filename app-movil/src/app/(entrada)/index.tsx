@@ -67,6 +67,11 @@ export default function Entrar() {
           />
           {error ? <Aviso tipo="error">{error}</Aviso> : null}
           <Boton titulo="Entrar" alPulsar={enviar} cargando={enviando} />
+          <Link href={{ pathname: '/recuperar', params: email.trim() ? { email: email.trim() } : {} }} asChild>
+            <Text style={estilos.enlace} accessibilityRole="link">
+              ¿Has olvidado la contraseña?
+            </Text>
+          </Link>
         </View>
         <Link href="/registro" asChild>
           <Text style={estilos.enlace} accessibilityRole="link">

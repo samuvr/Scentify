@@ -25,6 +25,9 @@ export type CodigoError =
   | 'CONFLICTO'
   | 'PROHIBIDO'
   | 'DEMASIADOS_INTENTOS'
+  | 'ENLACE_NO_VALIDO'
+  | 'ENLACE_USADO'
+  | 'ENLACE_CADUCADO'
   | 'ERROR_INTERNO';
 
 /** Un error que ya sabe con que estado y codigo responder. */
@@ -50,8 +53,11 @@ export function sinContenido(): Response {
 }
 
 /** 429 con `Retry-After` y los mismos segundos en el cuerpo. */
-export function demasiadosIntentos(segundos: number): never {
-  throw new ErrorApi(429, 'DEMASIADOS_INTENTOS', 'Demasiados intentos. Espera unos minutos.', {
+export function demasiadosIntentos(
+  segundos: number,
+  mensaje = 'Demasiados intentos. Espera unos minutos.',
+): never {
+  throw new ErrorApi(429, 'DEMASIADOS_INTENTOS', mensaje, {
     reintentarEn: segundos,
   });
 }

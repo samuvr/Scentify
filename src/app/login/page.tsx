@@ -13,10 +13,10 @@ export const dynamic = 'force-dynamic';
 export default async function PaginaLogin({
   searchParams,
 }: {
-  searchParams: Promise<{ siguiente?: string; borrada?: string }>;
+  searchParams: Promise<{ siguiente?: string; borrada?: string; restablecida?: string }>;
 }) {
   if (await usuarioConCuenta()) redirect(INICIO);
-  const { siguiente, borrada } = await searchParams;
+  const { siguiente, borrada, restablecida } = await searchParams;
   return (
     <div className="space-y-6 pt-10">
       <header className="space-y-1 text-center">
@@ -28,7 +28,17 @@ export default async function PaginaLogin({
           Tu cuenta y todos tus datos se han borrado.
         </p>
       ) : null}
+      {restablecida ? (
+        <p className="aviso-hecho" role="status">
+          Contraseña cambiada. Entra con la nueva: las demás sesiones se han cerrado.
+        </p>
+      ) : null}
       <FormularioLogin siguiente={siguiente} />
+      <p className="text-center text-sm">
+        <Link href="/recuperar" className="text-acento underline">
+          ¿Has olvidado la contraseña?
+        </Link>
+      </p>
       {registroAbierto() ? (
         <p className="text-center text-sm text-texto-tenue">
           ¿Te han invitado?{' '}

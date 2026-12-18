@@ -17,10 +17,14 @@ import {
   esquemaEvaluacion,
   esquemaPerfume,
   esquemaPropuesta,
+  esquemaRecuperar,
   esquemaRegistro,
+  esquemaRestablecer,
   esquemaUso,
   esquemaValoracionRapida,
+  MENSAJE_RECUPERAR,
   MENSAJES_REGISTRO,
+  mensajeEsperaRecuperar,
 } from '@/dominio/esquemas';
 import type { EstadoPerfume } from '@/dominio/tipos';
 import {
@@ -32,6 +36,7 @@ import {
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
 import { borrarCuenta } from '@/servicios/cuenta';
 import { ipDe, MENSAJE_ESPERA } from '@/servicios/intentos';
+import { pedirRestablecimiento, restablecerClave } from '@/servicios/recuperar-clave';
 import {
   actualizarPerfume,
   archivarPerfume,
@@ -127,6 +132,49 @@ export async function accionRegistrarse(
   const resultado = await registrarUsuario(email, password, codigo, { ip: await ipDeLaPeticion() });
   if (!resultado.ok) return conError(MENSAJES_REGISTRO[resultado.motivo]);
   redirect(destinoSeguro(datos.get('siguiente')));
+}
+
+/**
+ * «He olvidado la contraseña». Con el correo bien escrito, el mismo mensaje
+ * haya o no cuenta; el correo vuelve para no tener que reescribirlo si hay
+ * que esperar.
+ */
+export type EstadoRecuperar = { enviado: true; mensaje: string } | { enviado: false; error: string; email: string };
+
+export async function accionPedirRestablecimiento(
+  _previo: EstadoRecuperar | null,
+  datos: FormData,
+): Promise<EstadoRecuperar> {
+  const email = String(datos.get('email') ?? '');
+  const analisis = esquemaRecuperar.safeParse({ email });
+  if (!analisis.success) {
+    return { enviado: false, error: analisis.error.issues[0]?.message ?? 'Datos no válidos.', email };
+  }
+  const cabeceras = await headers();
+  // Solo cuenta fuera de produccion (alli manda SCENTIFY_URL), y aun asi
+  // `baseDeEnlaces` se queda solo con el origen: ver por que alli.
+  const proto = cabeceras.get('x-forwarded-proto') === 'http' ? 'http' : 'https';
+  const origen = cabeceras.get('origin') ?? `${proto}://${cabeceras.get('host') ?? 'localhost'}`;
+  const resultado = await pedirRestablecimiento(analisis.data.email, ipDe((n) => cabeceras.get(n)), origen);
+  if (!resultado.ok) return { enviado: false, error: mensajeEsperaRecuperar(resultado.esperar), email };
+  return { enviado: true, mensaje: MENSAJE_RECUPERAR };
+}
+
+/** Cambia la contraseña con el token del enlace y manda a entrar con ella. */
+export async function accionRestablecerClave(_previo: string | null, datos: FormData): Promise<string> {
+  const password = String(datos.get('password') ?? '');
+  if (password !== String(datos.get('repetida') ?? '')) return 'Las dos contraseñas no coinciden.';
+  const analisis = esquemaRestablecer.safeParse({ token: String(datos.get('token') ?? ''), password });
+  if (!analisis.success) return analisis.error.issues[0]?.message ?? 'Datos no válidos.';
+  const resultado = await restablecerClave(
+    analisis.data.token,
+    analisis.data.password,
+    await ipDeLaPeticion(),
+  );
+  if (!resultado.ok) return resultado.mensaje;
+  // La cookie de este navegador, si la habia, ya no vale: que no se quede.
+  await cerrarSesion();
+  redirect('/login?restablecida=1');
 }
 
 export async function accionCerrarSesion() {

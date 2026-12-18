@@ -41,8 +41,10 @@
  *     ficha al abrirse: una copia vieja lo hacia con el codigo anterior.
  * v13: fuera la lectura de Fragrantica y el importador. El alta y Evaluar
  *     con ?respuesta= (lo compartido desde el agente de IA) van a la red.
+ * v16: /recuperar y /restablecer van siempre a la red y no se guardan: la
+ *     segunda lleva en la pagina el token del enlace del correo.
  */
-const VERSION = 'v15';
+const VERSION = 'v16';
 const CACHE_ARMAZON = `scentify-armazon-${VERSION}`;
 const CACHE_DATOS = `scentify-datos-${VERSION}`;
 const ETIQUETA_SYNC = 'sincronizar-usos';
@@ -185,6 +187,16 @@ self.addEventListener('fetch', (evento) => {
 
   if (url.pathname.startsWith('/api/')) {
     evento.respondWith(redPrimero(request, CACHE_DATOS));
+    return;
+  }
+
+  // Cambiar la contraseña: el enlace lleva un token que no debe quedarse en
+  // ninguna cache, y sin red no hay nada que hacer con el.
+  if (
+    request.mode === 'navigate' &&
+    (url.pathname === '/recuperar' || url.pathname === '/restablecer')
+  ) {
+    evento.respondWith(fetch(request).catch(() => paginaSinConexion()));
     return;
   }
 
