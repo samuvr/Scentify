@@ -16,6 +16,7 @@
 import 'server-only';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
+import { decodificarFoto } from '@/dominio/foto';
 import type { ParecidosLeidos } from '@/dominio/parecidos';
 import { claveBusqueda, normalizar } from '@/dominio/texto';
 import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
@@ -179,6 +180,19 @@ async function fichaConLaMismaClave(datos: DatosFicha): Promise<string | null> {
     )
     .limit(1);
   return fila?.id ?? null;
+}
+
+/** La foto propia de un frasco, solo para su dueño, o null. */
+export async function fotoPropia(
+  userId: string,
+  perfumeId: string,
+): Promise<{ bytes: Buffer; tipo: string } | null> {
+  const [fila] = await crearDb()
+    .select({ foto: schema.perfume.foto })
+    .from(schema.perfume)
+    .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)))
+    .limit(1);
+  return fila?.foto ? decodificarFoto(fila.foto) : null;
 }
 
 /**

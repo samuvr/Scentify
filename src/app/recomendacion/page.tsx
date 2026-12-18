@@ -11,27 +11,13 @@
  */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
-import {
-  candidatosParaRecomendar,
-  contextoHabitual,
-  descartesDeHoy,
-  listarContextos,
-} from '@/servicios/consultas';
-import {
-  desplazarDias,
-  esFinDeSemana,
-  ESPERA_CLIMA_PANTALLA_MS,
-  estacionEfectivaDe,
-  hoyIso,
-  momentoDeAhora,
-} from '@/servicios/usos';
 import { usuarioActual } from '@/servicios/auth';
+import { datosDeRecomendacion } from '@/servicios/pantallas';
 import { zonaDelUsuario } from '@/servicios/zona';
-import { porQueNoHayRecomendacion, recomendar, type SinRecomendacion } from '@/dominio/recomendacion';
+import type { SinRecomendacion } from '@/dominio/recomendacion';
 import type { Estacion, Momento } from '@/dominio/tipos';
 import { FilaRecomendacion, TarjetaPrincipal } from './Tarjetas';
 import { SelectorPeticion } from './SelectorPeticion';
-import { admiteMomento, contextoParaMomento } from '@/dominio/contextos';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Sugerir' };
@@ -67,63 +53,24 @@ export default async function PaginaRecomendacion({
   if (!userId) redirect('/login');
 
   const parametros = await searchParams;
-  const zona = await zonaDelUsuario();
-  const paraManana = parametros.dia === 'manana';
-  const fecha = paraManana ? desplazarDias(hoyIso(zona), 1) : hoyIso(zona);
-  // Sin eleccion en la URL, lo que toca ahora: el momento por la hora y el
-  // contexto habitual de ese momento en este tipo de dia. Para mañana la hora
-  // de ahora no dice nada (se planifica de noche para el dia siguiente), asi
-  // que se empieza por el dia.
-  const momento: Momento =
-    parametros.momento === 'NOCHE' || parametros.momento === 'DIA'
-      ? parametros.momento
-      : paraManana
-        ? 'DIA'
-        : momentoDeAhora(zona);
-
-  const [contextos, candidatos, descartados, estacionCalculada, habitual] = await Promise.all([
-    listarContextos(userId),
-    candidatosParaRecomendar(userId),
-    descartesDeHoy(userId, fecha),
-    estacionEfectivaDe(userId, fecha, momento, paraManana ? 'mañana' : 'hoy', {
-      esperaMaximaMs: ESPERA_CLIMA_PANTALLA_MS,
-    }),
-    parametros.contexto ? null : contextoHabitual(userId, momento, esFinDeSemana(fecha)),
-  ]);
-
-  // Solo entre los que existen en ese momento: de noche, nunca la oficina. Un
-  // contexto de la URL que no existe ahora cae al habitual del momento.
-  const contextoDeLaUrl = contextos.find(
-    (c) => c.id === parametros.contexto && admiteMomento(c, momento),
-  );
-  const habitualDelMomento = contextoDeLaUrl
-    ? null
-    : parametros.contexto
-      ? await contextoHabitual(userId, momento, esFinDeSemana(fecha))
-      : habitual;
-  const contextoElegido = contextoParaMomento(
-    contextos,
+  const {
+    fecha,
+    paraManana,
     momento,
-    contextoDeLaUrl?.id ?? habitualDelMomento,
-  );
-
-  // La estacion propuesta siempre es sobrescribible (7.1).
-  const forzadas = leerEstaciones(parametros.estaciones);
-  const estacionesCompatibles = forzadas ?? estacionCalculada.estaciones;
-
-  const resultado = contextoElegido
-    ? recomendar({
-        coleccion: candidatos,
-        momento,
-        contextoId: contextoElegido.id,
-        estacionesCompatibles,
-        contextoAtemporal: contextoElegido.atemporal,
-        hoy: fecha,
-        paraManana,
-        descartados,
-        nombreContexto: contextoElegido.nombre,
-      })
-    : { recomendaciones: [] };
+    contextos,
+    contextoElegido,
+    estacion: estacionCalculada,
+    estacionesForzadas: forzadas,
+    estacionesCompatibles,
+    recomendaciones,
+    sinRecomendacion,
+  } = await datosDeRecomendacion(userId, await zonaDelUsuario(), {
+    paraManana: parametros.dia === 'manana',
+    momento:
+      parametros.momento === 'NOCHE' || parametros.momento === 'DIA' ? parametros.momento : null,
+    contextoId: parametros.contexto ?? null,
+    estaciones: leerEstaciones(parametros.estaciones),
+  });
 
   const peticion = {
     momento,
@@ -132,19 +79,8 @@ export default async function PaginaRecomendacion({
     paraManana,
     estaciones: forzadas ?? undefined,
   };
-  const [primera, ...resto] = resultado.recomendaciones;
+  const [primera, ...resto] = recomendaciones;
 
-  const sinRecomendacion =
-    !primera && contextoElegido
-      ? porQueNoHayRecomendacion({
-          coleccion: candidatos,
-          momento,
-          contextoId: contextoElegido.id,
-          estacionesCompatibles,
-          contextoAtemporal: contextoElegido.atemporal,
-          descartados,
-        })
-      : null;
   const sinEstacionAMano = new URLSearchParams(
     Object.entries(parametros).filter(
       (par): par is [string, string] => par[0] !== 'estaciones' && typeof par[1] === 'string',
@@ -170,12 +106,7 @@ export default async function PaginaRecomendacion({
       </header>
 
       <SelectorPeticion
-        contextos={contextos.map((c) => ({
-          id: c.id,
-          nombre: c.nombre,
-          atemporal: c.atemporal,
-          momentos: c.momentos,
-        }))}
+        contextos={contextos}
         paraManana={paraManana}
         momento={momento}
         contextoId={contextoElegido?.id ?? ''}

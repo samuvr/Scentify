@@ -1,5 +1,6 @@
 /** Ayudas para llamar a las rutas de `/api/v1` en los tests, sin servidor. */
-type Manejador = (p: Request, c: { params: Promise<Record<string, string>> }) => Promise<Response>;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Manejador = (p: Request, c: { params: Promise<any> }) => Promise<Response>;
 
 export async function llamar(
   manejador: Manejador,

@@ -2,7 +2,11 @@
  * Seccion 7.1 — Ubicacion por usuario: fija o automatica por IP.
  */
 import { describe, expect, it } from 'vitest';
-import { interpretarAjusteUbicacion, ubicacionDesdeCabeceras } from '@/dominio/ubicacion';
+import {
+  interpretarAjusteUbicacion,
+  ubicacionDelMovil,
+  ubicacionDesdeCabeceras,
+} from '@/dominio/ubicacion';
 
 const cabeceras = (valores: Record<string, string>) => (nombre: string) => valores[nombre] ?? null;
 
@@ -57,5 +61,32 @@ describe('ubicacionDesdeCabeceras', () => {
         cabeceras({ 'x-vercel-ip-latitude': '95', 'x-vercel-ip-longitude': '1' }),
       ),
     ).toBeNull();
+  });
+});
+
+describe('ubicacionDelMovil', () => {
+  it('redondea a unos 1 km y lee la etiqueta codificada', () => {
+    expect(ubicacionDelMovil('38.43219,-0.39871,El%20Campello')).toEqual({
+      lat: 38.43,
+      lon: -0.4,
+      etiqueta: 'El Campello',
+    });
+    expect(ubicacionDelMovil('40.4,-3.7')?.etiqueta).toBe('Tu ubicación');
+  });
+
+  it('lo que no son coordenadas, null', () => {
+    expect(ubicacionDelMovil('')).toBeNull();
+    expect(ubicacionDelMovil('abc,def')).toBeNull();
+    expect(ubicacionDelMovil('95,0')).toBeNull();
+    expect(ubicacionDelMovil('40')).toBeNull();
+  });
+
+  it('manda sobre la de la IP', () => {
+    const cabeceras: Record<string, string> = {
+      'x-ubicacion': '41.39,2.17,Barcelona',
+      'x-vercel-ip-latitude': '40.41',
+      'x-vercel-ip-longitude': '-3.70',
+    };
+    expect(ubicacionDesdeCabeceras((n) => cabeceras[n])?.etiqueta).toBe('Barcelona');
   });
 });

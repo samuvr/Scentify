@@ -22,9 +22,14 @@ export function decodificarFoto(dataUrl: string): { tipo: string; bytes: Buffer 
   return { tipo: partes[1]!, bytes: Buffer.from(partes[2]!, 'base64') };
 }
 
-export function urlDeFotoPropia(perfumeId: string, version: Date | string | null): string {
+export function urlDeFotoPropia(
+  perfumeId: string,
+  version: Date | string | null,
+  /** La app la pide con su token, por la API; la web, con la cookie. */
+  para: 'web' | 'app' = 'web',
+): string {
   const v = version ? new Date(version).getTime() : 0;
-  return `/api/perfumes/${perfumeId}/foto?v=${v}`;
+  return `/api${para === 'app' ? '/v1' : ''}/perfumes/${perfumeId}/foto?v=${v}`;
 }
 
 /** La foto que se enseña de un perfume: la propia antes que la de Fragrantica. */
@@ -36,7 +41,8 @@ export function fotoDePerfume(
     fragranticaUrl: string | null;
   },
   tamano: 'grande' | 'miniatura',
+  para: 'web' | 'app' = 'web',
 ): string | null {
-  if (perfume.tieneFoto) return urlDeFotoPropia(perfume.id, perfume.actualizadoEn);
+  if (perfume.tieneFoto) return urlDeFotoPropia(perfume.id, perfume.actualizadoEn, para);
   return fotoDelFrasco(perfume.fragranticaUrl, tamano);
 }
