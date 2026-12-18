@@ -1,0 +1,750 @@
+[
+  {
+    "nombre": "Pour Homme Oud Noir",
+    "marca": "Versace",
+    "concentracion": "EDP",
+    "anio": 2013,
+    "notas": {
+      "salida": ["Naranja amarga", "Neroli", "Pimienta negra"],
+      "corazon": ["Cardamomo", "Azafrán", "Olíbano"],
+      "fondo": ["Oud", "Pachulí", "Cuero"]
+    },
+    "acordes": ["amaderado", "oud", "especiado", "cuero"],
+    "familias": ["amaderado", "oriental", "especiado", "cuero"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un oud oscuro que arranca con un destello de naranja amarga y pimienta antes de hundirse en especias cálidas e incienso. El fondo de oud, pachulí y cuero le da un aire seco y sombrío, pensado para noches frías.",
+    "fuentes": ["https://www.olfastory.com/en/perfume/versace-pour-homme-oud-noir/composition", "https://www.jomashop.com/versace-perfume-vonmes34.html"]
+  },
+  {
+    "nombre": "Spicebomb",
+    "marca": "Viktor&Rolf",
+    "concentracion": "EDT",
+    "anio": 2012,
+    "notas": {
+      "salida": ["Bergamota", "Pomelo", "Pimienta rosa", "Elemí"],
+      "corazon": ["Canela", "Azafrán", "Pimentón"],
+      "fondo": ["Tabaco", "Cuero", "Vetiver"]
+    },
+    "acordes": ["cálido especiado", "tabaco", "cuero", "amaderado"],
+    "familias": ["calido-especiado", "tabaco", "cuero", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Una explosión de especias calientes sobre un breve chispazo cítrico. La canela, el azafrán y el pimentón desembocan en un fondo de tabaco y cuero que lo hace denso y envolvente, ideal para el frío.",
+    "fuentes": ["https://www.osmoz.com/perfumes/viktor-rolf/2657/spicebomb", "https://www.decantx.com/products/viktor-rolf-spicebomb-eau-de-toilette-for-men", "https://bestthingsinbeauty.blogspot.com/2012/03/viktor-rolf-spicebomb-eau-de-toilette.html"]
+  },
+  {
+    "nombre": "Spicebomb Infrared",
+    "marca": "Viktor&Rolf",
+    "concentracion": "EDT",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Frutos rojos", "Pimienta rosa", "Azafrán"],
+      "corazon": ["Canela", "Pimiento rojo"],
+      "fondo": ["Tabaco", "Benjuí"]
+    },
+    "acordes": ["cálido especiado", "afrutado", "tabaco", "dulce"],
+    "familias": ["calido-especiado", "tabaco", "afrutado", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Versión más ardiente y frutal de Spicebomb: los frutos rojos y el azafrán abren paso a un corazón de canela y pimiento picante. El tabaco y el benjuí le dejan una estela dulce y cálida.",
+    "fuentes": ["https://theperfumespot.com/spicebomb-infrared-by-viktor-rolf-3-04-oz-edt-spray-for-men/", "https://perfumeparadise.com/products/viktor-rolf-spicebomb-infrared-3-04", "https://www.selfridges.com/US/en/product/viktor-rolf-spicebomb-infrared-eau-de-toilette_R03766368/"]
+  },
+  {
+    "nombre": "Spicebomb Night Vision",
+    "marca": "Viktor&Rolf",
+    "concentracion": "EDT",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Cardamomo", "Mandarina", "Pomelo", "Manzana"],
+      "corazon": ["Chile", "Pimienta negra", "Clavo", "Nuez moscada", "Salvia", "Geranio"],
+      "fondo": ["Almendra", "Haba tonka", "Notas amaderadas"]
+    },
+    "acordes": ["fresco especiado", "afrutado", "aromático", "dulce"],
+    "familias": ["fresco-especiado", "aromatico", "dulce", "amaderado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Abre fresco y jugoso, con manzana verde, cítricos y cardamomo, antes de pasar a un corazón de especias secas. La almendra tostada y el haba tonka redondean un fondo suave y algo goloso.",
+    "fuentes": ["https://basenotes.com/fragrances/spicebomb-night-vision-eau-de-toilette-by-viktor-rolf.26157944", "https://decantboutique.com/product/viktor-rolf-spicebomb-night-vision-edt/", "https://www.fragrancex.com/products/viktor-and-rolf/spicebomb-night-vision-cologne"]
+  },
+  {
+    "nombre": "Born in Roma Uomo Intense",
+    "marca": "Valentino",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Vainilla"],
+      "corazon": ["Lavanda"],
+      "fondo": ["Vetiver"]
+    },
+    "acordes": ["dulce", "aromático", "amaderado"],
+    "familias": ["dulce", "aromatico", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Una composición sencilla y muy legible: vainilla cremosa unida a lavanda, con un fondo de vetiver ahumado que la seca. Resulta cálida y envolvente, más de meses fríos que de calor.",
+    "fuentes": ["https://www.valentino-beauty.us/fragrances/fragrances-men/born-in-roma-uomo-intense/born-in-roma-uomo-eau-de-parfum-intense-MPL01907.html", "https://www.ulta.com/p/uomo-born-in-roma-intense-eau-de-parfum-pimprod2037333?sku=2607782"]
+  },
+  {
+    "nombre": "Born in Roma Uomo Coral Fantasy",
+    "marca": "Valentino",
+    "concentracion": "EDT",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Manzana", "Cardamomo", "Bergamota"],
+      "corazon": ["Geranio", "Lavanda", "Salvia esclarea"],
+      "fondo": ["Tabaco", "Pachulí", "Vetiver"]
+    },
+    "acordes": ["afrutado", "aromático", "amaderado", "tabaco"],
+    "familias": ["afrutado", "aromatico", "amaderado", "tabaco"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "La manzana roja marca la salida, con un toque de cardamomo y bergamota. Debajo, un corazón aromático de geranio y lavanda se asienta sobre hoja de tabaco y vetiver, dando un conjunto frutal pero con cuerpo.",
+    "fuentes": ["https://www.jomashop.com/valentino-mens-uomo-born-in-roma-coral-fantasy-edt-spray-3-4-oz-fragrances-3614273672412.html", "https://www.decantx.com/products/valentino-uomo-born-in-roma-coral-fantasy-eau-de-toilette-for-men", "https://www.ulta.com/p/uomo-born-in-roma-coral-fantasy-eau-de-toilette-pimprod2032199?sku=2595268"]
+  },
+  {
+    "nombre": "Uomo",
+    "marca": "Valentino",
+    "concentracion": "EDT",
+    "anio": 2014,
+    "notas": {
+      "salida": ["Bergamota", "Mirto"],
+      "corazon": ["Café", "Gianduja"],
+      "fondo": ["Cuero", "Cedro"]
+    },
+    "acordes": ["gourmand", "cuero", "amaderado"],
+    "familias": ["gourmand", "cuero", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un gourmand masculino y elegante, con café tostado y crema de avellana y chocolate en el centro. La bergamota lo aligera al principio y el cuero con cedro le da un final pulido.",
+    "fuentes": ["https://www.sugapash.com.au/products/valentino-uomo-eau-de-toilette-spray-100ml", "https://perfumeheadquarters.com/products/valentino-uomo-eau-de-toilette-fragrance-mens", "https://nstperfume.com/2014/03/12/valentino-uomo-fragrance-review/"]
+  },
+  {
+    "nombre": "Uomo Intense",
+    "marca": "Valentino",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": ["Mandarina", "Salvia esclarea"],
+      "corazon": ["Iris", "Haba tonka"],
+      "fondo": ["Vainilla", "Cuero"]
+    },
+    "acordes": ["dulce", "atalcado", "cuero"],
+    "familias": ["dulce", "atalcado", "cuero", "gourmand"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Iris empolvado y haba tonka forman un corazón suave y almendrado. La vainilla y el cuero del fondo lo vuelven cálido y sensual, con una salida breve de mandarina y salvia.",
+    "fuentes": ["https://valenciaperfumes.com/products/uomo-intense-by-valentino", "https://perfumeloftstore.com/products/valentino-uomo-intense-eau-de-parfum-spray", "https://www.parfumo.com/Perfumes/Valentino/valentino-uomo-intense-2016"]
+  },
+  {
+    "nombre": "Luna Rossa Carbon",
+    "marca": "Prada",
+    "concentracion": "EDT",
+    "anio": 2017,
+    "notas": {
+      "salida": ["Bergamota", "Pimienta"],
+      "corazon": ["Lavanda", "Notas metálicas", "Notas acuáticas"],
+      "fondo": ["Pachulí", "Ambroxán"]
+    },
+    "acordes": ["aromático", "fougère", "fresco", "amaderado"],
+    "familias": ["aromatico", "fougere", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Una fougère moderna de aire limpio y algo metálico, con lavanda en primer plano. El ambroxán y el pachulí del fondo le dan una estela mineral y seca muy versátil.",
+    "fuentes": ["https://basenotes.com/fragrances/luna-rossa-carbon-by-prada.26151965", "https://www.boots.com/prada-luna-rossa-carbon-eau-de-toilette-50ml-10228721", "https://www.decantx.com/products/prada-luna-rossa-carbon-eau-de-toilette-for-men"]
+  },
+  {
+    "nombre": "Luna Rossa Black",
+    "marca": "Prada",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": ["Bergamota", "Angélica"],
+      "corazon": ["Pachulí", "Cumarina"],
+      "fondo": ["Ámbar", "Notas amaderadas", "Almizcle"]
+    },
+    "acordes": ["ámbar", "amaderado", "almizclado"],
+    "familias": ["ambar", "amaderado", "almizclado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un ámbar amaderado de piel, suave y discreto. La bergamota y la angélica dan paso a pachulí y cumarina, que terminan en un fondo cálido y almizclado muy próximo al cuerpo.",
+    "fuentes": ["https://www.prada-beauty.com/fragrance/luna-rossa/luna-rossa-black-eau-de-parfum/MPL01369.html", "https://www.fragrancenet.com/cologne/prada/prada-luna-rossa-black/eau-de-parfum"]
+  },
+  {
+    "nombre": "Luna Rossa Ocean",
+    "marca": "Prada",
+    "concentracion": "EDT",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Bergamota", "Pimienta rosa", "Artemisa"],
+      "corazon": ["Lavanda", "Iris", "Salvia", "Cuero de gamuza", "Azafrán"],
+      "fondo": ["Vetiver", "Almizcle", "Pachulí"]
+    },
+    "acordes": ["aromático", "fresco", "atalcado", "amaderado"],
+    "familias": ["aromatico", "fresco", "atalcado", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Fresco y luminoso, con bergamota y artemisa en la salida. El corazón de lavanda e iris, con un roce de gamuza, le da un acabado limpio y elegante sobre vetiver y almizcle.",
+    "fuentes": ["https://www.prada.com/us/en/p/luna-rossa-ocean-edt-100-ml/2A1156_2D00_F0Z99_P_ML100", "https://www.decantx.com/products/prada-luna-rossa-ocean-eau-de-toilette-for-men", "https://fragrancemarket.com/products/prada-luna-rossa-ocean-eau-de-toilette-for-men"]
+  },
+  {
+    "nombre": "L'Homme",
+    "marca": "Prada",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": ["Neroli", "Pimienta"],
+      "corazon": ["Iris", "Ámbar", "Violeta", "Geranio"],
+      "fondo": ["Pachulí", "Cedro"]
+    },
+    "acordes": ["atalcado", "floral", "ámbar", "amaderado"],
+    "familias": ["atalcado", "floral", "ambar", "amaderado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un iris limpio, como de jabón fino y camisa recién planchada. El neroli y la pimienta lo abren con luz y el cedro con pachulí le dan una base sobria y muy llevable.",
+    "fuentes": ["https://www.prada-beauty.com/fragrance/lhomme-prada/lhomme-prada-eau-de-toilette/MPL01352.html", "https://www.sweetcare.com/us/prada-lhomme-prada-eau-toilette-p-013250pa?st=02&country=il", "https://www.decantx.com/products/prada-lhomme-eau-de-toilette-for-men"]
+  },
+  {
+    "nombre": "Paradigme",
+    "marca": "Prada",
+    "concentracion": "EDP",
+    "anio": 2025,
+    "notas": {
+      "salida": ["Bergamota", "Almizcle"],
+      "corazon": ["Geranio"],
+      "fondo": ["Bálsamo de Perú", "Benjuí", "Madera de gaiac"]
+    },
+    "acordes": ["ámbar", "amaderado", "aromático"],
+    "familias": ["ambar", "amaderado", "aromatico"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Construido como una pirámide invertida, pone el peso en un fondo ambarado de bálsamo, benjuí y madera de gaiac. El geranio verde y rosado del corazón y la bergamota almizclada le aportan frescor.",
+    "fuentes": ["https://www.prada-beauty.com/fragrance/paradigme/paradigme-eau-de-parfum/MPL01826.html", "https://fragrancemarket.com/products/paradigme-eau-de-parfum", "https://basenotes.com/fragrances/paradigme-by-prada.26283816"]
+  },
+  {
+    "nombre": "Bad Boy",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Bergamota", "Pimienta rosa", "Pimienta blanca"],
+      "corazon": ["Cedro", "Salvia esclarea"],
+      "fondo": ["Haba tonka", "Cacao"]
+    },
+    "acordes": ["cálido especiado", "amaderado", "dulce"],
+    "familias": ["calido-especiado", "amaderado", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Contraste entre pimientas chispeantes y un fondo dulce de cacao y haba tonka. El cedro y la salvia hacen de puente y el resultado es cálido y seductor.",
+    "fuentes": ["https://www.carolinaherrera.com/us/en/editorial/fragrances-bad-boy", "https://www.lookfantastic.com/p/carolina-herrera-bad-boy-eau-de-toilette-100ml/12449369/"]
+  },
+  {
+    "nombre": "Bad Boy Cobalt",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Pimienta rosa", "Lavanda"],
+      "corazon": ["Geranio", "Ciruela"],
+      "fondo": ["Trufa", "Vetiver", "Cedro"]
+    },
+    "acordes": ["aromático", "amaderado", "mineral", "fresco especiado"],
+    "familias": ["aromatico", "amaderado", "mineral", "fresco-especiado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Más fresco que el Bad Boy original: lavanda y pimienta rosa abren con energía y la ciruela negra pone un matiz frutal. El fondo de trufa y vetiver le da un tono terroso y mineral.",
+    "fuentes": ["https://www.carolinaherrera.com/ww/en/editorial/fragrance-bad-boy-cobalt", "https://www.carolinaherrera.com/us/en/p-fragrance/badboy-cobalt", "https://www.nordstrom.com/s/bad-boy-cobalt-eau-de-parfum-electrique/6928708"]
+  },
+  {
+    "nombre": "212 VIP Men",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 2011,
+    "notas": {
+      "salida": ["Fruta de la pasión", "Lima", "Pimienta", "Jengibre"],
+      "corazon": ["Vodka", "Ginebra", "Menta", "Especias"],
+      "fondo": ["Ámbar", "Cuero", "Notas amaderadas"]
+    },
+    "acordes": ["fresco especiado", "afrutado", "ámbar"],
+    "familias": ["fresco-especiado", "afrutado", "ambar", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Pensado para salir de fiesta: fruta de la pasión, lima y jengibre con un acorde de cóctel helado de vodka y menta. Termina en un fondo ambarado y algo cuero.",
+    "fuentes": ["https://vipfragrances.net/products/212-vip-men-by-carolina-herrera", "https://www.perfumeplusoutlet.com/products/212-vip-for-men-by-carolina-herrera-eau-de-toilette-spray-3-4-oz", "https://www.decantx.com/products/carolina-herrera-212-vip-men-eau-de-toilette-for-men"]
+  },
+  {
+    "nombre": "212 Men",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 1999,
+    "notas": {
+      "salida": ["Notas verdes", "Pomelo", "Bergamota", "Especias", "Lavanda"],
+      "corazon": ["Jengibre", "Pimienta verde", "Gardenia", "Violeta", "Salvia"],
+      "fondo": ["Sándalo", "Madera de gaiac", "Incienso", "Almizcle", "Labdanum", "Vetiver"]
+    },
+    "acordes": ["aromático", "verde", "almizclado", "amaderado"],
+    "familias": ["aromatico", "verde", "almizclado", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Fresco, verde y urbano, con cítricos y lavanda en la salida y un corazón de jengibre y flores ligeras. Se asienta en un fondo limpio de almizcle y maderas.",
+    "fuentes": ["http://www.theperfumegirl.com/perfumes/fragrances/carolina-herrera/212-men-carolina-herrera/", "https://www.osmoz.com/perfumes/carolina-herrera/1602/212-men", "https://basenotes.net/ID26120021.html"]
+  },
+  {
+    "nombre": "CH Men",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 2009,
+    "notas": {
+      "salida": ["Hierba", "Bergamota", "Pomelo"],
+      "corazon": ["Azafrán", "Nuez moscada", "Violeta", "Jazmín", "Notas amaderadas"],
+      "fondo": ["Azúcar", "Cuero", "Vainilla", "Cuero de gamuza", "Ámbar", "Sándalo", "Musgo de roble", "Vetiver"]
+    },
+    "acordes": ["cuero", "amaderado", "dulce", "especiado"],
+    "familias": ["cuero", "amaderado", "dulce", "especiado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Empieza con hierba fresca y cítricos y gira hacia especias como el azafrán y la nuez moscada. El fondo, de cuero azucarado, gamuza y vainilla, es su seña de identidad.",
+    "fuentes": ["https://www.sabina.com/en/mens-perfumes/77-ch-men-carolina-herrera.html", "https://www.decantx.com/products/carolina-herrera-ch-men-eau-de-toilette-for-men", "https://www.perfumesclub.co.uk/en/carolina-herrera/ch-men-eau-de-toilette-spray/p_5091/"]
+  },
+  {
+    "nombre": "CH Men Privé",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 2015,
+    "notas": {
+      "salida": ["Pomelo", "Whisky"],
+      "corazon": ["Lavanda", "Salvia", "Tomillo rojo", "Cardamomo"],
+      "fondo": ["Cuero", "Benjuí", "Haba tonka", "Notas amaderadas"]
+    },
+    "acordes": ["cuero", "aromático", "dulce", "amaderado"],
+    "familias": ["cuero", "aromatico", "dulce", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un cuero con aire de club: pomelo y un toque de whisky al inicio, hierbas aromáticas en el corazón. El benjuí y el haba tonka suavizan el cuero del fondo con un matiz dulce.",
+    "fuentes": ["https://www.decantx.com/products/carolina-herrera-ch-men-prive-eau-de-toilette-for-men", "https://www.maxaroma.com/fragrance/men/carolina-herrera-ch-men-prive-for-men/pid/14717/3", "https://bestmenscolognes.com/ch-men-prive-herrera-review/"]
+  },
+  {
+    "nombre": "Boss Bottled",
+    "marca": "Hugo Boss",
+    "concentracion": "EDT",
+    "anio": 1998,
+    "notas": {
+      "salida": ["Manzana", "Bergamota", "Limón", "Ciruela"],
+      "corazon": ["Geranio", "Canela", "Clavo"],
+      "fondo": ["Sándalo", "Cedro", "Vetiver", "Vainilla", "Madera de olivo"]
+    },
+    "acordes": ["cálido especiado", "amaderado", "afrutado", "dulce"],
+    "familias": ["calido-especiado", "amaderado", "afrutado", "dulce"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un clásico de manzana y canela, fácil de llevar a diario. Tras la salida frutal, el geranio y el clavo dan paso a un fondo amaderado y ligeramente avainillado.",
+    "fuentes": ["https://www.olfastory.com/en/perfume/boss-bottled/composition", "https://basenotes.com/fragrances/boss-bottled-by-hugo-boss.26120240", "https://www.decantx.com/products/hugo-boss-bottled-eau-de-toilette-for-men"]
+  },
+  {
+    "nombre": "Boss Bottled",
+    "marca": "Hugo Boss",
+    "concentracion": "PARFUM",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Mandarina", "Incienso"],
+      "corazon": ["Iris", "Higo"],
+      "fondo": ["Cedro", "Cuero"]
+    },
+    "acordes": ["amaderado", "cuero", "atalcado"],
+    "familias": ["amaderado", "cuero", "atalcado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Más seco y sobrio que el Bottled clásico, sin la manzana dulce. Mandarina e incienso abren paso a un corazón de iris y raíz de higo, y el cedro con cuero vegetal cierra con elegancia.",
+    "fuentes": ["https://www.macys.com/shop/product/hugo-boss-mens-boss-bottled-parfum-fragrance-collection?ID=14543283", "https://www.olfastory.com/en/perfume/boss-bottled-parfum-dhugo-boss", "https://www.parfumo.com/Perfumes/Hugo_Boss/boss-bottled-parfum"]
+  },
+  {
+    "nombre": "Boss Bottled Elixir",
+    "marca": "Hugo Boss",
+    "concentracion": "PARFUM",
+    "anio": 2023,
+    "notas": {
+      "salida": ["Incienso", "Cardamomo"],
+      "corazon": ["Vetiver", "Pachulí"],
+      "fondo": ["Cedro", "Labdanum"]
+    },
+    "acordes": ["amaderado", "resinoso", "especiado"],
+    "familias": ["amaderado", "resinoso", "especiado", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un amaderado intenso y resinoso, con incienso y cardamomo desde el primer momento. El vetiver y el pachulí le dan profundidad terrosa y el cedro con labdanum una estela larga y oscura.",
+    "fuentes": ["https://www.sephora.fr/p/boss-bottled-elixir---parfum-intense-P1000202443.html", "https://www.belk.com/p/hugo-boss-bottled-elixir-parfum-intense-for-men/590003999350181568.html", "https://www.dillards.com/p/hugo-boss-boss-bottled-elixir-parfum-intense-for-him/517287822"]
+  },
+  {
+    "nombre": "Boss Bottled Infinite",
+    "marca": "Hugo Boss",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Manzana", "Mandarina", "Canela", "Salvia"],
+      "corazon": ["Lavanda", "Romero", "Pachulí"],
+      "fondo": ["Madera de olivo", "Sándalo"]
+    },
+    "acordes": ["aromático", "afrutado", "amaderado", "especiado"],
+    "familias": ["aromatico", "afrutado", "amaderado", "especiado"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Recupera la manzana y la canela de la línea Bottled, pero con un giro más aromático de lavanda y romero. Las maderas de olivo y sándalo le dan un fondo cálido y cómodo.",
+    "fuentes": ["https://escentual.com/products/hugo-boss-boss-bottled-infinite-eau-de-parfum-spray", "https://www.jomashop.com/hugo-boss-men-s-boss-bottled-infinite-eau-de-parfum-3614228220897.html", "https://www.theperfumeshop.com/hugo-boss/boss-bottled-infinite/eau-de-parfum-spray/p/75120EDPJU?varSel=1229207"]
+  },
+  {
+    "nombre": "The Scent",
+    "marca": "Hugo Boss",
+    "concentracion": "EDT",
+    "anio": 2015,
+    "notas": {
+      "salida": ["Jengibre", "Mandarina", "Bergamota"],
+      "corazon": ["Maninka", "Lavanda"],
+      "fondo": ["Cuero", "Notas amaderadas"]
+    },
+    "acordes": ["cálido especiado", "cuero", "afrutado", "ámbar"],
+    "familias": ["calido-especiado", "cuero", "afrutado", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "El jengibre picante abre paso a la fruta maninka, de matiz exótico entre ron y fruta de la pasión. Un cuero suave y cálido cierra este perfume claramente nocturno.",
+    "fuentes": ["https://www.hugoboss.com/us/boss-the-scent-eau-de-toilette-100-ml-%E2%80%93-3.4-fl-oz/hbna58228609_999.html", "https://www.nordstrom.com/s/the-scent-eau-de-toilette/4127430", "https://www.amazon.co.uk/Hugo-Boss-Scent-Eau-Toilette/dp/B012NOWOAO"]
+  },
+  {
+    "nombre": "Hugo Man",
+    "marca": "Hugo Boss",
+    "concentracion": "EDT",
+    "anio": 1995,
+    "notas": {
+      "salida": ["Manzana", "Lavanda", "Menta", "Pomelo", "Albahaca"],
+      "corazon": ["Salvia", "Geranio", "Clavel", "Jazmín"],
+      "fondo": ["Abeto", "Cedro", "Pachulí"]
+    },
+    "acordes": ["verde", "aromático", "fresco", "amaderado"],
+    "familias": ["verde", "aromatico", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Manzana verde crujiente y hierbas aromáticas para un frescor muy noventero. El bálsamo de abeto le pone un fondo resinoso y algo ahumado que lo distingue.",
+    "fuentes": ["https://www.hugoboss.com/us/hugo-man-eau-de-toilette-125-ml/hbna58097774_999.html", "https://perfumecity.com/products/hugo-cologne-by-hugo-boss", "https://www.caretobeauty.com/us/hugo-boss-hugo-man-eau-de-toilette-75ml/"]
+  },
+  {
+    "nombre": "Boss Bottled Night",
+    "marca": "Hugo Boss",
+    "concentracion": "EDT",
+    "anio": 2010,
+    "notas": {
+      "salida": ["Lavanda", "Hojas de abedul"],
+      "corazon": ["Cardamomo", "Violeta", "Jazmín"],
+      "fondo": ["Louro amarelo", "Sándalo", "Almizcle"]
+    },
+    "acordes": ["amaderado", "aromático", "almizclado"],
+    "familias": ["amaderado", "aromatico", "almizclado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un amaderado suave y discreto, con lavanda y hojas de abedul al principio. La violeta y el cardamomo aportan un matiz floral y especiado antes de un fondo cremoso de maderas y almizcle.",
+    "fuentes": ["https://www.fragranceoutlet.com/products/hugo-boss-bottled-night-mens-eau-de-toilette-spray", "https://www.caretobeauty.com/us/hugo-boss-boss-bottled-night-eau-de-toilette-50ml/", "https://shop.frankfurt-airport.com/en-US/product/boss-bottled-night-eau-de-toilette-200-ml_107381e0186d7f9c"]
+  },
+  {
+    "nombre": "Light Blue pour Homme",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDT",
+    "anio": 2007,
+    "notas": {
+      "salida": ["Mandarina", "Pomelo", "Bergamota", "Enebro"],
+      "corazon": ["Romero", "Pimienta de Sichuan", "Palo de rosa"],
+      "fondo": ["Almizcle", "Incienso", "Musgo de roble"]
+    },
+    "acordes": ["cítrico", "aromático", "fresco", "amaderado"],
+    "familias": ["citrico", "aromatico", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Un cítrico mediterráneo muy luminoso, con mandarina y pomelo helado. El romero y la pimienta de Sichuan le dan chispa y el fondo de almizcle e incienso lo mantiene limpio.",
+    "fuentes": ["https://basenotes.com/fragrances/light-blue-pour-homme-by-dolce-gabbana.26126902", "https://southbeachperfumes.com/blogs/the-fragrance-encyclopedia-by-south-beach-perfumes/light-blue-pour-homme-by-dolce-gabbana-notes-longevity-review-complete-guide"]
+  },
+  {
+    "nombre": "Light Blue Eau Intense pour Homme",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": ["Pomelo", "Mandarina"],
+      "corazon": ["Notas marinas", "Enebro"],
+      "fondo": ["Maderas ambaradas", "Almizcle"]
+    },
+    "acordes": ["marino", "cítrico", "fresco", "amaderado"],
+    "familias": ["marino", "citrico", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Más salino y persistente que el original: cítricos jugosos sobre un acorde de agua de mar y enebro. Las maderas ambaradas y el almizcle le dan un fondo limpio y duradero.",
+    "fuentes": ["https://perfumania.com/products/light-blue-eau-intense-by-dolce-and-gabbana-for-men-eau-de-parfum-spray", "https://www.decantx.com/products/dolce-gabbana-light-blue-eau-intense-pour-homme-eau-de-parfum-for-men"]
+  },
+  {
+    "nombre": "The One for Men",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": ["Pomelo", "Cilantro", "Albahaca"],
+      "corazon": ["Cardamomo", "Jengibre", "Azahar"],
+      "fondo": ["Ámbar", "Tabaco", "Cedro"]
+    },
+    "acordes": ["ámbar", "tabaco", "cálido especiado", "amaderado"],
+    "familias": ["ambar", "tabaco", "calido-especiado", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Versión más densa del The One clásico, con especias suaves y azahar en el corazón. El tabaco y el ámbar del fondo le dan un carácter cálido y elegante para la noche.",
+    "fuentes": ["https://www.jomashop.com/dolce-and-gabbana-perfume-thomes34-a.html", "https://basenotes.com/fragrances/the-one-for-men-eau-de-parfum-by-dolce-gabbana.26147634", "https://www.decantx.com/products/dolce-gabbana-the-one-for-men-eau-de-parfum-for-men"]
+  },
+  {
+    "nombre": "The One for Men",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDT",
+    "anio": 2008,
+    "notas": {
+      "salida": ["Pomelo", "Cilantro", "Albahaca"],
+      "corazon": ["Cardamomo", "Jengibre", "Azahar"],
+      "fondo": ["Tabaco", "Ámbar gris", "Cedro"]
+    },
+    "acordes": ["tabaco", "cálido especiado", "ámbar", "amaderado"],
+    "familias": ["tabaco", "calido-especiado", "ambar", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un especiado oriental de tabaco refinado, con salida de pomelo y hierbas. El cardamomo y el jengibre lo calientan y el fondo ambarado y amaderado lo hace suave y pulido.",
+    "fuentes": ["https://www.parfumo.com/Perfumes/Dolce_Gabbana/The_One_for_Men", "https://basenotes.com/fragrances/the-one-for-men-by-dolce-gabbana.26122674", "https://www.fragrancenet.com/cologne/dolce-and-gabbana/the-one/edt"]
+  },
+  {
+    "nombre": "K by Dolce&Gabbana",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Naranja sanguina", "Limón", "Enebro", "Cardamomo"],
+      "corazon": ["Pimienta de Jamaica", "Geranio", "Salvia esclarea", "Lavanda", "Higo"],
+      "fondo": ["Cedro", "Pachulí", "Vetiver", "Nagarmotha"]
+    },
+    "acordes": ["aromático", "cítrico", "amaderado", "especiado"],
+    "familias": ["aromatico", "citrico", "amaderado", "especiado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Cítricos sicilianos y enebro en la salida, con un corazón aromático de lavanda, salvia y leche de higo. El fondo de cedro, vetiver y pachulí lo vuelve más profundo y amaderado.",
+    "fuentes": ["https://www.perfumerflavorist.com/fragrance/fine-fragrance/news/21874144/dolce-gabbana-launches-k-by-dolce-gabbana-eau-de-parfum", "https://escentual.com/blogs/editorial/dolce-gabbana-k-eau-de-parfum-review", "https://www.johnlewis.com/dolce-gabbana-k-by-dolce-gabbana-eau-de-parfum/p5089217"]
+  },
+  {
+    "nombre": "The One Mysterious Night",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": ["Azafrán", "Pomelo"],
+      "corazon": ["Rosa", "Oud", "Salvia esclarea"],
+      "fondo": ["Ámbar", "Maderas preciosas", "Labdanum", "Haba tonka"]
+    },
+    "acordes": ["oriental", "ámbar", "amaderado", "especiado"],
+    "familias": ["oriental", "ambar", "amaderado", "especiado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un oriental oscuro de azafrán, rosa y oud, lejos del tono tabaco del The One. El ámbar, el labdanum y el haba tonka le dan un fondo resinoso y cálido para ocasiones especiales.",
+    "fuentes": ["https://www.decanthouse.com/dolce-gabbana-the-one-mysterious-night-samples", "https://www.maxaroma.com/fragrance/men/dolce-gabbana-the-one-mysterious-night/pid/26742/3", "https://decantboutique.com/product/dolce-gabbana-the-one-mysterious-night-edp/"]
+  },
+  {
+    "nombre": "Gentleman",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": ["Pimienta negra", "Lavanda", "Bergamota"],
+      "corazon": ["Iris", "Clavo", "Canela"],
+      "fondo": ["Vainilla", "Bálsamo de Tolú", "Haba tonka", "Benjuí", "Pachulí"]
+    },
+    "acordes": ["dulce", "atalcado", "especiado", "amaderado"],
+    "familias": ["dulce", "atalcado", "especiado", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Pimienta negra y lavanda abren paso a un iris empolvado con especias cálidas. Con las horas manda la vainilla negra, arropada por bálsamos y pachulí.",
+    "fuentes": ["https://basenotes.com/fragrances/gentleman-eau-de-parfum-by-givenchy.26157517", "https://www.parfumo.com/Perfumes/Givenchy/Gentleman_Givenchy_Eau_de_Parfum", "https://www.olfastory.com/en/perfume/gentleman-eau-de-parfum"]
+  },
+  {
+    "nombre": "Gentleman Réserve Privée",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Whisky", "Bergamota"],
+      "corazon": ["Iris", "Castaña", "Benjuí"],
+      "fondo": ["Cedro", "Vetiver", "Pachulí"]
+    },
+    "acordes": ["atalcado", "amaderado", "dulce", "resinoso"],
+    "familias": ["atalcado", "amaderado", "dulce", "resinoso"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Iris y whisky se dan la mano en un perfume de aire licoroso y empolvado. La castaña y el benjuí le aportan dulzor tostado sobre un fondo de cedro y vetiver.",
+    "fuentes": ["https://www.dillards.com/p/givenchy-gentleman-eau-de-parfum-reserve-privee/514320761", "https://www.ulta.com/p/gentleman-eau-de-parfum-reserve-privee-pimprod2031535?sku=2595940", "https://www.sephora.com/product/givenchy-gentleman-eau-de-parfum-reserve-privee-P481707"]
+  },
+  {
+    "nombre": "Gentleman Society",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": ["Salvia", "Cardamomo"],
+      "corazon": ["Narciso", "Vetiver"],
+      "fondo": ["Cedro", "Sándalo", "Vainilla"]
+    },
+    "acordes": ["amaderado", "floral", "aromático"],
+    "familias": ["amaderado", "floral", "aromatico"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un amaderado floral poco habitual en perfumería masculina, con el narciso como protagonista junto a varios vetiveres. La salvia lo abre fresco y la vainilla suaviza el fondo de maderas.",
+    "fuentes": ["https://www.givenchybeauty.com/int/en/p/gentleman-society-F10100192.html", "https://www.notino.co.uk/givenchy/gentleman-society-eau-de-parfum-for-men/"]
+  },
+  {
+    "nombre": "Gentleman Society Ambrée",
+    "marca": "Givenchy",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": ["Salvia", "Enebro", "Nuez moscada"],
+      "corazon": ["Narciso", "Vetiver", "Sándalo"],
+      "fondo": ["Tabaco", "Bálsamo de Perú", "Vainilla", "Ámbar"]
+    },
+    "acordes": ["ámbar", "amaderado", "tabaco", "floral"],
+    "familias": ["ambar", "amaderado", "tabaco", "floral"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "La versión ambarada de Gentleman Society conserva el narciso y el vetiver, pero los envuelve en tabaco, bálsamo y vainilla. Es más cálida y densa, pensada para el invierno.",
+    "fuentes": ["https://www.givenchybeauty.com/us/p/gentleman-society-ambree-F10100219.html", "https://www.ulta.com/p/gentleman-society-ambree-eau-de-parfum-pimprod2050477?sku=2634921", "https://www.sephora.com/product/gentleman-society-ambree-eau-de-parfum-P516000"]
+  },
+  {
+    "nombre": "Pi",
+    "marca": "Givenchy",
+    "concentracion": "EDT",
+    "anio": 1998,
+    "notas": {
+      "salida": ["Mandarina", "Estragón", "Romero", "Albahaca"],
+      "corazon": ["Anís", "Neroli", "Geranio", "Lirio de los valles"],
+      "fondo": ["Vainilla", "Almendra", "Haba tonka", "Benjuí", "Cedro"]
+    },
+    "acordes": ["dulce", "ámbar", "aromático", "gourmand"],
+    "familias": ["dulce", "ambar", "aromatico", "gourmand"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Hierbas aromáticas y anís dan paso a un fondo muy avainillado y almendrado. Es un clásico dulce y envolvente que funciona mejor con frío.",
+    "fuentes": ["https://southbeachperfumes.com/blogs/the-fragrance-encyclopedia-by-south-beach-perfumes/pi-by-givenchy-notes-longevity-review-complete-guide", "https://www.sabina.com/en/mens-perfumes/391-pi-eau-de-toilette-de-givenchy.html", "https://www.osmoz.com/perfumes/givenchy/866/pi"]
+  },
+  {
+    "nombre": "Hero",
+    "marca": "Burberry",
+    "concentracion": "EDT",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Bergamota"],
+      "corazon": ["Cedro"],
+      "fondo": ["Pimienta negra", "Enebro"]
+    },
+    "acordes": ["amaderado", "aromático", "fresco"],
+    "familias": ["amaderado", "aromatico", "fresco"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Un amaderado fresco y sencillo, construido sobre un trío de cedros. La bergamota le da luz y la pimienta negra con enebro un acabado limpio y vivo.",
+    "fuentes": ["https://www.sephora.com/product/burberry-hero-eau-de-toilette-P475076", "https://www.nordstrom.com/s/hero-eau-de-toilette/6478130", "https://perfumecity.com/products/burberry-hero-cologne"]
+  },
+  {
+    "nombre": "Hero",
+    "marca": "Burberry",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Pino", "Olíbano"],
+      "corazon": ["Benjuí", "Incienso"],
+      "fondo": ["Cedro"]
+    },
+    "acordes": ["amaderado", "resinoso", "aromático"],
+    "familias": ["amaderado", "resinoso", "aromatico"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Parte de los mismos cedros que el Hero en eau de toilette, pero los oscurece con agujas de pino, incienso y benjuí. Resulta más resinoso y cálido, con aire de bosque en invierno.",
+    "fuentes": ["https://www.olfastory.com/en/perfume/burberry-hero-eau-de-parfum/composition", "https://decantjo.com/burberry-hero-edp/", "https://www.decantx.com/products/burberry-hero-eau-de-parfum-for-men"]
+  },
+  {
+    "nombre": "London for Men",
+    "marca": "Burberry",
+    "concentracion": "EDT",
+    "anio": 2006,
+    "notas": {
+      "salida": ["Bergamota", "Lavanda", "Canela", "Pimienta negra"],
+      "corazon": ["Cuero", "Mimosa"],
+      "fondo": ["Tabaco", "Madera de gaiac", "Opopónaco", "Musgo de roble"]
+    },
+    "acordes": ["tabaco", "cálido especiado", "cuero", "aromático"],
+    "familias": ["tabaco", "calido-especiado", "cuero", "aromatico"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Lavanda y canela abren un perfume con aire de abrigo de lana y chimenea. El cuero y la hoja de tabaco dominan el desarrollo, con un fondo resinoso de opopónaco y musgo.",
+    "fuentes": ["https://leparfumier.com/en/products/burberry-london-for-men-eau-de-toilette", "https://thecollectionperfumes.com/products/burberry-london-3-4-oz-edt-for-men", "https://www.lesparfumsspecialties.com/product/london-eau-de-toilette-burberry-for-men/5330"]
+  },
+  {
+    "nombre": "Mr. Burberry",
+    "marca": "Burberry",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": ["Pomelo", "Estragón", "Cardamomo"],
+      "corazon": ["Cedro", "Hoja de abedul", "Nuez moscada"],
+      "fondo": ["Vetiver", "Madera de gaiac", "Sándalo"]
+    },
+    "acordes": ["aromático", "amaderado", "verde", "cítrico"],
+    "familias": ["aromatico", "amaderado", "verde", "citrico"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Un amaderado aromático de estilo clásico, con pomelo y estragón dando un arranque verde. El fondo de vetiver, gaiac y sándalo lo hace sobrio y adecuado para el día a día.",
+    "fuentes": ["http://www.thehappysloths.com/2016/06/mr-burberry-eau-de-toilette-review.html", "https://surrendertochance.com/burberry-mr-burberry-edt/"]
+  },
+  {
+    "nombre": "Explorer",
+    "marca": "Montblanc",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Bergamota", "Pimienta rosa", "Salvia esclarea"],
+      "corazon": ["Vetiver", "Cuero"],
+      "fondo": ["Ambroxán", "Akigalawood", "Pachulí", "Cacao"]
+    },
+    "acordes": ["aromático", "amaderado", "cuero"],
+    "familias": ["aromatico", "amaderado", "cuero"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Amaderado aromático versátil, con bergamota y pimienta rosa al inicio. El vetiver y un toque de cuero llevan a un fondo seco de pachulí y ambroxán que dura bastante.",
+    "fuentes": ["https://www.theperfumegirl.com/perfumes/fragrances/montblanc/montblanc-explorer/", "https://www.escentual.com/blog/2019/10/16/montblanc-explorer-eau-de-parfum-review/", "https://basenotes.com/fragrances/explorer-by-montblanc.26158161"]
+  },
+  {
+    "nombre": "Legend",
+    "marca": "Montblanc",
+    "concentracion": "EDT",
+    "anio": 2011,
+    "notas": {
+      "salida": ["Bergamota", "Lavanda", "Hojas de piña"],
+      "corazon": ["Jazmín", "Cedro", "Rosa"],
+      "fondo": ["Musgo de roble", "Sándalo", "Haba tonka", "Ámbar"]
+    },
+    "acordes": ["fougère", "aromático", "afrutado", "amaderado"],
+    "familias": ["fougere", "aromatico", "afrutado", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Una fougère fresca y amable, con lavanda y un matiz frutal en la salida. El fondo de sándalo, musgo y haba tonka la hace cómoda para cualquier día.",
+    "fuentes": ["https://www.montblanc.com/en-us/legend-eau-de-toilette-100-ml-MB107460.html", "https://www.dillards.com/p/Mont-Blanc-Legend-Eau-de-Toilette-Spray/503089736", "https://www.decantx.com/products/montblanc-legend-eau-de-toilette-for-men"]
+  },
+  {
+    "nombre": "Legend Spirit",
+    "marca": "Montblanc",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": ["Pimienta rosa", "Pomelo", "Bergamota"],
+      "corazon": ["Lavanda", "Cardamomo", "Notas acuáticas"],
+      "fondo": ["Almizcle blanco", "Maderas blancas", "Cashmeran", "Musgo de roble"]
+    },
+    "acordes": ["fresco", "aromático", "almizclado", "cítrico"],
+    "familias": ["fresco", "aromatico", "almizclado", "citrico"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Ligero y transparente, con pomelo y pimienta rosa sobre un corazón acuático de lavanda. El almizcle blanco y las maderas claras le dan un acabado limpio, ideal para el calor.",
+    "fuentes": ["https://www.montblanc-boutique-cannes.com/en/products/montblanc-legend-spirit-eau-de-toilette-100-ml", "https://www.decantx.com/products/montblanc-legend-spirit-eau-de-toilette-for-men", "http://www.thehappysloths.com/2016/04/montblanc-legend-spirit-eau-de-toilette-review.html"]
+  }
+]

@@ -1,0 +1,816 @@
+[
+  {
+    "nombre": "Bitter Peach",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Melocotón", "Naranja sanguina", "Cardamomo", "Heliotropo"],
+      "corazon": ["Ron", "Coñac", "Davana", "Jazmín"],
+      "fondo": ["Vainilla", "Sándalo", "Pachulí", "Haba tonka", "Benjuí", "Labdanum", "Estoraque", "Cashmeran", "Vetiver"]
+    },
+    "acordes": ["afrutado", "licoroso", "dulce", "balsámico"],
+    "familias": ["afrutado", "gourmand", "oriental", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un melocotón maduro y jugoso empapado en licores, con el ron y el coñac dándole un punto embriagador. Se asienta sobre una base cremosa de vainilla, maderas y bálsamos que lo vuelve envolvente. Pensado para noches frías y para quien quiere un dulzor adulto, nada infantil.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/bitter-peach-by-tom-ford.26161752",
+      "https://www.olfastory.com/en/perfume/bitter-peach/composition"
+    ]
+  },
+  {
+    "nombre": "Soleil Blanc",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": ["Pistacho", "Bergamota", "Cardamomo", "Pimienta rosa"],
+      "corazon": ["Ylang-ylang", "Jazmín", "Tuberosa"],
+      "fondo": ["Benjuí", "Ámbar", "Haba tonka", "Coco"]
+    },
+    "acordes": ["floral blanco", "solar", "ambarado", "cremoso"],
+    "familias": ["floral", "ambar", "dulce"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Evoca la piel caliente después de un día de playa: flores blancas solares, un toque de coco y un fondo ambarado. El pistacho y el cardamomo de la salida le dan un matiz cremoso y algo especiado. Luminoso y relajado, brilla sobre todo con calor.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/soleil-blanc/composition",
+      "https://www.fragrancex.com/products/tom-ford/tom-ford-soleil-blanc-perfume"
+    ]
+  },
+  {
+    "nombre": "Black Orchid",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2006,
+    "notas": {
+      "salida": ["Trufa", "Grosella negra", "Bergamota", "Mandarina", "Ylang-ylang", "Gardenia", "Jazmín"],
+      "corazon": ["Orquídea", "Especias", "Notas afrutadas", "Madera de loto"],
+      "fondo": ["Pachulí", "Vainilla", "Incienso", "Ámbar", "Sándalo", "Vetiver", "Cacao"]
+    },
+    "acordes": ["oriental", "floral oscuro", "terroso", "chocolate"],
+    "familias": ["oriental", "floral", "gourmand", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Oscuro y opulento, mezcla flores densas con un matiz terroso de trufa y un fondo de chocolate, pachulí e incienso. Tiene mucha presencia y una estela que no pasa desapercibida. Es un perfume de noche y de frío, para quien busca algo dramático.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/black-orchid-eau-de-parfum-by-tom-ford.26125725",
+      "https://www.olfastory.com/en/perfume/black-orchid",
+      "https://www.osmoz.com/perfumes/tom-ford/2704/black-orchid"
+    ]
+  },
+  {
+    "nombre": "Noir de Noir",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2007,
+    "notas": {
+      "salida": ["Azafrán"],
+      "corazon": ["Rosa", "Trufa", "Notas florales"],
+      "fondo": ["Pachulí", "Vainilla", "Oud", "Musgo"]
+    },
+    "acordes": ["rosa oscura", "chipre", "amaderado", "terroso"],
+    "familias": ["chipre", "oriental", "floral", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Una rosa negra y aterciopelada rodeada de azafrán, trufa y un fondo terroso de pachulí, oud y musgo. La vainilla suaviza el conjunto sin quitarle su aire sombrío. Es denso y muy nocturno, ideal para el invierno.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/noir-de-noir/composition",
+      "https://www.fragrancefragrance.com/fragrances/tom-ford-noir-de-noir-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Rose Prick",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Pimienta de Sichuan", "Cúrcuma"],
+      "corazon": ["Rosa"],
+      "fondo": ["Pachulí", "Haba tonka"]
+    },
+    "acordes": ["rosa", "especiado", "terroso"],
+    "familias": ["floral", "especiado", "amaderado"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un ramo de varias rosas con espinas: la pimienta de Sichuan y la cúrcuma le dan un arranque picante y vibrante. Después el pachulí y la tonka redondean la flor con un fondo cálido y terroso. Una rosa moderna, con carácter y fácil de llevar en entretiempo.",
+    "fuentes": [
+      "https://www.temptalia.com/tom-ford-rose-prick-perfume-review/",
+      "https://reallyree.com/tom-ford-rose-prick-eau-de-parfum-review/",
+      "https://www.fragrancenet.com/perfume/tom-ford/tom-ford-rose-prick/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Vanilla Sex",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": null,
+    "notas": {
+      "salida": ["Almendra amarga"],
+      "corazon": ["Vainilla", "Notas florales"],
+      "fondo": ["Sándalo", "Haba tonka", "Vainilla", "Ámbar"]
+    },
+    "acordes": ["vainilla", "almendrado", "cremoso", "amaderado"],
+    "familias": ["gourmand", "dulce", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Una vainilla protagonista que abre con un toque de almendra amarga casi de mazapán. Con el tiempo se vuelve cremosa y cálida sobre sándalo y tonka. Es un perfume de piel, cómodo y sensual, muy apetecible en los meses fríos.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/vanilla-sex/composition",
+      "https://www.scentedsamples.co.uk/products/tom-ford-vanilla-sex"
+    ]
+  },
+  {
+    "nombre": "Ombré Leather",
+    "marca": "Tom Ford",
+    "concentracion": "PARFUM",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Hoja de violeta", "Cedro"],
+      "corazon": ["Jazmín", "Iris"],
+      "fondo": ["Cuero", "Notas amaderadas", "Tabaco"]
+    },
+    "acordes": ["cuero", "amaderado", "floral", "tabaco"],
+    "familias": ["cuero", "amaderado", "floral", "tabaco"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Versión más concentrada y redonda del cuero de la casa, con hoja de violeta y cedro en la entrada. El jazmín y el iris aportan suavidad antes de un fondo de cuero, maderas y tabaco verde. Profundo y elegante, rinde mejor con frío y por la noche.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/tom-ford-ombre-leather-parfum/composition",
+      "https://leparfumier.com/en/products/tom-ford-ombre-leather-pour-homme-parfum",
+      "https://www.jomashop.com/tom-ford-unisex-ombre-leather-edp-spray-3-4-oz-fragrances-888066117692.html"
+    ]
+  },
+  {
+    "nombre": "Loewe 7",
+    "marca": "Loewe",
+    "concentracion": "EDT",
+    "anio": 2010,
+    "notas": {
+      "salida": ["Pimienta negra", "Manzana"],
+      "corazon": ["Incienso", "Neroli", "Rosa", "Lirio de los valles"],
+      "fondo": ["Cedro", "Vetiver", "Almizcle"]
+    },
+    "acordes": ["amaderado", "especiado", "incienso"],
+    "familias": ["amaderado", "especiado", "resinoso"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Combina el chispazo de la pimienta y la manzana roja con un corazón de incienso suavizado por flores. El cedro y el vetiver le dan un fondo seco y elegante. Es un amaderado sobrio y versátil, válido tanto para la oficina como para salir.",
+    "fuentes": [
+      "https://www.primor.eu/es_es/loewe-loewe-7-112448.html",
+      "https://www.perfumeriasana.com/loewe-7-eau-de-toilette/31333",
+      "https://makeup.es/product/18558/"
+    ]
+  },
+  {
+    "nombre": "Solo Loewe",
+    "marca": "Loewe",
+    "concentracion": "EDT",
+    "anio": 2004,
+    "notas": {
+      "salida": ["Mandarina", "Guayaba", "Lavanda", "Limón", "Bergamota", "Romero", "Tomillo"],
+      "corazon": ["Pimienta rosa", "Canela", "Nuez moscada", "Menta", "Alcaravea", "Anís", "Aldehídos"],
+      "fondo": ["Ámbar", "Almizcle", "Musgo de roble", "Vainilla", "Notas amaderadas"]
+    },
+    "acordes": ["aromático", "especiado", "cítrico", "amaderado"],
+    "familias": ["aromatico", "calido-especiado", "amaderado", "citrico"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Abre cítrico y aromático, con lavanda y hierbas, y enseguida se calienta con canela, anís y nuez moscada. El fondo de ámbar, vainilla y musgo lo deja suave y algo dulce. Un clásico masculino cómodo, con un toque especiado muy reconocible.",
+    "fuentes": [
+      "https://makeup.es/product/19589/",
+      "https://www.perfumenvio.com/es/loewe-solo-loewe-men-edt-100-ml.html",
+      "https://www.samparfums.es/es/fragancias-masculinas/loewe-solo-eau-de-toilette-13050.html"
+    ]
+  },
+  {
+    "nombre": "Esencia",
+    "marca": "Loewe",
+    "concentracion": "EDT",
+    "anio": 1988,
+    "notas": {
+      "salida": ["Bergamota", "Limón", "Estragón", "Lavanda", "Bayas de enebro", "Gálbano", "Petit grain"],
+      "corazon": ["Salvia esclarea", "Nuez moscada", "Albahaca", "Jazmín", "Lirio de los valles", "Rosa", "Geranio", "Neroli"],
+      "fondo": ["Cuero", "Haba tonka", "Sándalo", "Ámbar", "Almizcle", "Pachulí", "Musgo de roble", "Vetiver", "Cedro"]
+    },
+    "acordes": ["aromático", "verde", "cuero", "amaderado"],
+    "familias": ["aromatico", "cuero", "chipre", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un masculino de corte clásico que empieza herbal y verde, con estragón, lavanda y enebro. Pasa por un corazón especiado y floral hasta asentarse en un fondo de cuero, musgo y maderas. Serio y con mucha personalidad, encaja mejor en otoño e invierno.",
+    "fuentes": [
+      "https://makeup.es/product/19587/",
+      "https://www.primor.eu/es_es/loewe-esencia-pour-homme-112450.html?fjs_rpid=4AM02162",
+      "https://perfumesdemarca.com.mx/products/esencia-pour-homme-de-loewe-edt-100ml-para-hombre"
+    ]
+  },
+  {
+    "nombre": "Agua de Loewe Él",
+    "marca": "Loewe",
+    "concentracion": "EDT",
+    "anio": 2009,
+    "notas": {
+      "salida": ["Yuzu", "Bergamota", "Pomelo", "Mandarina"],
+      "corazon": ["Piña", "Manzana", "Grosella negra"],
+      "fondo": ["Almizcle", "Cedro", "Sándalo", "Musgo de roble"]
+    },
+    "acordes": ["cítrico", "afrutado", "acuático", "amaderado"],
+    "familias": ["citrico", "afrutado", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Una explosión de cítricos con yuzu y pomelo que se apoya en frutas jugosas como la piña y la manzana. Un fondo limpio de almizcle y maderas claras lo mantiene ligero. Perfecto para el calor y para el día a día.",
+    "fuentes": [
+      "https://www.blueperfumeria.com/products/agua-de-loewe-el-eau-de-toilette-150ml-hombre",
+      "https://www.outletparfum.es/producto/agua-de-loewe-el-eau-de-toilettte-50ml/",
+      "https://perfumesdemarca.com.mx/products/agua-de-loewe-el-de-loewe-edt-150ml-para-hombre"
+    ]
+  },
+  {
+    "nombre": "Loewe pour Homme",
+    "marca": "Loewe",
+    "concentracion": "EDT",
+    "anio": 1974,
+    "notas": {
+      "salida": ["Limón", "Albahaca", "Lavanda", "Mandarina"],
+      "corazon": ["Geranio", "Lirio de los valles"],
+      "fondo": ["Musgo de roble", "Vetiver", "Sándalo", "Ámbar"]
+    },
+    "acordes": ["fougère", "aromático", "cítrico", "musgoso"],
+    "familias": ["fougere", "aromatico", "citrico", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Un fougère de la vieja escuela: cítricos, albahaca y lavanda sobre un fondo de musgo de roble y vetiver. Huele a limpio y a afeitado clásico, con elegancia discreta. Funciona sobre todo de día y en temperaturas templadas.",
+    "fuentes": [
+      "https://beautyhouse.com/products/loewe-pour-homme-eau-de-toilette-for-men",
+      "https://www.elcorteingles.es/perfumeria/A20618246-8426017052993-pr-eau-de-toilette-loewe-pour-homme-150-ml-loewe-150-ml/",
+      "https://www.parfumo.com/Perfumes/Loewe/Loewe_para_Hombre"
+    ]
+  },
+  {
+    "nombre": "Agua Fresca",
+    "marca": "Adolfo Domínguez",
+    "concentracion": "EDT",
+    "anio": 1993,
+    "notas": {
+      "salida": ["Petit grain", "Bergamota", "Mandarina", "Mejorana", "Abrótano"],
+      "corazon": ["Lavanda", "Romero", "Cilantro", "Bayas de enebro", "Pimienta negra", "Salvia esclarea"],
+      "fondo": ["Vetiver", "Pino", "Musgo de roble", "Sándalo", "Almizcle", "Pachulí"]
+    },
+    "acordes": ["aromático", "fougère", "cítrico", "verde"],
+    "familias": ["fougere", "aromatico", "citrico", "verde"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Fresco y herbal, abre con cítricos y mejorana y continúa con lavanda, romero y enebro. El fondo de vetiver, pino y musgo le da un aire de bosque mediterráneo. Un clásico ligero y sin complicaciones para el día y el buen tiempo.",
+    "fuentes": [
+      "https://www.notino.es/adolfo-dominguez/agua-fresca-for-men-eau-de-toilette-para-hombre/",
+      "https://elcorteingles.es/perfumeria/A42972948-eau-de-toilette-agua-fresca-120-ml-adolfo-dominguez",
+      "https://www.druni.es/agua-fresca-adolfo-dominguez-eau-toilette-hombre"
+    ]
+  },
+  {
+    "nombre": "Blue Seduction",
+    "marca": "Antonio Banderas",
+    "concentracion": "EDT",
+    "anio": 2007,
+    "notas": {
+      "salida": ["Melón", "Bergamota", "Menta", "Grosella negra"],
+      "corazon": ["Notas marinas", "Manzana", "Cardamomo", "Nuez moscada", "Café"],
+      "fondo": ["Ámbar", "Notas amaderadas"]
+    },
+    "acordes": ["acuático", "afrutado", "fresco"],
+    "familias": ["marino", "fresco", "afrutado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Un acuático afrutado con melón, menta y manzana verde que transmite frescor inmediato. Un toque de especias y café le da algo de calidez antes de un fondo ambarado y amaderado. Sencillo y agradable para el verano y el uso diario.",
+    "fuentes": [
+      "https://perfumesdelolimpo.com/producto/blue-seduction-antonio-banderas-200ml-edt-hombre/",
+      "https://www.bellaroma.mx/antonio-banderas-blue-seduction-perfume-hombre-2/",
+      "https://www.parfumerie.com.ar/blue-seduction-for-men-edt-50ml-new-rv152070"
+    ]
+  },
+  {
+    "nombre": "The Icon",
+    "marca": "Antonio Banderas",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Pomelo", "Pimienta negra", "Enebro"],
+      "corazon": ["Cuero de gamuza", "Lavanda", "Ciprés"],
+      "fondo": ["Benjuí", "Labdanum", "Pachulí", "Vetiver"]
+    },
+    "acordes": ["cuero", "aromático", "amaderado", "ambarado"],
+    "familias": ["cuero", "aromatico", "amaderado", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Abre con pomelo y pimienta y pasa a un corazón de ante suave con lavanda y ciprés. El fondo resinoso de benjuí, ládano y pachulí le da calidez y duración. Un masculino moderno con toque de cuero, cómodo en los meses frescos.",
+    "fuentes": [
+      "https://www.tiendasekono.com/the-icon-edp-100-ml-antonio-b61999332-5002076.html",
+      "https://aromasyrecuerdos.com/producto/the-icon-the-perfume-eau-de-parfum-antonio-banderas-hombres/",
+      "https://www.donbosco.com.uy/catalogo/the-icon-eau-de-parfum-antonio-banderas-100-ml_00230079_0023079"
+    ]
+  },
+  {
+    "nombre": "Massimo Dutti",
+    "marca": "Massimo Dutti",
+    "concentracion": "EDT",
+    "anio": 1988,
+    "notas": {
+      "salida": ["Lavanda", "Bergamota", "Limón"],
+      "corazon": ["Jazmín", "Nuez moscada", "Clavo", "Canela", "Lirio de los valles"],
+      "fondo": ["Almizcle", "Labdanum", "Sándalo", "Pachulí", "Musgo de roble"]
+    },
+    "acordes": ["fougère", "aromático", "especiado", "musgoso"],
+    "familias": ["fougere", "aromatico", "especiado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA"],
+    "resumen": "Un fougère clásico de lavanda y cítricos con un corazón de especias cálidas como el clavo y la canela. El fondo de musgo, ládano y pachulí le da un aire tradicional y pulcro. Discreto y fiable para el día.",
+    "fuentes": [
+      "https://cholloblog.com/chollo/eau-de-toilette-massimo-dutti-200-ml-por-solo-1195-euros-minimo-historico/",
+      "https://www.biuky.es/hombre/massimo-dutti/massimo-dutti-eau-de-toilette-100ml",
+      "https://www.carethy.es/salud-belleza/massimo-dutti/massimo-dutti-eau-de-toilette-200ml"
+    ]
+  },
+  {
+    "nombre": "For Him Bleu Noir",
+    "marca": "Narciso Rodriguez",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": ["Bergamota", "Pimienta negra"],
+      "corazon": ["Almizcle"],
+      "fondo": ["Cedro", "Ébano", "Vetiver", "Ámbar"]
+    },
+    "acordes": ["almizclado", "amaderado", "especiado"],
+    "familias": ["amaderado", "almizclado", "especiado"],
+    "estaciones": ["OTONO", "INVIERNO", "PRIMAVERA"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un almizcle limpio rodeado de maderas oscuras como el ébano y el cedro, con la bergamota y la pimienta dándole brillo al inicio. Es sobrio, elegante y muy pegado a la piel. Funciona bien en oficina y en citas, sobre todo con fresco.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/for-him-bleu-noir-eau-de-parfum/composition",
+      "https://www.lookfantastic.com/p/narciso-rodriguez-for-him-bleu-noir-eau-de-parfum-100ml/12127921/"
+    ]
+  },
+  {
+    "nombre": "For Him",
+    "marca": "Narciso Rodriguez",
+    "concentracion": "EDT",
+    "anio": 2007,
+    "notas": {
+      "salida": ["Hoja de violeta"],
+      "corazon": ["Almizcle"],
+      "fondo": ["Pachulí", "Ámbar"]
+    },
+    "acordes": ["almizclado", "amaderado", "ambarado"],
+    "familias": ["almizclado", "amaderado", "ambar"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Construido en torno a un almizcle denso y masculino, con un toque verde de hoja de violeta al principio. El pachulí y el ámbar le dan profundidad sin volverlo dulce. Minimalista y sensual, sirve para casi cualquier ocasión.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/him-eau-de-toilette",
+      "https://www.osmoz.com/perfumes/narciso-rodriguez/2566/for-him",
+      "https://fragrancelovers.com/products/narciso-rodriguez-for-him-edt"
+    ]
+  },
+  {
+    "nombre": "Only the Brave",
+    "marca": "Diesel",
+    "concentracion": "EDT",
+    "anio": 2009,
+    "notas": {
+      "salida": ["Limón", "Mandarina", "Cilantro"],
+      "corazon": ["Violeta", "Cedro"],
+      "fondo": ["Ámbar", "Cuero", "Benjuí", "Labdanum", "Estoraque"]
+    },
+    "acordes": ["cuero", "amaderado", "ambarado", "cítrico"],
+    "familias": ["cuero", "amaderado", "ambar", "citrico"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Arranca con cítricos limpios y un toque de cilantro, y se va volviendo más cálido con violeta y cedro. Termina en un fondo de cuero y resinas ambaradas con buena duración. Un masculino juvenil y versátil.",
+    "fuentes": [
+      "https://perfumeriacomas.com/es/diesel-only-the-brave-eau-de-toilette",
+      "https://www.perfumeriasana.com/diesel-only-the-brave-eau-de-toilette/37123",
+      "https://www.elcorteingles.es/perfumeria/A16586370-eau-de-toilette-only-the-brave-125-ml-diesel/"
+    ]
+  },
+  {
+    "nombre": "Fuel for Life Homme",
+    "marca": "Diesel",
+    "concentracion": "EDT",
+    "anio": 2007,
+    "notas": {
+      "salida": ["Pomelo", "Anís"],
+      "corazon": ["Lavanda", "Frambuesa"],
+      "fondo": ["Heliotropo", "Notas amaderadas"]
+    },
+    "acordes": ["aromático", "afrutado", "anisado", "dulce"],
+    "familias": ["aromatico", "afrutado", "fougere", "dulce"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Mezcla poco habitual de anís y pomelo que desemboca en lavanda con un toque de frambuesa. El heliotropo aporta un fondo suave y ligeramente almendrado. Desenfadado y dulce sin pasarse, cómodo en entretiempo.",
+    "fuentes": [
+      "https://makeup.es/product/9717/",
+      "https://perfumesdemarca.com.mx/products/fuel-for-life-homme-de-diesel-edt-125ml-para-hombre",
+      "https://perfumespararegalo.com/hombre/304-diesel-fuel-for-life-pour-homme-edt-sp.html"
+    ]
+  },
+  {
+    "nombre": "Fierce",
+    "marca": "Abercrombie & Fitch",
+    "concentracion": "EDC",
+    "anio": 2002,
+    "notas": {
+      "salida": ["Abeto", "Limón", "Naranja", "Cardamomo", "Petit grain", "Notas marinas"],
+      "corazon": ["Salvia esclarea", "Romero", "Lirio de los valles", "Rosa", "Jazmín"],
+      "fondo": ["Almizcle", "Vetiver", "Musgo de roble", "Palo de rosa"]
+    },
+    "acordes": ["aromático", "cítrico", "almizclado", "amaderado"],
+    "familias": ["aromatico", "fougere", "amaderado", "citrico"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Fresco y potente, con abeto y cítricos en la salida y un corazón aromático de romero y salvia. El fondo de almizcle, vetiver y musgo le da una estela limpia y persistente. Un masculino energético que funciona casi todo el año.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/fierce-by-abercrombie-fitch.26122434",
+      "https://www.decantx.com/products/abercrombie-fitch-fierce-eau-de-cologne-for-men",
+      "https://www.mensfragrance.co.uk/product/fierce-by-abercrombie-and-fitch/"
+    ]
+  },
+  {
+    "nombre": "Authentic Moment Man",
+    "marca": "Abercrombie & Fitch",
+    "concentracion": "EDT",
+    "anio": 2022,
+    "notas": {
+      "salida": ["Manzana", "Bergamota", "Ciprés", "Canela"],
+      "corazon": ["Neroli"],
+      "fondo": ["Sándalo", "Ámbar", "Almizcle", "Vainilla"]
+    },
+    "acordes": ["amaderado", "ambarado", "especiado", "afrutado"],
+    "familias": ["amaderado", "ambar", "fresco-especiado", "afrutado"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Abre con manzana y bergamota salpicadas de canela, con el ciprés aportando un matiz verde. El neroli da luz al corazón y el fondo de sándalo, ámbar y vainilla lo vuelve suave y cálido. Un perfume amable y fácil para el día.",
+    "fuentes": [
+      "https://lyko.com/en/abercrombie--fitch/abercrombie---fitch-authentic-moment-men-100-ml",
+      "https://makeupstore.com/product/689725/",
+      "https://www.decantx.com/products/abercrombie-fitch-authentic-moment-eau-de-toilette-for-men"
+    ]
+  },
+  {
+    "nombre": "Toy Boy",
+    "marca": "Moschino",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Bergamota", "Pera", "Elemí", "Pimienta rosa", "Nuez moscada"],
+      "corazon": ["Rosa", "Magnolia", "Clavo", "Lino"],
+      "fondo": ["Vetiver", "Cashmeran", "Sándalo", "Ámbar", "Almizcle"]
+    },
+    "acordes": ["floral", "especiado", "amaderado"],
+    "familias": ["floral", "especiado", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO", "PRIMAVERA"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un masculino con una rosa especiada en el centro, acompañada de pera, pimienta y clavo. El fondo de vetiver y cashmeran le da cuerpo amaderado y algo de suavidad. Original y con presencia, pensado para salir de noche.",
+    "fuentes": [
+      "https://www.aromas.es/moschino-toy-boy-perfume-hombre/113496M.html",
+      "https://www.primor.eu/es_es/moschino-toy-boy-edp-112400.html",
+      "https://perfumeriasgotta.com/es/9675-moschino/toy-boy-eau-de-parfum-hombre.html"
+    ]
+  },
+  {
+    "nombre": "This is Him!",
+    "marca": "Zadig & Voltaire",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": ["Pomelo", "Pimienta negra"],
+      "corazon": ["Incienso", "Vainilla"],
+      "fondo": ["Sándalo"]
+    },
+    "acordes": ["amaderado", "incienso", "vainilla"],
+    "familias": ["amaderado", "resinoso", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Pomelo y pimienta dan paso a un corazón de incienso ligeramente ahumado endulzado con vainilla. El sándalo cremoso cierra la composición con suavidad. Cálido y moderno, cómodo para el día a día en los meses frescos.",
+    "fuentes": [
+      "https://www.douglas.es/es/p/3001030845",
+      "https://www.druni.es/this-is-him-zadig-voltaire-eau-toilette-hombre",
+      "https://perfumeriasgotta.com/es/7581-zadig-voltaire/this-is-him-eau-de-toilette.html"
+    ]
+  },
+  {
+    "nombre": "Scuderia Ferrari Black",
+    "marca": "Ferrari",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": ["Manzana", "Ciruela", "Notas cítricas", "Bergamota", "Lima"],
+      "corazon": ["Canela", "Cardamomo", "Jazmín", "Rosa"],
+      "fondo": ["Vainilla", "Ámbar", "Cedro", "Almizcle"]
+    },
+    "acordes": ["especiado", "afrutado", "dulce", "amaderado"],
+    "familias": ["calido-especiado", "afrutado", "dulce", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Abre con manzana, ciruela y cítricos, y se calienta enseguida con canela y cardamomo. El fondo de vainilla, ámbar y cedro le da un dulzor acogedor. Asequible y agradable para el otoño y el invierno.",
+    "fuentes": [
+      "https://makeup.es/product/82057/",
+      "https://www.fahorro.com/perfume-scuderia-ferrari-black-eau-de-toilette-hombre-125ml.html",
+      "https://bixoto.com/es/p/ferrari-scuderia-black-eau-de-toilette-125-ml-s8302269"
+    ]
+  },
+  {
+    "nombre": "Voyage",
+    "marca": "Nautica",
+    "concentracion": "EDT",
+    "anio": 2006,
+    "notas": {
+      "salida": ["Manzana", "Notas verdes"],
+      "corazon": ["Loto", "Mimosa"],
+      "fondo": ["Cedro", "Almizcle", "Ámbar", "Musgo de roble"]
+    },
+    "acordes": ["acuático", "verde", "fresco", "amaderado"],
+    "familias": ["marino", "verde", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Un acuático verde con manzana y hojas frescas que sugiere brisa marina. El loto y la mimosa aportan un toque floral ligero sobre un fondo de cedro y almizcle. Limpio y económico, ideal para el calor y el uso diario.",
+    "fuentes": [
+      "https://www.nautica.com/nautica-voyage-3.4-oz.-eau-de-toilette/99350078119.html",
+      "https://www.scento.com/perfume-database/perfumes/nautica-voyage",
+      "https://perfumania.com/products/nautica-voyage-cologne-for-men-edt"
+    ]
+  },
+  {
+    "nombre": "Wave for Him",
+    "marca": "Hollister",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": ["Pomelo", "Yuzu", "Bambú"],
+      "corazon": ["Lavanda", "Ciprés", "Neroli"],
+      "fondo": ["Haba tonka", "Almizcle", "Sal", "Madera flotante"]
+    },
+    "acordes": ["aromático", "acuático", "cítrico", "fresco"],
+    "familias": ["aromatico", "marino", "citrico", "fresco"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Cítricos y hoja de bambú en la salida, seguidos de una lavanda fresca con ciprés y neroli. El fondo de madera flotante, sal y almizcle evoca la costa. Ligero y casual, pensado para el verano.",
+    "fuentes": [
+      "https://www.theperfumeshop.com/hollister/wave/eau-de-toilette-spray/p/71410EDTJU?varSel=1176601",
+      "https://www.beautytheshop.com/us/fragrance/man-fragrance/hollister-wave-for-him-eau-de-toilette-spray-30ml3",
+      "https://basenotes.com/fragrances/wave-for-him-by-hollister.26149804"
+    ]
+  },
+  {
+    "nombre": "Homme",
+    "marca": "Joop!",
+    "concentracion": "EDT",
+    "anio": 1989,
+    "notas": {
+      "salida": ["Azahar", "Mandarina", "Bergamota", "Limón"],
+      "corazon": ["Jazmín", "Heliotropo", "Lirio de los valles", "Canela", "Cardamomo"],
+      "fondo": ["Sándalo", "Haba tonka", "Pachulí", "Vainilla", "Miel", "Tabaco", "Vetiver"]
+    },
+    "acordes": ["oriental", "dulce", "especiado", "fougère"],
+    "familias": ["oriental", "dulce", "calido-especiado", "fougere"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Un oriental masculino muy dulce y potente, con azahar y cítricos que dan paso a heliotropo, canela y jazmín. El fondo de vainilla, miel, tabaco y tonka es denso y de larga duración. Un clásico de noche que pide frío y poca cantidad.",
+    "fuentes": [
+      "https://irisfragancias.com/producto/joop-homme/",
+      "https://www.perfumesideal.com/joop-homme-eau-de-toilette-125ml-vaporizador-detalle.html?tmpl=component2&quick=true",
+      "https://www.druni.es/joop-homme-eau-toilette-hombre"
+    ]
+  },
+  {
+    "nombre": "Encre Noire",
+    "marca": "Lalique",
+    "concentracion": "EDT",
+    "anio": 2006,
+    "notas": {
+      "salida": ["Ciprés"],
+      "corazon": ["Vetiver"],
+      "fondo": ["Cashmeran", "Almizcle"]
+    },
+    "acordes": ["vetiver", "amaderado", "terroso", "verde"],
+    "familias": ["amaderado", "verde"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un retrato del vetiver en su versión más oscura, terrosa y algo ahumada, con el ciprés dándole un aire verde. El cashmeran y el almizcle suavizan el fondo. Austero y muy elegante, para quien aprecia los amaderados secos.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/encre-noire",
+      "https://parfumado.com/en-NL/products/lalique-encre-noir-pour-homme-edt",
+      "https://www.black-elixir.com/en/products/lalique-encre-noire-pour-homme-eau-de-toilette-100ml"
+    ]
+  },
+  {
+    "nombre": "Replica Jazz Club",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": ["Pimienta rosa", "Limón", "Neroli"],
+      "corazon": ["Ron", "Salvia esclarea", "Vetiver"],
+      "fondo": ["Estoraque", "Tabaco", "Vainilla"]
+    },
+    "acordes": ["tabaco", "licoroso", "ambarado", "amaderado"],
+    "familias": ["tabaco", "ambar", "dulce", "amaderado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Recrea un club de jazz con ron, hoja de tabaco y vainilla sobre un fondo resinoso. La salida de pimienta rosa y cítricos le da un arranque luminoso antes de volverse cálido y licoroso. Acogedor y nocturno, ideal con frío.",
+    "fuentes": [
+      "https://www.maisonmargiela.com/en-us/replica-jazz-club-eau-de-toilette-|-maison-margiela-S33YX0016S10930001.html",
+      "https://basenotes.com/fragrances/replica-jazz-club-by-martin-margiela.26140242",
+      "https://chicagofragrance.com/products/maison-margiela-jazz-club-replica"
+    ]
+  },
+  {
+    "nombre": "Replica By the Fireplace",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2015,
+    "notas": {
+      "salida": ["Pimienta rosa", "Azahar", "Clavo"],
+      "corazon": ["Castaña", "Madera de gaiac", "Cade"],
+      "fondo": ["Vainilla", "Bálsamo de Perú", "Cashmeran"]
+    },
+    "acordes": ["ahumado", "amaderado", "gourmand", "especiado"],
+    "familias": ["amaderado", "gourmand", "calido-especiado", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Huele a chimenea encendida: madera ahumada, castañas asadas y un fondo de vainilla balsámica. El clavo y la pimienta rosa avivan la salida. Reconfortante y muy invernal.",
+    "fuentes": [
+      "https://www.scento.com/perfume-database/perfumes/maison-margiela-replica-by-the-fireplace",
+      "https://www.fragrancenet.com/fragrances/maison-margiela/replica-by-the-fireplace/edt",
+      "https://www.temptalia.com/maison-margiela-replica-by-the-fireplace-perfume-review/"
+    ]
+  },
+  {
+    "nombre": "Replica Lazy Sunday Morning",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": ["Aldehídos", "Lirio de los valles", "Pera"],
+      "corazon": ["Rosa", "Iris", "Azahar"],
+      "fondo": ["Almizcle blanco", "Ambreta", "Pachulí"]
+    },
+    "acordes": ["almizclado", "floral", "limpio", "atalcado"],
+    "familias": ["almizclado", "floral", "atalcado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Evoca sábanas limpias y una mañana sin prisas, con almizcles blancos y flores suaves. Los aldehídos y la pera dan frescura al inicio y el iris aporta un matiz atalcado. Delicado y cercano a la piel, perfecto para el día.",
+    "fuentes": [
+      "https://www.scento.com/perfume-database/perfumes/maison-margiela-replica-lazy-sunday-morning",
+      "https://chicagofragrance.com/products/maison-margiela-replica-lazy-sunday-morning",
+      "https://www.jomashop.com/maison-margiela-ladies-replica-lazy-sunday-morning-edt-spray-3-4-oz-fragrances-3605521932464.html"
+    ]
+  },
+  {
+    "nombre": "Replica Coffee Break",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Café", "Manzana", "Limón"],
+      "corazon": ["Lavanda", "Menta", "Azahar"],
+      "fondo": ["Leche", "Sándalo", "Cedro"]
+    },
+    "acordes": ["café", "aromático", "lácteo", "amaderado"],
+    "familias": ["gourmand", "aromatico", "fougere", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA"],
+    "resumen": "Un café con leche aromático en el que la lavanda y la menta aligeran el conjunto. El fondo cremoso de espuma de leche y maderas lo hace cómodo y nada empalagoso. Un gourmand tranquilo para las mañanas frías.",
+    "fuentes": [
+      "https://www.maisonmargiela.com/en-us/replica-coffee-break-eau-de-toilette-S33YX0075S11917961.html",
+      "https://www.scento.com/perfume-database/perfumes/maison-margiela-replica-coffee-break",
+      "https://www.lookfantastic.com/p/maison-margiela-replica-coffee-break-eau-de-toilette-30ml/13183537/"
+    ]
+  },
+  {
+    "nombre": "Replica Under the Lemon Trees",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": null,
+    "notas": {
+      "salida": ["Lima", "Petit grain", "Cardamomo"],
+      "corazon": ["Cilantro", "Mate", "Té verde"],
+      "fondo": ["Cedro", "Labdanum", "Almizcle"]
+    },
+    "acordes": ["cítrico", "verde", "aromático"],
+    "familias": ["citrico", "verde", "aromatico", "fresco"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Una sombra fresca bajo los limoneros: lima, petit grain y cardamomo dan una salida chispeante. El té verde y el mate aportan un matiz herbal y sereno antes de un fondo ligero de cedro y almizcle. Ideal para el calor.",
+    "fuentes": [
+      "https://www.scento.com/perfume-database/perfumes/maison-margiela-replica-under-the-lemon-trees",
+      "https://basenotes.com/fragrances/replica-under-the-lemon-trees-by-martin-margiela.26158449",
+      "https://www.jomashop.com/maison-margiela-ladies-replica-under-the-lemon-trees-edt-spray-3-4-oz-tester-fragrances-3614272404687.html"
+    ]
+  },
+  {
+    "nombre": "Replica When the Rain Stops",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Bergamota", "Notas verdes", "Pimienta rosa"],
+      "corazon": ["Notas acuáticas", "Rosa", "Jazmín"],
+      "fondo": ["Pino", "Pachulí", "Musgo"]
+    },
+    "acordes": ["acuático", "verde", "floral"],
+    "familias": ["marino", "verde", "floral"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Capta el olor del jardín justo después de la lluvia, con notas acuáticas, verdes y una rosa húmeda. El fondo de pino, pachulí y musgo añade un toque terroso. Fresco y sereno para primavera y verano.",
+    "fuentes": [
+      "https://www.scento.com/perfume-database/perfumes/maison-margiela-replica-when-the-rain-stops",
+      "https://www.jomashop.com/maison-margiela-when-the-rain-stops-edt-3-4-oz-fragrances-3614273612678.html",
+      "https://www.justmylook.com/products/maison-margiela-replica-when-the-rain-stops-eau-de-toilette-100ml"
+    ]
+  },
+  {
+    "nombre": "Replica Bubble Bath",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2020,
+    "notas": {
+      "salida": ["Jabón", "Bergamota", "Pimienta rosa"],
+      "corazon": ["Lavanda", "Jazmín", "Rosa"],
+      "fondo": ["Coco", "Pachulí", "Almizcle blanco"]
+    },
+    "acordes": ["jabonoso", "almizclado", "floral", "limpio"],
+    "familias": ["almizclado", "floral", "fresco", "aromatico"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Huele a baño de espuma: jabón, lavanda y flores suaves sobre almizcles blancos. El coco le da un fondo cremoso y reconfortante. Muy limpio y agradable para el día, especialmente con buen tiempo.",
+    "fuentes": [
+      "https://www.jomashop.com/maison-margiela-unisex-replica-bubble-bath-edt-spray-1-0-oz-fragrances-3614273185936.html",
+      "https://www.decantx.com/products/maison-margiela-replica-bubble-bath-eau-de-toilette-unisex",
+      "https://www.perfume.com/maison-margiela/replica-bubble-bath/women-perfume"
+    ]
+  },
+  {
+    "nombre": "Replica Sailing Day",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2017,
+    "notas": {
+      "salida": ["Notas acuáticas", "Aldehídos", "Enebro"],
+      "corazon": ["Cilantro", "Iris", "Rosa"],
+      "fondo": ["Algas", "Ámbar gris", "Maderas ambaradas"]
+    },
+    "acordes": ["acuático", "salino", "aromático"],
+    "familias": ["marino", "mineral", "fresco", "aromatico"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Una jornada de navegación en frasco: aire marino, aldehídos y enebro en la salida. El iris y la rosa aportan suavidad y el fondo de algas y ámbar gris deja un rastro salino. Muy fresco, pensado para el verano.",
+    "fuentes": [
+      "https://www.maisonmargiela.com/en-us/replica-sailing-day-eau-de-toilette-S33YX0056S11604961.html",
+      "https://www.sephora.com/product/replica-sailing-day-P427008",
+      "https://www.nordstrom.com/s/maison-margiela-replica-sailing-day-eau-de-toilette-fragrance/4958851"
+    ]
+  },
+  {
+    "nombre": "Replica Whispers in the Library",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2019,
+    "notas": {
+      "salida": ["Pimienta rosa", "Azahar", "Pachulí"],
+      "corazon": ["Cipriol", "Haba tonka", "Benjuí"],
+      "fondo": ["Vainilla", "Cedro", "Vetiver"]
+    },
+    "acordes": ["amaderado", "vainilla", "balsámico"],
+    "familias": ["amaderado", "dulce", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Evoca una vieja biblioteca con maderas pulidas, vainilla y un toque de pimienta. El benjuí y la tonka le dan un fondo cálido y balsámico. Tranquilo e íntimo, ideal para días frescos.",
+    "fuentes": [
+      "https://preview.maisonmargiela.com/en-ca/replica-whispers-in-the-library-eau-de-toilette-S33YX0059S11721961.html",
+      "https://www.jomashop.com/maison-margiela-unisex-replica-whispers-in-the-library-edt-spray-3-4-oz-tester-fragrances-3614272404700.html",
+      "https://scentsamples.uk.com/products/maison-margiela-replica-whispers-in-the-library-eau-de-toilette"
+    ]
+  },
+  {
+    "nombre": "Replica Matcha Meditation",
+    "marca": "Maison Margiela",
+    "concentracion": "EDT",
+    "anio": 2021,
+    "notas": {
+      "salida": ["Bergamota", "Mandarina", "Té verde"],
+      "corazon": ["Azahar", "Jazmín", "Matcha"],
+      "fondo": ["Benjuí", "Musgo", "Chocolate blanco"]
+    },
+    "acordes": ["té", "verde", "cítrico", "floral"],
+    "familias": ["verde", "citrico", "floral", "gourmand"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Un té matcha sereno con cítricos luminosos y flores blancas. El chocolate blanco y el benjuí le dan un fondo suave y ligeramente cremoso. Relajante y luminoso, para el día en primavera y verano.",
+    "fuentes": [
+      "https://www.maisonmargiela.com/en-us/replica-matcha-meditation-eau-de-toilette-S33YX0125SV0046961.html",
+      "https://basenotes.com/fragrances/replica-matcha-meditation-by-martin-margiela.26163071",
+      "https://www.selfridges.com/US/en/product/maison-margiela-replica-matcha-meditation-eau-de-toilette_R03726241/"
+    ]
+  }
+]

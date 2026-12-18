@@ -1,0 +1,562 @@
+[
+  {
+    "nombre": "Chrome", "marca": "Azzaro", "concentracion": "EDT", "anio": 1996,
+    "notas": {
+      "salida": ["Limón", "Bergamota", "Neroli", "Romero", "Piña"],
+      "corazon": ["Ciclamen", "Cilantro", "Jazmín", "Musgo de roble"],
+      "fondo": ["Almizcle", "Cedro", "Sándalo", "Haba tonka", "Cardamomo", "Palo de rosa"]
+    },
+    "acordes": ["cítrico", "fresco", "aromático", "acuático"],
+    "familias": ["fresco", "citrico", "aromatico", "marino"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Un clásico limpio y luminoso que abre con cítricos jugosos, romero y un punto de piña. El fondo de almizcle y maderas suaves le da una sensación de ropa recién lavada. Muy fácil de llevar a diario y en épocas de calor.",
+    "fuentes": ["https://nuestrasfragancias.com/tienda/perfumes/azzaro/chrome-azzaro-100ml-edt/", "https://magnaperfumes.com/Azzaro_Chrome_100ml", "https://www.perfumeriamiracle.com/product-page/azzaro-chrome"]
+  },
+  {
+    "nombre": "Azzaro pour Homme", "marca": "Azzaro", "concentracion": "EDT", "anio": 1978,
+    "notas": {
+      "salida": ["Lavanda", "Limón", "Albahaca", "Bergamota", "Salvia esclarea", "Anís estrellado", "Alcaravea", "Iris"],
+      "corazon": ["Vetiver", "Sándalo", "Pachulí", "Cedro", "Enebro", "Cardamomo"],
+      "fondo": ["Musgo de roble", "Cuero", "Ámbar", "Almizcle", "Haba tonka"]
+    },
+    "acordes": ["fougère", "aromático", "anisado", "amaderado"],
+    "familias": ["fougere", "aromatico", "amaderado", "especiado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Fougère de la vieja escuela, con mucha lavanda, hierbas y un toque anisado en la salida. Se asienta sobre musgo, cuero y maderas con un carácter maduro y elegante. Un perfume con personalidad clásica que funciona tanto en la oficina como de noche.",
+    "fuentes": ["https://perfumecity.com/products/azzaro-cologne-by-azzaro", "https://basenotes.com/fragrances/azzaro-pour-homme-by-azzaro.26120152", "https://www.olfastory.com/en/perfume/azzaro-pour-homme"]
+  },
+  {
+    "nombre": "A*Men", "marca": "Mugler", "concentracion": "EDT", "anio": 1996,
+    "notas": {
+      "salida": ["Bergamota", "Lavanda", "Menta"],
+      "corazon": ["Café", "Pachulí", "Alquitrán"],
+      "fondo": ["Haba tonka", "Caramelo", "Cacao", "Almizcle"]
+    },
+    "acordes": ["gourmand", "café", "pachulí", "aromático"],
+    "familias": ["gourmand", "oriental", "aromatico", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Una bomba gourmand masculina donde el café tostado y el pachulí chocan con caramelo y cacao. La lavanda y la menta del arranque le dan un contraste fresco antes de que domine la dulzura. Muy potente y duradero, pensado para el frío y la noche.",
+    "fuentes": ["https://www.olfastory.com/en/perfume/amen/composition", "https://www.olfastory.com/en/perfume/amen", "https://www.fragrancesamplesuk.com/mugler-a-men"]
+  },
+  {
+    "nombre": "A*Men Pure Havane", "marca": "Mugler", "concentracion": "EDT", "anio": 2011,
+    "notas": {
+      "salida": ["Miel", "Tabaco"],
+      "corazon": ["Vainilla", "Cacao", "Pachulí"],
+      "fondo": ["Ámbar", "Labdanum", "Estoraque"]
+    },
+    "acordes": ["tabaco", "melado", "dulce", "ambarado"],
+    "familias": ["tabaco", "gourmand", "dulce", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Gira en torno a un tabaco rubio empapado en miel, cálido y casi licoroso. Cacao, vainilla y pachulí lo hacen más denso, y el ámbar resinoso alarga la estela. Un perfume envolvente y dulce para noches frías.",
+    "fuentes": ["https://www.mugler.com/en_CA/fragrance/selections/best-sellers/a-men-pure-havane/M020101013.html", "https://www.parfumo.com/Perfumes/mugler/AMen_Pure_Havane", "https://www.fragrancesamplesuk.com/mugler-a-men-pure-havane"]
+  },
+  {
+    "nombre": "Alien Man", "marca": "Mugler", "concentracion": "EDT", "anio": 2018,
+    "notas": {
+      "salida": ["Anís", "Eneldo", "Menta", "Lavanda", "Tomillo", "Limón"],
+      "corazon": ["Cuero", "Osmanthus", "Pimienta negra", "Geranio"],
+      "fondo": ["Ámbar blanco", "Cashmeran", "Vainilla"]
+    },
+    "acordes": ["ambarado", "amaderado", "herbal", "cuero"],
+    "familias": ["ambar", "amaderado", "aromatico", "cuero"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Abre con un golpe herbal de anís, menta y tomillo bastante inusual. Después aparece un cuero suave con osmanthus que se funde en un fondo de ámbar blanco y maderas cálidas. Es intenso y proyecta mucho, mejor para salir de noche.",
+    "fuentes": ["https://www.thebeautyinformer.com/2018/07/mugler-alien-man-review.html", "https://basenotes.com/fragrances/alien-man-by-thierry-mugler.26155610", "https://nstperfume.com/2018/04/13/mulger-alien-man-new-fragrance/"]
+  },
+  {
+    "nombre": "L'Homme Idéal", "marca": "Guerlain", "concentracion": "EDP", "anio": 2016,
+    "notas": {
+      "salida": ["Almendra", "Notas especiadas", "Lavanda", "Bergamota", "Romero", "Tomillo"],
+      "corazon": ["Cereza", "Vainilla", "Incienso", "Rosa"],
+      "fondo": ["Cuero", "Haba tonka", "Sándalo"]
+    },
+    "acordes": ["almendrado", "cuero", "dulce", "especiado"],
+    "familias": ["gourmand", "cuero", "oriental", "dulce"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Una versión más oscura y golosa del original, con la almendra amarga como hilo conductor. La cereza, la rosa y el incienso le dan profundidad antes de un fondo de cuero y tonka. Elegante y seductor, ideal para la noche en los meses fríos.",
+    "fuentes": ["https://chicagofragrance.com/products/guerlain-lhomme-ideal", "https://www.scentbox.com/shop/details.cfm?id=129336", "https://basenotes.com/fragrances/lhomme-ideal-eau-de-parfum-by-guerlain.26148906"]
+  },
+  {
+    "nombre": "L'Homme Idéal", "marca": "Guerlain", "concentracion": "EDT", "anio": 2014,
+    "notas": {
+      "salida": ["Notas cítricas", "Romero", "Azahar"],
+      "corazon": ["Almendra", "Haba tonka"],
+      "fondo": ["Vetiver", "Cedro", "Cuero"]
+    },
+    "acordes": ["almendrado", "amaderado", "cítrico", "aromático"],
+    "familias": ["amaderado", "gourmand", "aromatico", "citrico"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Combina una salida fresca de cítricos y romero con una almendra tipo amaretto que lo recorre de principio a fin. El fondo de vetiver, cedro y un poco de cuero lo mantiene sobrio. Versátil y agradable, sirve para casi cualquier ocasión.",
+    "fuentes": ["https://www.olfastory.com/en/perfume/lhomme-ideal", "https://www.notino.co.uk/guerlain/lhomme-ideal-eau-de-toilette-for-men/", "https://basenotes.com/fragrances/lhomme-ideal-eau-de-toilette-by-guerlain.26143038"]
+  },
+  {
+    "nombre": "Habit Rouge", "marca": "Guerlain", "concentracion": "EDT", "anio": 1965,
+    "notas": {
+      "salida": ["Limón", "Bergamota", "Naranja", "Lima", "Mandarina", "Palo de rosa", "Albahaca"],
+      "corazon": ["Rosa", "Clavel", "Jazmín", "Sándalo", "Canela", "Pachulí", "Cedro"],
+      "fondo": ["Vainilla", "Cuero", "Ámbar", "Benjuí", "Musgo de roble", "Labdanum"]
+    },
+    "acordes": ["oriental", "cítrico", "atalcado", "cuero"],
+    "familias": ["oriental", "citrico", "cuero", "especiado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Uno de los primeros orientales masculinos: cítricos brillantes sobre un corazón de rosa y clavel especiado. El fondo de vainilla, cuero y benjuí deja una estela empolvada y aristocrática. Un clásico refinado que pide tiempo fresco.",
+    "fuentes": ["https://makeupstore.com/product/19947/", "https://www.mensfragrance.co.uk/product/habit-rouge-by-guerlain/", "https://leavenocologneunturned.com/2022/05/01/reviews-guerlain-habit-rouge/"]
+  },
+  {
+    "nombre": "Vétiver", "marca": "Guerlain", "concentracion": "EDT", "anio": 1961,
+    "notas": {
+      "salida": ["Bergamota", "Limón", "Mandarina", "Neroli", "Cilantro"],
+      "corazon": ["Vetiver", "Cedro"],
+      "fondo": ["Tabaco", "Nuez moscada", "Pimienta negra", "Haba tonka"]
+    },
+    "acordes": ["vetiver", "amaderado", "cítrico", "terroso"],
+    "familias": ["amaderado", "verde", "citrico", "aromatico"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Un vetiver seco y terroso aligerado por una salida cítrica muy limpia. El tabaco y las especias del fondo le dan algo de calidez sin restarle sobriedad. Perfume de caballero clásico, perfecto para el día y el trabajo.",
+    "fuentes": ["https://www.scentsamples.uk.com/guerlain-vetiver/perfume/734", "https://decantboutique.com/product/guerlain-vetiver-edt/", "https://www.basenotes.net/ID26121658.html"]
+  },
+  {
+    "nombre": "Terre d'Hermès", "marca": "Hermès", "concentracion": "EDT", "anio": 2006,
+    "notas": {
+      "salida": ["Naranja", "Pomelo"],
+      "corazon": ["Pimienta negra", "Geranio", "Sílex"],
+      "fondo": ["Vetiver", "Cedro", "Benjuí", "Pachulí"]
+    },
+    "acordes": ["amaderado", "cítrico", "mineral", "terroso"],
+    "familias": ["amaderado", "citrico", "mineral", "especiado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Naranja y pomelo amargos se apoyan en un acorde mineral, como de piedra caliente. El vetiver y el cedro aportan un fondo terroso y seco muy elegante. Un perfume sereno y adulto para el día a día.",
+    "fuentes": ["https://en.wikipedia.org/wiki/Terre_d'Herm%C3%A8s", "https://basenotes.com/fragrances/terre-dhermes-by-hermes.26125219", "https://chicagofragrance.com/products/hermes-terre-dhermes-edt"]
+  },
+  {
+    "nombre": "Terre d'Hermès", "marca": "Hermès", "concentracion": "PARFUM", "anio": 2009,
+    "notas": {
+      "salida": ["Pomelo", "Naranja", "Shiso"],
+      "corazon": ["Sílex", "Notas minerales"],
+      "fondo": ["Cedro", "Benjuí", "Musgo de roble"]
+    },
+    "acordes": ["amaderado", "mineral", "resinoso", "cítrico"],
+    "familias": ["amaderado", "mineral", "resinoso", "citrico"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "La concentración más densa de la línea: menos chispeante, más mineral y resinosa. El shiso da un matiz verde especiado a los cítricos, y el benjuí y el musgo redondean el fondo. Más cálido y cercano a la piel que la versión de toilette.",
+    "fuentes": ["https://www.parfumo.com/Perfumes/Hermes/Terre_d_Hermes_Parfum", "https://basenotes.com/fragrances/terre-dhermes-parfum-by-hermes.26132654", "https://www.olfastory.com/en/perfume/terre-dhermes-parfum"]
+  },
+  {
+    "nombre": "H24", "marca": "Hermès", "concentracion": "EDT", "anio": 2021,
+    "notas": {
+      "salida": ["Salvia esclarea"],
+      "corazon": ["Narciso"],
+      "fondo": ["Palo de rosa", "Notas metálicas"]
+    },
+    "acordes": ["herbal", "verde", "metálico", "fresco"],
+    "familias": ["aromatico", "verde", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Un fougère moderno y minimalista construido sobre la salvia esclarea y un narciso verde. Su rasgo distintivo es un acorde metálico, como de plancha caliente sobre tela húmeda. Fresco, limpio y nada convencional, muy de diario.",
+    "fuentes": ["https://www.hermes.com/us/en/product/h24-eau-de-toilette-V101563V0/", "https://www.nordstrom.com/s/h24-eau-de-toilette/5872565", "https://www.sephora.com/product/hermes-h24-eau-de-toilette-P471034"]
+  },
+  {
+    "nombre": "Un Jardin sur le Nil", "marca": "Hermès", "concentracion": "EDT", "anio": 2005,
+    "notas": {
+      "salida": ["Mango verde", "Pomelo"],
+      "corazon": ["Loto", "Jacinto", "Cálamo"],
+      "fondo": ["Sicomoro", "Incienso"]
+    },
+    "acordes": ["verde", "afrutado", "acuático", "amaderado"],
+    "familias": ["verde", "afrutado", "citrico", "fresco"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Huele a mango verde todavía ácido, a tallos frescos y a flor de loto junto al agua. Un fondo ligero de maderas e incienso le da un poco de sombra. Delicado, unisex y muy apetecible en días de calor.",
+    "fuentes": ["https://www.hermes.com/us/en/product/un-jardin-sur-le-nil-eau-de-toilette-V20396/", "https://en.wikipedia.org/wiki/Un_Jardin_sur_le_Nil", "https://www.costco.com/p/-/hermes-un-jardin-sur-le-nil-eau-de-toilette-33-fl-oz/4000216179"]
+  },
+  {
+    "nombre": "CK One", "marca": "Calvin Klein", "concentracion": "EDT", "anio": 1994,
+    "notas": {
+      "salida": ["Bergamota", "Limón", "Mandarina", "Papaya", "Piña", "Cardamomo"],
+      "corazon": ["Violeta", "Jazmín", "Lirio de los valles", "Rosa", "Nuez moscada"],
+      "fondo": ["Almizcle", "Ámbar", "Cedro", "Sándalo", "Té verde", "Musgo de roble"]
+    },
+    "acordes": ["cítrico", "fresco", "almizclado", "verde"],
+    "familias": ["citrico", "fresco", "almizclado", "aromatico"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "El unisex fresco por excelencia: cítricos, frutas tropicales y té verde con sensación de limpieza. Las flores blancas y el almizcle del fondo le dan un aire de piel recién duchada. Ligero y sin pretensiones, ideal para el calor.",
+    "fuentes": ["https://www.olfastory.com/en/perfume/ck-one/composition", "https://www.caretobeauty.com/en/calvin-klein-ck-one-eau-de-toilette/", "https://basenotes.com/fragrances/ck-one-by-calvin-klein.26120368"]
+  },
+  {
+    "nombre": "Eternity for Men", "marca": "Calvin Klein", "concentracion": "EDT", "anio": 1989,
+    "notas": {
+      "salida": ["Mandarina", "Lavanda", "Notas verdes"],
+      "corazon": ["Jazmín", "Albahaca", "Geranio", "Salvia"],
+      "fondo": ["Sándalo", "Vetiver", "Palo de rosa", "Ámbar"]
+    },
+    "acordes": ["fougère", "aromático", "lavanda", "amaderado"],
+    "familias": ["fougere", "aromatico", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Un fougère limpio y pulcro de lavanda, hierbas y un toque cítrico. El fondo de sándalo y vetiver le da un acabado suave y ordenado. Muy cómodo para el trabajo y el uso diario.",
+    "fuentes": ["https://basenotes.com/fragrances/eternity-for-men-by-calvin-klein.26120591", "https://www.sabina.com/en/mens-perfumes/223-eternity-men-eau-de-toilette-de-calvin-klein.html", "https://www.boots.com/calvin-klein-eternity-for-men-eau-de-toilette-spray-100ml-10012028"]
+  },
+  {
+    "nombre": "Obsession for Men", "marca": "Calvin Klein", "concentracion": "EDT", "anio": 1986,
+    "notas": {
+      "salida": ["Bergamota", "Mandarina", "Pomelo", "Lima", "Lavanda", "Canela", "Cilantro"],
+      "corazon": ["Mirra", "Salvia", "Nuez moscada", "Clavel", "Jazmín", "Pino", "Palo de rosa", "Frutos rojos"],
+      "fondo": ["Ámbar", "Almizcle", "Sándalo", "Vetiver", "Pachulí", "Vainilla"]
+    },
+    "acordes": ["oriental", "especiado", "ambarado", "aromático"],
+    "familias": ["oriental", "especiado", "ambar", "aromatico"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Oriental especiado de los ochenta, con canela, mirra y nuez moscada sobre una base ambarada y vainillada. Los cítricos del arranque duran poco y enseguida domina la calidez. Intenso y retro, pensado para noches de invierno.",
+    "fuentes": ["https://basenotes.com/fragrances/obsession-for-men-by-calvin-klein.26121205", "https://www.fragrancex.com/products/calvin-klein/obsession-cologne", "https://www.fragrancenet.com/cologne/calvin-klein/obsession/edt"]
+  },
+  {
+    "nombre": "Euphoria Men", "marca": "Calvin Klein", "concentracion": "EDT", "anio": 2006,
+    "notas": {
+      "salida": ["Jengibre", "Pimienta negra"],
+      "corazon": ["Albahaca", "Salvia", "Cedro"],
+      "fondo": ["Ámbar", "Cuero de gamuza", "Secuoya", "Pachulí"]
+    },
+    "acordes": ["amaderado", "especiado", "aromático", "ambarado"],
+    "familias": ["amaderado", "especiado", "aromatico", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Arranca con jengibre y pimienta bastante vivos, seguidos de albahaca y salvia. El fondo de ante, ámbar y maderas rojizas lo vuelve suave y sensual. Un amaderado especiado discreto para salir de noche.",
+    "fuentes": ["https://www.fragrancefragrance.com/fragrances/calvin-klein-euphoria-men-eau-de-toilette", "https://www.olfastory.com/en/perfume/euphoria-men", "https://perfumania.com/products/calvin-klein-euphoria-mens-edt"]
+  },
+  {
+    "nombre": "L.12.12 Blanc", "marca": "Lacoste", "concentracion": "EDT", "anio": 2011,
+    "notas": {
+      "salida": ["Pomelo", "Cardamomo", "Romero", "Hoja de cedro"],
+      "corazon": ["Tuberosa", "Ylang-ylang"],
+      "fondo": ["Vetiver", "Cuero de gamuza", "Cuero", "Cedro"]
+    },
+    "acordes": ["cítrico", "aromático", "fresco", "amaderado"],
+    "familias": ["citrico", "aromatico", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Fresco y deportivo, con un pomelo muy presente acompañado de romero y cardamomo. Un corazón floral discreto y un fondo de cedro y ante le dan acabado limpio. Sensación de camiseta blanca recién planchada, ideal para el día.",
+    "fuentes": ["https://www.fragrancenet.com/cologne/lacoste/lacoste-l.12.12-blanc/edt", "https://perfumecity.com/products/lacoste-eau-de-lacoste-l-12-12-blanc-cologne-by-lacoste", "https://www.parfumo.com/Perfumes/Lacoste/l-12-12-blanc-eau-de-lacoste-l-12-12-blanc-eau-de-toilette"]
+  },
+  {
+    "nombre": "Lacoste Essential", "marca": "Lacoste", "concentracion": "EDT", "anio": 2005,
+    "notas": {
+      "salida": ["Hoja de tomate", "Bergamota", "Mandarina"],
+      "corazon": ["Pimienta negra", "Rosa"],
+      "fondo": ["Pachulí", "Sándalo"]
+    },
+    "acordes": ["verde", "aromático", "cítrico", "amaderado"],
+    "familias": ["verde", "aromatico", "citrico", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Su seña de identidad es la hoja de tomate, que le da un verdor crujiente y vegetal. Los cítricos y una pimienta suave lo mantienen vivo, con un fondo amaderado ligero. Original y desenfadado, para días templados.",
+    "fuentes": ["https://www.basenotes.net/ID26124673.html", "https://www.leparfumier.com/en/lacoste-essential-for-men-eau-de-toilette.html", "https://en.wikipedia.org/wiki/Lacoste_Essential"]
+  },
+  {
+    "nombre": "L'Eau d'Issey pour Homme", "marca": "Issey Miyake", "concentracion": "EDT", "anio": 1994,
+    "notas": {
+      "salida": ["Yuzu", "Mandarina", "Limón", "Bergamota", "Cilantro", "Ciprés"],
+      "corazon": ["Nenúfar", "Nuez moscada", "Canela"],
+      "fondo": ["Sándalo", "Vetiver", "Ámbar", "Tabaco", "Almizcle"]
+    },
+    "acordes": ["cítrico", "acuático", "especiado", "amaderado"],
+    "familias": ["citrico", "marino", "fresco-especiado", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "El yuzu le da una salida ácida y chispeante muy reconocible. Un toque acuático de nenúfar con especias suaves conduce a un fondo amaderado. Un fresco de los noventa que sigue siendo muy agradable en verano.",
+    "fuentes": ["https://basenotes.com/fragrances/leau-dissey-pour-homme-by-issey-miyake.26120927", "https://www.parfumo.com/Perfumes/Issey_Miyake/L_Eau_d_Issey_pour_Homme_Eau_de_Toilette", "https://www.theperfumeshop.com/issey-miyake/leau-dissey-pour-homme/eau-de-toilette-spray/p/70550EDTJU"]
+  },
+  {
+    "nombre": "L'Eau d'Issey pour Homme Intense", "marca": "Issey Miyake", "concentracion": "EDT", "anio": 2007,
+    "notas": {
+      "salida": ["Yuzu", "Bergamota", "Naranja", "Mandarina"],
+      "corazon": ["Nuez moscada", "Canela", "Cardamomo", "Azafrán", "Nenúfar"],
+      "fondo": ["Incienso", "Papiro", "Ámbar gris", "Benjuí"]
+    },
+    "acordes": ["especiado cálido", "amaderado", "ambarado", "incienso"],
+    "familias": ["calido-especiado", "amaderado", "ambar", "citrico"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Parte del yuzu del original pero gira hacia especias cálidas como canela, cardamomo y azafrán. El incienso y el benjuí le dan un fondo seco y resinoso. Más profundo y adulto que la versión clásica, para tiempo fresco.",
+    "fuentes": ["https://www.fragrancenet.com/cologne/issey-miyake/leau-dissey-pour-homme-intense/edt", "https://www.parfumo.com/Perfumes/Issey_Miyake/L_Eau_d_Issey_pour_Homme_INTENSE", "https://www.osmoz.com/perfumes/issey-miyake/1842/l-eau-d-issey-pour-homme-intense"]
+  },
+  {
+    "nombre": "Kenzo pour Homme", "marca": "Kenzo", "concentracion": "EDT", "anio": 1991,
+    "notas": {
+      "salida": ["Bergamota", "Limón", "Salvia esclarea", "Notas marinas"],
+      "corazon": ["Lirio de los valles", "Enebro", "Nuez moscada", "Pino"],
+      "fondo": ["Sándalo", "Cedro", "Vetiver", "Musgo de roble", "Almizcle"]
+    },
+    "acordes": ["acuático", "aromático", "amaderado", "fresco"],
+    "familias": ["marino", "aromatico", "amaderado", "fresco"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Uno de los pioneros de la ola marina: brisa salina, cítricos y hierbas. Por debajo, un bosque de pino y maderas le da más cuerpo que a otros acuáticos. Fresco pero con carácter, muy de día.",
+    "fuentes": ["https://basenotes.com/fragrances/kenzo-pour-homme-by-kenzo.26120906", "https://www.parfumo.com/Perfumes/Kenzo/Kenzo_pour_Homme_Eau_de_Toilette", "https://www.olfastory.com/en/perfume/kenzo-homme/composition"]
+  },
+  {
+    "nombre": "L'Eau Kenzo pour Homme", "marca": "Kenzo", "concentracion": "EDT", "anio": 1999,
+    "notas": {
+      "salida": ["Yuzu", "Limón", "Pimienta verde", "Lima"],
+      "corazon": ["Loto", "Menta acuática", "Notas acuáticas"],
+      "fondo": ["Almizcle blanco", "Cedro"]
+    },
+    "acordes": ["acuático", "cítrico", "fresco", "verde"],
+    "familias": ["fresco", "citrico", "marino", "aromatico"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Muy ligero y transparente, con yuzu, pimienta verde y una menta acuática refrescante. El fondo de almizcle blanco deja una sensación de limpieza. Ideal para calor intenso, aunque dura poco en la piel.",
+    "fuentes": ["https://www.parfumo.com/Perfumes/Kenzo/L_Eau_par_Kenzo_pour_Homme_Eau_de_Toilette", "https://basenotes.com/fragrances/leau-par-kenzo-pour-homme-by-kenzo.26120931", "https://www.osmoz.com/perfumes/kenzo/1047/l-eau-par-kenzo-for-men"]
+  },
+  {
+    "nombre": "Polo Blue", "marca": "Ralph Lauren", "concentracion": "EDT", "anio": 2003,
+    "notas": {
+      "salida": ["Melón", "Pepino", "Bergamota"],
+      "corazon": ["Notas acuáticas", "Salvia esclarea", "Geranio", "Albahaca", "Verbena"],
+      "fondo": ["Cuero de gamuza", "Pachulí", "Almizcle"]
+    },
+    "acordes": ["acuático", "fresco", "aromático", "verde"],
+    "familias": ["fresco", "marino", "aromatico", "verde"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Melón y pepino abren un perfume acuático, verde y muy refrescante. La salvia y la albahaca le dan un toque herbal antes de un fondo suave de ante y almizcle. Un clásico de verano, cómodo y fácil.",
+    "fuentes": ["https://www.ralphlauren.com/men-accessories-fragrance/polo-blue-eau-de-toilette/111518.html", "https://www.ralphlaurenfragrances.com/en_US/men/polo-blue/", "https://www.theperfumeshop.com/ralph-lauren/polo-blue/eau-de-toilette-spray/p/74250EDTJU?varSel=1024793"]
+  },
+  {
+    "nombre": "Polo Red", "marca": "Ralph Lauren", "concentracion": "EDT", "anio": 2013,
+    "notas": {
+      "salida": ["Pomelo", "Cidra", "Arándano rojo", "Limón"],
+      "corazon": ["Azafrán", "Lavanda", "Salvia esclarea"],
+      "fondo": ["Secuoya", "Maderas ambaradas", "Café"]
+    },
+    "acordes": ["especiado cálido", "cítrico", "amaderado", "afrutado"],
+    "familias": ["calido-especiado", "citrico", "amaderado", "afrutado"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Abre con pomelo y arándano rojo jugosos, y pasa a un corazón de azafrán y lavanda. El fondo de maderas ambaradas con un toque de café lo hace cálido y llamativo. Juvenil y enérgico, pensado para salir.",
+    "fuentes": ["https://www.ralphlaurenfragrances.com/en_US/men/polo-red/", "https://basenotes.com/fragrances/polo-red-by-ralph-lauren.26139347", "https://www.olfastory.com/en/perfume/ralph-lauren-polo-red/composition"]
+  },
+  {
+    "nombre": "Polo", "marca": "Ralph Lauren", "concentracion": "EDT", "anio": 1978,
+    "notas": {
+      "salida": ["Enebro", "Albahaca", "Artemisa", "Alcaravea", "Cilantro", "Bergamota"],
+      "corazon": ["Pino", "Cuero", "Manzanilla", "Pimienta negra", "Clavel", "Geranio", "Jazmín", "Rosa"],
+      "fondo": ["Tabaco", "Musgo de roble", "Pachulí", "Cedro", "Vetiver", "Almizcle", "Ámbar"]
+    },
+    "acordes": ["verde", "chipre", "aromático", "cuero"],
+    "familias": ["chipre", "verde", "aromatico", "cuero"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA"],
+    "resumen": "Un verde muy masculino de pino, hierbas y artemisa con fondo de musgo, tabaco y cuero. Es seco, resinoso y con aire de bosque y club inglés. Un clásico potente que luce más en otoño e invierno.",
+    "fuentes": ["https://fragrancerackshop.com/products/polo-green-by-ralph-lauren-eau-de-toilette", "https://www.mensfragrance.co.uk/product/polo-green-by-ralph-lauren/", "https://en.wikipedia.org/wiki/Polo_(fragrance)"]
+  },
+  {
+    "nombre": "Ralph's Club", "marca": "Ralph Lauren", "concentracion": "EDP", "anio": 2021,
+    "notas": {
+      "salida": ["Lavanda", "Pomelo", "Manzana"],
+      "corazon": ["Salvia esclarea", "Geranio", "Azahar"],
+      "fondo": ["Cedro", "Vetiver", "Pachulí", "Cashmeran"]
+    },
+    "acordes": ["aromático", "amaderado", "lavanda", "fresco"],
+    "familias": ["aromatico", "amaderado", "fougere", "fresco"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Lavandín y salvia esclarea forman un corazón aromático muy pulido, con una chispa de pomelo y manzana. Cedro y vetiver le dan un fondo amaderado moderno y limpio. Versátil, funciona de día y en salidas informales.",
+    "fuentes": ["https://www.ralphlaurenfragrances.com/en_US/men-ralphs-club/ralphs-club-eau-de-parfum/RLFE007.html", "https://basenotes.com/fragrances/ralphs-club-by-ralph-lauren.26163757", "https://escentual.com/products/ralph-lauren-ralphs-club-eau-de-parfum-spray"]
+  },
+  {
+    "nombre": "Cool Water", "marca": "Davidoff", "concentracion": "EDT", "anio": 1988,
+    "notas": {
+      "salida": ["Notas marinas", "Lavanda", "Menta", "Notas verdes", "Romero", "Cilantro"],
+      "corazon": ["Sándalo", "Neroli", "Geranio", "Jazmín"],
+      "fondo": ["Almizcle", "Musgo de roble", "Cedro", "Tabaco", "Ámbar gris"]
+    },
+    "acordes": ["acuático", "aromático", "fougère", "fresco"],
+    "familias": ["marino", "aromatico", "fougere", "fresco"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "El acuático que marcó una época: menta, lavanda y brisa marina muy frescas. El musgo y el almizcle del fondo le dan algo de cuerpo a una composición limpia. Sencillo y eficaz para el calor.",
+    "fuentes": ["https://www.fragranceoutlet.com/products/davidoff-cool-water-mens-eau-de-toilette-spray", "https://www.scento.com/perfumes/cool-water-davidoff", "https://www.olfastory.com/en/perfume/cool-water/composition"]
+  },
+  {
+    "nombre": "The Game", "marca": "Davidoff", "concentracion": "EDT", "anio": null,
+    "notas": {
+      "salida": ["Ginebra", "Enebro"],
+      "corazon": ["Iris", "Maderas"],
+      "fondo": ["Ébano"]
+    },
+    "acordes": ["amaderado", "aromático", "atalcado"],
+    "familias": ["amaderado", "aromatico", "atalcado"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Abre con un acorde de ginebra y enebro algo amargo y chispeante. El iris le da un toque empolvado antes de un fondo de maderas oscuras. Discreto y fácil de llevar, sin grandes estridencias.",
+    "fuentes": ["https://www.notino.ie/davidoff/the-game-eau-de-toilette-for-men/", "https://www.perfumesclub.co.uk/en/davidoff/the-game-eau-de-toilette-spray/p_13620/", "https://www.directcosmetics.com/the-game-eau-de-toilette-spray-100ml-davidoff-p789"]
+  },
+  {
+    "nombre": "Hypnôse Homme", "marca": "Lancôme", "concentracion": "EDT", "anio": 2007,
+    "notas": {
+      "salida": ["Cardamomo", "Menta", "Mandarina"],
+      "corazon": ["Lavanda"],
+      "fondo": ["Pachulí", "Almizcle blanco", "Ámbar"]
+    },
+    "acordes": ["fougère", "ambarado", "lavanda", "aromático"],
+    "familias": ["fougere", "ambar", "aromatico", "oriental"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Una lavanda cálida y algo dulce, envuelta en ámbar y pachulí. El cardamomo y la menta del arranque le dan frescura antes de que se vuelva envolvente. Un fougère ambarado cómodo para las noches frías.",
+    "fuentes": ["https://www.olfastory.com/en/perfume/hypnose-homme", "https://www.le-parfum.fr/homme/edt/hypnose-homme-lancome-2007.html", "https://leparfumier.com/en/products/lancome-hypnose-for-men-eau-de-toilette"]
+  },
+  {
+    "nombre": "Man in Black", "marca": "Bvlgari", "concentracion": "EDP", "anio": 2014,
+    "notas": {
+      "salida": ["Ron", "Notas especiadas", "Tabaco"],
+      "corazon": ["Tuberosa", "Cuero", "Iris"],
+      "fondo": ["Benjuí", "Madera de gaiac", "Haba tonka"]
+    },
+    "acordes": ["oriental", "cuero", "especiado", "ambarado"],
+    "familias": ["oriental", "cuero", "calido-especiado", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["NOCHE"],
+    "resumen": "Ron especiado y tabaco abren paso a un cuero suavizado por tuberosa e iris. El benjuí y el gaiac dejan un fondo cálido, ambarado y algo ahumado. Seductor y denso, para noches de invierno.",
+    "fuentes": ["https://www.bulgari.com/en-us/product/MAN-IN-BLACK-EDP", "https://basenotes.com/fragrances/bulgari-man-in-black-by-bulgari.26143814", "https://scentloft.com/products/bvlgari-man-in-black-eau-de-parfum-100ml-unboxed"]
+  },
+  {
+    "nombre": "Aqva pour Homme", "marca": "Bvlgari", "concentracion": "EDT", "anio": 2005,
+    "notas": {
+      "salida": ["Mandarina", "Naranja", "Petit grain"],
+      "corazon": ["Posidonia", "Santolina", "Lavanda"],
+      "fondo": ["Ámbar", "Maderas", "Cedro", "Pachulí"]
+    },
+    "acordes": ["acuático", "cítrico", "aromático", "mineral"],
+    "familias": ["marino", "citrico", "aromatico", "mineral"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Un acuático con aroma a algas y roca mojada gracias a la posidonia. La mandarina y el petit grain lo iluminan, y un fondo de ámbar mineral lo asienta. Fresco y sofisticado, perfecto para el verano.",
+    "fuentes": ["https://basenotes.com/fragrances/aqua-pour-homme-by-bulgari.26122792", "https://leparfumier.com/en/products/bvlgari-aqva-bvlgari-for-men-eau-de-toilette", "https://en.excaliburshop.com/catalog/item/13719/bvlgari-aqva-pour-homme-edt-100ml/"]
+  },
+  {
+    "nombre": "Bvlgari Man Wood Essence", "marca": "Bvlgari", "concentracion": "EDP", "anio": 2018,
+    "notas": {
+      "salida": ["Cilantro", "Notas cítricas"],
+      "corazon": ["Ciprés", "Vetiver"],
+      "fondo": ["Benjuí", "Cedro"]
+    },
+    "acordes": ["amaderado", "aromático", "cítrico", "verde"],
+    "familias": ["amaderado", "aromatico", "citrico", "verde"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "Un amaderado natural y luminoso: ciprés y vetiver con un brillo de cítricos y cilantro. El cedro y un poco de benjuí le dan un fondo limpio y algo cálido. Elegante y versátil para el día.",
+    "fuentes": ["https://www.bulgari.com/en-us/fragrances/mens/bvlgari-man-wood-essence-eau-de-parfum-46100", "https://www.macys.com/shop/product/bvlgari-man-wood-essence-eau-de-parfum-fragrance-collection?ID=6792301", "https://www.johnlewis.com/bvlgari-man-wood-essence-eau-de-parfum/p3653037"]
+  },
+  {
+    "nombre": "Bvlgari Man Glacial Essence", "marca": "Bvlgari", "concentracion": "EDP", "anio": 2020,
+    "notas": {
+      "salida": ["Enebro", "Jengibre"],
+      "corazon": ["Iris", "Sándalo"],
+      "fondo": ["Cedro", "Almizcle blanco"]
+    },
+    "acordes": ["fresco", "amaderado", "aromático", "almizclado"],
+    "familias": ["fresco", "amaderado", "aromatico", "almizclado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Enebro y jengibre dan una salida fría y chispeante, casi helada. El iris y el sándalo aportan suavidad antes de un fondo de cedro y almizcle limpio. Fresco y moderno, ideal para el día.",
+    "fuentes": ["https://www.bulgari.com/en-us/fragrances/mens/bvlgari-man-glacial-essence-eau-de-parfum-41194", "https://www.macys.com/shop/product/bvlgari-man-glacial-essence-eau-de-parfum-spray-3.4-oz.?ID=23692921", "https://escentual.com/products/bvlgari-man-glacial-essence-eau-de-parfum-spray"]
+  },
+  {
+    "nombre": "Pour Homme", "marca": "Bvlgari", "concentracion": "EDT", "anio": 1995,
+    "notas": {
+      "salida": ["Té", "Nenúfar"],
+      "corazon": ["Madera de gaiac", "Cardamomo"],
+      "fondo": ["Almizcle", "Ámbar"]
+    },
+    "acordes": ["té", "almizclado", "fresco", "amaderado"],
+    "familias": ["aromatico", "almizclado", "fresco", "amaderado"],
+    "estaciones": ["PRIMAVERA", "VERANO"],
+    "momentos": ["DIA"],
+    "resumen": "Construido sobre un té Darjeeling suave y casi transparente. Un toque de cardamomo y maderas lleva a un fondo de almizcle limpio y ámbar ligero. Sereno y elegante, muy cómodo para el día.",
+    "fuentes": ["https://www.bulgari.com/en-us/product/42539", "https://www.nordstrom.com/s/pour-homme-eau-de-toilette/9407037", "https://www.olfastory.com/en/perfume/bvlgari-pour-homme"]
+  },
+  {
+    "nombre": "Declaration", "marca": "Cartier", "concentracion": "EDT", "anio": 1998,
+    "notas": {
+      "salida": ["Naranja amarga", "Bergamota", "Mandarina", "Neroli", "Cilantro", "Alcaravea", "Abedul", "Artemisa"],
+      "corazon": ["Cardamomo", "Pimienta negra", "Enebro", "Jengibre", "Iris", "Jazmín", "Canela"],
+      "fondo": ["Cedro", "Vetiver", "Musgo de roble", "Cuero", "Ámbar", "Té"]
+    },
+    "acordes": ["fresco especiado", "amaderado", "cítrico", "aromático"],
+    "familias": ["fresco-especiado", "amaderado", "aromatico", "citrico"],
+    "estaciones": ["PRIMAVERA", "OTONO"],
+    "momentos": ["DIA"],
+    "resumen": "El cardamomo y la alcaravea le dan un carácter especiado muy personal sobre cítricos amargos. Debajo hay maderas secas, vetiver y un toque de cuero. Elegante y algo atrevido, sobre todo para el día.",
+    "fuentes": ["https://chicagofragrance.com/products/cartier-declaration-edt", "https://basenotes.com/fragrances/declaration-by-cartier.26120439", "https://www.olfastory.com/en/perfume/declaration/composition"]
+  },
+  {
+    "nombre": "L'Envol de Cartier", "marca": "Cartier", "concentracion": "EDP", "anio": 2016,
+    "notas": {
+      "salida": ["Lavanda", "Salvia", "Artemisa"],
+      "corazon": ["Hoja de violeta", "Pimienta negra"],
+      "fondo": ["Miel", "Iris", "Madera de gaiac", "Almizcle", "Pachulí", "Vetiver"]
+    },
+    "acordes": ["melado", "almizclado", "amaderado", "atalcado"],
+    "familias": ["almizclado", "dulce", "amaderado", "atalcado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Una miel ligera y luminosa envuelta en almizcle, lejos de la miel densa habitual. El gaiac y el iris le dan un fondo amaderado y empolvado muy suave. Íntimo y aireado, para llevar cerca de la piel.",
+    "fuentes": ["https://www.cartier.com/en-sa/home-%26-stationery/fragrances/lenvol-de-cartier-CRFW080002.html", "https://basenotes.com/fragrances/lenvol-eau-de-parfum-by-cartier.26150183", "https://nstperfume.com/2016/09/14/cartier-lenvol-fragrance-review/"]
+  },
+  {
+    "nombre": "Pasha de Cartier", "marca": "Cartier", "concentracion": "EDT", "anio": 1992,
+    "notas": {
+      "salida": ["Lavanda", "Menta", "Alcaravea", "Anís", "Mandarina"],
+      "corazon": ["Cilantro", "Palo de rosa"],
+      "fondo": ["Musgo de roble", "Sándalo", "Pachulí", "Labdanum"]
+    },
+    "acordes": ["fougère", "aromático", "anisado", "amaderado"],
+    "familias": ["fougere", "aromatico", "amaderado", "especiado"],
+    "estaciones": ["PRIMAVERA", "OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un fougère de lavanda y menta con un matiz anisado muy característico. El fondo de musgo, sándalo y pachulí le da solidez y elegancia clásica. Pulido y masculino, válido de día y de noche.",
+    "fuentes": ["https://www.decantx.com/products/cartier-pasha-de-cartier-eau-de-toilette-for-men", "https://makeupstore.com/product/1107/", "https://basenotes.com/fragrances/pasha-by-cartier.26121261"]
+  },
+  {
+    "nombre": "Ombré Leather", "marca": "Tom Ford", "concentracion": "EDP", "anio": 2018,
+    "notas": {
+      "salida": ["Cardamomo"],
+      "corazon": ["Jazmín", "Cuero"],
+      "fondo": ["Pachulí", "Ámbar", "Musgo"]
+    },
+    "acordes": ["cuero", "amaderado", "especiado", "ambarado"],
+    "familias": ["cuero", "amaderado", "especiado", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un cuero suave y ahumado que arranca con un toque de cardamomo. El jazmín lo suaviza y el fondo de pachulí, ámbar y musgo lo vuelve cálido. Potente y reconocible, ideal para otoño e invierno.",
+    "fuentes": ["https://www.olfastory.com/en/perfume/ombre-leather/composition", "https://www.fragrancenet.com/fragrances/tom-ford/tom-ford-ombre-leather/eau-de-parfum", "https://www.fragranzy.com/products/tom-ford-ombre-leather-eau-de-parfum"]
+  },
+  {
+    "nombre": "Oud Wood", "marca": "Tom Ford", "concentracion": "EDP", "anio": 2007,
+    "notas": {
+      "salida": ["Palo de rosa", "Cardamomo", "Pimienta de Sichuan"],
+      "corazon": ["Oud", "Sándalo", "Vetiver"],
+      "fondo": ["Haba tonka", "Vainilla", "Ámbar"]
+    },
+    "acordes": ["amaderado", "oud", "especiado", "ambarado"],
+    "familias": ["amaderado", "oriental", "especiado", "ambar"],
+    "estaciones": ["OTONO", "INVIERNO"],
+    "momentos": ["DIA", "NOCHE"],
+    "resumen": "Un oud muy domesticado, suave y cremoso, lejos de las versiones animales. Las especias del arranque y el sándalo lo hacen elegante, y la tonka con vainilla lo redondea. Refinado y fácil de llevar para un perfume de oud.",
+    "fuentes": ["https://basenotes.com/fragrances/oud-wood-by-tom-ford.26125942", "https://www.olfastory.com/en/perfume/oud-wood/composition", "https://www.thescentmasters.com/products/oud-wood-eau-de-parfum-spray"]
+  }
+]

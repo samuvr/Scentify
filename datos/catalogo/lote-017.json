@@ -1,0 +1,1711 @@
+[
+  {
+    "nombre": "Loverdose",
+    "marca": "Diesel",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Anís",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Regaliz",
+        "Gardenia"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Vainilla",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "oriental",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Oriental floral de corte goloso en el que el anís y el regaliz dan un aire de caramelo especiado sobre un fondo de vainilla. Es dulce, envolvente y bastante seductor, más pensado para salir que para la oficina.",
+    "fuentes": [
+      "https://mengotticouture.com/product/diesel-loverdose-75ml-edp/",
+      "https://www.osmoz.com/perfumes/diesel/3125/loverdose",
+      "https://www.tendance-parfums.com/en/loverdose-eau-de-parfum-diesel.html"
+    ]
+  },
+  {
+    "nombre": "Cherry in the Air",
+    "marca": "Escada",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Cereza",
+        "Frambuesa",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Malvavisco",
+        "Gardenia",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Cuero de gamuza",
+        "Roble"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "dulce",
+      "floral"
+    ],
+    "familias": [
+      "afrutado",
+      "dulce",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Edición limitada frutal y alegre, con cereza y frambuesa jugosas que se endulzan con un toque de malvavisco. El fondo de sándalo y ante le da algo de cuerpo, pero sigue siendo ligero y desenfadado.",
+    "fuentes": [
+      "https://www.theperfumegirl.com/perfumes/fragrances/escada/escada-cherry-in-the-air/",
+      "https://www.osmoz.com/perfumes/escada/6971/cherry-in-the-air",
+      "https://www.strawberrynet.com/en-US/escada-cherry-in-the-air-eau-de-toilette-spray-limited-edition-50ml-1-6oz/153253"
+    ]
+  },
+  {
+    "nombre": "Bottega Veneta",
+    "marca": "Bottega Veneta",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Ciruela"
+      ],
+      "fondo": [
+        "Cuero",
+        "Pachulí",
+        "Musgo de roble"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "cuero",
+      "floral"
+    ],
+    "familias": [
+      "chipre",
+      "cuero",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Chipre de cuero suave en el que el jazmín y la ciruela se apoyan sobre pachulí y musgo de roble. Resulta elegante y discreto, con una sensación de piel fina más que de cuero rudo.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/bottega-veneta-by-bottega-veneta.26132563",
+      "https://www.parfumo.com/Perfumes/Bottega_Veneta/Bottega_Veneta",
+      "https://thenotice.net/2011/10/bottega-veneta-eau-de-parfum-review-photos/"
+    ]
+  },
+  {
+    "nombre": "Outcast Blue",
+    "marca": "Ex Nihilo",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Azafrán",
+        "Pimienta negra",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Cedro",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vetiver",
+        "Sándalo",
+        "Tabaco",
+        "Musgo de roble"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "especiado",
+      "tabaco"
+    ],
+    "familias": [
+      "amaderado",
+      "especiado",
+      "tabaco"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Amaderado especiado que abre con azafrán y pimientas y se asienta en cedro, vetiver y un toque de tabaco. Es seco y pulido, con un fondo terroso de pachulí y musgo.",
+    "fuentes": [
+      "https://www.us.ex-nihilo-paris.com/shop/perfumes/iconoclaste/outcast-blue/",
+      "https://www.fragrancenet.com/fragrances/ex-nihilo/ex-nihilo-outcast-blue/eau-de-parfum",
+      "https://www.decantx.com/products/ex-nihilo-outcast-blue-eau-de-parfum-unisex"
+    ]
+  },
+  {
+    "nombre": "Blue Talisman",
+    "marca": "Ex Nihilo",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Jengibre",
+        "Mandarina",
+        "Pera"
+      ],
+      "corazon": [
+        "Azahar",
+        "Georgywood"
+      ],
+      "fondo": [
+        "Akigalawood",
+        "Almizcle",
+        "Ambroxán"
+      ]
+    },
+    "acordes": [
+      "fresco",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "fresco",
+      "afrutado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Fresco y luminoso, con pera y cítricos chispeantes que se suavizan con azahar. El fondo de maderas modernas y ambroxán le da una estela limpia y bastante persistente.",
+    "fuentes": [
+      "https://www.bloomingdales.com/shop/product/ex-nihilo-blue-talisman-eau-de-parfum?ID=4902418",
+      "https://basenotes.com/fragrances/blue-talisman-by-ex-nihilo.26265068",
+      "https://www.nordstrom.com/s/ex-nihilo-blue-talisman-eau-de-parfum/8138407"
+    ]
+  },
+  {
+    "nombre": "Musc Invisible",
+    "marca": "Juliette Has a Gun",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Jazmín"
+      ],
+      "corazon": [
+        "Flor de algodón"
+      ],
+      "fondo": [
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "floral",
+      "fresco"
+    ],
+    "familias": [
+      "almizclado",
+      "floral",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Almizcle limpio y cercano a la piel, con un jazmín muy tenue y un aire de algodón recién lavado. Es discreto y cómodo, ideal para quien busca un aroma de piel limpia.",
+    "fuentes": [
+      "https://www.juliettehasagun.com/en/products/musc-invisible",
+      "https://www.perfumerflavorist.com/fragrance/fine-fragrance/news/21874348/juliette-has-a-gun-launches-musc-invisible-eau-de-parfum",
+      "https://www.luckyscent.com/product/40136/musc-invisible-by-juliette-has-a-gun"
+    ]
+  },
+  {
+    "nombre": "Vanilla Vibes",
+    "marca": "Juliette Has a Gun",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Sal"
+      ],
+      "corazon": [
+        "Vainilla",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle",
+        "Haba tonka",
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "almizclado"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "almizclado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Vainilla cremosa con un contrapunto salado que evita que resulte empalagosa. El sándalo y el benjuí le dan un fondo cálido y suave, muy fácil de llevar.",
+    "fuentes": [
+      "https://www.beautyhabit.com/products/juliette-has-a-gun-vanilla-vibes-eau-de-parfum",
+      "https://www.ozhairandbeauty.com/products/juliette-has-a-gun-vanilla-vibes-100ml",
+      "https://www.juliettehasagun.com/en/collections/tous-les-formats/products/vanilla-vibes"
+    ]
+  },
+  {
+    "nombre": "Lady Vengeance",
+    "marca": "Juliette Has a Gun",
+    "concentracion": "EDP",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Rosa",
+        "Pachulí",
+        "Iso E Super",
+        "Geranio"
+      ],
+      "fondo": [
+        "Ambroxán",
+        "Vainilla",
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "chipre",
+      "oriental"
+    ],
+    "familias": [
+      "floral",
+      "chipre",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Rosa oscura y con carácter, enmarcada por pachulí y un fondo de vainilla y ambroxán. Tiene un aire dramático y algo retro, de rosa intensa para la noche.",
+    "fuentes": [
+      "https://www.lamaisonduparfum.com/en-us/products/lady-vengeance",
+      "https://www.decantx.com/products/juliette-has-a-gun-lady-vengeance-eau-de-parfum-for-women",
+      "https://basenotes.net/ID26126549.html"
+    ]
+  },
+  {
+    "nombre": "Mad Madame",
+    "marca": "Juliette Has a Gun",
+    "concentracion": "EDP",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Rosa",
+        "Grosella negra",
+        "Ambroxán",
+        "Fresia"
+      ],
+      "corazon": [
+        "Hedione",
+        "Pachulí",
+        "Peonía",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Castóreo",
+        "Bálsamo de Tolú",
+        "Vainilla",
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "floral",
+      "verde"
+    ],
+    "familias": [
+      "chipre",
+      "floral",
+      "verde"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Chipre floral verde con una rosa de matiz metálico y el punto ácido de la grosella. El fondo animal y balsámico le da profundidad y un carácter un tanto excéntrico.",
+    "fuentes": [
+      "https://www.jomashop.com/juliette-has-a-gun-mad-madame-eau-de-parfum-spray-100ml-3-4oz-3770000002294.html",
+      "https://www.selfridges.com/US/en/product/juliette-has-a-gun-mad-madame-eau-de-parfum-100ml_496-83022651-MADMADAME/",
+      "https://thecandyperfumeboy.com/2012/10/17/whos-that-girl-juliette-has-a-gun-mad-madame-perfume-review/"
+    ]
+  },
+  {
+    "nombre": "Escentric 01",
+    "marca": "Escentric Molecules",
+    "concentracion": "EDT",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Lima",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Iris"
+      ],
+      "fondo": [
+        "Iso E Super",
+        "Notas balsámicas",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "almizclado",
+      "fresco"
+    ],
+    "familias": [
+      "amaderado",
+      "almizclado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Construido alrededor de una molécula amaderada y aterciopelada, con un toque cítrico y de pimienta al principio. Es transparente y de piel, más una sensación que un perfume clásico.",
+    "fuentes": [
+      "https://vmagazine.com/article/escentric-molecules-celebrates-20-years-of-shifting-fragrance-culture/",
+      "https://babassu.nl/en/inspiration/simply-iconic-escentric-molecules/"
+    ]
+  },
+  {
+    "nombre": "Escentric 02",
+    "marca": "Escentric Molecules",
+    "concentracion": "EDT",
+    "anio": 2008,
+    "notas": {
+      "salida": [
+        "Enebro",
+        "Mandarina",
+        "Lima",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Jengibre",
+        "Fresia",
+        "Salvia esclarea",
+        "Pimienta rosa",
+        "Iris"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ambroxán",
+        "Vetiver",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "ámbar",
+      "amaderado",
+      "fresco"
+    ],
+    "familias": [
+      "ambar",
+      "amaderado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Gira en torno al ambroxán, con una salida chispeante de enebro y cítricos y un corazón aromático de jengibre y salvia. Queda limpio, mineral y con una estela cálida y salada.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Escentric_Molecules/Escentric_02",
+      "https://www.escentric.com/en-us/blogs/news/the-line-up",
+      "https://scentbeeusa.com/products/escentric-02"
+    ]
+  },
+  {
+    "nombre": "Vanilla 28",
+    "marca": "Kayali",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Orquídea",
+        "Jazmín"
+      ],
+      "corazon": [
+        "Haba tonka",
+        "Vainilla"
+      ],
+      "fondo": [
+        "Azúcar moreno",
+        "Ámbar",
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "ámbar"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Vainilla golosa y ambarada con un punto de azúcar moreno y un fondo de pachulí. Es cálida, densa y muy dulce, de las que dejan estela.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/vanilla-28-by-kayali.26158063",
+      "https://www.olfastory.com/en/perfume/vanilla-28-eau-de-parfum/composition",
+      "https://palette21.com/products/kayali-vanilla-28-perfume"
+    ]
+  },
+  {
+    "nombre": "Yum Pistachio Gelato 33",
+    "marca": "Kayali",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Pistacho",
+        "Avellana",
+        "Ron",
+        "Cardamomo",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Geranio",
+        "Peonía",
+        "Jazmín",
+        "Frambuesa",
+        "Melocotón",
+        "Pera"
+      ],
+      "fondo": [
+        "Nata montada",
+        "Malvavisco",
+        "Haba tonka",
+        "Cacao",
+        "Cedro",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "dulce",
+      "afrutado"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "afrutado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Postre helado de pistacho y avellana con nata y malvavisco, aligerado por un corazón de frutas y flores. Es juguetón y muy goloso, con una duración moderada.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/yum-pistachio-gelato-33-by-kayali.26251846",
+      "https://theparfums.com/products/yum-pistachio-gelato-33",
+      "https://www.notino.co.uk/kayali/yum-pistachio-gelato-33-eau-de-parfum/"
+    ]
+  },
+  {
+    "nombre": "Lovefest Burning Cherry 48",
+    "marca": "Kayali",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Cereza",
+        "Frambuesa",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Praliné",
+        "Heliotropo",
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Palo santo",
+        "Haba tonka",
+        "Madera de gaiac",
+        "Bálsamo de Perú",
+        "Almizcle",
+        "Pachulí",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "gourmand",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "gourmand",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Cereza oscura y almendrada con praliné y rosa sobre un fondo humeante de palo santo y gaiac. Es dulce pero con un matiz tostado que le da más carácter que un frutal al uso.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Kayali/lovefest-burning-cherry-48-eau-de-parfum-1",
+      "https://www.scentsevent.com/product/lovefest-burning-cherry-48",
+      "https://www.kohls.com/product/prd-6840657/kayali-lovefest-burning-cherry-48-eau-de-parfum.jsp"
+    ]
+  },
+  {
+    "nombre": "Eden Juicy Apple 01",
+    "marca": "Kayali",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Manzana",
+        "Grosella negra",
+        "Pomelo",
+        "Lichi"
+      ],
+      "corazon": [
+        "Frutos del bosque",
+        "Frambuesa",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Musgo",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Manzana roja crujiente con bayas y lichi, suavizada por rosa y jazmín. El fondo de vainilla y almizcle lo hace dulce y cómodo, muy de diario.",
+    "fuentes": [
+      "https://www.sephora.com/product/kayali-eden-juicy-apple-01-P479717",
+      "https://www.olfastory.com/en/perfume/kayali-eden-juicy-apple-01/composition",
+      "https://www.asos.com/kayali/kayali-eden-juicy-apple-01-edp-50ml/prd/201575753"
+    ]
+  },
+  {
+    "nombre": "Utopia Vanilla Coco 21",
+    "marca": "Kayali",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Madreselva",
+        "Pera",
+        "Limón",
+        "Coco"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Gardenia",
+        "Tuberosa",
+        "Ambreta"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Sándalo",
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "floral",
+      "gourmand"
+    ],
+    "familias": [
+      "dulce",
+      "floral",
+      "gourmand"
+    ],
+    "estaciones": [
+      "VERANO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Coco y vainilla con flores blancas solares que evocan crema bronceadora y vacaciones. Es cremoso, cálido y alegre, perfecto para el buen tiempo.",
+    "fuentes": [
+      "https://www.harrods.com/en-us/p/kayali-utopia-vanilla-coco-21-eau-de-parfum-10ml-000000000007601287",
+      "https://www.asos.com/kayali/kayali-utopia-vanilla-coco-21-edp-10ml/prd/200894033",
+      "https://www.sephora.com/product/kayali-utopia-vanilla-coco-21-P473710"
+    ]
+  },
+  {
+    "nombre": "Halfeti",
+    "marca": "Penhaligon's",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pomelo",
+        "Azafrán",
+        "Cardamomo",
+        "Ciprés",
+        "Artemisa"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín",
+        "Nuez moscada"
+      ],
+      "fondo": [
+        "Oud",
+        "Cuero",
+        "Sándalo",
+        "Cedro",
+        "Ámbar",
+        "Haba tonka",
+        "Vainilla",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "oriental",
+      "amaderado",
+      "especiado",
+      "floral"
+    ],
+    "familias": [
+      "oriental",
+      "amaderado",
+      "especiado",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Oriental rico que mezcla especias, rosa y oud sobre un fondo de cuero, ámbar y vainilla. Es opulento y envolvente, con una estela notable.",
+    "fuentes": [
+      "https://www.nordstrom.com/s/penhaligons-halfeti-eau-de-parfum/6088814",
+      "https://www.olfastory.com/en/perfume/penhaligons-halfeti",
+      "https://www.jomashop.com/penhaligons-halfeti-eau-de-parfum-3-4-oz-100-ml-793675974751.html"
+    ]
+  },
+  {
+    "nombre": "The Tragedy of Lord George",
+    "marca": "Penhaligon's",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Ron"
+      ],
+      "corazon": [
+        "Haba tonka"
+      ],
+      "fondo": [
+        "Ambroxán",
+        "Vetiver",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "ámbar",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "ambar",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Lavanda y ron con un aire de jabón de afeitar clásico, endulzado por haba tonka. El fondo de ambroxán y maderas lo deja limpio y masculino.",
+    "fuentes": [
+      "https://www.nordstrom.com/s/penhaligons-the-tragedy-of-lord-george-eau-de-parfum/6088829",
+      "https://www.parfumo.com/Perfumes/Penhaligons/the-tragedy-of-lord-george-eau-de-parfum",
+      "https://www.olfastory.com/en/perfume/penhaligons-the-tragedy-of-lord-george"
+    ]
+  },
+  {
+    "nombre": "Endymion",
+    "marca": "Penhaligon's",
+    "concentracion": "EDC",
+    "anio": 2003,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Salvia",
+        "Bergamota",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Café",
+        "Geranio"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Cardamomo",
+        "Nuez moscada",
+        "Pimienta negra",
+        "Sándalo",
+        "Mirra",
+        "Incienso",
+        "Almizcle",
+        "Cuero"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "especiado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Aromático de lavanda y salvia con un inesperado corazón de café y un fondo especiado de incienso y maderas. Es cálido y elegante, con un aire de caballero clásico.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/endymion-by-penhaligons.26122741",
+      "https://www.olfastory.com/en/perfume/penhaligons-endymion/composition",
+      "https://branddecant.com/product/penhaligons-endymion-eau-de-cologne-for-men/"
+    ]
+  },
+  {
+    "nombre": "The Coveted Duchess Rose",
+    "marca": "Penhaligon's",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Mandarina"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Almizcle",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "almizclado",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "almizclado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Rosa fresca y luminosa realzada por mandarina, con un fondo suave de almizcle y maderas. Es sencilla y romántica, una rosa fácil de llevar de día.",
+    "fuentes": [
+      "https://www.thefirstscent.com/en/collections/new-arrival/products/penhaligons-the-coveted-duchess-rose-w-edp-75ml",
+      "https://www.parfumo.com/Perfumes/Penhaligons/the-coveted-duchess-rose",
+      "https://www.jomashop.com/penhaligons-the-coveted-duchess-rose-eau-de-perfume-spray-2-5-oz-75ml-5056245021251.html"
+    ]
+  },
+  {
+    "nombre": "Luna",
+    "marca": "Penhaligon's",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón",
+        "Naranja"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín",
+        "Enebro"
+      ],
+      "fondo": [
+        "Ámbar gris",
+        "Almizcle",
+        "Bálsamo de abeto"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "cítrico",
+      "fresco"
+    ],
+    "familias": [
+      "floral",
+      "citrico",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Floral fresco que arranca con cítricos brillantes y pasa a una rosa ligera con un toque de enebro. El fondo de ámbar gris y almizcle lo mantiene limpio y aireado.",
+    "fuentes": [
+      "https://nstperfume.com/2016/08/25/penhaligons-luna-fragrance-review/",
+      "https://www.fragrancenet.com/fragrances/penhaligons/penhaligons-luna/edt",
+      "https://www.fragindex.com/fragrance/penhaligons-luna"
+    ]
+  },
+  {
+    "nombre": "Orange Sanguine",
+    "marca": "Atelier Cologne",
+    "concentracion": "EDC",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Geranio",
+        "Jazmín",
+        "Pimienta negra"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ámbar",
+        "Haba tonka",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "citrico",
+      "afrutado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Naranja sanguina jugosa y casi comestible, con un toque de pimienta y geranio. El fondo de sándalo y haba tonka le da algo más de duración que una colonia clásica.",
+    "fuentes": [
+      "https://perfumenez.com/blogs/perfume-comparison/atelier-cologne-orange-sanguine-vs-clementine-california/",
+      "https://www.scendira.com/products/atelier-cologne-clementine-california-eau-de-parfum-edition-limitee"
+    ]
+  },
+  {
+    "nombre": "Clémentine California",
+    "marca": "Atelier Cologne",
+    "concentracion": "EDC",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Clementina",
+        "Mandarina",
+        "Enebro"
+      ],
+      "corazon": [
+        "Albahaca",
+        "Anís",
+        "Pimienta negra"
+      ],
+      "fondo": [
+        "Ciprés",
+        "Vetiver",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "amaderado"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítrico soleado de clementina con un giro aromático de albahaca y anís. El fondo de ciprés y vetiver lo hace más seco y verde de lo que sugiere la salida.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/clementine-california",
+      "https://www.decantx.com/products/atelier-cologne-clementine-california-cologne-absolue-unisex",
+      "https://perfumenez.com/blogs/perfume-comparison/atelier-cologne-orange-sanguine-vs-clementine-california/"
+    ]
+  },
+  {
+    "nombre": "Colonia",
+    "marca": "Acqua di Parma",
+    "concentracion": "EDC",
+    "anio": 1916,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Naranja",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Rosa",
+        "Verbena",
+        "Romero"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Sándalo",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "fresco"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Colonia clásica italiana de cítricos brillantes y un corazón aromático de lavanda y romero. Es elegante, limpia y atemporal, aunque de duración corta.",
+    "fuentes": [
+      "https://www.acquadiparma.com/default/en/colonia/COLONIAEDCRP.html",
+      "https://basenotes.com/fragrances/acqua-di-parma-colonia-by-acqua-di-parma.26120042"
+    ]
+  },
+  {
+    "nombre": "Colonia Essenza",
+    "marca": "Acqua di Parma",
+    "concentracion": "EDC",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Naranja",
+        "Bergamota",
+        "Mandarina",
+        "Pomelo",
+        "Neroli",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Romero",
+        "Lirio de los valles",
+        "Rosa",
+        "Jazmín",
+        "Clavo"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Pachulí",
+        "Almizcle blanco",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "floral"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Versión más rica y redonda de la colonia de la casa, con muchos cítricos y un corazón floral con un punto de clavo. El fondo de vetiver y almizcle le da más presencia y algo de calidez.",
+    "fuentes": [
+      "https://www.acquadiparma.com/en/us/colonia-essenza/ESSENZAEDCRP.html",
+      "https://www.osmoz.com/perfumes/acqua-di-parma/4202/colonia-essenza",
+      "https://bigelowchemists.com/products/colonia-essenza-eau-de-cologne-spray-3-4-fl-oz-100-ml"
+    ]
+  },
+  {
+    "nombre": "Blu Mediterraneo Fico di Amalfi",
+    "marca": "Acqua di Parma",
+    "concentracion": "EDT",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Bergamota",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Higo",
+        "Pimienta rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Madera de higuera",
+        "Cedro",
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "afrutado",
+      "cítrico"
+    ],
+    "familias": [
+      "verde",
+      "afrutado",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Higo verde y lechoso con cítricos italianos y un toque de pimienta rosa. Evoca la costa mediterránea en verano, fresco y ligeramente amaderado.",
+    "fuentes": [
+      "https://www.acquadiparma.com/en/us/fico-di-amalfi/FICOEDTSPRAY.html",
+      "https://basenotes.com/fragrances/blu-mediterraneo-fico-di-amalfi-by-acqua-di-parma.26125356",
+      "http://www.theperfumegirl.com/perfumes/fragrances/acqua-di-parma/acqua-di-parma-blu-mediterraneo-fico-di-amalfi/"
+    ]
+  },
+  {
+    "nombre": "Blu Mediterraneo Mirto di Panarea",
+    "marca": "Acqua di Parma",
+    "concentracion": "EDT",
+    "anio": 2008,
+    "notas": {
+      "salida": [
+        "Mirto",
+        "Albahaca",
+        "Limón",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Notas marinas",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Lentisco",
+        "Enebro",
+        "Cedro",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "cítrico",
+      "marino"
+    ],
+    "familias": [
+      "aromatico",
+      "citrico",
+      "marino"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Aromático mediterráneo de mirto y albahaca con brisa marina. Huele a matorral costero bajo el sol, fresco y herbal.",
+    "fuentes": [
+      "https://www.acquadiparma.com/default/en/mirto-di-panarea/MIRTOEDTSPRAY.html",
+      "http://www.basenotes.net/ID26130289.html",
+      "https://www.decantx.com/products/acqua-di-parma-blu-mediterraneo-mirto-di-panarea-eau-de-toilette-unisex"
+    ]
+  },
+  {
+    "nombre": "Blu Mediterraneo Arancia di Capri",
+    "marca": "Acqua di Parma",
+    "concentracion": "EDT",
+    "anio": 1999,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Mandarina",
+        "Limón"
+      ],
+      "corazon": [
+        "Petit grain",
+        "Cardamomo"
+      ],
+      "fondo": [
+        "Caramelo",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "citrico",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Naranja dulce y luminosa con un leve toque de cardamomo y un fondo acaramelado. Es alegre y veraniego, un cítrico más redondo que ácido.",
+    "fuentes": [
+      "https://www.acquadiparma.com/default/en/arancia-di-capri/ARANCIAEDTSPRAY.html",
+      "https://www.fragrancex.com/products/acqua-di-parma/blu-mediterraneo-arancia-di-capri-perfume",
+      "https://undina.com/2024/07/30/arancia-di-capri-acqua-di-parma-review/"
+    ]
+  },
+  {
+    "nombre": "Oud",
+    "marca": "Acqua di Parma",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Oud",
+        "Cilantro",
+        "Amyris"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Cuero",
+        "Cedro",
+        "Pachulí",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "cuero",
+      "oriental"
+    ],
+    "familias": [
+      "amaderado",
+      "cuero",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Oud pulido a la italiana, con una salida cítrica que suaviza la madera y un fondo de cuero y sándalo. Es sobrio y elegante, menos agresivo que muchos ouds.",
+    "fuentes": [
+      "https://www.perfumesclub.us/en/acqua-di-parma/colonia-oud-eau-de-parfum-spray/p_10527/",
+      "https://www.fragrancex.com/products/acqua-di-parma/acqua-di-parma-oud-cologne",
+      "https://basenotes.com/fragrances/oud-by-acqua-di-parma.26164057"
+    ]
+  },
+  {
+    "nombre": "Colonia Intensa",
+    "marca": "Acqua di Parma",
+    "concentracion": "EDC",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Bergamota",
+        "Limón",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Mirto",
+        "Artemisa",
+        "Neroli"
+      ],
+      "fondo": [
+        "Cuero",
+        "Cedro",
+        "Pachulí",
+        "Benjuí",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "cítrico",
+      "cuero"
+    ],
+    "familias": [
+      "aromatico",
+      "citrico",
+      "cuero"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Colonia más oscura que la original, con jengibre y cardamomo en la salida y un fondo de cuero y maderas. Mantiene la frescura cítrica pero con más cuerpo y madurez.",
+    "fuentes": [
+      "https://www.acquadiparma.com/en/us/colonia-intensa/INTENSAEDCRP.html",
+      "https://basenotes.com/fragrances/colonia-intensa-by-acqua-di-parma.26128517",
+      "https://www.fragrancenet.com/cologne/acqua-di-parma/acqua-di-parma-colonia-intensa/cologne"
+    ]
+  },
+  {
+    "nombre": "Imagination",
+    "marca": "Louis Vuitton",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Cidra",
+        "Bergamota",
+        "Naranja"
+      ],
+      "corazon": [
+        "Neroli",
+        "Jengibre",
+        "Canela"
+      ],
+      "fondo": [
+        "Té negro",
+        "Ambroxán",
+        "Madera de gaiac",
+        "Olíbano"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "ámbar"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítrico luminoso que se calienta con jengibre y canela y se asienta en té negro y ambroxán. Es fresco pero con profundidad, muy versátil.",
+    "fuentes": [
+      "https://www.chaosfragrances.com/products/louis-vuitton-imagination",
+      "https://parfumistas.us/perfume/imagination-louis-vuitton/",
+      "https://www.olfastory.com/en/perfume/imagination-louis-vuitton/composition"
+    ]
+  },
+  {
+    "nombre": "Ombre Nomade",
+    "marca": "Louis Vuitton",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Frambuesa",
+        "Incienso"
+      ],
+      "corazon": [
+        "Oud",
+        "Rosa",
+        "Azafrán"
+      ],
+      "fondo": [
+        "Benjuí",
+        "Abedul",
+        "Labdanum"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "resinoso",
+      "oriental"
+    ],
+    "familias": [
+      "amaderado",
+      "resinoso",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Oud ahumado y resinoso con un toque de frambuesa y rosa que lo hace más amable. Es denso y potente, de los que se notan a distancia.",
+    "fuentes": [
+      "https://thefragranceworld.co.uk/blog/louis-vuitton-ombre-nomade-uk-guide/",
+      "https://www.scento.com/perfumes/ombre-nomade-louis-vuitton",
+      "https://scentverdict.com/perfume/louis-vuitton-ombre-nomade-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "L'Immensité",
+    "marca": "Louis Vuitton",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pomelo",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Salvia",
+        "Romero",
+        "Geranio",
+        "Notas acuáticas"
+      ],
+      "fondo": [
+        "Ambroxán",
+        "Ámbar",
+        "Labdanum"
+      ]
+    },
+    "acordes": [
+      "fresco",
+      "cítrico",
+      "ámbar"
+    ],
+    "familias": [
+      "fresco",
+      "citrico",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Fresco de pomelo y jengibre con hierbas aromáticas y un toque acuático. El fondo de ambroxán y labdanum le da un final ambarado y duradero.",
+    "fuentes": [
+      "https://perfumeview.com/en/perfumes/l-immensite",
+      "https://www.scento.com/perfumes/limmensite-louis-vuitton",
+      "https://www.olfastory.com/en/perfume/louis-vuitton-malletier-l-immensite"
+    ]
+  },
+  {
+    "nombre": "Pacific Chill",
+    "marca": "Louis Vuitton",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Cidra",
+        "Limón",
+        "Naranja",
+        "Menta",
+        "Grosella negra",
+        "Cilantro"
+      ],
+      "corazon": [
+        "Albaricoque",
+        "Albahaca",
+        "Semilla de zanahoria",
+        "Rosa"
+      ],
+      "fondo": [
+        "Higo",
+        "Dátil",
+        "Ambreta"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "verde",
+      "afrutado"
+    ],
+    "familias": [
+      "citrico",
+      "verde",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítrico verde y herbal con menta y albahaca, suavizado por albaricoque y un fondo de higo y dátil. Es refrescante y algo frutal, pensado para el calor.",
+    "fuentes": [
+      "https://thescentbase.com/perfumes/louis-vuitton/pacific-chill",
+      "https://www.fragindex.com/fragrance/louis-vuitton-pacific-chill",
+      "https://perfuum.com/products/louis-vuitton-pacific-chill"
+    ]
+  },
+  {
+    "nombre": "Météore",
+    "marca": "Louis Vuitton",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Naranja"
+      ],
+      "corazon": [
+        "Neroli",
+        "Pimienta rosa",
+        "Pimienta negra",
+        "Nuez moscada",
+        "Cardamomo"
+      ],
+      "fondo": [
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "fresco especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "citrico",
+      "fresco-especiado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítricos chispeantes con un corazón de neroli y pimientas que terminan en vetiver seco. Es pulcro y versátil, un fresco especiado de oficina.",
+    "fuentes": [
+      "https://www.europeanperfumes.com/meteore.html",
+      "https://www.olfastory.com/en/perfume/meteore/composition",
+      "https://perfumeland.store/louis-vuitton-meteore-edp"
+    ]
+  },
+  {
+    "nombre": "Attrape-Rêves",
+    "marca": "Louis Vuitton",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Lichi",
+        "Jengibre",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Peonía",
+        "Cacao",
+        "Rosa"
+      ],
+      "fondo": [
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "gourmand"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "gourmand"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Floral afrutado de lichi y peonía con un matiz de cacao que lo vuelve suave y algo goloso. El pachulí del fondo le da cuerpo sin oscurecerlo.",
+    "fuentes": [
+      "https://parfum1.com/perfume/attrape-reves-by-louis-vuitton",
+      "https://www.olfastory.com/en/perfume/louis-vuitton-malletier-attrape-reves",
+      "https://avhparfume.com/products/attrape-reves-sample-vial"
+    ]
+  }
+]

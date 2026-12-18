@@ -1,0 +1,1504 @@
+[
+  {
+    "nombre": "Rose 31",
+    "marca": "Le Labo",
+    "concentracion": "EDP",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Rosa",
+        "Comino"
+      ],
+      "corazon": [
+        "Vetiver",
+        "Cedro"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Madera de gaiac",
+        "Oud",
+        "Olíbano",
+        "Labdanum"
+      ]
+    },
+    "familias": [
+      "amaderado",
+      "floral",
+      "especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una rosa poco convencional, apartada del registro romántico por el comino y un fondo seco de maderas. Resulta especiada y algo terrosa, con incienso y oud que le dan cuerpo. Funciona igual en piel masculina que femenina.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/le-labo-rose-31",
+      "https://decantboutique.com/product/le-labo-rose-31-edp/"
+    ]
+  },
+  {
+    "nombre": "Thé Noir 29",
+    "marca": "Le Labo",
+    "concentracion": "EDP",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Higo",
+        "Laurel",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Cedro",
+        "Vetiver",
+        "Almizcle"
+      ],
+      "fondo": [
+        "Tabaco",
+        "Heno"
+      ]
+    },
+    "familias": [
+      "amaderado",
+      "aromatico",
+      "tabaco"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Gira en torno a un té negro ahumado acompañado de higo y hojas de laurel. El fondo de tabaco y heno le da un aire seco y otoñal, con maderas que lo sostienen. Es sobrio y envolvente sin resultar dulce.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Le_Labo/The_Noir_29_Eau_de_Parfum",
+      "https://www.nordstrom.com/s/le-labo-the-noir-29-eau-de-parfum/4335704/lite",
+      "https://www.luckyscent.com/products/the-noir-29-by-le-labo"
+    ]
+  },
+  {
+    "nombre": "Bergamote 22",
+    "marca": "Le Labo",
+    "concentracion": "EDP",
+    "anio": 2006,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pomelo",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Azahar",
+        "Vetiver",
+        "Cedro"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "familias": [
+      "citrico",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un cítrico luminoso con bergamota y pomelo al frente, más persistente de lo que suele ser la familia. Bajo la frescura asoman azahar y un fondo cálido de ámbar, almizcle y un toque de vainilla. Muy cómodo para el día a día.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Le_Labo/Bergamote_22_Eau_de_Parfum",
+      "https://www.luckyscent.com/products/bergamote-22-by-le-labo",
+      "https://www.fragranceusa.com/products/bergamote-22-by-le-labo"
+    ]
+  },
+  {
+    "nombre": "Baie 19",
+    "marca": "Le Labo",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Bayas de enebro",
+        "Notas verdes"
+      ],
+      "corazon": [
+        "Pachulí"
+      ],
+      "fondo": [
+        "Ambroxán",
+        "Madera de cade",
+        "Almizcle"
+      ]
+    },
+    "familias": [
+      "verde",
+      "mineral",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Busca recrear el olor de la tierra mojada tras la lluvia, con enebro y hojas verdes. Tiene un carácter mineral y algo ozónico, con un fondo ligeramente ahumado. Es fresco, limpio y poco convencional.",
+    "fuentes": [
+      "https://www.strawberrynet.com/en-US/le-labo-baie-19-eau-de-parfum-spray-15ml-0-5oz/362302",
+      "https://hypebeast.com/2019/9/le-labo-baie-19-release",
+      "https://www.parfumo.com/Perfumes/Le_Labo/baie-19"
+    ]
+  },
+  {
+    "nombre": "Lys 41",
+    "marca": "Le Labo",
+    "concentracion": "EDP",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Lirio",
+        "Jazmín",
+        "Tuberosa"
+      ],
+      "corazon": [
+        "Flor de tiaré",
+        "Almizcle"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Maderas"
+      ]
+    },
+    "familias": [
+      "floral",
+      "dulce",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un ramo de flores blancas opulento en el que lirio, jazmín y tuberosa se reparten el protagonismo. La vainilla y las maderas suavizan el conjunto y le dan una estela cremosa. Solar y generoso, pensado para quien disfruta de los florales intensos.",
+    "fuentes": [
+      "https://luxscents.nl/en/products/le-labo-lys-41-eau-de-parfum",
+      "https://www.ozcosmetics.de/ladies-fragrance/le-labo/-/lys-41-eau-de-parfum-spray-100ml-3-4oz/345602",
+      "https://www.jomashop.com/le-labo-unisex-lys-41-edp-3-4-oz-fragrances-811901022967-117995.html"
+    ]
+  },
+  {
+    "nombre": "Tabac 28",
+    "marca": "Le Labo",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Ron",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Tabaco"
+      ],
+      "fondo": [
+        "Oud",
+        "Madera de gaiac",
+        "Cedro"
+      ]
+    },
+    "familias": [
+      "tabaco",
+      "amaderado",
+      "calido-especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una exclusiva urbana centrada en la hoja de tabaco, abierta con ron y cardamomo verde. El fondo de oud y maderas le da profundidad y un punto ahumado. Cálido y denso, ideal para noches frías.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/tabac-28-by-le-labo.26159428",
+      "https://www.fragindex.com/fragrance/le-labo-tabac-28"
+    ]
+  },
+  {
+    "nombre": "Philosykos",
+    "marca": "Diptyque",
+    "concentracion": "EDT",
+    "anio": 1996,
+    "notas": {
+      "salida": [
+        "Higo",
+        "Hoja de higuera"
+      ],
+      "corazon": [
+        "Coco",
+        "Notas verdes"
+      ],
+      "fondo": [
+        "Cedro",
+        "Maderas",
+        "Higuera"
+      ]
+    },
+    "familias": [
+      "verde",
+      "afrutado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Retrata la higuera entera: el fruto, las hojas verdes y la madera. Un matiz lechoso de coco redondea el verdor y le da suavidad. Es un clásico fresco y natural, muy agradable con calor.",
+    "fuentes": [
+      "https://basenotes.com/threads/philosykos-eau-de-toilette-by-diptyque-1996.504537/",
+      "https://www.parfumo.com/Perfumes/Diptyque/Philosykos",
+      "https://www.decantx.com/products/diptyque-philosykos-eau-de-toilette-unisex"
+    ]
+  },
+  {
+    "nombre": "Do Son",
+    "marca": "Diptyque",
+    "concentracion": "EDT",
+    "anio": 2005,
+    "notas": {
+      "salida": [
+        "Azahar",
+        "Iris",
+        "Rosa"
+      ],
+      "corazon": [
+        "Tuberosa",
+        "Pimienta rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Benjuí"
+      ]
+    },
+    "familias": [
+      "floral",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una tuberosa ligera y aireada, más brisa marina que flor carnal. El azahar y un toque de pimienta rosa la aligeran, y el almizcle deja una estela limpia. Un floral blanco fácil de llevar de día.",
+    "fuentes": [
+      "https://scentverdict.com/perfume/diptyque-do-son-eau-de-toilette",
+      "https://www.decantx.com/products/diptyque-do-son-eau-de-toilette-unisex"
+    ]
+  },
+  {
+    "nombre": "Tam Dao",
+    "marca": "Diptyque",
+    "concentracion": "EDT",
+    "anio": 2003,
+    "notas": {
+      "salida": [
+        "Rosa",
+        "Mirto",
+        "Ciprés"
+      ],
+      "corazon": [
+        "Sándalo",
+        "Cedro"
+      ],
+      "fondo": [
+        "Especias",
+        "Ámbar",
+        "Almizcle blanco",
+        "Palo de rosa"
+      ]
+    },
+    "familias": [
+      "amaderado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un perfume dedicado a la madera de sándalo, cremosa y serena. El ciprés y el mirto le dan un matiz resinoso y aromático al inicio. Tranquilo y meditativo, se lleva en cualquier momento.",
+    "fuentes": [
+      "https://www.decantx.com/products/diptyque-tam-dao-eau-de-toilette-unisex",
+      "https://www.notino.co.uk/diptyque/tam-dao-eau-de-toilette-unisex/p-492359/",
+      "https://www.olfastory.com/en/perfume/diptyque-tam-dao/composition"
+    ]
+  },
+  {
+    "nombre": "Eau Rose",
+    "marca": "Diptyque",
+    "concentracion": "EDT",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Lichi",
+        "Grosella negra",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Rosa",
+        "Geranio",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Cedro",
+        "Miel"
+      ]
+    },
+    "familias": [
+      "floral",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una rosa fresca y jugosa, acompañada de lichi y grosella que la vuelven chispeante. El geranio aporta verdor y la miel suaviza el fondo. Alegre y ligera, perfecta para primavera.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/eau-rose-by-diptyque.26133691",
+      "https://www.decantx.com/products/diptyque-eau-rose-eau-de-toilette-for-women"
+    ]
+  },
+  {
+    "nombre": "Orphéon",
+    "marca": "Diptyque",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Bayas de enebro"
+      ],
+      "corazon": [
+        "Jazmín"
+      ],
+      "fondo": [
+        "Notas atalcadas",
+        "Cedro",
+        "Haba tonka"
+      ]
+    },
+    "familias": [
+      "amaderado",
+      "atalcado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Evoca un bar parisino de los años sesenta: enebro que recuerda a la ginebra, jazmín y un fondo empolvado. El cedro y la tonka le dan un carácter cálido y elegante. Discreto pero con mucha personalidad.",
+    "fuentes": [
+      "https://www.decantx.com/products/diptyque-orpheon-eau-de-parfum-unisex",
+      "https://www.olfastory.com/en/perfume/diptyque-orpheon/composition",
+      "https://www.jomashop.com/diptyque-unisex-orpheon-edp-spray-2-5-oz-fragrances-3700431426321.html"
+    ]
+  },
+  {
+    "nombre": "Fleur de Peau",
+    "marca": "Diptyque",
+    "concentracion": "EDP",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Aldehídos",
+        "Pimienta rosa",
+        "Angélica",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Iris",
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ambreta",
+        "Zanahoria",
+        "Ámbar gris",
+        "Cuero",
+        "Sándalo"
+      ]
+    },
+    "familias": [
+      "almizclado",
+      "atalcado",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un almizcle de piel, suave y sensual, envuelto en iris empolvado. Los aldehídos y la pimienta rosa le dan luz al comienzo. Íntimo y muy elegante, se funde con quien lo lleva.",
+    "fuentes": [
+      "https://scentverdict.com/perfume/diptyque-fleur-de-peau-eau-de-parfum",
+      "https://www.luckyscent.com/products/fleur-de-peau-by-diptyque-1",
+      "https://www.parfumo.com/Perfumes/Diptyque/fleur-de-peau-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Eau des Sens",
+    "marca": "Diptyque",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Azahar",
+        "Naranja amarga"
+      ],
+      "corazon": [
+        "Bayas de enebro"
+      ],
+      "fondo": [
+        "Angélica",
+        "Pachulí"
+      ]
+    },
+    "familias": [
+      "citrico",
+      "aromatico",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Construido alrededor del naranjo amargo, juega con la flor y la cáscara. El enebro aporta un matiz balsámico y el pachulí un fondo terroso. Fresco y luminoso, con algo más de profundidad que un cítrico típico.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/eau-des-sens",
+      "https://www.jomashop.com/diptyque-unisex-eau-des-sens-edt-spray-1-7-oz-fragrances-3700431425645.html",
+      "https://www.decantx.com/products/diptyque-eau-des-sens-eau-de-toilette-unisex"
+    ]
+  },
+  {
+    "nombre": "L'Ombre dans l'Eau",
+    "marca": "Diptyque",
+    "concentracion": "EDT",
+    "anio": 1983,
+    "notas": {
+      "salida": [
+        "Grosella negra",
+        "Bergamota",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ámbar gris"
+      ]
+    },
+    "familias": [
+      "verde",
+      "floral",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Combina la hoja de grosella, muy verde y algo ácida, con una rosa de jardín. El resultado recuerda a un paseo junto al agua en un jardín frondoso. Un clásico de la casa, fresco y vegetal.",
+    "fuentes": [
+      "https://perfumeshops.co.uk/products/diptyque-lombre-dans-leau-eau-de-toilette-50ml-spray",
+      "https://nstperfume.com/2006/03/15/fragrance-review-diptyque-lombre-dans-leau/",
+      "https://www.parfumo.com/Perfumes/Diptyque/L_Ombre_dans_L_Eau"
+    ]
+  },
+  {
+    "nombre": "Oyédo",
+    "marca": "Diptyque",
+    "concentracion": "EDT",
+    "anio": 2000,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Yuzu",
+        "Limón",
+        "Lima"
+      ],
+      "corazon": [
+        "Tomillo"
+      ],
+      "fondo": [
+        "Maderas"
+      ]
+    },
+    "familias": [
+      "citrico",
+      "aromatico",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una explosión de cítricos con el yuzu como protagonista, chispeante y algo amarga. El tomillo le da un giro aromático y el fondo de maderas lo asienta. Muy refrescante para días de calor.",
+    "fuentes": [
+      "https://www.decantx.com/products/diptyque-oyedo-eau-de-toilette-unisex",
+      "https://au.fragrancenet.com/fragrances/diptyque/diptyque-oyedo/edt"
+    ]
+  },
+  {
+    "nombre": "Wood Sage & Sea Salt",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Ambreta"
+      ],
+      "corazon": [
+        "Sal"
+      ],
+      "fondo": [
+        "Salvia"
+      ]
+    },
+    "familias": [
+      "mineral",
+      "aromatico",
+      "marino"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Evoca una costa ventosa, con sal marina y salvia sobre un fondo mineral. La semilla de ambreta añade un matiz almizclado y suave. Es fresco, sencillo y muy fácil de llevar a diario.",
+    "fuentes": [
+      "https://www.jomalone.com/scents/woody/wood-sage-sea-salt",
+      "https://basenotes.com/fragrances/wood-sage-sea-salt-by-jo-malone-london.26142856"
+    ]
+  },
+  {
+    "nombre": "English Pear & Freesia",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Melón"
+      ],
+      "corazon": [
+        "Fresia",
+        "Rosa"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Ámbar",
+        "Almizcle blanco",
+        "Ruibarbo"
+      ]
+    },
+    "familias": [
+      "afrutado",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una pera jugosa y madura envuelta en fresia blanca. El pachulí y el ámbar le dan un fondo suave que evita que sea solo afrutado. Dulce sin empalagar, muy popular para el día.",
+    "fuentes": [
+      "https://www.decantx.com/products/jo-malone-english-pear-freesia-cologne-for-women",
+      "https://www.fragrancex.com/products/jo-malone/jo-malone-english-pear-and-freesia-perfume"
+    ]
+  },
+  {
+    "nombre": "Peony & Blush Suede",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Manzana"
+      ],
+      "corazon": [
+        "Peonía",
+        "Rosa",
+        "Jazmín",
+        "Clavel"
+      ],
+      "fondo": [
+        "Cuero de gamuza"
+      ]
+    },
+    "familias": [
+      "floral",
+      "afrutado",
+      "cuero"
+    ],
+    "estaciones": [
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una peonía abundante y femenina acompañada de manzana roja. El fondo de ante le da un tacto aterciopelado y algo cálido. Romántico y luminoso, pensado para primavera.",
+    "fuentes": [
+      "https://www.theperfumegirl.com/perfumes/fragrances/jo-malone/peony-and-blush-suede/",
+      "https://www.jomashop.com/peony-and-blush-suede-by-jo-malone-for-women-1-7-oz-cologne-spray-690251084913.html"
+    ]
+  },
+  {
+    "nombre": "Lime Basil & Mandarin",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 1999,
+    "notas": {
+      "salida": [
+        "Lima",
+        "Mandarina",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Albahaca",
+        "Lila",
+        "Iris",
+        "Tomillo"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vetiver"
+      ]
+    },
+    "familias": [
+      "citrico",
+      "aromatico",
+      "verde"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "El perfume emblema de la casa: lima chispeante y albahaca picante sobre un fondo de vetiver. Es aromático y verde, más sofisticado que una simple colonia cítrica. Ideal para el calor y el uso diario.",
+    "fuentes": [
+      "https://theperfumespot.com/jo-malone-lime-basil-mandarin-by-jo-malone-3-4oz-cologne-spray-unisex/",
+      "https://www.fragranzo.com/blog/what-does-jo-malone-lime-basil-mandarin-smell-like/"
+    ]
+  },
+  {
+    "nombre": "Myrrh & Tonka",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Lavanda"
+      ],
+      "corazon": [
+        "Mirra"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vainilla",
+        "Almendra"
+      ]
+    },
+    "familias": [
+      "oriental",
+      "resinoso",
+      "gourmand"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Pertenece a la línea Cologne Intense de la marca: mirra resinosa sobre un fondo dulce de tonka, vainilla y almendra. La lavanda abre con un toque aromático. Cálido y envolvente, pensado para el frío.",
+    "fuentes": [
+      "https://www.myperfumeshop.com/products/jo-malone-myrrh-tonka",
+      "https://decantboutique.com/product/jo-malone-myrrh-tonka-cologne-intense/"
+    ]
+  },
+  {
+    "nombre": "Velvet Rose & Oud",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Clavo"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Oud",
+        "Praliné"
+      ]
+    },
+    "familias": [
+      "oriental",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "De la línea Cologne Intense: una rosa de Damasco profunda sobre oud ahumado. El clavo especia la apertura y un praliné endulza el fondo. Opulento y nocturno.",
+    "fuentes": [
+      "https://www.argos.co.uk/product/7878510",
+      "https://www.perfumenz.co.nz/products/velvet-rose-oud-by-jo-malone-100ml-cologne-intense"
+    ]
+  },
+  {
+    "nombre": "Blackberry & Bay",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Mora",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Laurel"
+      ],
+      "fondo": [
+        "Cedro",
+        "Vetiver"
+      ]
+    },
+    "familias": [
+      "afrutado",
+      "verde",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Recuerda a coger moras en el campo: fruta jugosa con hojas de laurel. El pomelo aviva la apertura y el cedro asienta el fondo. Afrutado, verde y desenfadado.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/blackberry-bay-jo-malone-london.26135917",
+      "https://www.perfumenz.co.nz/products/blackberry-bay-by-jo-malone-100ml-cologne",
+      "https://www.fragrancex.com/products/jo-malone/jo-malone-blackberry-and-bay-cologne"
+    ]
+  },
+  {
+    "nombre": "Oud & Bergamot",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Naranja",
+        "Limón"
+      ],
+      "corazon": [
+        "Cedro"
+      ],
+      "fondo": [
+        "Oud"
+      ]
+    },
+    "familias": [
+      "amaderado",
+      "citrico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Pertenece a la línea Cologne Intense: une la luz de la bergamota con un oud seco y ahumado. El cedro hace de puente entre ambos. Contrastado y elegante, más amaderado que cítrico.",
+    "fuentes": [
+      "https://www.jomashop.com/jo-malone-london-oud-bergamot-edc-spray-1-7-oz-690251122332.html",
+      "https://nottier.com/perfumes/jo-malone-london/oud-bergamot",
+      "https://www.fragindex.com/fragrance/jo-malone-oud-bergamot"
+    ]
+  },
+  {
+    "nombre": "Wild Bluebell",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Jacinto silvestre",
+        "Clavo"
+      ],
+      "corazon": [
+        "Lirio de los valles",
+        "Jazmín",
+        "Escaramujo"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "familias": [
+      "floral",
+      "verde",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Retrata un bosque alfombrado de jacintos silvestres, con un frescor húmedo y verde. El lirio de los valles y el jazmín suavizan el conjunto. Delicado y primaveral.",
+    "fuentes": [
+      "https://www.decantx.com/products/jo-malone-wild-bluebell-cologne-for-women",
+      "https://www.jomashop.com/wild-bluebell-by-jo-malone-for-women-1-oz-cologne-spray-w-9337.html",
+      "https://www.strawberrynet.com/en-US/detail/139534"
+    ]
+  },
+  {
+    "nombre": "Nectarine Blossom & Honey",
+    "marca": "Jo Malone",
+    "concentracion": "EDC",
+    "anio": 2005,
+    "notas": {
+      "salida": [
+        "Notas verdes",
+        "Grosella negra",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Nectarina",
+        "Acacia"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Melocotón",
+        "Ciruela"
+      ]
+    },
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un afrutado alegre de nectarina y melocotón con un toque de miel de acacia. La grosella y las notas verdes lo mantienen fresco. Ligero y soleado, para el día.",
+    "fuentes": [
+      "https://www.fragrancex.com/products/jo-malone/jo-malone-nectarine-blossom-and-honey-cologne",
+      "https://cottoncandyfro.blogspot.com/2025/11/jo-malone-nectarine-blossom-honey.html"
+    ]
+  },
+  {
+    "nombre": "Love, Don't Be Shy",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Neroli",
+        "Bergamota",
+        "Pimienta rosa",
+        "Cilantro"
+      ],
+      "corazon": [
+        "Azahar",
+        "Jazmín",
+        "Madreselva",
+        "Rosa",
+        "Iris"
+      ],
+      "fondo": [
+        "Malvavisco",
+        "Azúcar",
+        "Vainilla",
+        "Caramelo",
+        "Almizcle",
+        "Civeta",
+        "Labdanum"
+      ]
+    },
+    "familias": [
+      "gourmand",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un azahar envuelto en malvavisco y caramelo, muy dulce y goloso. El neroli y la pimienta rosa dan luz a la salida. Sensual y llamativo, con una estela notable.",
+    "fuentes": [
+      "https://www.olfastory.com/en/perfume/love-dont-be-shy",
+      "https://www.jomashop.com/kilian-ladies-love-dont-be-shy-edp-3-4-oz-fragrances-3700550235774.html"
+    ]
+  },
+  {
+    "nombre": "Angels' Share",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Coñac"
+      ],
+      "corazon": [
+        "Canela",
+        "Haba tonka",
+        "Roble"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Praliné",
+        "Sándalo"
+      ]
+    },
+    "familias": [
+      "gourmand",
+      "calido-especiado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Inspirado en el coñac que se evapora en las barricas, combina licor, canela y roble. La vainilla y el praliné le dan un carácter de postre especiado. Cálido y muy adictivo para el invierno.",
+    "fuentes": [
+      "https://www.bykilian.com/product/19797/82905/perfume/angels-share/the-liquors",
+      "https://www.olfastory.com/en/perfume/angels-share/composition"
+    ]
+  },
+  {
+    "nombre": "Black Phantom",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Ron"
+      ],
+      "corazon": [
+        "Café",
+        "Chocolate negro",
+        "Almendra",
+        "Heliotropo"
+      ],
+      "fondo": [
+        "Caramelo",
+        "Caña de azúcar",
+        "Sándalo",
+        "Vainilla",
+        "Haba tonka",
+        "Vetiver"
+      ]
+    },
+    "familias": [
+      "gourmand",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un gourmand oscuro de ron, café y chocolate negro. La caña de azúcar y el caramelo endulzan, mientras el sándalo y el vetiver dan fondo. Intenso, nocturno y con un punto misterioso.",
+    "fuentes": [
+      "https://www.venbafragrance.com/products/killian-black-phantom-edp-1-7-oz",
+      "https://www.fragrancesline.com/products/black-phantom-perfume-samples-decants",
+      "https://www.olfastory.com/en/perfume/kilian-black-phantom/composition"
+    ]
+  },
+  {
+    "nombre": "Good Girl Gone Bad",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Jazmín",
+        "Osmanthus",
+        "Rosa"
+      ],
+      "corazon": [
+        "Tuberosa",
+        "Narciso"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Cedro"
+      ]
+    },
+    "familias": [
+      "floral",
+      "afrutado",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un bouquet de flores blancas con el osmanthus aportando un matiz afrutado de albaricoque. La tuberosa y el narciso le dan intensidad. Femenino, luminoso y algo travieso.",
+    "fuentes": [
+      "https://www.jomashop.com/kilian-ladies-good-girl-gone-bad-edp-spray-1-7-oz-fragrances-3760184351523.html",
+      "https://harrodsperfume.com/en/kilian-good-girl-gone-bad-for-women-eau-de-parfum-250-ml/p395226816",
+      "https://www.olfastory.com/en/perfume/good-girl-gone-bad"
+    ]
+  },
+  {
+    "nombre": "Straight to Heaven",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Ron",
+        "Frutos secos"
+      ],
+      "corazon": [
+        "Pachulí",
+        "Nuez moscada",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Cedro",
+        "Almizcle",
+        "Ámbar",
+        "Vainilla"
+      ]
+    },
+    "familias": [
+      "amaderado",
+      "calido-especiado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un amaderado especiado con ron y frutas secas en la salida. El pachulí y la nuez moscada dan profundidad y el cedro seca el fondo. Masculino y elegante para la noche.",
+    "fuentes": [
+      "https://www.decantx.com/products/by-kilian-straight-to-heaven-for-men-eau-de-parfum-for-men",
+      "https://www.bykilian.com/product/19797/50772/perfume/straight-to-heaven-white-cristal/the-cellars"
+    ]
+  },
+  {
+    "nombre": "Roses on Ice",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Pepino",
+        "Bayas de enebro",
+        "Lima",
+        "Hoja de violeta",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Sándalo",
+        "Ambroxán",
+        "Cedro"
+      ]
+    },
+    "familias": [
+      "floral",
+      "fresco",
+      "verde"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una rosa helada inspirada en un cóctel de ginebra, con pepino y enebro. La lima le aporta chispa y el almizcle deja un fondo limpio. Fresco y refinado para el calor.",
+    "fuentes": [
+      "https://galaxystarperfumes.com/product/kilian-roses-on-ice-eau-de-parfum-50ml/",
+      "https://dnaperfumo.com/blogs/fragrance-guides-1/roses-on-ice-by-kilian-notes-longevity-review"
+    ]
+  },
+  {
+    "nombre": "Intoxicated",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Café",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Nuez moscada",
+        "Canela",
+        "Tabaco",
+        "Jengibre"
+      ],
+      "fondo": [
+        "Caramelo",
+        "Vainilla",
+        "Pachulí"
+      ]
+    },
+    "familias": [
+      "calido-especiado",
+      "gourmand",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Recuerda a un café turco con cardamomo y especias. La canela y la nuez moscada calientan el corazón, y el fondo es dulce y cremoso. Muy acogedor para las noches de invierno.",
+    "fuentes": [
+      "https://heyscent.com/intoxicated-by-kilian-review/",
+      "https://harrodsperfume.com/en/intoxicated-edp-kilian-hp/p1835812879"
+    ]
+  },
+  {
+    "nombre": "Rolling in Love",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Leche de almendras",
+        "Ambreta"
+      ],
+      "corazon": [
+        "Iris",
+        "Fresia"
+      ],
+      "fondo": [
+        "Tuberosa",
+        "Vainilla",
+        "Haba tonka",
+        "Almizcle"
+      ]
+    },
+    "familias": [
+      "almizclado",
+      "atalcado",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un almizcle cremoso con leche de almendras e iris empolvado. La tuberosa y la vainilla dan calidez al fondo. Suave, envolvente y muy tierno.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/rolling-in-love-by-by-kilian.26159510",
+      "https://www.decantx.com/products/by-kilian-rolling-in-love-eau-de-parfum-unisex"
+    ]
+  },
+  {
+    "nombre": "Moonlight in Heaven",
+    "marca": "Kilian",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Limón",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Mango",
+        "Coco",
+        "Arroz",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vetiver"
+      ]
+    },
+    "familias": [
+      "afrutado",
+      "citrico",
+      "gourmand"
+    ],
+    "estaciones": [
+      "VERANO",
+      "PRIMAVERA"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Evoca una noche tropical: mango y coco sobre arroz glutinoso. Los cítricos lo mantienen chispeante y el vetiver equilibra la dulzura. Exótico y veraniego.",
+    "fuentes": [
+      "https://dnaperfumo.com/blogs/fragrance-guides-1/moonlight-in-heaven-by-kilian-notes-longevity-review",
+      "https://www.decantx.com/products/by-kilian-moonlight-in-heaven-eau-de-parfum-unisex"
+    ]
+  },
+  {
+    "nombre": "Portrait of a Lady",
+    "marca": "Frédéric Malle",
+    "concentracion": "EDP",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Rosa",
+        "Clavo",
+        "Frambuesa",
+        "Grosella negra",
+        "Canela"
+      ],
+      "corazon": [
+        "Pachulí",
+        "Incienso",
+        "Sándalo"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Benjuí",
+        "Ámbar"
+      ]
+    },
+    "familias": [
+      "oriental",
+      "floral",
+      "resinoso",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una rosa turca enorme y oscura, sostenida por pachulí e incienso. Las frutas rojas y las especias le dan riqueza en la salida. Majestuoso y potente, pensado para la noche.",
+    "fuentes": [
+      "https://www.fragology.co.uk/products/frederic-malle-portrait-of-a-lady-eau-de-parfum",
+      "https://mintsperfume.com/products/frederic-malle-portrait-of-a-lady",
+      "https://www.wikiscents.com/perfume/frederic-malle/portrait-of-a-lady/13404"
+    ]
+  },
+  {
+    "nombre": "Carnal Flower",
+    "marca": "Frédéric Malle",
+    "concentracion": "EDP",
+    "anio": 2005,
+    "notas": {
+      "salida": [
+        "Eucalipto",
+        "Melón",
+        "Bergamota",
+        "Gálbano"
+      ],
+      "corazon": [
+        "Tuberosa",
+        "Jazmín",
+        "Ylang-ylang",
+        "Azahar",
+        "Coco"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Notas animales",
+        "Ámbar"
+      ]
+    },
+    "familias": [
+      "floral",
+      "verde"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Una tuberosa monumental, realista y carnosa. El eucalipto y el melón le dan un frescor verde que la hace respirable. Una referencia absoluta entre los florales blancos.",
+    "fuentes": [
+      "https://www.scentsangel.com/products/frederic-malle-carnal-flower-eau-de-parfum",
+      "https://scentverdict.com/perfume/frederic-malle-carnal-flower-eau-de-parfum",
+      "https://chicagofragrance.com/products/frederic-malle-carnal-flower"
+    ]
+  },
+  {
+    "nombre": "Musc Ravageur",
+    "marca": "Frédéric Malle",
+    "concentracion": "EDP",
+    "anio": 2000,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Lavanda"
+      ],
+      "corazon": [
+        "Ámbar",
+        "Vainilla",
+        "Almizcle"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle"
+      ]
+    },
+    "familias": [
+      "almizclado",
+      "oriental",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un almizcle animal y sensual envuelto en ámbar y vainilla. La lavanda y los cítricos aligeran la salida. Cálido, seductor y de larga duración.",
+    "fuentes": [
+      "https://scentgrail.com/holy-grail-scents/musc-ravageur-review/",
+      "https://cremedelacreme.shop/en/catalog/musc-ravageur/"
+    ]
+  },
+  {
+    "nombre": "Geranium pour Monsieur",
+    "marca": "Frédéric Malle",
+    "concentracion": "EDP",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Menta",
+        "Geranio",
+        "Anís estrellado"
+      ],
+      "corazon": [
+        "Clavo",
+        "Canela"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Sándalo",
+        "Incienso",
+        "Estoraque",
+        "Benjuí"
+      ]
+    },
+    "familias": [
+      "aromatico",
+      "fresco-especiado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un geranio limpio y mentolado, con un toque anisado. Las especias aportan calidez y el almizcle deja un fondo muy pulcro. Moderno y elegante para el día.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Editions_de_Parfum_Frederic_Malle/Geranium_pour_Monsieur",
+      "https://www.decantx.com/products/frederic-malle-geranium-pour-monsieur-eau-de-parfum-for-men"
+    ]
+  }
+]
