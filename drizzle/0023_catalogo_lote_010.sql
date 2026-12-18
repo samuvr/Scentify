@@ -1176,8 +1176,8 @@ BEGIN
     "orden": 6
    },
    {
-    "nombre": "Cumarina",
-    "normalizado": "cumarina",
+    "nombre": "Haba tonka",
+    "normalizado": "haba tonka",
     "nivel": "FONDO",
     "orden": 7
    },

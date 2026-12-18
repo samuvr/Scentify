@@ -961,8 +961,8 @@ BEGIN
     "orden": 8
    },
    {
-    "nombre": "Amberwood",
-    "normalizado": "amberwood",
+    "nombre": "Maderas ambaradas",
+    "normalizado": "maderas ambaradas",
     "nivel": "FONDO",
     "orden": 9
    },
@@ -1652,8 +1652,8 @@ BEGIN
     "orden": 4
    },
    {
-    "nombre": "Amberwood",
-    "normalizado": "amberwood",
+    "nombre": "Maderas ambaradas",
+    "normalizado": "maderas ambaradas",
     "nivel": "FONDO",
     "orden": 5
    }
@@ -1996,8 +1996,8 @@ BEGIN
     "orden": 4
    },
    {
-    "nombre": "Amberwood",
-    "normalizado": "amberwood",
+    "nombre": "Maderas ambaradas",
+    "normalizado": "maderas ambaradas",
     "nivel": "CORAZON",
     "orden": 5
    },
