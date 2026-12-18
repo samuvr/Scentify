@@ -6,9 +6,12 @@
  * en el movil, en vez de copiarla y volver a la app, se comparte desde la app
  * del agente. De todo el texto solo viaja el JSON, compacto, y el formulario
  * lo lee al abrirse igual que si se hubiera pegado.
+ *
+ * La respuesta al prompt de varios no cabe en una URL: va a «Varios a la vez»
+ * por `sessionStorage` (ver `app/compartir/route.ts`).
  */
 import 'server-only';
-import { jsonDeRespuesta } from '@/dominio/ficha-por-prompt';
+import { esRespuestaDeVarios, jsonDeRespuesta } from '@/dominio/ficha-por-prompt';
 
 /** Tope del JSON que viaja en la redireccion; una ficha normal ronda 1 kB. */
 const MAXIMO_EN_URL = 6000;
@@ -25,4 +28,10 @@ export function destinoDeCompartido({ title, text }: Compartido): string {
   const json = jsonDeRespuesta(text ?? '') ?? jsonDeRespuesta(title ?? '');
   if (!json || json.length > MAXIMO_EN_URL) return '/coleccion/nuevo?compartido=no-reconocido';
   return `/coleccion/nuevo?${new URLSearchParams({ respuesta: json })}`;
+}
+
+/** El JSON de una respuesta de varios perfumes, o null si es de uno o no es. */
+export function respuestaDeVarios({ title, text }: Compartido): string | null {
+  const json = jsonDeRespuesta(text ?? '') ?? jsonDeRespuesta(title ?? '');
+  return json && esRespuestaDeVarios(json) ? json : null;
 }

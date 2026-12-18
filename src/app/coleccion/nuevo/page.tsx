@@ -79,6 +79,15 @@ export default async function PaginaNuevoPerfume({
           </p>
         </Link>
       ) : null}
+      {!previos.respuesta && !previos.deseo && !previos.url ? (
+        <p className="text-sm text-texto-tenue">
+          ¿Tienes varios?{' '}
+          <Link href="/coleccion/varios" className="underline">
+            Añádelos a la vez
+          </Link>{' '}
+          con un solo prompt.
+        </p>
+      ) : null}
       {previos.compartido === 'no-reconocido' ? (
         <p className="aviso-atencion">
           Lo compartido no era la respuesta del agente de IA con la ficha. Sigue aquí: escribe el

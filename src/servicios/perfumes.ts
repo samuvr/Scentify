@@ -181,6 +181,16 @@ async function fichaConLaMismaClave(datos: DatosFicha): Promise<string | null> {
   return fila?.id ?? null;
 }
 
+/**
+ * La ficha del catalogo con la misma clave (nombre + marca + concentracion),
+ * si ya existe. Para avisar antes de un alta de que ya se tiene.
+ */
+export async function fichaPorClave(
+  datos: Pick<DatosFicha, 'nombre' | 'marca' | 'concentracion'>,
+): Promise<string | null> {
+  return fichaConLaMismaClave({ ...datos, notas: [], familiaIds: [] });
+}
+
 /** Reescribe la piramide y las familias de una ficha. Siempre a la vez. */
 async function sincronizarFicha(fichaId: string, datos: DatosFicha): Promise<void> {
   const db = crearDb();

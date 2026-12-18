@@ -406,6 +406,13 @@ internet (ChatGPT, Claude, Gemini…), sin llamar a ninguna API
   desde la app del agente. `/compartir` saca solo el JSON y abre el alta con él
   (`src/servicios/compartido.ts`); si no hay sesión, viaja por el login.
 - Al editar, «Rehacer la ficha con IA» abre ese mismo paso.
+- **Varios a la vez** (`/coleccion/varios`, botón «Varios» en Colección): se pega
+  una lista, un perfume por línea (hasta 12 por tanda), y sale un solo prompt que
+  pide una ficha por perfume. La revisión enseña una tarjeta por perfume para elegir
+  frasco, decant, wishlist o nada, y retocar estaciones, momento y contextos; los que
+  ya tienes salen avisados y fuera. Se guarda todo de una vez y cada perfume va por
+  su cuenta: si uno falla, los demás se guardan. Compartida desde el móvil, la
+  respuesta no cabe en una URL y llega por `sessionStorage`.
 - Las familias salen de los acordes si la IA no da ninguna válida
   (`src/dominio/familias.ts`), comparando enteros y con alias: «cálido especiado»
   tiene familia propia y no marca además «Especiado».

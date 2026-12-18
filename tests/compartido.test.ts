@@ -52,3 +52,14 @@ describe('destinoDeCompartido', () => {
     );
   });
 });
+
+describe('respuestaDeVarios', () => {
+  it('reconoce la respuesta de varios y deja pasar la de uno', async () => {
+    const { respuestaDeVarios } = await import('@/servicios/compartido');
+    const varios = '```json\n{"perfumes":[{"nombre":"A"},{"nombre":"B"}]}\n```';
+    expect(JSON.parse(respuestaDeVarios({ text: varios }) ?? 'null')).toEqual({
+      perfumes: [{ nombre: 'A' }, { nombre: 'B' }],
+    });
+    expect(respuestaDeVarios({ text: RESPUESTA })).toBeNull();
+  });
+});

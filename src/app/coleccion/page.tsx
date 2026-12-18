@@ -117,9 +117,14 @@ export default async function PaginaColeccion({
     <div className="space-y-5">
       <header className="flex items-center justify-between gap-3">
         <h1 className="titulo">Colección</h1>
-        <Link href={altaNueva} className="boton-primario px-4 text-sm">
-          + Añadir
-        </Link>
+        <div className="flex gap-2">
+          <Link href="/coleccion/varios" className="boton-secundario px-4 text-sm">
+            Varios
+          </Link>
+          <Link href={altaNueva} className="boton-primario px-4 text-sm">
+            + Añadir
+          </Link>
+        </div>
       </header>
 
       <nav aria-label="Frascos o decants" className="flex gap-2">

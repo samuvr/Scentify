@@ -9,6 +9,8 @@ import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
 import { esquemaParecido, MAXIMO_PARECIDOS } from '@/dominio/parecidos';
+import { MAXIMO_LOTE } from '@/dominio/ficha-por-prompt';
+import type { EstadoPerfume } from '@/dominio/tipos';
 import { MAXIMO_FOTO } from '@/dominio/foto';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
 import {
@@ -18,6 +20,7 @@ import {
   crearPerfume,
   ErrorDuplicado,
   ErrorValidacion,
+  fichaPorClave,
   marcarDecantGastado,
   type DatosPerfume,
 } from '@/servicios/perfumes';
@@ -31,6 +34,7 @@ import {
 import {
   candidatosParaRecomendar,
   listarContextos,
+  loQueTengoDeFicha,
   piramidesDeLaColeccion,
 } from '@/servicios/consultas';
 import { parecidosPorNotas } from '@/dominio/parecido-notas';
@@ -659,6 +663,93 @@ export async function accionEvaluarCompra(entrada: unknown): Promise<RespuestaEv
     evaluacion,
     nombres: Object.fromEntries(contextos.map((c) => [c.id, c.nombre])),
   };
+}
+
+/* ------------------------------------------------------ varios a la vez */
+
+/** Cada perfume del lote: a la coleccion (frasco o decant) o a la wishlist. */
+const esquemaDelLote = z.discriminatedUnion('destino', [
+  z.object({ destino: z.literal('COLECCION'), perfume: z.unknown() }),
+  z.object({
+    destino: z.literal('WISHLIST'),
+    deseo: esquemaDeseo.pick({ nombre: true, marca: true, notas: true, notasFondo: true }),
+  }),
+]);
+
+/**
+ * Lo que ya tengo de cada perfume del lote, para avisar en la revision antes
+ * de guardar: el frasco o el decant, o null.
+ */
+export async function accionYaTengo(
+  entrada: unknown,
+): Promise<({ id: string; estado: EstadoPerfume } | null)[]> {
+  const userId = await exigirUsuario();
+  const lista = z
+    .array(
+      z.object({
+        nombre: z.string().min(1).max(200),
+        marca: z.string().min(1).max(200),
+        concentracion: esquemaPerfume.shape.concentracion,
+      }),
+    )
+    .max(MAXIMO_LOTE)
+    .safeParse(entrada);
+  if (!lista.success) return [];
+  return Promise.all(
+    lista.data.map(async (p) => {
+      const fichaId = await fichaPorClave(p);
+      return fichaId ? loQueTengoDeFicha(userId, fichaId) : null;
+    }),
+  );
+}
+
+export type ResultadoDelLote =
+  | { ok: true; destino: 'COLECCION' | 'WISHLIST'; id: string }
+  | { ok: false; error: string; duplicado?: string };
+
+/**
+ * Guarda de una vez lo revisado en «Varios a la vez». Cada perfume va por su
+ * cuenta, con la misma validacion que el alta de uno: si uno falla (o ya
+ * estaba en la coleccion) los demas se guardan igual, y se dice cual.
+ */
+export async function accionGuardarLote(entrada: unknown): Promise<ResultadoDelLote[]> {
+  const userId = await exigirUsuario();
+  const lista = z.array(z.unknown()).max(MAXIMO_LOTE).safeParse(entrada);
+  if (!lista.success) return [{ ok: false, error: 'Demasiados perfumes de una vez.' }];
+
+  const resultados: ResultadoDelLote[] = [];
+  for (const cruda of lista.data) {
+    const item = esquemaDelLote.safeParse(cruda);
+    if (!item.success) {
+      resultados.push({ ok: false, error: 'Datos no válidos.' });
+      continue;
+    }
+    if (item.data.destino === 'WISHLIST') {
+      const id = await crearDeseo(userId, { ...item.data.deseo, prioridad: 'EN_EL_RADAR' });
+      resultados.push({ ok: true, destino: 'WISHLIST', id });
+      continue;
+    }
+    const perfume = esquemaPerfume.omit({ deseoId: true, foto: true }).safeParse(item.data.perfume);
+    if (!perfume.success) {
+      resultados.push({ ok: false, error: perfume.error.issues[0]?.message ?? 'Datos no válidos.' });
+      continue;
+    }
+    try {
+      const id = await crearPerfume(userId, perfume.data as DatosPerfume);
+      resultados.push({ ok: true, destino: 'COLECCION', id });
+    } catch (error) {
+      if (error instanceof ErrorDuplicado) {
+        resultados.push({ ok: false, error: error.message, duplicado: error.perfumeId });
+      } else if (error instanceof ErrorValidacion) {
+        resultados.push({ ok: false, error: error.message });
+      } else {
+        throw error;
+      }
+    }
+  }
+  revalidatePath('/coleccion');
+  revalidatePath('/mas/wishlist');
+  return resultados;
 }
 
 /* ------------------------------------------------------- recordatorio */

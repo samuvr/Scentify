@@ -13,6 +13,9 @@
  * cada campo que no encaje se descarta en vez de tirar la respuesta entera.
  * Las familias y los contextos solo valen si son de las listas que se le dan.
  *
+ * Con varios perfumes a la vez es lo mismo: el prompt lleva la lista y pide un
+ * objeto por perfume; cada uno se lee por su cuenta.
+ *
  * Funcion pura: las listas del usuario entran por parametro.
  */
 import { familiasDeAcordes, type FamiliaConocida } from './familias';
@@ -74,23 +77,12 @@ const EJEMPLO = `{
   "fuentes": ["https://…"]
 }`;
 
-/** El prompt entero, listo para pegar en una conversacion nueva del agente. */
-export function promptFichaManual(
-  perfume: PerfumeParaPrompt,
-  familias: FamiliaConocida[],
-  contextos: string[],
-): string {
-  const concentracion = perfume.concentracion?.trim();
-  const pista = perfume.pista?.trim();
+/** Los pasos, las reglas y las listas: lo mismo para uno que para varios. */
+function instrucciones(familias: FamiliaConocida[], contextos: string[], varios: boolean): string[] {
+  const este = varios ? 'CADA perfume concreto' : 'ESTE perfume concreto';
   return [
-    'Eres un experto en perfumería con acceso a internet. Necesito la ficha completa de un perfume para mi colección personal.',
-    '',
-    '## El perfume',
-    `${perfume.nombre.trim()} de ${perfume.marca.trim()}${concentracion ? ` (${concentracion})` : ''}`,
-    pista ? `Pista: ${pista}` : null,
-    '',
     '## Qué tienes que hacer',
-    '1. Busca en internet información fiable sobre ESTE perfume concreto (no otra versión ni un flanker): la web oficial de la marca, tiendas especializadas, Parfumo, Basenotes, blogs y reseñas, Reddit o vídeos.',
+    `1. Busca en internet información fiable sobre ${este} (no otra versión ni un flanker): la web oficial de la marca, tiendas especializadas, Parfumo, Basenotes, blogs y reseñas, Reddit o vídeos.`,
     '2. Saca su pirámide olfativa (salida, corazón y fondo), el año de lanzamiento y la concentración.',
     '3. Decide sus acordes principales y, a partir de ellos, sus familias olfativas.',
     '4. Decide en qué estaciones y en qué momento del día funciona mejor, por sus notas y por lo que dice la gente.',
@@ -109,6 +101,11 @@ export function promptFichaManual(
     `- "parecidos": de 0 a ${MAXIMO_PARECIDOS} perfumes de otras casas o de la misma, del más parecido al menos, cada uno con "nombre" y "marca" por separado. Solo los que la gente compare de verdad con este; si no hay ninguno claro, lista vacía.`,
     '- "fuentes": las URLs que hayas usado.',
     '- No te inventes nada: lo que no encuentres, ponlo a null o como lista vacía y dilo en el resumen.',
+    ...(varios
+      ? [
+          '- Un objeto por perfume de la lista, en el mismo orden. Si no das con uno, devuélvelo igual con el "nombre" y la "marca" que te he dado, "noEncontrado": true y el resto vacío.',
+        ]
+      : []),
     '',
     '## Familias (identificador: nombre)',
     ...familias.map((f) => `- ${f.slug}: ${f.nombre}`),
@@ -116,6 +113,25 @@ export function promptFichaManual(
     '## Mis contextos',
     ...(contextos.length > 0 ? contextos.map((c) => `- ${c}`) : ['- (no tengo; deja "contextos" vacío)']),
     '',
+  ];
+}
+
+/** El prompt entero, listo para pegar en una conversacion nueva del agente. */
+export function promptFichaManual(
+  perfume: PerfumeParaPrompt,
+  familias: FamiliaConocida[],
+  contextos: string[],
+): string {
+  const concentracion = perfume.concentracion?.trim();
+  const pista = perfume.pista?.trim();
+  return [
+    'Eres un experto en perfumería con acceso a internet. Necesito la ficha completa de un perfume para mi colección personal.',
+    '',
+    '## El perfume',
+    `${perfume.nombre.trim()} de ${perfume.marca.trim()}${concentracion ? ` (${concentracion})` : ''}`,
+    pista ? `Pista: ${pista}` : null,
+    '',
+    ...instrucciones(familias, contextos, false),
     '## Formato de la respuesta',
     'Responde ÚNICAMENTE con un bloque de código JSON, sin texto antes ni después, con exactamente estas claves:',
     '',
@@ -127,19 +143,81 @@ export function promptFichaManual(
     .join('\n');
 }
 
+/* -------------------------------------------------------- varios a la vez */
+
+/**
+ * Cuantos perfumes caben en un prompt. Mas alla, los agentes recortan la
+ * respuesta o se dejan perfumes a medias; mejor en tandas.
+ */
+export const MAXIMO_LOTE = 12;
+
+/**
+ * Las lineas de una lista pegada a mano o desde una nota: un perfume por
+ * linea, sin viñetas ni numeracion, sin repetir y sin las vacias.
+ */
+export function lineasDeLista(texto: string): string[] {
+  const vistas = new Set<string>();
+  const salida: string[] = [];
+  for (const cruda of texto.split(/\r?\n/)) {
+    const linea = cruda
+      .replace(/^\s*(?:[-*•·]|\d+[.)])\s*/, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 200);
+    if (!linea || vistas.has(normalizar(linea))) continue;
+    vistas.add(normalizar(linea));
+    salida.push(linea);
+  }
+  return salida;
+}
+
+/** El prompt para varios perfumes: la misma ficha, una por perfume, en una lista. */
+export function promptVariasFichas(
+  lineas: string[],
+  familias: FamiliaConocida[],
+  contextos: string[],
+): string {
+  const ejemplo = EJEMPLO.split('\n')
+    .map((l) => `    ${l}`)
+    .join('\n')
+    .trimStart();
+  return [
+    'Eres un experto en perfumería con acceso a internet. Necesito la ficha completa de varios perfumes para mi colección personal.',
+    '',
+    '## Los perfumes',
+    'Uno por línea, como los tengo apuntados (nombre, marca y a veces la concentración):',
+    ...lineas.slice(0, MAXIMO_LOTE).map((l, i) => `${i + 1}. ${l}`),
+    '',
+    ...instrucciones(familias, contextos, true),
+    '## Formato de la respuesta',
+    'Responde ÚNICAMENTE con un bloque de código JSON, sin texto antes ni después: un objeto con la clave "perfumes" y, dentro, un objeto por perfume con exactamente estas claves:',
+    '',
+    '```json',
+    `{\n  "perfumes": [\n    ${ejemplo}\n  ]\n}`,
+    '```',
+  ].join('\n');
+}
+
 /* ---------------------------------------------------------- lectura */
 
-/** El primer objeto JSON del texto: dentro de ```json … ``` o suelto. */
-function extraerJson(texto: string): unknown {
+/**
+ * El primer JSON del texto que sea un objeto (o, con `listas`, tambien una
+ * lista): dentro de ```json … ``` o suelto.
+ */
+function extraerJson(texto: string, listas = false): unknown {
   const candidatos: string[] = [];
   for (const m of texto.matchAll(/```(?:json|JSON)?\s*([\s\S]*?)```/g)) candidatos.push(m[1] ?? '');
-  const inicio = texto.indexOf('{');
-  const fin = texto.lastIndexOf('}');
-  if (inicio !== -1 && fin > inicio) candidatos.push(texto.slice(inicio, fin + 1));
+  const tramo = (abre: string, cierra: string) => {
+    const inicio = texto.indexOf(abre);
+    const fin = texto.lastIndexOf(cierra);
+    if (inicio !== -1 && fin > inicio) candidatos.push(texto.slice(inicio, fin + 1));
+  };
+  tramo('{', '}');
+  if (listas) tramo('[', ']');
   for (const c of candidatos) {
     try {
       const valor: unknown = JSON.parse(c.trim());
-      if (valor && typeof valor === 'object' && !Array.isArray(valor)) return valor;
+      if (valor && typeof valor === 'object' && (listas || !Array.isArray(valor))) return valor;
     } catch {
       // Se prueba el siguiente.
     }
@@ -152,7 +230,7 @@ function extraerJson(texto: string): unknown {
  * compartido desde la app del agente viaje en la URL sin el texto que lo rodea.
  */
 export function jsonDeRespuesta(texto: string): string | null {
-  const valor = extraerJson(texto);
+  const valor = extraerJson(texto, true);
   return valor ? JSON.stringify(valor) : null;
 }
 
@@ -286,7 +364,93 @@ export function leerRespuestaFicha(
         'No encuentro el JSON en lo pegado. Copia la respuesta entera del agente, con las llaves { }.',
     };
   }
-  const r = crudo as Record<string, unknown>;
+  // Si llega la respuesta del prompt de varios con uno solo, vale igual.
+  const lista = perfumesDelLote(crudo);
+  if (lista?.length === 1 && esObjeto(lista[0])) return fichaDeObjeto(lista[0], familias, contextos);
+  if (lista && lista.length > 1) {
+    return {
+      ok: false,
+      mensaje: `Esta respuesta trae ${lista.length} perfumes: añádelos desde «Varios a la vez», en Colección.`,
+    };
+  }
+  return fichaDeObjeto(crudo as Record<string, unknown>, familias, contextos);
+}
+
+const esObjeto = (v: unknown): v is Record<string, unknown> =>
+  Boolean(v) && typeof v === 'object' && !Array.isArray(v);
+
+/** La lista de una respuesta de varios: `{"perfumes": [...]}` o la lista suelta. */
+function perfumesDelLote(crudo: unknown): unknown[] | null {
+  if (Array.isArray(crudo)) return crudo;
+  if (!esObjeto(crudo)) return null;
+  const lista = campo(crudo, 'perfumes', 'fichas', 'perfumes_ficha');
+  return Array.isArray(lista) ? lista : null;
+}
+
+/** Una respuesta del prompt de varios, ya sin el texto que la rodee. */
+export function esRespuestaDeVarios(json: string): boolean {
+  try {
+    const lista = perfumesDelLote(JSON.parse(json));
+    return lista !== null && lista.length > 1;
+  } catch {
+    return false;
+  }
+}
+
+/** Cada perfume de una respuesta de varios: su ficha, o por que no se puede usar. */
+export type LecturaDelLote =
+  | { ok: true; ficha: FichaDePrompt }
+  | { ok: false; mensaje: string; nombre: string | null; marca: string | null };
+
+export type LecturaLote = { ok: true; perfumes: LecturaDelLote[] } | { ok: false; mensaje: string };
+
+/**
+ * Lee la respuesta al prompt de varios. Cada perfume se lee por su cuenta:
+ * uno que el agente no haya encontrado no tira los demas.
+ */
+export function leerRespuestaVarias(
+  texto: string,
+  familias: FamiliaConocida[],
+  contextos: { id: string; nombre: string }[],
+): LecturaLote {
+  const crudo = extraerJson(texto, true);
+  if (!crudo) {
+    return {
+      ok: false,
+      mensaje:
+        'No encuentro el JSON en lo pegado. Copia la respuesta entera del agente, con las llaves { }.',
+    };
+  }
+  // Tambien vale la respuesta de un solo perfume: un lote de uno.
+  const lista = perfumesDelLote(crudo) ?? [crudo];
+  const perfumes = lista
+    .filter(esObjeto)
+    .slice(0, MAXIMO_LOTE)
+    .map((r): LecturaDelLote => {
+      const nombre = comoTexto(campo(r, 'nombre', 'name'))?.slice(0, 200) ?? null;
+      const marca = comoTexto(campo(r, 'marca', 'brand'))?.slice(0, 200) ?? null;
+      if (campo(r, 'noEncontrado', 'no_encontrado', 'notFound') === true) {
+        return { ok: false, mensaje: 'El agente no lo ha encontrado.', nombre, marca };
+      }
+      const lectura = fichaDeObjeto(r, familias, contextos);
+      if (!lectura.ok) return { ...lectura, nombre, marca };
+      if (!lectura.ficha.nombre || !lectura.ficha.marca) {
+        return { ok: false, mensaje: 'Le falta el nombre o la marca.', nombre, marca };
+      }
+      return lectura;
+    });
+  if (perfumes.length === 0) {
+    return { ok: false, mensaje: 'La respuesta no trae ningún perfume. Pídele al agente que la repita.' };
+  }
+  return { ok: true, perfumes };
+}
+
+/** Un objeto de la respuesta, ya traducido a lo que entiende el formulario. */
+function fichaDeObjeto(
+  r: Record<string, unknown>,
+  familias: FamiliaConocida[],
+  contextos: { id: string; nombre: string }[],
+): LecturaRespuesta {
   const descartado: string[] = [];
 
   const notasCrudas = campo(r, 'notas', 'notes', 'piramide');

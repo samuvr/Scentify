@@ -11,7 +11,8 @@
 import { NextResponse } from 'next/server';
 import { usuarioActual } from '@/servicios/auth';
 import { jsonDeRespuesta } from '@/dominio/ficha-por-prompt';
-import { destinoDeCompartido } from '@/servicios/compartido';
+import { destinoDeCompartido, respuestaDeVarios } from '@/servicios/compartido';
+import { CLAVE_RESPUESTA_VARIOS } from '@/dominio/navegacion';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,7 +50,25 @@ async function manejar(peticion: Request): Promise<Response> {
     return a(`/login?siguiente=${encodeURIComponent(destino)}`);
   }
 
+  const varios = respuestaDeVarios({ title, text });
+  if (varios) return entregarVarios(varios);
+
   return a(destinoDeCompartido({ title, text, url }));
+}
+
+/**
+ * Varios perfumes son demasiado para una URL: una pagina minima deja el JSON
+ * en `sessionStorage` y salta a «Varios a la vez», que lo lee al abrirse.
+ */
+function entregarVarios(json: string): Response {
+  // JSON.stringify dos veces: una cadena JS segura; `<` escapado para que
+  // nada dentro cierre el <script>.
+  const literal = JSON.stringify(json).replace(/</g, '\\u003c');
+  const clave = JSON.stringify(CLAVE_RESPUESTA_VARIOS);
+  const html = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Scentify</title><script>try{sessionStorage.setItem(${clave},${literal})}catch(e){}location.replace('/coleccion/varios?compartido=1')</script>`;
+  return new Response(html, {
+    headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' },
+  });
 }
 
 export async function POST(peticion: Request) {
