@@ -6,6 +6,7 @@
  * `?deseoId=` empieza con lo que sepa el servidor del deseo (y la ficha del
  * catálogo si encaja); `?borrador=` trae lo ya marcado en «¿Merece la pena?».
  */
+import { aIso, CampoFecha } from '~/componentes/CampoFecha';
 import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
@@ -278,14 +279,15 @@ function Formulario({
               />
             </View>
             <View style={{ flex: 1 }}>
-              <Campo
+              <CampoFecha
                 etiqueta="Fecha de compra"
-                value={fecha}
-                onChangeText={setFecha}
-                placeholder="AAAA-MM-DD"
-                keyboardType="numbers-and-punctuation"
+                valor={fecha.trim() || null}
+                alCambiar={(v) => setFecha(v ?? '')}
+                maximo={aIso(new Date())}
+                vacio="Sin fecha"
+                borrable
+                corta
                 error={errorFecha}
-                accessibilityLabel="Fecha de compra"
               />
             </View>
           </View>

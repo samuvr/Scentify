@@ -1,4 +1,5 @@
 /** Crear la cuenta con el codigo de invitacion (beta cerrada). */
+import * as WebBrowser from 'expo-web-browser';
 import * as Linking from 'expo-linking';
 import { useLocalSearchParams } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
@@ -80,7 +81,11 @@ export default function Registro() {
             <Text
               style={{ color: color.acento }}
               accessibilityRole="link"
-              onPress={() => void Linking.openURL(`${URL_API}/privacidad`)}
+              onPress={() =>
+                void WebBrowser.openBrowserAsync(`${URL_API}/privacidad`, { controlsColor: color.acento }).catch(() =>
+                  Linking.openURL(`${URL_API}/privacidad`),
+                )
+              }
             >
               política de privacidad
             </Text>

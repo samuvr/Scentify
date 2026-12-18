@@ -3,6 +3,8 @@
  * ubicacion guardada, el permiso de avisos. Se relee cada vez que la pantalla
  * vuelve a primer plano (el usuario puede haberlo cambiado en Ajustes).
  */
+import * as WebBrowser from 'expo-web-browser';
+import { color } from '~/tema';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { AppState, Linking, Platform } from 'react-native';
@@ -87,5 +89,8 @@ export function abrirPrivacidad() {
     avisarConAlerta('No se puede abrir ahora', 'Falta la dirección del servidor.');
     return;
   }
-  void Linking.openURL(url).catch(() => avisarConAlerta('No se ha podido abrir la política de privacidad', url));
+  // Dentro de la app (SFSafariViewController / Custom Tabs), sin salir a otro navegador.
+  void WebBrowser.openBrowserAsync(url, { controlsColor: color.acento, toolbarColor: color.fondo })
+    .catch(() => Linking.openURL(url))
+    .catch(() => avisarConAlerta('No se ha podido abrir la política de privacidad', url));
 }

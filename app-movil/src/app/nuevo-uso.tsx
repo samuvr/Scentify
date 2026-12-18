@@ -10,6 +10,7 @@
  * sustituye al guardar y no antes), con `duracion`, `valoracion` y
  * `comentario` del registro que se sustituye para no perderlos.
  */
+import { CampoFecha } from '~/componentes/CampoFecha';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
@@ -358,6 +359,7 @@ function Formulario({
 
   // Fechas a un toque: casi siempre es hoy; la de los parametros si es otra.
   const fechas = [...new Set([hoy, desplazarDias(hoy, -1), desplazarDias(hoy, -2), fechaInicial])].sort().reverse();
+  const fechaDeCalendario = fechas.includes(fecha) ? null : fecha;
 
   async function guardar() {
     const contexto = datos.contextos.find((c) => c.id === contextoId);
@@ -432,6 +434,13 @@ function Formulario({
               <Chip key={f} titulo={fechaRelativa(f, hoy)} activo={fecha === f} alPulsar={() => setFecha(f)} />
             ))}
           </FilaChips>
+          {/* Cualquier otro dia pasado, con el calendario del sistema. */}
+          <CampoFecha
+            valor={fechaDeCalendario}
+            alCambiar={(f) => f && setFecha(f)}
+            maximo={hoy}
+            vacio="Otro día…"
+          />
         </View>
 
         <View style={{ gap: espacio.s }}>

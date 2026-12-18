@@ -6,6 +6,7 @@
  * catalogo lo rellena y deja solo lo personal. «Rellenar con IA» comparte el
  * prompt con el agente que se use y lee su respuesta pegada.
  */
+import { CampoFecha } from '~/componentes/CampoFecha';
 import { entregarPrompt } from '~/componentes/prompt';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, usePreventRemove } from 'expo-router';
@@ -747,13 +748,12 @@ export function FormularioPerfume({
           </View>
           <View style={{ flexDirection: 'row', gap: espacio.m, alignItems: 'flex-end' }}>
             <View style={{ flex: 1 }}>
-              <Campo
+              <CampoFecha
                 etiqueta="Fecha de compra"
-                accessibilityLabel="Fecha de compra"
-                value={v.fechaCompra}
-                onChangeText={(t) => cambiar({ fechaCompra: t.replace(/[^\d-]/g, '').slice(0, 10) })}
-                placeholder="AAAA-MM-DD"
-                keyboardType="numbers-and-punctuation"
+                valor={v.fechaCompra || null}
+                alCambiar={(f) => cambiar({ fechaCompra: f ?? '' })}
+                maximo={hoyIso()}
+                borrable
               />
             </View>
             <Chip titulo="Hoy" activo={v.fechaCompra === hoyIso()} alPulsar={() => cambiar({ fechaCompra: hoyIso() })} />
