@@ -189,28 +189,40 @@ export function FilaSwitch({
   desactivado?: boolean;
   icono?: NombreIcono;
 }) {
+  const cambiar = (v: boolean) => {
+    haptico.seleccion();
+    alCambiar(v);
+  };
+  // Toda la fila cambia el interruptor (como en Android) y el lector de
+  // pantalla la lee como un solo control.
   return (
-    <View style={estilos.fila}>
+    <Pressable
+      style={estilos.fila}
+      onPress={() => !desactivado && cambiar(!valor)}
+      disabled={desactivado}
+      accessibilityRole="switch"
+      accessibilityLabel={titulo}
+      accessibilityHint={subtitulo ?? undefined}
+      accessibilityState={{ checked: valor, disabled: !!desactivado }}
+    >
       {icono ? <Icono nombre={icono} /> : null}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={texto.cuerpo}>{titulo}</Text>
         {subtitulo ? <Text style={[texto.tenue, { fontSize: 13, lineHeight: 18 }]}>{subtitulo}</Text> : null}
       </View>
       <Switch
-        accessibilityLabel={titulo}
+        accessible={false}
+        importantForAccessibility="no-hide-descendants"
         value={valor}
         disabled={desactivado}
-        onValueChange={(v) => {
-          haptico.seleccion();
-          alCambiar(v);
-        }}
+        onValueChange={cambiar}
         trackColor={{ false: color.superficieAlta, true: color.acento }}
         thumbColor={color.texto}
         ios_backgroundColor={color.superficieAlta}
         // En la vista web, el pulgar encendido es verde azulado si no se dice.
         {...(Platform.OS === 'web' ? ({ activeThumbColor: color.texto } as object) : {})}
       />
-    </View>
+    </Pressable>
   );
 }
 
