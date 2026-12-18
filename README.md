@@ -363,6 +363,17 @@ ficha que nadie tiene (una prueba, un duplicado mal escrito) se puede borrar.
 La foto que se enseña de un frasco va por este orden: **la propia → la de la ficha →
 la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el hueco.
 
+### Privacidad y borrado de cuenta
+
+- `/privacidad`: la política de privacidad, pública. Si cambia lo que se guarda o con
+  quién se comparte, hay que cambiarla a la vez que los cuestionarios de las tiendas.
+- `/borrar-cuenta`: la página pública que pide Google Play para explicar cómo borrar
+  la cuenta sin tener la app.
+- **Más → Tu cuenta** (y `DELETE /api/v1/yo` en la app): borra la cuenta tras pedir la
+  contraseña. Se va todo lo de la cuenta en una transacción; las fichas del catálogo
+  que también tiene otra persona se quedan, sin autor.
+- `SCENTIFY_CONTACTO`: el correo de contacto que enseñan las dos páginas públicas.
+
 ### El recordatorio diario
 
 En la web va por Web Push; en la app nativa, el mismo aviso va por el servicio de

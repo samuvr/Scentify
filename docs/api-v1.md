@@ -41,6 +41,13 @@ POST /api/v1/sesion
 
 `GET /api/v1/yo` → `{ id, email }`.
 
+`DELETE /api/v1/yo` con `{ "password": "…" }` **borra la cuenta** y todo lo suyo
+(colección, fotos, usos, wishlist, ajustes, sesiones y avisos) y responde 204. Con
+otra contraseña, 403 `CREDENCIALES_INCORRECTAS`: la sesión sigue valiendo y la app
+no debe echar al usuario. Apple y Google exigen que se pueda hacer desde la app; la
+página pública que piden las tiendas es `/borrar-cuenta`, y la política de
+privacidad, `/privacidad`.
+
 ## Cabeceras del móvil
 
 | Cabecera | Ejemplo | Para qué |

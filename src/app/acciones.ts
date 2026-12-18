@@ -28,6 +28,7 @@ import {
   type ResultadoDelLote,
 } from '@/servicios/lote';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
+import { borrarCuenta } from '@/servicios/cuenta';
 import {
   actualizarPerfume,
   archivarPerfume,
@@ -131,6 +132,23 @@ export async function accionRegistrarse(
 export async function accionCerrarSesion() {
   await cerrarSesion();
   redirect('/login');
+}
+
+/**
+ * Borra la cuenta entera tras pedir la contraseña y que se marque «entiendo
+ * que no se puede deshacer». Sale con la sesion cerrada a la pagina publica
+ * de borrado, que confirma que esta hecho.
+ */
+export async function accionBorrarCuenta(_previo: string | null, datos: FormData) {
+  const userId = await exigirUsuario();
+  if (datos.get('confirmo') !== 'si') return 'Marca la casilla para confirmar.';
+  const clave = String(datos.get('password') ?? '');
+  if (!clave) return 'Escribe tu contraseña.';
+  if ((await borrarCuenta(userId, clave)) === 'contrasena-incorrecta') {
+    return 'La contraseña no es correcta.';
+  }
+  await cerrarSesion();
+  redirect('/borrar-cuenta?hecho=1');
 }
 
 /* -------------------------------------------------------------------- usos */

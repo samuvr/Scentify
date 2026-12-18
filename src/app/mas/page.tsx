@@ -22,6 +22,7 @@ const SECCIONES = [
   { href: '/mas/viaje', titulo: 'Modo viaje', descripcion: 'El set mínimo de frascos para lo que viene' },
   { href: '/mas/configuracion', titulo: 'Configuración', descripcion: 'Ubicación y umbrales de temperatura' },
   { href: '/mas/datos', titulo: 'Datos', descripcion: 'Exportar la colección y los usos, y el JSON para IA' },
+  { href: '/mas/cuenta', titulo: 'Tu cuenta', descripcion: 'Privacidad, cerrar sesión y borrar la cuenta' },
 ];
 
 export default async function PaginaMas() {

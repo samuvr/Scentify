@@ -1,0 +1,157 @@
+/**
+ * Politica de privacidad. Publica: la enlazan la app, las fichas de las
+ * tiendas y el formulario de borrado. Si cambia lo que se guarda o con quien
+ * se comparte, hay que cambiar esto y los cuestionarios de Apple y Google.
+ */
+import Link from 'next/link';
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = { title: 'Privacidad' };
+
+// Dinamica por `SCENTIFY_CONTACTO`: estatica, el correo quedaria fijado al
+// compilar y cambiarlo en Vercel no haria nada hasta otro despliegue.
+export const dynamic = 'force-dynamic';
+
+const ACTUALIZADA = '18 de diciembre de 2026';
+
+function Contacto() {
+  const correo = process.env.SCENTIFY_CONTACTO?.trim();
+  return correo ? (
+    <a href={`mailto:${correo}`} className="text-acento underline">
+      {correo}
+    </a>
+  ) : (
+    <>el correo de contacto que aparece en la ficha de la app en la tienda</>
+  );
+}
+
+export default function PaginaPrivacidad() {
+  return (
+    <article className="space-y-5 text-sm leading-relaxed">
+      <header className="space-y-1">
+        <h1 className="titulo">Política de privacidad</h1>
+        <p className="text-texto-tenue">Última actualización: {ACTUALIZADA}</p>
+      </header>
+
+      <p>
+        Scentify es una app para llevar tu colección de perfumes y decidir qué ponerte. Esta
+        página explica qué datos guarda, para qué y con quién se comparten. En corto: solo lo que
+        hace falta para que la app funcione, sin publicidad, sin rastreo y sin vender nada a nadie.
+      </p>
+
+      <section className="space-y-2">
+        <h2 className="subtitulo">Qué se guarda</h2>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <strong>Tu cuenta</strong>: el correo y la contraseña, que se guarda cifrada con un
+            algoritmo de un solo sentido (nadie puede leerla, tampoco quien administra la app).
+          </li>
+          <li>
+            <strong>Tu colección</strong>: los perfumes que tienes o tuviste, sus valoraciones,
+            volumen, fecha de compra, notas personales, y cuándo y para qué te los pones (estaciones,
+            momentos y contextos), y las fotos que hagas de tus frascos.
+          </li>
+          <li>
+            <strong>Tus registros</strong>: qué te pusiste cada día, con el momento, el contexto, la
+            duración, la valoración y el comentario que añadas.
+          </li>
+          <li>
+            <strong>Tu wishlist</strong> y tus ajustes (umbrales de temperatura, contextos, el
+            recordatorio diario y su hora).
+          </li>
+          <li>
+            <strong>Ubicación aproximada</strong>: solo para saber qué tiempo hace y sugerirte un
+            perfume adecuado. La app usa una posición redondeada a unos 1 km, o la ciudad que elijas,
+            o la que se deduce de tu conexión. No se guarda un historial de dónde has estado: la app
+            de móvil la manda con cada consulta, y lo único que queda es el tiempo de ese punto
+            redondeado, sin relación con tu cuenta.
+          </li>
+          <li>
+            <strong>Tus dispositivos</strong>: al iniciar sesión en la app, el nombre que dé el
+            móvil (por ejemplo, «iPhone»), para que reconozcas tus sesiones; y, si activas los
+            avisos, el identificador que da el sistema para enviarlos y la zona horaria del móvil.
+          </li>
+        </ul>
+        <p>
+          Las <strong>fichas del catálogo</strong> (nombre, marca, concentración, notas y familias
+          de cada perfume) son comunes a todos los usuarios. Si das de alta un perfume nuevo, su
+          ficha queda en el catálogo para los demás, sin tu nombre a la vista.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="subtitulo">Para qué</h2>
+        <p>
+          Para enseñarte tu colección, sugerirte qué ponerte según el día, el tiempo y lo que sueles
+          usar, sacar tus estadísticas y mandarte el recordatorio diario si lo activas. Nada más.
+          No se usa para publicidad ni para perfiles de ningún tipo.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="subtitulo">Con quién se comparte</h2>
+        <p>Solo con los servicios que hacen funcionar la app, para eso y nada más:</p>
+        <ul className="list-disc space-y-1 pl-5">
+          <li>
+            <strong>Vercel</strong> (alojamiento de la web y del servidor, que corre en Fráncfort)
+            y <strong>Neon</strong> (base de datos).
+          </li>
+          <li>
+            <strong>Open-Meteo</strong>, para el tiempo: recibe solo la posición redondeada, nunca
+            tu cuenta. Si buscas una ciudad en los ajustes, recibe el texto que escribes.
+          </li>
+          <li>
+            <strong>Expo</strong>, <strong>Google</strong> (Firebase Cloud Messaging) y{' '}
+            <strong>Apple</strong> (APNs), si activas los avisos en la app: les llega el texto del
+            aviso, que puede incluir el nombre de un perfume, para entregarlo en tu móvil.
+          </li>
+          <li>
+            Durante la beta, algunas fotos de perfumes se cargan directamente desde{' '}
+            <strong>Fragrantica</strong>, que ve la petición de tu dispositivo como en cualquier
+            web, sin saber desde qué página se hace.
+          </li>
+        </ul>
+        <p>No hay anuncios, analítica de terceros ni venta de datos.</p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="subtitulo">Cuánto tiempo</h2>
+        <p>
+          Mientras tengas la cuenta. Las sesiones de la app caducan solas tras 180 días sin usarla,
+          y los avisos se dan de baja al cerrar sesión. Si borras la cuenta se borra todo, salvo las
+          fichas del catálogo que también tienen otras personas, que se quedan sin autor.
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="subtitulo">Tus derechos</h2>
+        <p>
+          Puedes ver y corregir tus datos en la propia app, descargarlos en CSV desde{' '}
+          <Link href="/mas/datos" className="text-acento underline">
+            Datos
+          </Link>{' '}
+          y{' '}
+          <Link href="/borrar-cuenta" className="text-acento underline">
+            borrar tu cuenta
+          </Link>{' '}
+          cuando quieras, desde la app o desde la web. Para cualquier otra petición (acceso,
+          oposición, limitación) escribe a <Contacto />. Si crees que no se han atendido tus
+          derechos, puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).
+        </p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="subtitulo">Menores</h2>
+        <p>Scentify no está pensada para menores de 14 años.</p>
+      </section>
+
+      <section className="space-y-2">
+        <h2 className="subtitulo">Cambios</h2>
+        <p>
+          Si cambia algo de lo que se guarda o con quién se comparte, se actualizará esta página y
+          su fecha.
+        </p>
+      </section>
+    </article>
+  );
+}
