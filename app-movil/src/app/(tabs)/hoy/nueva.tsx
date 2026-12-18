@@ -14,7 +14,7 @@ import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { type ComponentRef, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { contextoParaMomento } from '@/dominio/contextos';
 import { esFechaIso } from '@/dominio/navegacion';
 import { normalizar } from '@/dominio/texto';
@@ -44,7 +44,6 @@ export default function NuevaFragancia() {
   const fecha = esFechaIso(p.fecha) ? p.fecha : undefined;
   const hoy = useHoy();
   const datos = hoy.data;
-  const margen = useSafeAreaInsets();
   const refMarca = useRef<ComponentRef<typeof TextInput>>(null);
 
   const [tipo, setTipo] = useState<Tipo>(p.tipo === 'frasco' ? 'frasco' : 'decant');
@@ -373,7 +372,12 @@ export default function NuevaFragancia() {
           </ScrollView>
 
           {yaLoTengo ? null : (
-            <View style={[estilos.pie, { paddingBottom: tecladoArriba ? espacio.l : Math.max(margen.bottom, espacio.l) }]}>
+            // Margen medido en nativo: el de useSafeAreaInsets aqui es el de la
+            // pestaña (incluye la barra) y el modal no la tiene.
+            <SafeAreaView
+              edges={{ bottom: tecladoArriba ? 'off' : 'maximum' }}
+              style={[estilos.pie, { paddingBottom: espacio.l }]}
+            >
               {error ? (
                 <Text accessibilityRole="alert" style={[texto.tenue, { color: color.idNula }]}>
                   {error}
@@ -387,7 +391,7 @@ export default function NuevaFragancia() {
                 desactivado={faltan.length > 0}
                 alPulsar={() => void guardar()}
               />
-            </View>
+            </SafeAreaView>
           )}
           <HojaAcciones />
         </>

@@ -8,7 +8,7 @@
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { createElement, useState } from 'react';
 import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { color, espacio, TACTIL, texto } from '~/tema';
 import { haptico } from './hapticos';
 import { Boton } from './ui';
@@ -55,8 +55,6 @@ export function CampoFecha({
   corta?: boolean;
 }) {
   const [abierto, setAbierto] = useState(false);
-  // El Modal no hereda los margenes seguros: la hoja deja sitio al indicador de inicio.
-  const margenes = useSafeAreaInsets();
   const [provisional, setProvisional] = useState<Date>(() => aFecha(valor ?? maximo ?? aIso(new Date())));
 
   const limites = {
@@ -140,7 +138,9 @@ export function CampoFecha({
       {Platform.OS === 'ios' ? (
         <Modal visible={abierto} transparent animationType="slide" onRequestClose={() => setAbierto(false)}>
           <Pressable style={estilos.velo} onPress={() => setAbierto(false)} accessibilityRole="button" accessibilityLabel="Cerrar" />
-          <View style={[estilos.hoja, { paddingBottom: Math.max(margenes.bottom, espacio.l) + espacio.l }]}>
+          {/* Margen medido en nativo: en las hojas de las pestañas el del contexto
+              incluye la barra de pestañas, y el Modal ocupa toda la pantalla. */}
+          <SafeAreaView edges={{ bottom: 'additive' }} style={[estilos.hoja, { paddingBottom: espacio.l }]}>
             <DateTimePicker
               value={provisional}
               mode="date"
@@ -158,7 +158,7 @@ export function CampoFecha({
                 setAbierto(false);
               }}
             />
-          </View>
+          </SafeAreaView>
         </Modal>
       ) : null}
     </View>

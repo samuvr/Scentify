@@ -35,10 +35,11 @@ import type { PerfumeBreve, UsoRegistrado } from '~/pantallas/hoy/tipos';
 /** Toques ya atendidos en esta sesion de la app: un aviso tocado dos veces no apunta dos. */
 const toquesHechos = new Set<string>();
 const SIN_USOS: UsoRegistrado[] = [];
-const TEXTO_DEL_BOTON: Record<string, string> = {
-  guardado: 'Apuntado desde el aviso.',
-  pendiente: 'Guardado en el móvil; se enviará cuando haya conexión.',
-  error: 'No se ha podido guardar lo que marcaste en el aviso. Apúntalo aquí.',
+type TipoAviso = 'info' | 'error' | 'hecho';
+const TEXTO_DEL_BOTON: Record<string, { texto: string; tipo: TipoAviso }> = {
+  guardado: { texto: 'Apuntado desde el aviso.', tipo: 'hecho' },
+  pendiente: { texto: 'Guardado en el móvil; se enviará cuando haya conexión.', tipo: 'hecho' },
+  error: { texto: 'No se ha podido guardar lo que marcaste en el aviso. Apúntalo aquí.', tipo: 'error' },
 };
 
 /** La fecha y el momento del reloj, al día al volver a la pantalla o a la app. */
@@ -67,13 +68,13 @@ export default function Hoy() {
   const pendientes = usePendientes();
   const { fecha, momento } = useReloj();
   const [refrescando, alRefrescar] = useRefresco(consulta.refetch);
-  const [aviso, setAviso] = useState<string | null>(null);
+  const [aviso, setAviso] = useState<{ texto: string; tipo: TipoAviso } | null>(null);
 
   // Lo que paso al pulsar un boton del aviso (ver `src/avisos/avisos.ts`).
   useEffect(() => {
-    const texto = TEXTO_DEL_BOTON[avisoDelBoton ?? ''];
-    if (!texto) return;
-    setAviso(texto);
+    const resultado = TEXTO_DEL_BOTON[avisoDelBoton ?? ''];
+    if (!resultado) return;
+    setAviso(resultado);
     router.setParams({ aviso: undefined });
   }, [avisoDelBoton]);
 
@@ -106,22 +107,22 @@ export default function Hoy() {
     const opciones = { contextos: datos.contextos, fecha, yaRegistrados, cuando: 'hoy' };
     if (toque === 'ayer') {
       if (alDia && datos.ayer) void registrarDeUnToque(desdeAyer(datos.ayer), datos.ayer.momento, datos.ayer.contextoId, opciones);
-      else setAviso('Ayer no registraste nada que repetir.');
+      else setAviso({ texto: 'Ayer no registraste nada que repetir.', tipo: 'info' });
       return;
     }
     let perfume: PerfumeBreve | null = null;
     if (toque === 'sugerido') perfume = datos.sugerencias[0]?.perfume ?? null;
     else if (esUuid(toque)) perfume = datos.coleccion.find((p) => p.id === toque) ?? null;
     if (!perfume) {
-      setAviso(
-        toque === 'sugerido'
-          ? 'Hoy no hay nada que sugerir para ahora.'
-          : 'Ese perfume no está en tu colección activa.',
-      );
+      setAviso({
+        texto:
+          toque === 'sugerido' ? 'Hoy no hay nada que sugerir para ahora.' : 'Ese perfume no está en tu colección activa.',
+        tipo: 'info',
+      });
       return;
     }
     if (yaRegistrados.has(perfume.id)) {
-      setAviso(`Ya tienes ${perfume.nombre} registrado hoy.`);
+      setAviso({ texto: `Ya tienes ${perfume.nombre} registrado hoy.`, tipo: 'info' });
       return;
     }
     void registrarDeUnToque(perfume, momento, ctx, opciones);
@@ -163,7 +164,7 @@ export default function Hoy() {
         <Text style={texto.tenue}>{datos.estacion.explicacion}</Text>
       </View>
 
-      {aviso ? <Aviso tipo="info">{aviso}</Aviso> : null}
+      {aviso ? <Aviso tipo={aviso.tipo}>{aviso.texto}</Aviso> : null}
       {consulta.isError && !consulta.isFetching ? (
         <Text style={texto.tenue}>
           {esSinConexion(consulta.error)
