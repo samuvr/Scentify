@@ -34,7 +34,7 @@ import { Aviso, Boton, Cargando, Chip, ErrorConReintento, Etiqueta, FilaChips, V
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { cerrarHoja } from '~/pantallas/hoy/cerrar';
-import { EvitarTeclado } from '~/pantallas/hoy/EvitarTeclado';
+import { EvitarTeclado } from '~/componentes/EvitarTeclado';
 import { registrarUso, reemplazarUso, useDia, useHoy } from '~/pantallas/hoy/datos';
 import {
   DURACION_LEGIBLE,

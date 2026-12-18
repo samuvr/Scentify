@@ -1,6 +1,6 @@
 /**
  * Lo que hace el KeyboardAvoidingView con `behavior="padding"`, pero midiendo
- * en la ventana: en el modal de «Lo he comprado» la pantalla no empieza en
+ * en la ventana: en una hoja (pageSheet o formSheet) la pantalla no empieza en
  * y=0 (hueco de la hoja y cabecera) y el de React Native se quedaba corto, y
  * el pie fijo con el botón de enviar acababa debajo del teclado. Se mide con
  * `measureInWindow` cuando el teclado sale o cambia, y otra vez al acabar su

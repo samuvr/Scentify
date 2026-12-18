@@ -21,7 +21,7 @@ import { InsigniaIdoneidad, SelectorDuracion, SelectorValoracion } from '~/panta
 import { preguntarYBorrar } from '~/pantallas/hoy/TarjetaUso';
 import type { DatosHoy, DuracionPercibida, UsoRegistrado } from '~/pantallas/hoy/tipos';
 import { HojaAcciones } from '~/pantallas/hoy/acciones';
-import { EvitarTeclado } from '~/pantallas/hoy/EvitarTeclado';
+import { EvitarTeclado } from '~/componentes/EvitarTeclado';
 
 export default function EditarUso() {
   const { id, fecha: crudo } = useLocalSearchParams<{ id: string; fecha?: string }>();

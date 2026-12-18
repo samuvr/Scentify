@@ -26,7 +26,7 @@ import {
   useVocabulario,
   type EntradaLlegada,
 } from '~/pantallas/wishlist/datos';
-import { EvitarTeclado, mostrarCampoEnfocado } from '~/pantallas/wishlist/EvitarTeclado';
+import { EvitarTeclado, mostrarCampoEnfocado } from '~/componentes/EvitarTeclado';
 import { conPendientes, FormularioMarcas, queFalta } from '~/pantallas/wishlist/FormularioMarcas';
 import { InsigniaPrioridad } from '~/pantallas/wishlist/piezas';
 import { ResultadoEvaluacion } from '~/pantallas/wishlist/ResultadoEvaluacion';

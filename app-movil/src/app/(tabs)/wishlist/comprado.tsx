@@ -16,7 +16,7 @@ import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Cargando, Chip, Etiqueta, ErrorConReintento, FilaChips, FotoPerfume } from '~/componentes/ui';
 import { confirmar, elegir } from '~/pantallas/wishlist/acciones';
 import { darDeAlta, leerBorrador, marcasDeLlegada, useLlegada, useVocabulario } from '~/pantallas/wishlist/datos';
-import { EvitarTeclado, mostrarCampoEnfocado } from '~/pantallas/wishlist/EvitarTeclado';
+import { EvitarTeclado, mostrarCampoEnfocado } from '~/componentes/EvitarTeclado';
 import { conPendientes, FormularioMarcas, queFalta } from '~/pantallas/wishlist/FormularioMarcas';
 import { Estrellas, Segmentado, TextoCabecera } from '~/pantallas/wishlist/piezas';
 import { CONCENTRACIONES, hoyIso, TEXTO_CONCENTRACION } from '~/pantallas/wishlist/textos';

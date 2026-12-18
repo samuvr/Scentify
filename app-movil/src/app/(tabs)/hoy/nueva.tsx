@@ -25,7 +25,7 @@ import { haptico } from '~/componentes/hapticos';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { cerrarHoja } from '~/pantallas/hoy/cerrar';
 import { abrirAcciones, HojaAcciones } from '~/pantallas/hoy/acciones';
-import { EvitarTeclado } from '~/pantallas/hoy/EvitarTeclado';
+import { EvitarTeclado } from '~/componentes/EvitarTeclado';
 import { useHoy } from '~/pantallas/hoy/datos';
 import { ESTACIONES, hoyDelMovil, momentoDelMovil, textoMomento } from '~/pantallas/hoy/fechas';
 import { Segmentos } from '~/pantallas/hoy/piezas';
