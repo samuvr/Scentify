@@ -643,6 +643,23 @@ export const pushReciboPendiente = pgTable('push_recibo_pendiente', {
 });
 
 /**
+ * Intentos fallidos de entrar, de registrarse con el codigo o de confirmar
+ * con la contraseña, para frenar a quien prueba a ciegas
+ * (`servicios/intentos.ts`). Solo cuentan los de la ultima ventana; el cron
+ * borra los viejos. La clave dice de que y de quien: `login:correo:…`,
+ * `login:ip:…`, `registro:ip:…`, `cuenta:…`.
+ */
+export const intentoFallido = pgTable(
+  'intento_fallido',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    clave: text('clave').notNull(),
+    creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('idx_intento_fallido_clave').on(t.clave, t.creadoEn)],
+);
+
+/**
  * Avisos ya enviados, para no repetir el recordatorio del mismo dia si la tarea
  * programada se ejecuta mas de una vez.
  */

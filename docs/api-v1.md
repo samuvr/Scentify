@@ -76,6 +76,7 @@ Todos los errores tienen la misma forma:
 | 404 | `NO_ENCONTRADO` | No existe **o no es de esta cuenta**: nunca se distingue entre los dos casos. |
 | 409 | `DUPLICADO` / `CONFLICTO` | En un perfume duplicado, la respuesta trae el `perfumeId` del que ya tienes. |
 | 422 | `DATOS_NO_VALIDOS` | El formato es válido pero la regla de negocio no se cumple (p. ej., umbrales desordenados; `motivo` dice cuál). |
+| 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar, registrarse o confirmar con la contraseña. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
 | 500 | `ERROR_INTERNO` | Se registra en el servidor; el mensaje es genérico. |
 
 ## Pantallas (lectura)
@@ -156,9 +157,23 @@ es `recordatorio`.
 directamente, contra PostgreSQL, con dos cuentas para comprobar que una no
 ve ni toca lo de la otra. Se saltan solas si no hay `DATABASE_URL`.
 
+## Límite de intentos
+
+`POST /sesion`, `POST /registro` y `DELETE /yo` cuentan los fallos
+(`src/servicios/intentos.ts`) y, pasado el límite, contestan 429 sin comprobar
+nada:
+
+| Qué | Clave | Límite |
+| --- | --- | --- |
+| Entrar | el correo | 10 fallos en 15 min (al acertar se olvidan) |
+| Entrar | la IP | 30 fallos en 15 min |
+| Registrarse | la IP | 10 códigos malos o correos ya usados en 1 h |
+| Borrar la cuenta | la cuenta | 5 contraseñas malas en 15 min |
+
+La web aplica lo mismo a sus formularios. El cron borra los fallos de más de
+un día.
+
 ## Pendiente
 
 - Calendario, huecos/reparto, viaje y evaluar compra: se añadirán cuando la
   app llegue a esas pantallas.
-- Limitar los intentos de inicio de sesión (ahora solo frena el coste de
-  scrypt).

@@ -24,6 +24,7 @@ export type CodigoError =
   | 'DUPLICADO'
   | 'CONFLICTO'
   | 'PROHIBIDO'
+  | 'DEMASIADOS_INTENTOS'
   | 'ERROR_INTERNO';
 
 /** Un error que ya sabe con que estado y codigo responder. */
@@ -48,9 +49,23 @@ export function sinContenido(): Response {
   return new Response(null, { status: 204, headers: CABECERAS });
 }
 
+/** 429 con `Retry-After` y los mismos segundos en el cuerpo. */
+export function demasiadosIntentos(segundos: number): never {
+  throw new ErrorApi(429, 'DEMASIADOS_INTENTOS', 'Demasiados intentos. Espera unos minutos.', {
+    reintentarEn: segundos,
+  });
+}
+
 function respuestaDeError(error: unknown): Response {
   if (error instanceof ErrorApi) {
-    return json({ error: { codigo: error.codigo, mensaje: error.message, ...error.extra } }, error.estado);
+    const respuesta = json(
+      { error: { codigo: error.codigo, mensaje: error.message, ...error.extra } },
+      error.estado,
+    );
+    if (error.codigo === 'DEMASIADOS_INTENTOS' && typeof error.extra.reintentarEn === 'number') {
+      respuesta.headers.set('retry-after', String(error.extra.reintentarEn));
+    }
+    return respuesta;
   }
   if (error instanceof ErrorDuplicado) {
     return json(

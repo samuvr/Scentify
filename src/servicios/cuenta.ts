@@ -17,6 +17,7 @@ import 'server-only';
 import { and, eq, inArray, notExists, sql } from 'drizzle-orm';
 import { crearDb, enUnaTransaccion, schema } from '@/db';
 import { passwordCorrecta } from './auth';
+import { anotarFallo, claves, esperaPendiente, olvidarFallos } from './intentos';
 
 /** Comprueba la contraseña de la cuenta, para confirmar algo irreversible. */
 export async function contrasenaDeLaCuenta(userId: string, clave: string): Promise<boolean> {
@@ -29,13 +30,25 @@ export async function contrasenaDeLaCuenta(userId: string, clave: string): Promi
   return passwordCorrecta(clave, usuario.hash);
 }
 
-export type ResultadoBorrado = 'borrada' | 'contrasena-incorrecta';
+export type ResultadoBorrado =
+  | { resultado: 'borrada' }
+  | { resultado: 'contrasena-incorrecta' }
+  /** Demasiados fallos: quien tiene la sesion robada no puede probar sin fin. */
+  | { resultado: 'esperar'; segundos: number };
 
 /** Borra la cuenta entera si la contraseña es la suya. */
 export async function borrarCuenta(userId: string, clave: string): Promise<ResultadoBorrado> {
-  if (!(await contrasenaDeLaCuenta(userId, clave))) return 'contrasena-incorrecta';
+  const limitadas = [claves.cuenta(userId)];
+  const segundos = await esperaPendiente(limitadas);
+  if (segundos) return { resultado: 'esperar', segundos };
+  if (!(await contrasenaDeLaCuenta(userId, clave))) {
+    await anotarFallo(limitadas);
+    return { resultado: 'contrasena-incorrecta' };
+  }
   await borrarTodoDe(userId);
-  return 'borrada';
+  // La cuenta ya no existe, pero sus fallos se quedarian hasta el cron.
+  await olvidarFallos(limitadas);
+  return { resultado: 'borrada' };
 }
 
 /** El borrado en si, sin comprobar nada. */

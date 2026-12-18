@@ -5,6 +5,7 @@
  * de la sesion resuelto en el servidor: el cliente nunca manda un `user_id`.
  */
 import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
@@ -30,6 +31,7 @@ import {
 } from '@/servicios/lote';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
 import { borrarCuenta } from '@/servicios/cuenta';
+import { ipDe, MENSAJE_ESPERA } from '@/servicios/intentos';
 import {
   actualizarPerfume,
   archivarPerfume,
@@ -95,10 +97,16 @@ function desdeFormulario(datos: FormData): Record<string, unknown> {
 
 /* ------------------------------------------------------------------ sesion */
 
+async function ipDeLaPeticion(): Promise<string | null> {
+  const cabeceras = await headers();
+  return ipDe((n) => cabeceras.get(n));
+}
+
 export async function accionIniciarSesion(_previo: string | null, datos: FormData) {
   const email = String(datos.get('email') ?? '');
   const clave = String(datos.get('password') ?? '');
-  if (!(await iniciarSesion(email, clave))) return 'Correo o contraseña incorrectos.';
+  const resultado = await iniciarSesion(email, clave, await ipDeLaPeticion());
+  if (!resultado.ok) return resultado.esperar ? MENSAJE_ESPERA : 'Correo o contraseña incorrectos.';
   redirect(destinoSeguro(datos.get('siguiente')));
 }
 
@@ -125,7 +133,7 @@ export async function accionRegistrarse(
   if (!analisis.success) return conError(analisis.error.issues[0]?.message ?? 'Datos no válidos.');
 
   const { email, password, codigo } = analisis.data;
-  const resultado = await registrarUsuario(email, password, codigo);
+  const resultado = await registrarUsuario(email, password, codigo, { ip: await ipDeLaPeticion() });
   if (!resultado.ok) return conError(MENSAJES_REGISTRO[resultado.motivo]);
   redirect(destinoSeguro(datos.get('siguiente')));
 }
@@ -145,9 +153,9 @@ export async function accionBorrarCuenta(_previo: string | null, datos: FormData
   if (datos.get('confirmo') !== 'si') return 'Marca la casilla para confirmar.';
   const clave = String(datos.get('password') ?? '');
   if (!clave) return 'Escribe tu contraseña.';
-  if ((await borrarCuenta(userId, clave)) === 'contrasena-incorrecta') {
-    return 'La contraseña no es correcta.';
-  }
+  const borrado = await borrarCuenta(userId, clave);
+  if (borrado.resultado === 'esperar') return MENSAJE_ESPERA;
+  if (borrado.resultado === 'contrasena-incorrecta') return 'La contraseña no es correcta.';
   await cerrarSesion();
   // A /login y no a /borrar-cuenta: en /login el sincronizador offline olvida
   // la cache y la cola de este navegador, que eran de la cuenta borrada.

@@ -22,6 +22,7 @@ export const MENSAJES_REGISTRO = {
   CERRADO: 'El registro está cerrado.',
   CODIGO: 'El código de invitación no es correcto.',
   EXISTE: 'Ya hay una cuenta con ese correo. Entra con tu contraseña.',
+  ESPERA: 'Demasiados intentos. Espera unos minutos.',
 } as const;
 
 /* ------------------------------------------------------------------ usos */

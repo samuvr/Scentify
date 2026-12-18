@@ -17,6 +17,7 @@ import { NextResponse } from 'next/server';
 import { enviarRecordatoriosPendientes, limpiarRecordatoriosViejos } from '@/servicios/recordatorio';
 import { comprobarRecibos } from '@/servicios/push-app';
 import { borrarTokensCaducados } from '@/servicios/tokens';
+import { limpiarIntentosViejos } from '@/servicios/intentos';
 
 export const dynamic = 'force-dynamic';
 
@@ -39,5 +40,7 @@ export async function GET(peticion: Request) {
   const recibos = await comprobarRecibos();
   const resultado = await enviarRecordatoriosPendientes();
   await limpiarRecordatoriosViejos();
+  // De paso, los intentos fallidos de entrar que ya no cuentan.
+  await limpiarIntentosViejos();
   return NextResponse.json({ ...resultado, recibos });
 }

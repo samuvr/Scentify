@@ -13,6 +13,7 @@ import { promisify } from 'node:util';
 import { cookies } from 'next/headers';
 import { eq, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
+import { anotarFallo, claves, esperaPendiente, olvidarFallos } from './intentos';
 
 const COOKIE = 'scentify_sesion';
 const DURACION_DIAS = 90;
@@ -62,11 +63,42 @@ export async function passwordCorrecta(clave: string, hash: string): Promise<boo
  */
 let hashDeRelleno: Promise<string> | undefined;
 
-export async function iniciarSesion(email: string, clave: string): Promise<boolean> {
+export type ResultadoEntrada =
+  | { ok: true; userId: string }
+  | { ok: false; esperar: null }
+  /** Demasiados fallos seguidos: ni se ha mirado la contraseña. */
+  | { ok: false; esperar: number };
+
+/**
+ * Comprueba el correo y la contraseña con el freno de `intentos.ts`: tras
+ * muchos fallos del mismo correo o de la misma IP, ni se comprueba.
+ */
+export async function entrar(
+  email: string,
+  clave: string,
+  ip: string | null,
+): Promise<ResultadoEntrada> {
+  const limitadas = [claves.loginCorreo(email), ...claves.loginIp(ip)];
+  const esperar = await esperaPendiente(limitadas);
+  if (esperar) return { ok: false, esperar };
   const userId = await comprobarCredenciales(email, clave);
-  if (!userId) return false;
-  await abrirSesion(userId);
-  return true;
+  if (!userId) {
+    await anotarFallo(limitadas);
+    return { ok: false, esperar: null };
+  }
+  await olvidarFallos([claves.loginCorreo(email)]);
+  return { ok: true, userId };
+}
+
+/** `entrar` y, si casa, la cookie de sesion de la web. */
+export async function iniciarSesion(
+  email: string,
+  clave: string,
+  ip: string | null,
+): Promise<ResultadoEntrada> {
+  const resultado = await entrar(email, clave, ip);
+  if (resultado.ok) await abrirSesion(resultado.userId);
+  return resultado;
 }
 
 /**
@@ -122,24 +154,33 @@ function codigoInvitacionValido(codigo: string): boolean {
 
 export type ResultadoRegistro =
   | { ok: true; userId: string }
-  | { ok: false; motivo: 'CERRADO' | 'CODIGO' | 'EXISTE' };
+  | { ok: false; motivo: 'CERRADO' | 'CODIGO' | 'EXISTE' }
+  | { ok: false; motivo: 'ESPERA'; esperar: number };
 
 /**
  * Crea el usuario con sus contextos y umbrales por defecto —lo mismo que hace
  * `db:seed` con el primero— y lo deja con la sesion abierta.
  *
  * El codigo se comprueba antes de mirar el correo: sin codigo no se puede
- * averiguar que correos tienen cuenta.
+ * averiguar que correos tienen cuenta. Con `ip`, los fallos de codigo y de
+ * correo ya usado cuentan para el freno de `intentos.ts`: si no, se podria
+ * probar codigos sin fin.
  */
 export async function registrarUsuario(
   email: string,
   clave: string,
   codigo: string,
   /** La API no usa cookie: abre su sesion con un token. */
-  { conCookie = true }: { conCookie?: boolean } = {},
+  { conCookie = true, ip = null }: { conCookie?: boolean; ip?: string | null } = {},
 ): Promise<ResultadoRegistro> {
   if (!registroAbierto()) return { ok: false, motivo: 'CERRADO' };
-  if (!codigoInvitacionValido(codigo)) return { ok: false, motivo: 'CODIGO' };
+  const limitadas = claves.registroIp(ip);
+  const esperar = await esperaPendiente(limitadas);
+  if (esperar) return { ok: false, motivo: 'ESPERA', esperar };
+  if (!codigoInvitacionValido(codigo)) {
+    await anotarFallo(limitadas);
+    return { ok: false, motivo: 'CODIGO' };
+  }
 
   const db = crearDb();
   const [creado] = await db
@@ -147,7 +188,10 @@ export async function registrarUsuario(
     .values({ email: email.trim().toLowerCase(), passwordHash: await hashearPassword(clave) })
     .onConflictDoNothing({ target: schema.usuario.email })
     .returning({ id: schema.usuario.id });
-  if (!creado) return { ok: false, motivo: 'EXISTE' };
+  if (!creado) {
+    await anotarFallo(limitadas);
+    return { ok: false, motivo: 'EXISTE' };
+  }
 
   try {
     await db.execute(sql`select sembrar_usuario(${creado.id}::uuid)`);

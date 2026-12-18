@@ -4,10 +4,21 @@
  * POST   { email, password, dispositivo? } → 201 { token, caducaEn, usuario }
  * DELETE                                  → 204, cierra la de este dispositivo
  * DELETE ?todas=1                         → 204, cierra la de todos
+ *
+ * Tras muchos fallos seguidos, 429 DEMASIADOS_INTENTOS con Retry-After.
  */
 import { z } from 'zod';
-import { comprobarCredenciales, datosDeUsuario } from '@/servicios/auth';
-import { conSesion, cuerpo, ErrorApi, json, publica, sinContenido } from '@/servicios/api-v1';
+import { datosDeUsuario, entrar } from '@/servicios/auth';
+import { ipDe } from '@/servicios/intentos';
+import {
+  conSesion,
+  cuerpo,
+  demasiadosIntentos,
+  ErrorApi,
+  json,
+  publica,
+  sinContenido,
+} from '@/servicios/api-v1';
 import { crearToken, revocarToken, revocarTokens } from '@/servicios/tokens';
 
 export const dynamic = 'force-dynamic';
@@ -20,10 +31,12 @@ const esquema = z.object({
 
 export const POST = publica(async ({ peticion }) => {
   const { email, password, dispositivo } = await cuerpo(peticion, esquema);
-  const userId = await comprobarCredenciales(email, password);
-  if (!userId) {
+  const resultado = await entrar(email, password, ipDe((n) => peticion.headers.get(n)));
+  if (!resultado.ok) {
+    if (resultado.esperar) demasiadosIntentos(resultado.esperar);
     throw new ErrorApi(401, 'CREDENCIALES_INCORRECTAS', 'Correo o contraseña incorrectos.');
   }
+  const { userId } = resultado;
   const { token, caducaEn } = await crearToken(userId, dispositivo);
   return json({ token, caducaEn, usuario: await datosDeUsuario(userId) }, 201);
 });

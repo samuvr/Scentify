@@ -373,6 +373,13 @@ buscar en Hoy no sale nada, «Es un frasco nuevo» y «Es un decant» llevan all
 el nombre ya escrito. `/decant` y `/muestra` redirigen a `/nueva` con el decant
 elegido.
 
+### Límite de intentos
+
+Entrar, registrarse y borrar la cuenta frenan tras muchos fallos seguidos, en la web
+y en la API (`src/servicios/intentos.ts`, tabla `intento_fallido`; límites en
+`docs/api-v1.md`). La IP sale de `x-real-ip` / `x-forwarded-for`, que en Vercel pone
+el propio Vercel; sin ellas (en local) solo cuenta el límite por correo.
+
 ### Privacidad y borrado de cuenta
 
 - `/privacidad`: la política de privacidad, pública. Si cambia lo que se guarda o con

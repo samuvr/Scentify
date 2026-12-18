@@ -99,7 +99,7 @@ cuando('Borrar la cuenta', () => {
   it('con otra contraseña no borra nada', async () => {
     const { borrarCuenta } = await import('@/servicios/cuenta');
     const { datosDeUsuario } = await import('@/servicios/auth');
-    expect(await borrarCuenta(yo.id, 'no-es-esta')).toBe('contrasena-incorrecta');
+    expect(await borrarCuenta(yo.id, 'no-es-esta')).toEqual({ resultado: 'contrasena-incorrecta' });
     expect(await datosDeUsuario(yo.id)).not.toBeNull();
 
     const r = await llamar(rutaYo.DELETE, { metodo: 'DELETE', token: yo.token, cuerpo: { password: 'tampoco' } });

@@ -95,8 +95,8 @@ cuando('registro de cuentas nuevas', () => {
     await registrar(email, 'la de bea 123');
     galletas.clear();
 
-    expect(await auth.iniciarSesion(email, 'otra')).toBe(false);
-    expect(await auth.iniciarSesion(email.toUpperCase(), 'la de bea 123')).toBe(true);
+    expect((await auth.iniciarSesion(email, 'otra', 'ip-pruebas')).ok).toBe(false);
+    expect((await auth.iniciarSesion(email.toUpperCase(), 'la de bea 123', 'ip-pruebas')).ok).toBe(true);
     expect(await auth.usuarioActual()).not.toBeNull();
   });
 
@@ -118,7 +118,7 @@ cuando('registro de cuentas nuevas', () => {
     await registrar(email, 'primera clave');
     expect(await registrar(email, 'segunda clave')).toEqual({ ok: false, motivo: 'EXISTE' });
     galletas.clear();
-    expect(await auth.iniciarSesion(email, 'primera clave')).toBe(true);
+    expect((await auth.iniciarSesion(email, 'primera clave', 'ip-pruebas')).ok).toBe(true);
   });
 
   it('sin SCENTIFY_CODIGO_INVITACION el registro está cerrado', async () => {
