@@ -19,3 +19,12 @@ describe('fecha de compra', () => {
     expect(fecha.safeParse(null).success).toBe(true);
   });
 });
+
+describe('tope de la hora del recordatorio', () => {
+  it('21 con el cron diario y 23 con la pasada horaria', async () => {
+    const { horaMaximaSegun } = await import('@/servicios/recordatorio');
+    expect(horaMaximaSegun(undefined)).toBe(21);
+    expect(horaMaximaSegun('0')).toBe(21);
+    expect(horaMaximaSegun('1')).toBe(23);
+  });
+});

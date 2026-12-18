@@ -457,9 +457,18 @@ porque no hay otra pasada. Por eso la pantalla solo ofrece hasta las 21:00
 (`HORA_MAXIMA_RECORDATORIO`), la última que la pasada alcanza todo el año, y una
 hora más tardía guardada antes se trata como las 21:00. La hora y el «hoy» se miden
 en la zona horaria del usuario, que se guarda con el ajuste. Para que la hora se
-respete de verdad hace falta una pasada por hora, y la alternativa gratuita es un ping horario desde un servicio
-externo (cron-job.org o similar) a esa misma URL con la cabecera
-`Authorization: Bearer <CRON_SECRET>`; en ese caso se quita `crons` de `vercel.json`.
+respete de verdad hace falta una pasada por hora. La alternativa gratuita ya está en
+el repo: el workflow `.github/workflows/recordatorio-cada-hora.yml` llama a esa ruta
+cada hora con `Authorization: Bearer <CRON_SECRET>`. Para activarlo:
+
+1. En GitHub › Settings › Secrets and variables › Actions, los secretos
+   `SCENTIFY_URL` (la URL pública) y `CRON_SECRET` (el mismo que en Vercel). Sin
+   ellos el workflow termina sin hacer nada.
+2. En Vercel, `SCENTIFY_CRON_CADA_HORA=1`: el tope sube a las 23:00 y el aviso sale
+   a la hora local de cada uno, en cualquier zona (la app manda la del móvil).
+
+El cron diario de `vercel.json` puede quedarse: la ruta es idempotente y una pasada
+de más no manda nada dos veces.
 
 ### Zona horaria, cola offline y caché
 
