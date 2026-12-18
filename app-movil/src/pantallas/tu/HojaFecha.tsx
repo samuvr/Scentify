@@ -6,7 +6,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { DIAS_SEMANA, desplazarMes, diasDelMes, fechaLarga, nombreMes } from '@/dominio/calendario';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
@@ -29,7 +29,6 @@ export function HojaFecha({
   alElegir: (fecha: string) => void;
   alCerrar: () => void;
 }) {
-  const margen = useSafeAreaInsets();
   const [mes, setMes] = useState(valor.slice(0, 7));
   useEffect(() => {
     if (visible) setMes(valor.slice(0, 7));
@@ -52,7 +51,8 @@ export function HojaFecha({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={alCerrar} statusBarTranslucent>
       <Pressable style={estilos.velo} onPress={alCerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
-      <View style={[estilos.hoja, { paddingBottom: margen.bottom + espacio.l }]}>
+      {/* Margen medido en nativo: dentro de una pestaña el del contexto incluye la barra. */}
+      <SafeAreaView edges={{ bottom: 'additive' }} style={[estilos.hoja, { paddingBottom: espacio.l }]}>
         <View style={estilos.asa} />
         <View style={estilos.cabecera}>
           <Text style={texto.etiqueta}>{titulo}</Text>
@@ -114,7 +114,7 @@ export function HojaFecha({
             })}
           </View>
         ))}
-      </View>
+      </SafeAreaView>
     </Modal>
   );
 }

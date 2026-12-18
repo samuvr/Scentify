@@ -80,7 +80,9 @@ export function AvisoDeshacer() {
   const hoy = hoyDelMovil();
 
   const abajo =
-    Platform.OS === 'ios' ? margen.bottom + 58 : Platform.OS === 'web' ? espacio.xxl * 2 + espacio.l : espacio.l;
+    // En iOS el margen es el de la pestaña (SafeAreaProvider de NativeTabs) y
+    // ya incluye la barra de pestañas.
+    Platform.OS === 'ios' ? margen.bottom + espacio.s : Platform.OS === 'web' ? espacio.xxl * 2 + espacio.l : espacio.l;
 
   async function deshacer() {
     haptico.toque();
