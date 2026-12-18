@@ -5,21 +5,14 @@
  * justo el punto de la funcion, y para cada dia del viaje y cada momento: la
  * noche refresca, y en un viaje largo el tiempo cambia.
  */
-import { redondearCoordenada } from '@/dominio/ubicacion';
 import { redirect } from 'next/navigation';
 import { usuarioActual } from '@/servicios/auth';
-import { candidatosParaRecomendar, listarContextos } from '@/servicios/consultas';
-import { leerConfiguracion } from '@/servicios/ajustes';
-import { obtenerClima } from '@/servicios/clima';
-import { calcularEstacionEfectiva, type ResultadoEstacionEfectiva } from '@/dominio/estacion';
-import { diasDeViaje, estacionesDistintas, resolverViaje } from '@/dominio/viaje';
-import { hoyIso } from '@/servicios/usos';
+import { nombrarEstaciones, planDeViaje } from '@/servicios/pantalla-viaje';
 import { zonaDelUsuario } from '@/servicios/zona';
 import type { Estacion, Momento } from '@/dominio/tipos';
 import { FormularioViaje } from './FormularioViaje';
 import { BloquePromedios } from '@/componentes/BloquePromedios';
 import { fechaOVacia } from '@/dominio/navegacion';
-import { admiteMomento } from '@/dominio/contextos';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Modo viaje' };
@@ -27,22 +20,6 @@ export const metadata: Metadata = { title: 'Modo viaje' };
 export const dynamic = 'force-dynamic';
 
 const NOMBRE_MOMENTO: Record<Momento, string> = { DIA: 'Día', NOCHE: 'Noche' };
-
-const NOMBRE_ESTACION: Record<Estacion, string> = {
-  PRIMAVERA: 'primavera',
-  VERANO: 'verano',
-  OTONO: 'otoño',
-  INVIERNO: 'invierno',
-};
-
-/** Un viaje mas largo no cambia la maleta y solo multiplica las consultas. */
-const DIAS_MAXIMOS = 60;
-/** Open-Meteo solo da prevision para los proximos 16 dias; despues, calendario. */
-const DIAS_CON_PREVISION = 16;
-
-const MS_DIA = 86_400_000;
-const sumarDias = (iso: string, dias: number) =>
-  new Date(Date.parse(`${iso}T00:00:00Z`) + dias * MS_DIA).toISOString().slice(0, 10);
 
 /** A partir de aqui, un frasco se siente hecho para el viaje; por debajo del otro, todoterreno. */
 const ENCAJE_ALTO = 0.85;
@@ -54,9 +31,6 @@ const etiquetaEncaje = (encaje: number) =>
     : encaje < ENCAJE_BAJO
       ? 'Todoterreno: entra porque sirve para casi todo'
       : null;
-
-const nombrarEstaciones = (estaciones: Estacion[]) =>
-  estaciones.map((e) => NOMBRE_ESTACION[e]).join(' / ');
 
 const entero = (valor: string | undefined) =>
   Number(valor) >= 1 ? Math.floor(Number(valor)) : undefined;
@@ -72,98 +46,34 @@ export default async function PaginaViaje({
   if (!userId) redirect('/login');
 
   const p = await searchParams;
-  const [contextos, coleccion, configuracion] = await Promise.all([
-    listarContextos(userId),
-    candidatosParaRecomendar(userId),
-    leerConfiguracion(userId),
-  ]);
-
-  const nombreContexto = (id: string) => contextos.find((c) => c.id === id)?.nombre ?? '—';
-
-  // Solo los que existen en cada momento: un enlace viejo con la oficina de
-  // noche no pide perfumes para algo que no va a pasar.
-  const existeEn = (momento: Momento) => (id: string) =>
-    contextos.some((c) => c.id === id && admiteMomento(c, momento));
-  const contextosDia = listaDeIds(p.dia).filter(existeEn('DIA'));
-  const contextosNoche = listaDeIds(p.noche).filter(existeEn('NOCHE'));
-  const hayContextos = contextosDia.length > 0 || contextosNoche.length > 0;
   const tope = entero(p.tope);
   const minimo = entero(p.minimo);
+  const {
+    contextos,
+    contextosDia,
+    contextosNoche,
+    desde,
+    hasta,
+    dias,
+    destino,
+    tramos,
+    resumenTiempo,
+    resultado,
+  } = await planDeViaje(userId, await zonaDelUsuario(), {
+    desde: fechaOVacia(p.desde),
+    hasta: fechaOVacia(p.hasta),
+    dia: listaDeIds(p.dia),
+    noche: listaDeIds(p.noche),
+    minimo,
+    tope,
+    // Ubicacion del destino, si se ha indicado; si no, la de casa.
+    destino:
+      p.lat && p.lon && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lon))
+        ? { lat: Number(p.lat), lon: Number(p.lon), etiqueta: p.lugar || 'Destino' }
+        : null,
+  });
 
-  const hoy = hoyIso(await zonaDelUsuario());
-  const desde = fechaOVacia(p.desde) ?? hoy;
-  // Una vuelta anterior a la ida no tiene sentido: se toma como viaje de un dia.
-  const hastaPedido = fechaOVacia(p.hasta);
-  const hasta = hastaPedido && hastaPedido >= desde ? hastaPedido : desde;
-  const dias = diasDeViaje(desde, hasta);
-  const diasCalculados = Math.min(dias, DIAS_MAXIMOS);
-
-  // Ubicacion del destino, si se ha indicado; si no, la de casa.
-  const destino =
-    p.lat && p.lon && Number.isFinite(Number(p.lat)) && Number.isFinite(Number(p.lon))
-      ? {
-          lat: redondearCoordenada(Number(p.lat)),
-          lon: redondearCoordenada(Number(p.lon)),
-          etiqueta: p.lugar || 'Destino',
-        }
-      : configuracion.ubicacion;
-
-  // Estacion de cada dia del viaje, de dia y de noche. El tiempo se pide solo
-  // para los dias con prevision; los demas caen al calendario.
-  const fechas = Array.from({ length: diasCalculados }, (_, i) => sumarDias(desde, i));
-  const limitePrevision = sumarDias(hoy, DIAS_CON_PREVISION - 1);
-  const climas = hayContextos
-    ? await Promise.all(
-        fechas.map((f) => (f <= limitePrevision ? obtenerClima(destino, f) : Promise.resolve(null))),
-      )
-    : [];
-  const estacionesDe = (momento: Momento): ResultadoEstacionEfectiva[] =>
-    fechas.map((f, i) =>
-      calcularEstacionEfectiva({
-        fecha: f,
-        momento,
-        clima: climas[i] ?? null,
-        umbrales: configuracion.umbrales,
-        etiquetaUbicacion: destino.etiqueta,
-      }),
-    );
-  const porDia = hayContextos ? { DIA: estacionesDe('DIA'), NOCHE: estacionesDe('NOCHE') } : null;
-  const tramos = porDia
-    ? {
-        DIA: estacionesDistintas(porDia.DIA.map((e) => e.estaciones)),
-        NOCHE: estacionesDistintas(porDia.NOCHE.map((e) => e.estaciones)),
-      }
-    : null;
-
-  const resultado =
-    porDia && tramos
-      ? resolverViaje({
-          coleccion,
-          contextosPorMomento: { DIA: contextosDia, NOCHE: contextosNoche },
-          estacionesCompatibles: porDia.DIA[0]?.estaciones ?? [],
-          contextosAtemporales: contextos.filter((c) => c.atemporal).map((c) => c.id),
-          estacionesPorMomento: tramos,
-          minimoFrascos: minimo,
-          maximoFrascos: tope,
-        })
-      : null;
-
-  // Resumen del tiempo: con un solo dia, la explicacion de siempre; con varios,
-  // que estaciones salen de dia y de noche y si hay prevision o calendario.
-  const resumenTiempo = (() => {
-    if (!porDia || !tramos) return null;
-    if (fechas.length === 1) return porDia.DIA[0]?.explicacion ?? null;
-    const conPrevision = climas.filter(Boolean).length;
-    const origen =
-      conPrevision === 0
-        ? 'Sin previsión para esas fechas: estación por calendario.'
-        : conPrevision < fechas.length
-          ? `Previsión para ${conPrevision} de ${fechas.length} días; el resto, por calendario.`
-          : 'Con la previsión de todos los días.';
-    const linea = (m: Momento) =>
-      `${NOMBRE_MOMENTO[m]}: ${tramos[m].map(nombrarEstaciones).join(', luego ')}`;
-    return `En ${destino.etiqueta}. ${linea('DIA')}. ${linea('NOCHE')}. ${origen}`;
-  })();
+  const nombreContexto = (id: string) => contextos.find((c) => c.id === id)?.nombre ?? '—';
 
   // Con mas de un tramo de tiempo en un momento, cada requisito dice el suyo.
   // Un contexto atemporal no tiene momento: se nombra solo.
@@ -184,12 +94,7 @@ export default async function PaginaViaje({
       </header>
 
       <FormularioViaje
-        contextos={contextos.map((c) => ({
-          id: c.id,
-          nombre: c.nombre,
-          atemporal: c.atemporal,
-          momentos: c.momentos,
-        }))}
+        contextos={contextos}
         contextosDia={contextosDia}
         contextosNoche={contextosNoche}
         desde={desde}

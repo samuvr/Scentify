@@ -240,7 +240,7 @@ describe('parecidosEnLaColeccion', () => {
 
 describe('resumenEvaluacion', () => {
   it('dice que llena y donde ya vas servido', async () => {
-    const { resumenEvaluacion } = await import('@/componentes/ResultadoEvaluacion');
+    const { resumenEvaluacion } = await import('@/dominio/resumen-evaluacion');
     const ev = evaluarCompra({
       candidato: candidato({ contextos: [OFICINA, CITA], momentos: ['DIA', 'NOCHE'], estaciones: ['INVIERNO'] }),
       coleccion: COLECCION,
@@ -252,7 +252,7 @@ describe('resumenEvaluacion', () => {
   });
 
   it('avisa cuando baja por parecerse', async () => {
-    const { resumenEvaluacion } = await import('@/componentes/ResultadoEvaluacion');
+    const { resumenEvaluacion } = await import('@/dominio/resumen-evaluacion');
     const ev = evaluarCompra({
       candidato: candidato({}),
       coleccion: COLECCION,

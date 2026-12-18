@@ -89,17 +89,24 @@ Todos los errores tienen la misma forma:
 | `GET /perfumes/:id` | La ficha completa con `fotoUrl` y las `propuestas` (de archivar, etc.). |
 | `GET /perfumes/:id/foto?v=` | La foto propia (imagen; se cachea un año, y la `v` cambia al subir otra). |
 | `GET /api/fichas/:id/foto?v=` | La foto de la ficha del catálogo. **Pública**, sin token, y fuera de `/api/v1`: es la misma para la web y la app. |
-
-`fotoUrl` sigue este orden: la propia del frasco (`/api/v1/perfumes/:id/foto`, con
-token) → la de la ficha (`/api/fichas/:id/foto`, pública) → la de Fragrantica (URL
-externa, solo durante la beta) → `null`, y la app pinta el hueco. Las dos primeras
-son relativas al servidor.
 | `GET /vocabulario` | `contextos`, `familias`, `notas`, `marcas`: los desplegables y autocompletados del alta. |
 | `GET /catalogo?q=` · `GET /catalogo?id=` | Buscar en el catálogo común (con «ya lo tengo»), o una ficha entera para rellenar el alta. Cada ficha con su `fotoUrl` (la de la ficha o la de Fragrantica). |
 | `GET /idoneidad?perfumeId&fecha&momento&contextoId&estacionesForzadas` | Vista previa de la idoneidad mientras se rellena un uso. |
 | `GET /estadisticas?periodo=30d\|90d\|anio-en-curso\|365d\|personalizado&desde&hasta&momento&contexto` | `rango`, `estadisticas`, `propuestas`. |
 | `GET /wishlist?orden=prioridad\|antiguedad` | `deseos` (con `notasFondo`) y `conseguidos`. |
 | `GET /ajustes` | Umbrales, contextos (con uso semanal y % de noche) y recordatorio (con `horaMaxima`). |
+| `GET /calendario?mes=AAAA-MM` | El mes (por defecto, el de hoy en la zona del móvil): `mes`, `hoy`, `mesActual`, `anterior`, `siguiente`, `diaSemanaInicial` (huecos antes del día 1 con la semana en lunes: 0 = lunes … 6 = domingo), `dias` (cada uno `{ fecha, dia, usos, estado: REGISTRADO\|SIN_REGISTRO\|FUTURO, esHoy }`), `registrados` y `sinRegistro` (cuántos días de cada). Las semanas las monta la app. 400 si el mes no es válido. |
+| `GET /calendario/:fecha` | Un día (`AAAA-MM-DD`): `fecha`, `hoy`, `esHoy`, `pasado` (ya ha llegado, se puede registrar), `anterior`, `siguiente` y `usos`, lo registrado ese día con la misma forma que la tarjeta de uso de la web (`id`, `perfumeId`, `nombre`, `marca`, `momento`, `contexto`, `sprays`, `duracionPercibida`, `valoracionDia`, `comentario`, `idoneidadPct`, `idoneidadDetalle`, `estacionEfectiva`, `estadoPerfume`), del más reciente al más antiguo. 400 si la fecha no es válida. |
+| `GET /analisis` | Huecos y reparto juntos (sin parámetros; `X-Zona-Horaria` decide la ventana de un año de los huecos vividos y la de 90 días de la frecuencia real): `hoy`, `huecos` y `reparto`. `huecos`: `contextos` (`id`, `nombre`), `desde`, `porcentaje`, `cubiertas`, `totalCombinaciones`, `totalHuecos`, `coberturaReal` (% de los usos del último año en algo cubierto, o `null`), `cubresSinSaberlo` (propuestas de añadir con `cierra`, `nombreValor` y `explicacion`; se aplican con `POST /perfumes/:id/marcas`), `vividos` (con `usos`, de más a menos), `teoricos` (por contexto: `contextoId`, `nombre`, `huecos`), `totalTeoricos` y `frageles` (con `cuantos`). Cada combinación trae `contextoId`, `momento`, `estacion` (los dos `null` en un contexto atemporal), `nombreContexto`, `descripcion`, `etiqueta` y `textoWishlist`. `reparto`: `diasFrecuenciaReal`, `frascos`, `porReforzar`, `holgadas`, `equilibrado`, `sinFrecuencia` (`id`, `nombre`) y `contextos` (`id`, `nombre`, `atemporal`, `momentos`, `usosSemana`, `pctNoche`, `conNoche`, `real` { `usosSemana`, `pctNoche` } y `casillas`). Cada casilla trae `cuantos`, `esperado`, `cobertura`, `usosSemana`, `diasEntreUsos`, `nivel` (`vacia`\|`escasa`\|`normal`\|`holgada`\|`sin-uso`\|`sin-frecuencia`), `partes`, `descripcion`, `textoWishlist`, `rotacion` y `detalle`. |
+| `GET /viaje?desde&hasta&dia=id,id&noche=id,id&minimo&tope&lat&lon&lugar` | Modo viaje, lo mismo que la web: `hoy`, `contextos` (con `atemporal` y `momentos`), `contextosDia`, `contextosNoche` (los que existen en ese momento), `desde`, `hasta` (si es anterior a `desde`, viaje de un día), `dias`, `diasCalculados` (máx. 60), `minimo`, `tope`, `destino` (`lat`/`lon` redondeadas a 2 decimales; sin `lat`/`lon`, casa), `tramos` (por momento, las estaciones distintas que salen), `diasDelViaje` (`[{ fecha, conPrevision, DIA, NOCHE }]`, cada uno con `estaciones`, `origen` y `explicacion`), `resumenTiempo` y `resultado` (`frascos` con `perfume`, `encaje`, `cubre`, `deRefuerzo`; `sinCubrir`, `esOptimo`, `faltanParaMinimo`). Sin contextos, `diasDelViaje` y `resultado` son `null` y no se consulta el tiempo. Un contexto que no es de la cuenta da 404. |
+| `GET /viaje/lugares?q=` | Buscar el destino por su nombre (`q` de 2 a 100 caracteres): `lugares` (`[{ lat, lon, etiqueta }]`, coordenadas redondeadas). Es `[]` si no existe ningún sitio y `null` si no se ha podido buscar. |
+| `GET /evaluar?deseoId` · `GET /evaluar?url&nombre&marca` | La llegada a «¿Merece la pena?»: `iniciales` (`nombre`, `marca`, `fragranticaUrl`; con `deseoId` salen del deseo), `deseo` (`id`, `nombre`, `marca`, `prioridad`, `fragranticaUrl`, `notasFondo`, o `null`), `miFrascoId` (si ya lo tienes), `ficha` (la del catálogo que encaja, con `fotoUrl`; `null` si ya lo tienes) y `sinFrecuencia` (ningún contexto tiene usos por semana: no se puede valorar). 404 si el deseo no es de esta cuenta. |
+| `GET /exportar/:que` (`que` = `coleccion` \| `usos` \| `ia`) | **No es JSON de la API**: el archivo tal cual, los mismos bytes que la descarga de la web, para pasarlo a la hoja de compartir. `coleccion` y `usos` son CSV (`text/csv; charset=utf-8`); `ia` es el JSON para adjuntar en un asistente (`application/json; charset=utf-8`). Lleva `Content-Disposition: attachment; filename="scentify-coleccion-AAAA-MM-DD.csv"` (o `scentify-usos-…csv`, `scentify-coleccion-ia-…json`), con el día de `X-Zona-Horaria`. Otro `que`, 404 `NO_ENCONTRADO`. |
+
+`fotoUrl` sigue este orden: la propia del frasco (`/api/v1/perfumes/:id/foto`, con
+token) → la de la ficha (`/api/fichas/:id/foto`, pública) → la de Fragrantica (URL
+externa, solo durante la beta) → `null`, y la app pinta el hueco. Las dos primeras
+son relativas al servidor.
 
 ## Escrituras
 
@@ -119,6 +126,7 @@ son relativas al servidor.
 | `POST /wishlist` | `{ nombre, marca, prioridad, precioObjetivo?, notas?, notasFondo? }` | 201 `{ id, aviso? }` (`aviso` si se parece a algo que ya tienes). |
 | `PUT /wishlist/:id` | Como el `POST`. | `{ id, aviso? }` |
 | `DELETE /wishlist/:id` | | 204 |
+| `POST /evaluar` | `{ nombre, marca, contextoIds, estaciones, momentos, notas: [{ nombre, nivel }], recuerdaA: [{ nombre, marca }] }`: lo marcado en «¿Merece la pena?». **No guarda nada**: es POST por el tamaño del cuerpo. | `evaluacion` (`veredicto`: merece\|aporta\|prescindible\|sin-datos, `veredictoPorCasillas`, `nota`, `casillas` con `antes`/`despues`/`valor`/`peso`/`competidores`, `contextosSinJuzgar`, `parecidos`), `titulo` y `resumen` (las frases que pinta la web), `nombres` (de cada contexto) y `recuento` (casillas por nivel). |
 | `PUT /ajustes/umbrales` | Los umbrales de temperatura. | 204; 422 con `motivo` si no están en orden. |
 | `PUT /ajustes/contextos` | `[{ id, atemporal, momentos, usosSemana, pctNoche }]` | 204 |
 | `PATCH /ajustes/recordatorio` | `{ activo?, hora?, cierre? }` | El recordatorio guardado, con la zona de la cabecera. |
@@ -179,5 +187,7 @@ un día.
 
 ## Pendiente
 
-- Calendario, huecos/reparto, viaje y evaluar compra: se añadirán cuando la
-  app llegue a esas pantallas.
+- Recuperar la contraseña (fase 3, antes de abrir al público).
+- El resumen de la evaluación y las descripciones del análisis vienen ya en
+  español del servidor; si algún día hay más idiomas, la app tendrá que
+  montarlas con los campos que las acompañan.

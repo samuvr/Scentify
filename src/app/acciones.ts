@@ -50,17 +50,8 @@ import {
   avisoDeSolapamiento,
   solapamientoConLaColeccion,
 } from '@/servicios/wishlist';
-import {
-  candidatosParaRecomendar,
-  listarContextos,
-  piramidesDeLaColeccion,
-} from '@/servicios/consultas';
-import { parecidosPorNotas } from '@/dominio/parecido-notas';
-import {
-  evaluarCompra,
-  parecidosEnLaColeccion,
-  type EvaluacionCompra,
-} from '@/dominio/evaluacion-compra';
+import type { EvaluacionCompra } from '@/dominio/evaluacion-compra';
+import { evaluarCompraDe } from '@/servicios/pantalla-evaluar';
 import { guardarSuscripcion, borrarSuscripcion, leerRecordatorio } from '@/servicios/recordatorio';
 import { guardarAjuste, guardarContextos, guardarUmbrales } from '@/servicios/ajustes';
 import { leerAjusteContexto, type AjusteContexto } from '@/dominio/contextos';
@@ -558,33 +549,7 @@ export async function accionEvaluarCompra(entrada: unknown): Promise<RespuestaEv
   if (!analisis.success) {
     return { ok: false, error: analisis.error.issues[0]?.message ?? 'Datos no válidos.' };
   }
-  const d = analisis.data;
-  const [contextos, coleccion, piramides] = await Promise.all([
-    listarContextos(userId),
-    candidatosParaRecomendar(userId),
-    piramidesDeLaColeccion(userId),
-  ]);
-  const evaluacion = evaluarCompra({
-    candidato: {
-      nombre: d.nombre,
-      marca: d.marca,
-      contextos: d.contextoIds,
-      momentos: d.momentos,
-      estaciones: d.estaciones,
-    },
-    coleccion,
-    contextos,
-    parecidos: parecidosEnLaColeccion(
-      parecidosPorNotas(d.notas, piramides),
-      d.recuerdaA,
-      coleccion,
-    ),
-  });
-  return {
-    ok: true,
-    evaluacion,
-    nombres: Object.fromEntries(contextos.map((c) => [c.id, c.nombre])),
-  };
+  return { ok: true, ...(await evaluarCompraDe(userId, analisis.data)) };
 }
 
 /* ------------------------------------------------------ varios a la vez */
