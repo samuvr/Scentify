@@ -4,7 +4,7 @@
  * tactil mide al menos 48 de alto.
  */
 import { Image } from 'expo-image';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import {
   ActivityIndicator,
   Pressable,
@@ -244,8 +244,9 @@ export function Campo({
   etiqueta,
   error,
   style,
+  ref,
   ...props
-}: TextInputProps & { etiqueta?: string; error?: string | null }) {
+}: TextInputProps & { etiqueta?: string; error?: string | null; ref?: Ref<ComponentRef<typeof TextInput>> }) {
   return (
     <View style={{ gap: espacio.xs }}>
       {etiqueta ? <Text style={texto.tenue}>{etiqueta}</Text> : null}
@@ -255,6 +256,7 @@ export function Campo({
         keyboardAppearance="dark"
         accessibilityLabel={etiqueta}
         style={[estilos.campo, error ? { borderColor: color.idNula } : null, style]}
+        ref={ref}
         {...props}
       />
       {error ? <Text style={[texto.tenue, { color: color.idNula }]}>{error}</Text> : null}

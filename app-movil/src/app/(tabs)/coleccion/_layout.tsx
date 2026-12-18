@@ -4,6 +4,12 @@ import { HojaMenu } from '~/pantallas/coleccion/acciones';
 import { color } from '~/tema';
 
 /**
+ * Otras pestañas abren `/coleccion/<id>` directamente: sin ancla, la pila se
+ * crearia solo con la ficha y no habria vuelta a la lista.
+ */
+export const unstable_settings = { anchor: 'index' };
+
+/**
  * Pila propia de la pestaña: la lista con titulo grande y busqueda en la
  * cabecera; la ficha y el catalogo se apilan; los filtros suben como hoja; el
  * alta, la edicion y «Varios a la vez» se abren como modal (son tareas que se

@@ -9,7 +9,7 @@ import { explicarPropuesta, nombreDeValor } from '@/dominio/recategorizacion';
 import { haptico } from '~/componentes/hapticos';
 import { Boton } from '~/componentes/ui';
 import { color, espacio, fuente, texto } from '~/tema';
-import { avisarConAlerta } from './acciones';
+import { avisarConAlerta, mensajeDeEscritura } from './acciones';
 import { ajustarMarca } from './datos';
 import { fechaConDia, sumarDias } from './fechas';
 import type { Comparacion, Propuesta } from './tipos';
@@ -179,7 +179,7 @@ export function TarjetaPropuesta({
       if (montado.current) setHecho(true);
     } catch (e) {
       haptico.error();
-      avisarConAlerta('No se ha podido guardar', e instanceof Error ? e.message : undefined);
+      avisarConAlerta('No se ha podido guardar', mensajeDeEscritura(e, 'Inténtalo de nuevo.'));
     } finally {
       if (montado.current) setOcupado(null);
     }
@@ -191,7 +191,7 @@ export function TarjetaPropuesta({
         {prefijo ? (
           <Text
             style={{ fontFamily: fuente.display, color: color.acentoTenue }}
-            onPress={() => router.push(`/coleccion/${propuesta.perfumeId}`)}
+            onPress={() => router.push(`/coleccion/${propuesta.perfumeId}`, { withAnchor: true })}
             accessibilityRole="link"
           >
             {prefijo}

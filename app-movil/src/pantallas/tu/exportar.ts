@@ -27,7 +27,8 @@ function nombreDeArchivo(cabecera: string | null, que: QueExportar): string {
 
 /** Devuelve el nombre del archivo exportado. Lanza ErrorApi si falla. */
 export async function exportar(que: QueExportar, titulo: string): Promise<string> {
-  const respuesta = await pedirCrudo('GET', `/exportar/${que}`);
+  // Generar una exportacion grande puede tardar mas que una peticion normal.
+  const respuesta = await pedirCrudo('GET', `/exportar/${que}`, undefined, 60_000);
   const nombre = nombreDeArchivo(respuesta.headers.get('content-disposition'), que);
   const contenido = await respuesta.text();
   const { tipo, uti } = POR_DEFECTO[que];

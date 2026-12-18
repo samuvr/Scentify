@@ -6,7 +6,7 @@
  * `?deseoId=` empieza con lo que sepa el servidor del deseo (y la ficha del
  * catálogo si encaja); `?borrador=` trae lo ya marcado en «¿Merece la pena?».
  */
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -109,10 +109,26 @@ function Formulario({
   const volumenMl = volumen.trim() ? Number(volumen.trim()) : null;
   const errorVolumen =
     volumenMl !== null && (!Number.isInteger(volumenMl) || volumenMl <= 0) ? 'Escribe los ml, p. ej. 100.' : null;
-  const errorFecha = fecha.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(fecha.trim()) ? 'La fecha va en AAAA-MM-DD.' : null;
+  const errorFecha = leerErrorFecha(fecha.trim());
 
-  async function cancelar() {
-    if (tocado && !(await confirmar('¿Descartar el alta?', 'Lo marcado no se guardará.', 'Descartar'))) return;
+  // Con algo marcado se pregunta antes de cerrar, venga el cierre de
+  // «Cancelar», del deslizamiento o del botón atrás de Android.
+  const [saliendo, setSaliendo] = useState(false);
+  const desbloquear = usePreventRemove(tocado && !saliendo, ({ repeat }) => {
+    void confirmar('¿Descartar el alta?', 'Lo marcado no se guardará.', 'Descartar').then((si) => {
+      if (!si) return;
+      setSaliendo(true);
+      repeat();
+    });
+  });
+  /** Salir sin preguntar: ya guardado, o hacia el frasco que ya existe. */
+  function salirCon(ir: () => void) {
+    setSaliendo(true);
+    desbloquear();
+    ir();
+  }
+
+  function cancelar() {
     router.back();
   }
 
@@ -142,8 +158,10 @@ function Formulario({
       );
       haptico.exito();
       // Fuera el modal (y la valoración, si se venía de ella) y a la ficha nueva.
-      router.dismissAll();
-      router.push(`/coleccion/${id}`);
+      salirCon(() => {
+        router.dismissAll();
+        router.push(`/coleccion/${id}`, { withAnchor: true });
+      });
     } catch (e) {
       haptico.error();
       if (e instanceof ErrorApi && e.codigo === 'DUPLICADO') {
@@ -153,10 +171,11 @@ function Formulario({
             ? [
                 {
                   texto: 'Ver el que tienes',
-                  accion: () => {
-                    router.dismissAll();
-                    router.push(`/coleccion/${perfumeId}`);
-                  },
+                  accion: () =>
+                    salirCon(() => {
+                      router.dismissAll();
+                      router.push(`/coleccion/${perfumeId}`, { withAnchor: true });
+                    }),
                 },
               ]
             : []),
@@ -176,9 +195,9 @@ function Formulario({
     <View style={estilos.pantalla}>
       <Stack.Screen
         options={{
-          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => void cancelar()} />,
+          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => cancelar()} />,
           // Con algo marcado, no se cierra al deslizar: hay que pasar por «Cancelar».
-          gestureEnabled: !tocado,
+          gestureEnabled: !tocado || saliendo,
         }}
       />
       <ScrollView
@@ -195,10 +214,12 @@ function Formulario({
             <Boton
               titulo="Ver el que tienes"
               variante="secundario"
-              alPulsar={() => {
-                router.dismissAll();
-                router.push(`/coleccion/${miFrascoId}`);
-              }}
+              alPulsar={() =>
+                salirCon(() => {
+                  router.dismissAll();
+                  router.push(`/coleccion/${miFrascoId}`, { withAnchor: true });
+                })
+              }
             />
           </View>
         ) : null}
@@ -305,3 +326,13 @@ const estilos = StyleSheet.create({
     backgroundColor: color.fondo,
   },
 });
+
+/** El formato y, además, que el día exista: el 30 de febrero no lo admite la base de datos. */
+function leerErrorFecha(f: string): string | null {
+  if (!f) return null;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f)) return 'La fecha va en AAAA-MM-DD.';
+  const [a, m, d] = f.split('-').map(Number);
+  const dia = new Date(Date.UTC(a, m - 1, d));
+  const existe = dia.getUTCFullYear() === a && dia.getUTCMonth() === m - 1 && dia.getUTCDate() === d;
+  return existe ? null : 'Esa fecha no existe.';
+}

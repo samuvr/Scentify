@@ -1,8 +1,8 @@
 /** Crear la cuenta con el codigo de invitacion (beta cerrada). */
 import * as Linking from 'expo-linking';
 import { useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, Text, View } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { KeyboardAvoidingView, Platform, Text, TextInput, View } from 'react-native';
 import { URL_API } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Pantalla, Parrafo } from '~/componentes/ui';
@@ -17,8 +17,11 @@ export default function Registro() {
   const [codigo, setCodigo] = useState(params.codigo ?? '');
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const refPassword = useRef<ComponentRef<typeof TextInput>>(null);
+  const refCodigo = useRef<ComponentRef<typeof TextInput>>(null);
 
   async function enviar() {
+    if (enviando) return;
     setEnviando(true);
     setError(null);
     try {
@@ -44,21 +47,31 @@ export default function Registro() {
             autoComplete="email"
             keyboardType="email-address"
             textContentType="username"
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => refPassword.current?.focus()}
           />
           <Campo
+            ref={refPassword}
             etiqueta="Contraseña (8 caracteres o más)"
             value={password}
             onChangeText={setPassword}
             secureTextEntry
             autoComplete="new-password"
             textContentType="newPassword"
+            returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => refCodigo.current?.focus()}
           />
           <Campo
+            ref={refCodigo}
             etiqueta="Código de invitación"
             value={codigo}
             onChangeText={setCodigo}
             autoCapitalize="none"
             autoCorrect={false}
+            returnKeyType="go"
+            onSubmitEditing={() => void enviar()}
           />
           {error ? <Aviso tipo="error">{error}</Aviso> : null}
           <Boton titulo="Crear cuenta" alPulsar={enviar} cargando={enviando} />

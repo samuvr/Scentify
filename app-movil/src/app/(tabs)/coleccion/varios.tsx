@@ -122,6 +122,11 @@ export default function Varios() {
   const [resultados, setResultados] = useState<(ResultadoDelLote | null)[] | null>(null);
   const [guardando, setGuardando] = useState(false);
   const desplazable = useRef<ScrollViewInstance>(null);
+  // La tanda en pantalla y las tarjetas cuyo destino ya ha tocado el usuario:
+  // la respuesta de «ya lo tengo» llega tarde y no debe pisar ni otra tanda
+  // ni lo que se ha elegido a mano.
+  const tandaActual = useRef<Tarjeta[] | null>(null);
+  const destinoTocado = useRef(new Set<number>());
   const lineas = useMemo(() => lineasDeLista(lista), [lista]);
 
   const familias = vocabulario.data?.familias ?? [];
@@ -155,6 +160,8 @@ export default function Varios() {
     }
     setError(null);
     const nuevas = lectura.perfumes.map(tarjetaDe);
+    tandaActual.current = nuevas;
+    destinoTocado.current = new Set();
     setTarjetas(nuevas);
     setPaso('revision');
     haptico.exito();
@@ -172,11 +179,13 @@ export default function Varios() {
     if (consultables.length === 0) return;
     try {
       const tengo = await loQueYaTengo(consultables.map(({ nombre, marca, concentracion }) => ({ nombre, marca, concentracion })));
+      if (tandaActual.current !== nuevas) return;
       const porIndice = new Map(consultables.map((c, k) => [c.i, tengo[k] ?? null]));
       setTarjetas((ts) =>
         ts.map((t, i) => {
           const ya = porIndice.get(i);
-          return ya ? { ...t, yaTengo: ya, destino: 'NO' } : t;
+          if (!ya) return t;
+          return destinoTocado.current.has(i) ? { ...t, yaTengo: ya } : { ...t, yaTengo: ya, destino: 'NO' };
         }),
       );
     } catch {
@@ -184,8 +193,10 @@ export default function Varios() {
     }
   };
 
-  const cambiar = (i: number, cambios: Partial<Tarjeta>) =>
+  const cambiar = (i: number, cambios: Partial<Tarjeta>) => {
+    if (cambios.destino !== undefined) destinoTocado.current.add(i);
     setTarjetas((ts) => ts.map((t, j) => (j === i ? { ...t, ...cambios } : t)));
+  };
 
   const elegidas = tarjetas.filter((t) => t.lectura.ok && t.destino !== 'NO');
   const incompletas = elegidas.filter((t) => faltas(t).length > 0).length;
@@ -219,6 +230,7 @@ export default function Varios() {
     setLista('');
     setPrompt('');
     setRespuesta('');
+    tandaActual.current = null;
     setTarjetas([]);
     setResultados(null);
     setPaso('lista');

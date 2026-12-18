@@ -8,7 +8,7 @@ import { useEffect, useState } from 'react';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Cargando, ErrorConReintento } from '~/componentes/ui';
 import { activarAvisos, avisosPermitidos } from '~/avisos/avisos';
-import { abrirMenu, avisarConAlerta } from '~/pantallas/tu/acciones';
+import { abrirMenu, avisarConAlerta, mensajeDeEscritura } from '~/pantallas/tu/acciones';
 import { guardarRecordatorio, useAjustes } from '~/pantallas/tu/datos';
 import { abrirAjustesDelSistema, useAvisosPermitidos } from '~/pantallas/tu/local';
 import { Fila, FilaSwitch, Grupo, Lienzo } from '~/pantallas/tu/piezas';
@@ -52,7 +52,7 @@ export default function Recordatorio() {
     } catch (e) {
       setLocal(antes);
       haptico.error();
-      avisarConAlerta('No se ha podido guardar', e instanceof Error ? e.message : undefined);
+      avisarConAlerta('No se ha podido guardar', mensajeDeEscritura(e, 'Inténtalo de nuevo.'));
     } finally {
       setOcupado(false);
     }

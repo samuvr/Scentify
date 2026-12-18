@@ -77,6 +77,12 @@ export function cuadrarContextoYMomento(
   return f;
 }
 
+/** Al cerrar la sesion: los ids de la cuenta anterior no valen en otra. */
+export function reiniciarFiltros() {
+  actuales = FILTROS_INICIALES;
+  for (const o of oyentes) o();
+}
+
 /** Quita todo menos la pestaña, la busqueda y el orden. */
 export function limpiarFiltros() {
   const { tipo, q, orden, dir } = actuales;

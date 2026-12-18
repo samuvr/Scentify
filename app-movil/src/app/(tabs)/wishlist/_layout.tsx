@@ -9,6 +9,12 @@ import { color } from '~/tema';
  * comprado» (el alta en la colección, una tarea que se termina o se cancela)
  * como modal.
  */
+/**
+ * Si se llega a la pestaña desde otra (p. ej. Análisis abre «Añadir deseo»),
+ * la lista queda debajo: así «atrás» vuelve a ella y no a la hoja suelta.
+ */
+export const unstable_settings = { anchor: 'index' };
+
 export default function Pila() {
   return (
     <>

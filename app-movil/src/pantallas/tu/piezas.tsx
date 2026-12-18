@@ -34,6 +34,9 @@ export function Lienzo({
       contentInsetAdjustmentBehavior="automatic"
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="interactive"
+      // iOS no deja sitio al teclado por su cuenta: sin esto tapa los campos
+      // del final (buscador de ciudad, borrar la cuenta) y sus resultados.
+      automaticallyAdjustKeyboardInsets
       refreshControl={
         alRefrescar ? (
           <RefreshControl

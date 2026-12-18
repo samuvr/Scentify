@@ -1,7 +1,7 @@
 /** Entrar con correo y contraseña. */
 import { Link } from 'expo-router';
-import { useState } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, View } from 'react-native';
+import { useRef, useState, type ComponentRef } from 'react';
+import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Pantalla, Parrafo } from '~/componentes/ui';
 import { useSesion } from '~/sesion/sesion';
@@ -13,8 +13,10 @@ export default function Entrar() {
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [enviando, setEnviando] = useState(false);
+  const refPassword = useRef<ComponentRef<typeof TextInput>>(null);
 
   async function enviar() {
+    if (enviando) return;
     if (!email.trim() || !password) {
       setError('Escribe tu correo y tu contraseña.');
       return;
@@ -49,8 +51,11 @@ export default function Entrar() {
             keyboardType="email-address"
             textContentType="username"
             returnKeyType="next"
+            submitBehavior="submit"
+            onSubmitEditing={() => refPassword.current?.focus()}
           />
           <Campo
+            ref={refPassword}
             etiqueta="Contraseña"
             value={password}
             onChangeText={setPassword}
@@ -58,7 +63,7 @@ export default function Entrar() {
             autoComplete="current-password"
             textContentType="password"
             returnKeyType="go"
-            onSubmitEditing={enviar}
+            onSubmitEditing={() => void enviar()}
           />
           {error ? <Aviso tipo="error">{error}</Aviso> : null}
           <Boton titulo="Entrar" alPulsar={enviar} cargando={enviando} />

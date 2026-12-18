@@ -6,11 +6,11 @@
  */
 import * as Location from 'expo-location';
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { contextosDelMomento } from '@/dominio/contextos';
 import type { Momento } from '@/dominio/tipos';
-import { esSinConexion } from '~/api/cliente';
+import { ErrorApi, esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Cargando, Chip, ErrorConReintento, Etiqueta, FilaChips, Parrafo, Subtitulo, Vacio } from '~/componentes/ui';
 import { redondear } from '~/ubicacion/ubicacion';
@@ -18,6 +18,7 @@ import { BuscadorLugar } from '~/pantallas/tu/BuscadorLugar';
 import { useRefresco, useViaje } from '~/pantallas/tu/datos';
 import { diasEntre, fechaConDia, hoyMovil } from '~/pantallas/tu/fechas';
 import { HojaFecha } from '~/pantallas/tu/HojaFecha';
+import { recordados } from '~/pantallas/tu/recordados';
 import { Fila, FilaPasos, Grupo, Lienzo } from '~/pantallas/tu/piezas';
 import { DURACION_LEGIBLE, nombrarEstaciones, NOMBRE_ESTACION, NOMBRE_MOMENTO, plural } from '~/pantallas/tu/textos';
 import type { ContextoBreve, FrascoViaje, Lugar, PeticionViaje, RequisitoViaje, RespuestaViaje } from '~/pantallas/tu/tipos';
@@ -35,10 +36,9 @@ const etiquetaEncaje = (encaje: number) =>
       : null;
 
 /** El viaje que se estaba preparando se recuerda mientras la app sigue abierta. */
-let recordado: PeticionViaje | null = null;
-
 function inicial(): PeticionViaje {
   const hoy = hoyMovil();
+  const recordado = recordados.viaje;
   if (recordado && recordado.desde >= hoy) return recordado;
   return { desde: hoy, hasta: hoy, dia: [], noche: [], minimo: null, tope: null, destino: null };
 }
@@ -54,9 +54,26 @@ export default function Viaje() {
     const nueva = { ...peticion, ...cambios };
     // Si la vuelta queda antes que la ida, se arrastra con ella.
     if (nueva.hasta < nueva.desde) nueva.hasta = nueva.desde;
-    recordado = nueva;
+    recordados.viaje = nueva;
     setPeticionEstado(nueva);
   }
+
+  // Un contexto que ya no es de la cuenta (archivado, otra sesión) hace que
+  // /viaje conteste 404; sin datos no hay chips para quitarlo, así que se
+  // sueltan los contextos elegidos y se vuelve a pedir.
+  const contextoPerdido =
+    !datos &&
+    consulta.error instanceof ErrorApi &&
+    consulta.error.estado === 404 &&
+    peticion.dia.length + peticion.noche.length > 0;
+  useEffect(() => {
+    if (!contextoPerdido) return;
+    setPeticionEstado((p) => {
+      const nueva = { ...p, dia: [], noche: [] };
+      recordados.viaje = nueva;
+      return nueva;
+    });
+  }, [contextoPerdido]);
 
   const dias = diasEntre(peticion.desde, peticion.hasta) + 1;
 
@@ -350,7 +367,7 @@ function FilaFrasco({ f, describir }: { f: FrascoViaje; describir: (r: Requisito
       <Fila
         titulo={f.perfume.nombre}
         subtitulo={f.perfume.marca}
-        alPulsar={() => router.push(`/coleccion/${f.perfume.id}`)}
+        alPulsar={() => router.push(`/coleccion/${f.perfume.id}`, { withAnchor: true })}
       />
       <View style={{ paddingHorizontal: espacio.l, paddingBottom: espacio.m, marginTop: -espacio.s, gap: espacio.xs }}>
         {etiqueta ? (

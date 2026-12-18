@@ -5,7 +5,7 @@
  * solapamiento (10.2): al guardar, si se parece a algo que ya tienes, se
  * enseña el aviso que devuelve la API. Nunca impide guardar.
  */
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { haptico } from '~/componentes/hapticos';
@@ -84,8 +84,24 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
     notas !== (deseo?.notas ?? '') ||
     notasFondo.join('|') !== (deseo?.notasFondo ?? []).join('|');
 
-  async function cancelar() {
-    if (cambiado && !(await confirmar('¿Descartar los cambios?', 'Lo escrito no se guardará.', 'Descartar'))) return;
+  // Con cambios se pregunta antes de cerrar, venga el cierre de «Cancelar»,
+  // del deslizamiento o del botón atrás de Android.
+  const [saliendo, setSaliendo] = useState(false);
+  const desbloquear = usePreventRemove(cambiado && !saliendo, ({ repeat }) => {
+    void confirmar('¿Descartar los cambios?', 'Lo escrito no se guardará.', 'Descartar').then((si) => {
+      if (!si) return;
+      setSaliendo(true);
+      repeat();
+    });
+  });
+  /** Salir sin preguntar: ya guardado o quitado. */
+  function salir() {
+    setSaliendo(true);
+    desbloquear();
+    router.back();
+  }
+
+  function cancelar() {
     router.back();
   }
 
@@ -118,7 +134,7 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
           `${respuesta.aviso}\n\nEs solo un aviso: ya está en la wishlist.`,
         );
       }
-      router.back();
+      salir();
     } catch (e) {
       haptico.error();
       setError(e instanceof Error ? e.message : 'No se ha podido guardar.');
@@ -134,7 +150,7 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
     try {
       await borrarDeseo(deseo.id);
       haptico.exito();
-      router.back();
+      salir();
     } catch (e) {
       haptico.error();
       setError(e instanceof Error ? e.message : 'No se ha podido quitar.');
@@ -147,8 +163,8 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
         options={{
           title: deseo ? 'Editar deseo' : 'Añadir deseo',
           // Con cambios, no se cierra al deslizar: hay que pasar por «Cancelar».
-          gestureEnabled: !cambiado,
-          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => void cancelar()} />,
+          gestureEnabled: !cambiado || saliendo,
+          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => cancelar()} />,
           headerRight: () => (
             <TextoCabecera
               titulo={guardando ? 'Guardando…' : 'Guardar'}

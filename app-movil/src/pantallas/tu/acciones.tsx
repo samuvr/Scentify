@@ -8,8 +8,18 @@ import { useSyncExternalStore } from 'react';
 import { ActionSheetIOS, Alert, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Ionicons from '@expo/vector-icons/Ionicons';
+import { esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
+
+/**
+ * El mensaje de una escritura que NO pasa por la cola: sin red no se guarda ni
+ * se reintenta, así que no vale el «Se intentará de nuevo» del cliente.
+ */
+export function mensajeDeEscritura(e: unknown, porDefecto: string): string {
+  if (esSinConexion(e)) return 'Sin conexión: no se ha guardado. Inténtalo cuando vuelva la red.';
+  return e instanceof Error ? e.message : porDefecto;
+}
 
 export interface OpcionMenu {
   texto: string;

@@ -10,7 +10,18 @@ import { Boton, Cargando, ErrorConReintento, Etiqueta, Vacio } from '~/component
 import { color, espacio, texto } from '~/tema';
 import { AccesosRapidos, abrirRegistro } from '~/pantallas/hoy/AccesosRapidos';
 import { Desplazable } from '~/pantallas/hoy/Desplazable';
-import { useDia, useHoy, usePendientes, usosPendientes, useRefresco } from '~/pantallas/hoy/datos';
+import {
+  aplicarPendientes,
+  useDia,
+  useHoy,
+  usePendientes,
+  usosPendientes,
+  useRecienRegistrados,
+  useRefresco,
+} from '~/pantallas/hoy/datos';
+import type { UsoRegistrado } from '~/pantallas/hoy/tipos';
+
+const SIN_USOS: UsoRegistrado[] = [];
 import { desplazarDias, fechaLargaMayuscula, fechaRelativa, hoyDelMovil, momentoDelMovil } from '~/pantallas/hoy/fechas';
 import { BotonCabecera } from '~/pantallas/hoy/piezas';
 import { TarjetaUso } from '~/pantallas/hoy/TarjetaUso';
@@ -30,11 +41,15 @@ export default function DiaDelCalendario() {
   const esHoy = fecha === hoy;
   const pasado = fecha <= hoy;
   const datos = consulta.data;
-  const usos = datos?.usos ?? [];
+  const delServidor = datos?.usos ?? SIN_USOS;
+  const usos = useMemo(() => aplicarPendientes(delServidor, pendientes), [delServidor, pendientes]);
   const enCola = useMemo(() => usosPendientes(pendientes, fecha), [pendientes, fecha]);
+  const recien = useRecienRegistrados(fecha, delServidor);
   const yaRegistrados = useMemo(
-    () => new Set([...usos.map((u) => u.perfumeId), ...enCola.map((u) => u.perfumeId)]),
-    [usos, enCola],
+    () => new Set([...usos.map((u) => u.perfumeId), ...enCola.map((u) => u.perfumeId), ...recien]),
+    // `recien` es un array nuevo en cada render: se compara por su contenido.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [usos, enCola, recien.join()],
   );
   // Para hoy, el momento que toca por la hora; para otro dia, el de dia.
   const momento = esHoy ? momentoDelMovil() : 'DIA';

@@ -12,6 +12,8 @@ import * as Location from 'expo-location';
 
 const CLAVE = 'scentify.ubicacion';
 const VIGENCIA_MS = 3 * 60 * 60 * 1000;
+/** Una ubicacion del movil mas vieja que esto ya no se manda. */
+const CADUCIDAD_MS = 24 * 60 * 60 * 1000;
 
 export interface UbicacionGuardada {
   lat: number;
@@ -73,8 +75,12 @@ export async function pedirPermiso(): Promise<EstadoPermiso> {
 async function refrescar(forzar = false): Promise<void> {
   const actual = await ubicacionGuardada();
   if (actual?.origen === 'ciudad') return;
+  if (!(await Location.getForegroundPermissionsAsync()).granted) {
+    // Permiso quitado en Ajustes: no se sigue mandando la de antes.
+    if (actual) await guardar(null);
+    return;
+  }
   if (!forzar && actual && Date.now() - actual.en < VIGENCIA_MS) return;
-  if (!(await Location.getForegroundPermissionsAsync()).granted) return;
   const posicion =
     (await Location.getLastKnownPositionAsync({ maxAge: VIGENCIA_MS })) ??
     (await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Low }));
@@ -102,6 +108,8 @@ export async function cabeceraUbicacion(): Promise<string | null> {
   refrescarSiToca();
   const u = await ubicacionGuardada();
   if (!u) return null;
+  // La del movil caduca: si no se ha podido tomar otra, puede ser de otra ciudad.
+  if (u.origen === 'movil' && Date.now() - u.en > CADUCIDAD_MS) return null;
   const base = `${u.lat},${u.lon}`;
   return u.etiqueta ? `${base},${encodeURIComponent(u.etiqueta)}` : base;
 }

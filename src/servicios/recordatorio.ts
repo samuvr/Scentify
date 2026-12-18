@@ -14,7 +14,7 @@ import 'server-only';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import webpush from 'web-push';
 import { crearDb, schema } from '@/db';
-import { elegirZona, ZONA_POR_DEFECTO } from '@/dominio/zona';
+import { elegirZona, fechaEnZona, ZONA_POR_DEFECTO } from '@/dominio/zona';
 import { decidirAviso } from '@/dominio/aviso-diario';
 import { mensajeExpo, type MensajeExpo } from '@/dominio/aviso-app';
 import { enviarAExpo, tokensAppDe } from './push-app';
@@ -73,7 +73,7 @@ export function horaLocal(zona = ZONA_POR_DEFECTO, ahora = new Date()): number {
 }
 
 export function fechaLocal(zona = ZONA_POR_DEFECTO, ahora = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: zona }).format(ahora);
+  return fechaEnZona(zona, ahora);
 }
 
 function configurarVapid(): boolean {

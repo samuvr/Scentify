@@ -62,18 +62,39 @@ async function cabeceras(conCuerpo: boolean): Promise<Record<string, string>> {
   };
 }
 
+/**
+ * Lo que se espera a que conteste el servidor. En Android, OkHttp viene sin
+ * limite: con una red que acepta la conexion pero no contesta, la peticion no
+ * acabaria nunca (ni se encolaria).
+ */
+const ESPERA_MS = 15_000;
+
+const sinConexion = () => new ErrorApi(0, 'SIN_CONEXION', 'Sin conexión. Se intentará de nuevo.');
+
 /** La peticion en bruto (para descargas): lanza ErrorApi si no es 2xx. */
-export async function pedirCrudo(metodo: Metodo, ruta: string, cuerpo?: unknown): Promise<Response> {
+export async function pedirCrudo(
+  metodo: Metodo,
+  ruta: string,
+  cuerpo?: unknown,
+  esperaMs: number = ESPERA_MS,
+): Promise<Response> {
   if (!URL_API) throw new ErrorApi(0, 'SIN_CONEXION', 'Falta EXPO_PUBLIC_API_URL.');
   let respuesta: Response;
+  const control = new AbortController();
+  const temporizador = setTimeout(() => control.abort(), esperaMs);
   try {
     respuesta = await fetch(`${URL_API}/api/v1${ruta}`, {
       method: metodo,
       headers: await cabeceras(cuerpo !== undefined),
       body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+      signal: control.signal,
     });
   } catch {
-    throw new ErrorApi(0, 'SIN_CONEXION', 'Sin conexión. Se intentará de nuevo.');
+    // Sin red o sin respuesta a tiempo. Reintentar es seguro: POST /usos
+    // lleva su id y PATCH, PUT y DELETE son idempotentes.
+    throw sinConexion();
+  } finally {
+    clearTimeout(temporizador);
   }
   if (respuesta.ok) return respuesta;
 
@@ -89,11 +110,22 @@ export async function pedirCrudo(metodo: Metodo, ruta: string, cuerpo?: unknown)
   throw new ErrorApi(respuesta.status, codigo, mensaje, extra);
 }
 
-export async function api<T>(metodo: Metodo, ruta: string, cuerpo?: unknown): Promise<T> {
-  const respuesta = await pedirCrudo(metodo, ruta, cuerpo);
+export async function api<T>(metodo: Metodo, ruta: string, cuerpo?: unknown, esperaMs?: number): Promise<T> {
+  const respuesta = await pedirCrudo(metodo, ruta, cuerpo, esperaMs);
   if (respuesta.status === 204) return undefined as T;
-  const texto = await respuesta.text();
-  return (texto ? JSON.parse(texto) : undefined) as T;
+  let texto: string;
+  try {
+    texto = await respuesta.text();
+  } catch {
+    throw sinConexion();
+  }
+  if (!texto) return undefined as T;
+  try {
+    return JSON.parse(texto) as T;
+  } catch {
+    // Un 200 con HTML: una wifi con portal cautivo, no el servidor.
+    throw sinConexion();
+  }
 }
 
 export const get = <T>(ruta: string) => api<T>('GET', ruta);

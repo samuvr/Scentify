@@ -38,7 +38,7 @@ function apuntarEnWishlist(descripcion: string, textoWishlist: string) {
     opciones: [
       {
         texto: 'Añadir un deseo a la wishlist',
-        accion: () => router.push({ pathname: '/wishlist/deseo', params: { hueco: textoWishlist } }),
+        accion: () => router.push({ pathname: '/wishlist/deseo', params: { hueco: textoWishlist } }, { withAnchor: true }),
       },
     ],
   });
@@ -257,7 +257,7 @@ function explicarCasilla(c: Casilla) {
   if (c.nivel === 'vacia' || c.nivel === 'escasa') {
     opciones.push({
       texto: 'Añadir un deseo a la wishlist',
-      accion: () => router.push({ pathname: '/wishlist/deseo', params: { hueco: c.textoWishlist } }),
+      accion: () => router.push({ pathname: '/wishlist/deseo', params: { hueco: c.textoWishlist } }, { withAnchor: true }),
     });
   }
   if (opciones.length === 0) {

@@ -15,6 +15,9 @@ const HOJA = {
  * titulo grande y cada apartado apilado. Editar los umbrales o un contexto y
  * borrar la cuenta suben como hoja: son tareas que se terminan o se cancelan.
  */
+/** Al llegar desde otra pestaña, la portada queda debajo (botón atrás). */
+export const unstable_settings = { anchor: 'index' };
+
 export default function Pila() {
   return (
     <>

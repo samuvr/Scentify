@@ -17,16 +17,15 @@ export class ErrorFoto extends Error {}
 
 export type Origen = 'camara' | 'galeria';
 
-/** Pide permiso si hace falta; si esta denegado, ofrece ir a Ajustes. */
+/** Pide permiso de camara si hace falta; si esta denegado, ofrece ir a Ajustes. */
 async function conPermiso(origen: Origen): Promise<boolean> {
-  if (Platform.OS === 'web') return true;
-  const pedir =
-    origen === 'camara' ? ImagePicker.requestCameraPermissionsAsync : ImagePicker.requestMediaLibraryPermissionsAsync;
-  const permiso = await pedir();
+  // El selector del sistema (PHPicker / Photo Picker) no necesita permiso.
+  if (Platform.OS === 'web' || origen === 'galeria') return true;
+  const permiso = await ImagePicker.requestCameraPermissionsAsync();
   if (permiso.granted) return true;
   if (!permiso.canAskAgain) {
     const ir = await confirmar(
-      origen === 'camara' ? 'Sin acceso a la cámara' : 'Sin acceso a las fotos',
+      'Sin acceso a la cámara',
       'Puedes darlo en los ajustes del sistema.',
       'Abrir Ajustes',
     );

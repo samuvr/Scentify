@@ -334,6 +334,23 @@ export function FormularioPerfume({
       setError('La fecha de compra va en AAAA-MM-DD.');
       return;
     }
+    if (v.fechaCompra && !fechaExiste(v.fechaCompra)) {
+      haptico.error();
+      setError('Esa fecha de compra no existe.');
+      return;
+    }
+    const anio = numero(v.anioLanzamiento);
+    if (anio !== null && (anio < 1700 || anio > 2200)) {
+      haptico.error();
+      setError('El año de lanzamiento va entre 1700 y 2200.');
+      return;
+    }
+    const ml = numero(v.volumenMl);
+    if (ml !== null && ml <= 0) {
+      haptico.error();
+      setError('Los ml tienen que ser más de 0.');
+      return;
+    }
     setGuardando(true);
     setError(null);
     const notas = notasFinales();
@@ -1015,3 +1032,9 @@ const estilos = StyleSheet.create({
   estrellaActiva: { backgroundColor: color.acento, borderColor: color.acento },
 });
 
+/** AAAA-MM-DD que existe en el calendario (sin 30 de febrero). */
+function fechaExiste(fecha: string): boolean {
+  const [a, m, d] = fecha.split('-').map(Number);
+  const f = new Date(Date.UTC(a, m - 1, d));
+  return f.getUTCFullYear() === a && f.getUTCMonth() === m - 1 && f.getUTCDate() === d;
+}

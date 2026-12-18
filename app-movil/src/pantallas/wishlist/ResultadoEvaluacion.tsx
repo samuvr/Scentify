@@ -52,7 +52,7 @@ function agrupar(casillas: Casilla[]): Grupo[] {
 
 const abrirPerfume = (id: string) => {
   haptico.seleccion();
-  router.push(`/coleccion/${id}`);
+  router.push(`/coleccion/${id}`, { withAnchor: true });
 };
 
 function Enlace({ titulo, id }: { titulo: string; id: string }) {

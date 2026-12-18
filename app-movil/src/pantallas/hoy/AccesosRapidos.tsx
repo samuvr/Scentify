@@ -103,10 +103,14 @@ export function AccesosRapidos({
   conAyer?: boolean;
   cuando?: string;
 }) {
-  const [indice, setIndice] = useState(0);
+  // Lo descartado con «Otro» en esta sesion. No vale un indice: al refrescar,
+  // el servidor ya quita de `sugerencias` lo descartado hoy y la lista se mueve.
+  const [descartados, setDescartados] = useState<ReadonlySet<string>>(() => new Set());
   const [ocupado, setOcupado] = useState(false);
   const ctxAhora = contextoParaMomento(datos.contextos, momento, datos.contextoPorMomento[momento]);
-  const sugerencia = conSugerencia ? (datos.sugerencias[indice] ?? null) : null;
+  const sugerencia = conSugerencia
+    ? (datos.sugerencias.find((s) => !descartados.has(s.perfume.id)) ?? null)
+    : null;
   const ayer = conAyer ? datos.ayer : null;
   const opciones: OpcionesToque = { contextos: datos.contextos, fecha, yaRegistrados, cuando };
 
@@ -176,7 +180,8 @@ export function AccesosRapidos({
             onPress={() => {
               haptico.seleccion();
               descartarSugerencia(sugerencia.perfume.id, ctxAhora?.id ?? null, momento);
-              setIndice((i) => i + 1);
+              const id = sugerencia.perfume.id;
+              setDescartados((d) => new Set([...d, id]));
             }}
             style={({ pressed }) => [estilos.otro, pressed && { opacity: 0.6 }]}
           >

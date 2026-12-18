@@ -116,7 +116,8 @@ export async function ajustarMarca(
 
 export async function crearPerfume(cuerpo: CuerpoPerfume) {
   const r = await api<{ id: string; deseoConvertido: boolean }>('POST', '/perfumes', cuerpo);
-  invalidarPerfume();
+  // El servidor puede devolver un perfume que ya existia (y cambiarlo).
+  invalidarPerfume(r.id);
   if (cuerpo.deseoId) void clienteConsultas.invalidateQueries({ queryKey: ['wishlist'] });
   return r;
 }
@@ -129,6 +130,8 @@ export async function actualizarPerfume(id: string, cuerpo: CuerpoPerfume) {
 
 export async function guardarLote(lote: unknown[]) {
   const r = await api<{ resultados: ResultadoDelLote[] }>('POST', '/perfumes/lote', lote);
+  // Alguno puede ser un perfume que ya existia y ha cambiado.
+  void clienteConsultas.invalidateQueries({ queryKey: ['perfume'] });
   invalidarPerfume();
   void clienteConsultas.invalidateQueries({ queryKey: ['wishlist'] });
   return r.resultados;

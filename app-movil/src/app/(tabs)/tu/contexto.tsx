@@ -3,14 +3,14 @@
  * veces a la semana se usa y qué parte es de noche. Al lado, lo real de los
  * últimos 90 días (del análisis), para ver si te desvías.
  */
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { formatearFrecuencia, MAXIMO_USOS_SEMANA } from '@/dominio/contextos';
 import type { Momento } from '@/dominio/tipos';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Cargando } from '~/componentes/ui';
-import { confirmar } from '~/pantallas/tu/acciones';
+import { confirmar, mensajeDeEscritura } from '~/pantallas/tu/acciones';
 import { guardarContextos, useAjustes, useAnalisis } from '~/pantallas/tu/datos';
 import { FilaPasos, FilaSwitch, Grupo, Lienzo, TextoCabecera } from '~/pantallas/tu/piezas';
 import type { ContextoAjustes } from '~/pantallas/tu/tipos';
@@ -36,7 +36,8 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
   const analisis = useAnalisis();
   const real = analisis.data?.reparto.contextos.find((c) => c.id === contexto.id)?.real;
 
-  const [momentos, setMomentos] = useState<Momento[]>(contexto.momentos.length > 0 ? contexto.momentos : ['DIA', 'NOCHE']);
+  const momentosIniciales: Momento[] = contexto.momentos.length > 0 ? contexto.momentos : ['DIA', 'NOCHE'];
+  const [momentos, setMomentos] = useState<Momento[]>(momentosIniciales);
   const [atemporal, setAtemporal] = useState(contexto.atemporal);
   const [usosSemana, setUsosSemana] = useState<number | null>(contexto.usosSemana);
   const [pctNoche, setPctNoche] = useState(contexto.pctNoche);
@@ -47,15 +48,25 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
     atemporal !== contexto.atemporal ||
     usosSemana !== contexto.usosSemana ||
     pctNoche !== contexto.pctNoche ||
-    [...momentos].sort().join() !== [...contexto.momentos].sort().join();
+    [...momentos].sort().join() !== [...momentosIniciales].sort().join();
 
   function alternarMomento(m: Momento, activo: boolean) {
     // Al menos un momento: el ultimo no se puede quitar (el interruptor se bloquea).
     setMomentos((a) => (activo ? (['DIA', 'NOCHE'] as Momento[]).filter((x) => x === m || a.includes(x)) : a.filter((x) => x !== m)));
   }
 
-  async function cancelar() {
-    if (cambiado && !(await confirmar('¿Descartar los cambios?', 'El contexto no se guardará.', 'Descartar'))) return;
+  // Con cambios se pregunta antes de cerrar, venga el cierre de «Cancelar»
+  // o del botón (o gesto) atrás de Android.
+  const [saliendo, setSaliendo] = useState(false);
+  const desbloquear = usePreventRemove(cambiado && !saliendo, ({ repeat }) => {
+    void confirmar('¿Descartar los cambios?', 'El contexto no se guardará.', 'Descartar').then((si) => {
+      if (!si) return;
+      setSaliendo(true);
+      repeat();
+    });
+  });
+
+  function cancelar() {
     router.back();
   }
 
@@ -65,10 +76,13 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
     try {
       await guardarContextos([{ id: contexto.id, atemporal, momentos, usosSemana, pctNoche }]);
       haptico.exito();
+      // Ya guardado: se sale sin preguntar.
+      setSaliendo(true);
+      desbloquear();
       router.back();
     } catch (e) {
       haptico.error();
-      setError(e instanceof Error ? e.message : 'No se ha podido guardar.');
+      setError(mensajeDeEscritura(e, 'No se ha podido guardar.'));
     } finally {
       setGuardando(false);
     }
@@ -82,9 +96,9 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
         options={{
           // Con cambios sin guardar, la hoja no se cierra deslizando: hay que
           // pulsar Cancelar (que pregunta) o Guardar.
-          gestureEnabled: !cambiado && !guardando,
+          gestureEnabled: (!cambiado || saliendo) && !guardando,
           title: contexto.nombre,
-          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => void cancelar()} />,
+          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={cancelar} />,
           headerRight: () => (
             <TextoCabecera
               titulo={guardando ? 'Guardando…' : 'Guardar'}

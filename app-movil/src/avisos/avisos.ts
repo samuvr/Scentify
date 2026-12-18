@@ -56,8 +56,10 @@ async function declararCategorias() {
   const boton = (identifier: string, buttonTitle: string) => ({
     identifier,
     buttonTitle,
-    // Se resuelve sin abrir la app.
-    options: { opensAppToForeground: false },
+    // Abre la app: sin una tarea en segundo plano (expo-task-manager), con la
+    // app cerrada los oyentes no se llaman y el toque se perderia. Al abrirse,
+    // `getLastNotificationResponse` la recoge y `responder` la procesa.
+    options: { opensAppToForeground: true },
   });
   const repetir = boton('repetir', 'Repetir el de ayer');
   const habitual = boton('habitual', 'Lo de siempre');
@@ -117,6 +119,19 @@ export async function avisosPermitidos(): Promise<boolean> {
   return (await Notifications.getPermissionsAsync()).granted;
 }
 
+/**
+ * Un UUID fijo para cada (aviso, boton): si la misma respuesta se procesa dos
+ * veces, el servidor ve el mismo id y no duplica el uso.
+ */
+async function idDeRespuesta(respuesta: Notifications.NotificationResponse): Promise<string> {
+  const h = await Crypto.digestStringAsync(
+    Crypto.CryptoDigestAlgorithm.SHA256,
+    `${respuesta.notification.request.identifier}:${respuesta.actionIdentifier}`,
+  );
+  const variante = ((parseInt(h[16]!, 16) & 0x3) | 0x8).toString(16);
+  return `${h.slice(0, 8)}-${h.slice(8, 12)}-5${h.slice(13, 16)}-${variante}${h.slice(17, 20)}-${h.slice(20, 32)}`;
+}
+
 /** Lo que pasa al tocar un boton del aviso o el aviso mismo. */
 async function responder(respuesta: Notifications.NotificationResponse) {
   const datos = (respuesta.notification.request.content.data ?? {}) as DatosAviso;
@@ -125,7 +140,7 @@ async function responder(respuesta: Notifications.NotificationResponse) {
   if (accion?.registrar) {
     const r = accion.registrar;
     // El mismo id en la cola y en el servidor: reintentar no duplica.
-    const id = Crypto.randomUUID();
+    const id = await idDeRespuesta(respuesta);
     await enviarOEncolar({
       id,
       metodo: 'POST',
@@ -186,6 +201,9 @@ export function useAvisos(dentro: boolean) {
       Notifications.clearLastNotificationResponse();
     }
     const sub = Notifications.addNotificationResponseReceivedListener((r) => {
+      // El modulo nativo la guarda como «ultima» aunque la atienda el oyente:
+      // se borra para no volver a procesarla al reentrar.
+      Notifications.clearLastNotificationResponse();
       void responder(r);
     });
     return () => sub.remove();

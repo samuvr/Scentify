@@ -6,6 +6,9 @@ import { color } from '~/tema';
  * Pila propia de la pestaña: el calendario y sus dias se apilan con titulo
  * grande; editar un uso y «Nueva fragancia» suben como hoja.
  */
+/** Al llegar desde otra pestaña, la portada queda debajo (botón atrás). */
+export const unstable_settings = { anchor: 'index' };
+
 export default function Pila() {
   return (
     <Stack screenOptions={OPCIONES_CABECERA}>

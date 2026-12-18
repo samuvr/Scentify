@@ -98,7 +98,10 @@ export default function Calendario() {
         )
       ) : (
         <>
-          <View style={estilos.cuadricula} accessibilityLabel={`Calendario de ${nombreMes(datos.mes)}`}>
+          <View
+            style={[estilos.cuadricula, cambiando && { opacity: 0.4 }]}
+            accessibilityLabel={`Calendario de ${nombreMes(datos.mes)}`}
+          >
             {DIAS_SEMANA.map((d) => (
               <View key={d} style={estilos.celda}>
                 <Text style={[texto.etiqueta, { textAlign: 'center' }]}>{d}</Text>
@@ -112,6 +115,9 @@ export default function Calendario() {
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={etiquetaDia(d)}
+                  // Mientras llega el mes nuevo se ve el anterior: no se abre.
+                  disabled={cambiando}
+                  accessibilityState={{ disabled: cambiando }}
                   onPress={() => {
                     haptico.seleccion();
                     router.push({ pathname: '/hoy/dia/[fecha]', params: { fecha: d.fecha } });

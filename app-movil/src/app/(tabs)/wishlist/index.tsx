@@ -224,7 +224,7 @@ function FilaConseguido({ conseguido }: { conseguido: Conseguido }) {
       accessibilityLabel={`${conseguido.nombre}, ${conseguido.marca}. Ver en la colección`}
       onPress={() => {
         haptico.seleccion();
-        router.push(`/coleccion/${conseguido.convertidoAPerfumeId}`);
+        router.push(`/coleccion/${conseguido.convertidoAPerfumeId}`, { withAnchor: true });
       }}
       android_ripple={{ color: color.superficieAlta }}
       style={({ pressed }) => [estilos.filaConseguido, pressed && { opacity: 0.7 }]}

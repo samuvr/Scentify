@@ -5,7 +5,7 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { admiteMomento } from '@/dominio/contextos';
 import { explicarTasaAcierto, type Periodo } from '@/dominio/estadisticas';
@@ -18,17 +18,16 @@ import { fechaConDia, haceCuanto, hoyMovil, sumarDias } from '~/pantallas/tu/fec
 import { Cifras, Heatmap, Indicador, TarjetaPropuesta } from '~/pantallas/tu/graficos';
 import { HojaFecha } from '~/pantallas/tu/HojaFecha';
 import { Barras, Fila, Grupo, Lienzo } from '~/pantallas/tu/piezas';
-import { DURACION_LEGIBLE, ETIQUETA_PERIODO, NOMBRE_ESTACION, NOMBRE_MOMENTO } from '~/pantallas/tu/textos';
+import { DURACION_LEGIBLE, ETIQUETA_PERIODO, NOMBRE_ESTACION, NOMBRE_MOMENTO, plural } from '~/pantallas/tu/textos';
+import { recordados } from '~/pantallas/tu/recordados';
 import type { FiltroEstadisticas } from '~/pantallas/tu/tipos';
 import { color, espacio, TACTIL, texto } from '~/tema';
 
 const PERIODOS = Object.keys(ETIQUETA_PERIODO) as Periodo[];
 
-/** El filtro elegido se recuerda mientras la app sigue abierta. */
-let filtroRecordado: FiltroEstadisticas = { periodo: '30d' };
 
 export default function Estadisticas() {
-  const [filtro, setFiltroEstado] = useState<FiltroEstadisticas>(filtroRecordado);
+  const [filtro, setFiltroEstado] = useState<FiltroEstadisticas>(() => recordados.filtro);
   const [eligiendo, setEligiendo] = useState<'desde' | 'hasta' | null>(null);
   const [verAcierto, setVerAcierto] = useState(false);
   const consulta = useEstadisticas(filtro);
@@ -58,11 +57,23 @@ export default function Estadisticas() {
     // Sin claves a undefined: la clave de la consulta queda siempre igual.
     if (nuevo.momento === undefined) delete nuevo.momento;
     if (nuevo.contexto === undefined) delete nuevo.contexto;
-    filtroRecordado = nuevo;
+    recordados.filtro = nuevo;
     setFiltroEstado(nuevo);
   }
 
   const contextoElegido = contextos.find((c) => c.id === filtro.contexto);
+
+  // Un contexto que ya no existe (archivado, otra cuenta) no se queda
+  // filtrando a escondidas mientras la fila dice «Todos».
+  const contextoPerdido = ajustes.data !== undefined && filtro.contexto !== undefined && !contextoElegido;
+  useEffect(() => {
+    if (!contextoPerdido) return;
+    setFiltroEstado((f) => {
+      const { contexto: _quitado, ...resto } = f;
+      recordados.filtro = resto;
+      return resto;
+    });
+  }, [contextoPerdido]);
 
   function elegirMomento() {
     const posibles = contextoElegido
@@ -180,7 +191,7 @@ export default function Estadisticas() {
                             titulo={f.nombre}
                             subtitulo={f.marca}
                             valor={`${f.fallos} ${f.fallos === 1 ? 'uso' : 'usos'} sin encajar`}
-                            alPulsar={() => router.push(`/coleccion/${f.id}`)}
+                            alPulsar={() => router.push(`/coleccion/${f.id}`, { withAnchor: true })}
                           />
                         ))}
                       </Grupo>
@@ -227,8 +238,8 @@ export default function Estadisticas() {
                     titulo={`${i + 1}. ${f.nombre}`}
                     subtitulo={f.marca}
                     valor={String(f.usos)}
-                    alPulsar={() => router.push(`/coleccion/${f.id}`)}
-                    etiquetaAccesible={`${i + 1}. ${f.nombre}, ${f.marca}: ${f.usos} usos`}
+                    alPulsar={() => router.push(`/coleccion/${f.id}`, { withAnchor: true })}
+                    etiquetaAccesible={`${i + 1}. ${f.nombre}, ${f.marca}: ${plural(f.usos, 'uso', 'usos')}`}
                   />
                 ))}
               </Grupo>
@@ -242,7 +253,7 @@ export default function Estadisticas() {
                     titulo={f.nombre}
                     subtitulo={f.marca}
                     valor={f.ultimoUso ? haceCuanto(f.ultimoUso) : 'nunca'}
-                    alPulsar={() => router.push(`/coleccion/${f.id}`)}
+                    alPulsar={() => router.push(`/coleccion/${f.id}`, { withAnchor: true })}
                   />
                 ))}
               </Grupo>

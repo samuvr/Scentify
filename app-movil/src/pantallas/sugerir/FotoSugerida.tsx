@@ -7,22 +7,26 @@ import { Image } from 'expo-image';
 import { useEffect, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { urlAbsoluta } from '~/api/cliente';
-import { leerToken } from '~/sesion/token';
+import { leerToken, tokenLeido } from '~/sesion/token';
 import { color, fuente } from '~/tema';
 
 export function FotoSugerida({ url, nombre, tamano }: { url: string | null | undefined; nombre: string; tamano: number }) {
   const conToken = !!url?.startsWith('/api/v1/');
-  const [token, setToken] = useState<string | null | undefined>(conToken ? undefined : null);
+  // El token se lee cuando haga falta, no solo en el primer render: la URL
+  // protegida puede llegar despues (las fotos se piden tras las sugerencias).
+  const [token, setToken] = useState<string | null | undefined>(() => tokenLeido());
   const [fallo, setFallo] = useState(false);
 
   useEffect(() => {
-    if (!conToken) return;
+    if (!conToken || token !== undefined) return;
     let vivo = true;
     void leerToken().then((t) => vivo && setToken(t));
     return () => {
       vivo = false;
     };
-  }, [conToken]);
+  }, [conToken, token]);
+  // Otra foto (u otra version, ?v=) merece otro intento.
+  useEffect(() => setFallo(false), [url]);
 
   const absoluta = urlAbsoluta(url);
   const marco = { width: tamano, height: tamano };

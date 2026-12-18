@@ -16,15 +16,25 @@ import { Aviso, Boton, Cargando, ErrorConReintento, Etiqueta, Vacio } from '~/co
 import { color, espacio, texto } from '~/tema';
 import { AccesosRapidos, abrirRegistro, desdeAyer, registrarDeUnToque } from '~/pantallas/hoy/AccesosRapidos';
 import { Desplazable } from '~/pantallas/hoy/Desplazable';
-import { usePendientes, useHoy, usosPendientes, useRefresco } from '~/pantallas/hoy/datos';
+import { esSinConexion } from '~/api/cliente';
+import {
+  aplicarPendientes,
+  usePendientes,
+  useHoy,
+  usosPendientes,
+  useRecienRegistrados,
+  useRefresco,
+} from '~/pantallas/hoy/datos';
 import { fechaLargaMayuscula, hoyDelMovil, momentoDelMovil } from '~/pantallas/hoy/fechas';
 import { BotonCabecera } from '~/pantallas/hoy/piezas';
 import { TarjetaUso } from '~/pantallas/hoy/TarjetaUso';
 import { UsoEnCola } from '~/pantallas/hoy/UsoEnCola';
-import type { PerfumeBreve } from '~/pantallas/hoy/tipos';
+import { Descartados } from '~/pantallas/hoy/Descartados';
+import type { PerfumeBreve, UsoRegistrado } from '~/pantallas/hoy/tipos';
 
 /** Toques ya atendidos en esta sesion de la app: un aviso tocado dos veces no apunta dos. */
 const toquesHechos = new Set<string>();
+const SIN_USOS: UsoRegistrado[] = [];
 
 /** La fecha y el momento del reloj, al día al volver a la pantalla o a la app. */
 function useReloj() {
@@ -54,11 +64,15 @@ export default function Hoy() {
   // Lo de la cache puede ser de otro dia (la app abierta desde ayer): lo de
   // ese dia no se enseña como de hoy mientras llega lo nuevo.
   const alDia = datos?.hoy === fecha;
-  const registrados = alDia ? datos.registrados : [];
+  const delServidor = alDia ? datos.registrados : SIN_USOS;
+  const registrados = useMemo(() => aplicarPendientes(delServidor, pendientes), [delServidor, pendientes]);
   const enCola = useMemo(() => usosPendientes(pendientes, fecha), [pendientes, fecha]);
+  const recien = useRecienRegistrados(fecha, delServidor);
   const yaRegistrados = useMemo(
-    () => new Set([...registrados.map((u) => u.perfumeId), ...enCola.map((u) => u.perfumeId)]),
-    [registrados, enCola],
+    () => new Set([...registrados.map((u) => u.perfumeId), ...enCola.map((u) => u.perfumeId), ...recien]),
+    // `recien` es un array nuevo en cada render: se compara por su contenido.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [registrados, enCola, recien.join()],
   );
   const preguntar = momento === 'NOCHE' || cierre === '1';
 
@@ -134,8 +148,14 @@ export default function Hoy() {
 
       {aviso ? <Aviso tipo="info">{aviso}</Aviso> : null}
       {consulta.isError && !consulta.isFetching ? (
-        <Text style={texto.tenue}>Sin conexión: lo que ves es lo último que se cargó.</Text>
+        <Text style={texto.tenue}>
+          {esSinConexion(consulta.error)
+            ? 'Sin conexión: lo que ves es lo último que se cargó.'
+            : 'No se ha podido actualizar: lo que ves es lo último que se cargó.'}
+        </Text>
       ) : null}
+
+      <Descartados />
 
       {/* Con algo ya puesto, lo de hoy va primero: es lo que queda por cerrar. */}
       {registrados.length > 0 || enCola.length > 0 ? (

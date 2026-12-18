@@ -4,7 +4,7 @@
  * desde dentro de la app.
  */
 import { router } from 'expo-router';
-import { api } from '~/api/cliente';
+import { api, esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { useSesion } from '~/sesion/sesion';
 import { abrirMenu, avisarConAlerta } from '~/pantallas/tu/acciones';
@@ -41,7 +41,11 @@ export default function Cuenta() {
               .catch((e: unknown) =>
                 avisarConAlerta(
                   'No se han podido cerrar todas',
-                  e instanceof Error ? e.message : 'Hace falta conexión para cerrar las de los demás dispositivos.',
+                  esSinConexion(e)
+                    ? 'Sin conexión: hace falta red para cerrar las sesiones de los demás dispositivos.'
+                    : e instanceof Error
+                      ? e.message
+                      : 'Inténtalo de nuevo.',
                 ),
               ),
         },

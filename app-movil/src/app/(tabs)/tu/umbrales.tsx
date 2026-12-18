@@ -2,13 +2,13 @@
  * Hoja de los umbrales de temperatura: siete numeros con pasos de medio
  * grado, validados como en el servidor antes de enviar (el orden importa).
  */
-import { router, Stack } from 'expo-router';
+import { router, Stack, usePreventRemove } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { MENSAJE_UMBRALES, UMBRALES_POR_DEFECTO, validarUmbrales } from '@/dominio/estacion';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Cargando } from '~/componentes/ui';
-import { confirmar } from '~/pantallas/tu/acciones';
+import { confirmar, mensajeDeEscritura } from '~/pantallas/tu/acciones';
 import { guardarUmbrales, useAjustes } from '~/pantallas/tu/datos';
 import { FilaPasos, Grupo, Lienzo, TextoCabecera } from '~/pantallas/tu/piezas';
 import { decimal } from '~/pantallas/tu/textos';
@@ -48,8 +48,18 @@ function Formulario({ inicial }: { inicial: UmbralesEstacion }) {
     setU((a) => ({ ...a, [k]: v ?? a[k] }));
   };
 
-  async function cancelar() {
-    if (cambiado && !(await confirmar('¿Descartar los cambios?', 'Los umbrales no se guardarán.', 'Descartar'))) return;
+  // Con cambios se pregunta antes de cerrar, venga el cierre de «Cancelar»
+  // o del botón (o gesto) atrás de Android.
+  const [saliendo, setSaliendo] = useState(false);
+  const desbloquear = usePreventRemove(cambiado && !saliendo, ({ repeat }) => {
+    void confirmar('¿Descartar los cambios?', 'Los umbrales no se guardarán.', 'Descartar').then((si) => {
+      if (!si) return;
+      setSaliendo(true);
+      repeat();
+    });
+  });
+
+  function cancelar() {
     router.back();
   }
 
@@ -64,10 +74,13 @@ function Formulario({ inicial }: { inicial: UmbralesEstacion }) {
     try {
       await guardarUmbrales(validacion.umbrales);
       haptico.exito();
+      // Ya guardado: se sale sin preguntar.
+      setSaliendo(true);
+      desbloquear();
       router.back();
     } catch (e) {
       haptico.error();
-      setError(e instanceof Error ? e.message : 'No se han podido guardar.');
+      setError(mensajeDeEscritura(e, 'No se han podido guardar.'));
     } finally {
       setGuardando(false);
     }
@@ -79,8 +92,8 @@ function Formulario({ inicial }: { inicial: UmbralesEstacion }) {
         options={{
           // Con cambios sin guardar, la hoja no se cierra deslizando: hay que
           // pulsar Cancelar (que pregunta) o Guardar.
-          gestureEnabled: !cambiado && !guardando,
-          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => void cancelar()} />,
+          gestureEnabled: (!cambiado || saliendo) && !guardando,
+          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={cancelar} />,
           headerRight: () => (
             <TextoCabecera
               titulo={guardando ? 'Guardando…' : 'Guardar'}

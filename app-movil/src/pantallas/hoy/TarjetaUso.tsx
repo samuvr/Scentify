@@ -23,7 +23,7 @@ import type { DuracionPercibida, UsoRegistrado } from './tipos';
 
 const claveDecant = (usoId: string) => `scentify.decant-sigue.${usoId}`;
 
-export const abrirFicha = (perfumeId: string) => router.push(`/coleccion/${perfumeId}` as Href);
+export const abrirFicha = (perfumeId: string) => router.push(`/coleccion/${perfumeId}` as Href, { withAnchor: true });
 
 export function abrirEdicion(uso: UsoRegistrado, fecha: string) {
   router.push({ pathname: '/hoy/uso/[id]', params: { id: uso.id, fecha } } as unknown as Href);
@@ -102,7 +102,9 @@ export function TarjetaUso({
     <Pressable
       onLongPress={() => menuDeUso(uso, fecha)}
       delayLongPress={350}
-      accessibilityHint="Mantén pulsado para ver más opciones"
+      // Un Pressable es accesible por defecto y en iOS esconderia a VoiceOver
+      // todo lo de dentro (estrellas, duracion, «…»). El menu ya tiene su boton.
+      accessible={false}
       style={estilos.tarjeta}
     >
       <View style={estilos.cabecera}>
@@ -215,11 +217,11 @@ function PreguntaDecant({
 
   async function marcar(gastado: boolean) {
     setEnviando(true);
-    const ok = await marcarDecant(perfumeId, gastado);
+    const r = await marcarDecant(perfumeId, gastado);
     setEnviando(false);
-    if (!ok) {
+    if (!r.ok) {
       haptico.error();
-      avisarConAlerta('No se ha podido guardar', 'No hay conexión. Vuelve a tocarlo en un rato.');
+      avisarConAlerta('No se ha podido guardar', r.mensaje);
       return;
     }
     haptico.exito();

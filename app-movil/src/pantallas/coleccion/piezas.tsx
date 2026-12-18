@@ -10,14 +10,12 @@ import { Platform, Pressable, StyleSheet, Switch, Text, View } from 'react-nativ
 import { urlAbsoluta } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { FotoPerfume } from '~/componentes/ui';
-import { leerToken } from '~/sesion/token';
+import { leerToken, tokenLeido } from '~/sesion/token';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { formatearFecha, haceCuanto, tonoDePerfume } from './textos';
 import type { PerfumeDeLista } from './tipos';
 
 /* ----------------------------------------------------------------- foto */
-
-let tokenEnMemoria: string | null | undefined;
 
 /**
  * La foto propia de un frasco se sirve por `/api/v1/perfumes/:id/foto`, que
@@ -36,21 +34,23 @@ export function FotoFrasco({
   alto?: number;
 }) {
   const conToken = Boolean(url?.startsWith('/api/v1/'));
-  const [token, setToken] = useState<string | null | undefined>(tokenEnMemoria);
+  // El token vive en ~/sesion/token (cambia al salir y volver a entrar).
+  const [token, setToken] = useState<string | null | undefined>(tokenLeido);
+  const [fallida, setFallida] = useState(false);
   useEffect(() => {
-    if (!conToken || token !== undefined) return;
+    if (!conToken) return;
     let vivo = true;
     void leerToken().then((t) => {
-      tokenEnMemoria = t;
       if (vivo) setToken(t);
     });
     return () => {
       vivo = false;
     };
-  }, [conToken, token]);
+  }, [conToken, url]);
+  useEffect(() => setFallida(false), [url]);
 
   const absoluta = urlAbsoluta(url);
-  if (!absoluta || (conToken && token === undefined)) {
+  if (!absoluta || fallida || (conToken && token === undefined)) {
     return (
       <View style={[estilos.hueco, { width: ancho, height: alto }]}>
         <Text style={[estilos.inicial, { fontSize: Math.min(ancho, alto) * 0.42 }]}>
@@ -69,6 +69,7 @@ export function FotoFrasco({
       cachePolicy="disk"
       // La URL lleva `?v=` con la fecha: una foto nueva es otra clave.
       recyclingKey={absoluta}
+      onError={() => setFallida(true)}
       accessibilityIgnoresInvertColors
       accessibilityLabel={`Foto de ${nombre}`}
     />

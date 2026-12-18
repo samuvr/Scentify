@@ -218,7 +218,10 @@ export default function Evaluar() {
               setEntrada({});
               setBusquedaManual(false);
               setEnlace('');
-              setMarcas((m) => ({ ...m, fichaId: null, fragranticaUrl: '' }));
+              // Todo lo que rellenó la ficha equivocada (notas, familias,
+              // concentración, año…) se va con ella; solo queda lo marcado a mano.
+              for (const nivel of Object.keys(pendientes) as NivelNota[]) delete pendientes[nivel];
+              setMarcas((m) => ({ ...VACIAS, contextoIds: m.contextoIds }));
             }}
           />
         ) : null}
@@ -257,7 +260,7 @@ export default function Evaluar() {
                 <Boton
                   titulo="Ver el que tienes"
                   variante="secundario"
-                  alPulsar={() => router.push(`/coleccion/${llegada.data?.miFrascoId}`)}
+                  alPulsar={() => router.push(`/coleccion/${llegada.data?.miFrascoId}`, { withAnchor: true })}
                 />
               </View>
             ) : null}
@@ -268,7 +271,7 @@ export default function Evaluar() {
               </Aviso>
             ) : null}
             {llegada.data?.sinFrecuencia ? (
-              <Boton titulo="Ir a Ajustes" variante="secundario" alPulsar={() => router.navigate('/tu/ajustes')} />
+              <Boton titulo="Ir a Ajustes" variante="secundario" alPulsar={() => router.navigate('/tu/ajustes', { withAnchor: true })} />
             ) : null}
 
             {nombreFijo ? null : (

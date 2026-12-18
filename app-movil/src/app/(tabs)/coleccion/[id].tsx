@@ -5,12 +5,13 @@
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useCallback, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { esUuid } from '@/dominio/navegacion';
 import { porcentajePositivo } from '@/dominio/parecidos';
 import { explicarPropuesta, nombreDeValor } from '@/dominio/recategorizacion';
-import { esSinConexion } from '~/api/cliente';
+import { esSinConexion, get } from '~/api/cliente';
+import { claves, clienteConsultas } from '~/datos/consultas';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Cargando, ErrorConReintento, Parrafo, Titulo, Vacio } from '~/componentes/ui';
 import { abrirMenu, alerta } from '~/pantallas/coleccion/acciones';
@@ -56,6 +57,8 @@ export default function Ficha() {
   const vocabulario = useVocabulario();
   const [refrescando, setRefrescando] = useState(false);
   const [subiendo, setSubiendo] = useState(false);
+  // Contra el doble toque: el estado tarda un render en llegar.
+  const ocupadoConFoto = useRef(false);
 
   const ficha = consulta.data;
   const nombreContexto = useCallback(
@@ -74,12 +77,21 @@ export default function Ficha() {
 
   /** Cambiar la foto es guardar la ficha entera con la foto nueva (o sin ella). */
   const ponerFoto = async (origen: Origen | 'quitar') => {
-    if (!ficha) return;
+    if (!ficha || ocupadoConFoto.current) return;
+    ocupadoConFoto.current = true;
     try {
       const foto = origen === 'quitar' ? null : await elegirFoto(origen);
       if (foto === null && origen !== 'quitar') return;
       setSubiendo(true);
-      await actualizarPerfume(ficha.perfume.id, { ...cuerpoDesdeFicha(ficha), foto });
+      // El PUT reescribe la ficha entera: se parte de la del servidor, no de
+      // la cache (que puede ser de hace dias y pisaria cambios hechos en otro sitio).
+      const perfumeId = ficha.perfume.id;
+      const fresca = await clienteConsultas.fetchQuery({
+        queryKey: claves.perfume(perfumeId),
+        queryFn: () => get<FichaPerfume>(`/perfumes/${perfumeId}`),
+        staleTime: 0,
+      });
+      await actualizarPerfume(perfumeId, { ...cuerpoDesdeFicha(fresca), foto });
       haptico.exito();
     } catch (error) {
       haptico.error();
@@ -88,12 +100,13 @@ export default function Ficha() {
         error instanceof ErrorFoto || error instanceof Error ? error.message : undefined,
       );
     } finally {
+      ocupadoConFoto.current = false;
       setSubiendo(false);
     }
   };
 
   const menuFoto = () => {
-    if (!ficha) return;
+    if (!ficha || subiendo || ocupadoConFoto.current) return;
     abrirMenu({
       titulo: 'Foto del frasco',
       mensaje: ficha.perfume.tieneFoto ? undefined : 'Tu foto solo la ves tú; sin ella se usa la del catálogo.',
@@ -528,7 +541,7 @@ function Historial({ historial }: { historial: UsoDelHistorial[] }) {
                   <View style={estilos.detalleUso}>
                     <Text style={texto.tenue}>
                       {NOMBRE_ESTACION[uso.estacionEfectiva]}
-                      {uso.sprays !== null ? ` · ${uso.sprays} sprays` : ''}
+                      {uso.sprays !== null ? ` · ${uso.sprays} ${uso.sprays === 1 ? 'spray' : 'sprays'}` : ''}
                       {uso.duracionPercibida ? ` · ${DURACION_LEGIBLE[uso.duracionPercibida]}` : ''}
                     </Text>
                     <Text style={texto.tenue}>

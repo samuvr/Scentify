@@ -22,7 +22,7 @@ export function EstadoVacio({
   );
 
   const verHuecos = (
-    <Boton titulo="Ver huecos" variante="secundario" alPulsar={() => router.navigate('/tu/analisis')} />
+    <Boton titulo="Ver huecos" variante="secundario" alPulsar={() => router.navigate('/tu/analisis', { withAnchor: true })} />
   );
 
   if (!causa || !nombreContexto) {
