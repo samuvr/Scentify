@@ -10,16 +10,23 @@ import type {
   EvaluacionCompra,
   Veredicto,
 } from '@/dominio/evaluacion-compra';
-import { recuentoPorNivel } from '@/dominio/evaluacion-compra';
+import { resumenEvaluacion, TITULO_VEREDICTO } from '@/dominio/resumen-evaluacion';
 import type { NivelReparto } from '@/dominio/reparto';
 import type { Estacion, Momento } from '@/dominio/tipos';
 
-const VEREDICTO: Record<Veredicto, { titulo: string; clase: string }> = {
-  merece: { titulo: 'Merece la pena', clase: 'border-id-total bg-id-total/10' },
-  aporta: { titulo: 'Aporta algo', clase: 'border-id-parcial bg-id-parcial/10' },
-  prescindible: { titulo: 'Compra prescindible', clase: 'border-id-nula bg-id-nula/10' },
-  'sin-datos': { titulo: 'No se puede valorar', clase: 'border-borde bg-superficie-alta' },
+const CLASE_VEREDICTO: Record<Veredicto, string> = {
+  merece: 'border-id-total bg-id-total/10',
+  aporta: 'border-id-parcial bg-id-parcial/10',
+  prescindible: 'border-id-nula bg-id-nula/10',
+  'sin-datos': 'border-borde bg-superficie-alta',
 };
+
+const VEREDICTO = Object.fromEntries(
+  (Object.keys(CLASE_VEREDICTO) as Veredicto[]).map((v) => [
+    v,
+    { titulo: TITULO_VEREDICTO[v], clase: CLASE_VEREDICTO[v] },
+  ]),
+) as Record<Veredicto, { titulo: string; clase: string }>;
 
 const NIVEL: Record<NivelReparto, string> = {
   vacia: 'vacía',
@@ -47,45 +54,7 @@ const ESTACION: Record<Estacion, string> = {
 };
 const MOMENTO: Record<Momento, string> = { DIA: 'Día', NOCHE: 'Noche' };
 
-const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 
-/** «A, B y C» */
-function enumerar(lista: string[]): string {
-  if (lista.length <= 1) return lista.join('');
-  return `${lista.slice(0, -1).join(', ')} y ${lista.at(-1)}`;
-}
-
-/** El porque del veredicto en una frase. */
-export function resumenEvaluacion(ev: EvaluacionCompra): string {
-  if (ev.veredicto === 'sin-datos') {
-    return 'Los contextos que has marcado no tienen frecuencia de uso, o no existen en los momentos marcados. Ponles frecuencia en Configuración para poder valorarlo.';
-  }
-  const r = recuentoPorNivel(ev.casillas);
-  const suma = [
-    r.vacia > 0 ? `llena ${plural(r.vacia, 'casilla vacía', 'casillas vacías')}` : null,
-    r.escasa > 0 ? `refuerza ${plural(r.escasa, 'escasa', 'escasas')}` : null,
-  ].filter(Boolean) as string[];
-  const sobra = [
-    r.normal > 0 ? `${plural(r.normal, 'va', 'van')} bien` : null,
-    r.holgada > 0 ? `${plural(r.holgada, 'va', 'van')} holgada${r.holgada === 1 ? '' : 's'}` : null,
-  ].filter(Boolean) as string[];
-  const partes: string[] = [];
-  if (suma.length > 0) {
-    const texto = enumerar(suma);
-    partes.push(`${texto.charAt(0).toUpperCase()}${texto.slice(1)}.`);
-  } else {
-    partes.push('No llena ninguna casilla floja.');
-  }
-  if (sobra.length > 0) {
-    partes.push(`De las demás que cubre, ${enumerar(sobra)}.`);
-  }
-  if (ev.parecidos.length > 0 && ev.veredicto !== ev.veredictoPorCasillas) {
-    partes.push(
-      `Por las casillas sería «${VEREDICTO[ev.veredictoPorCasillas].titulo}», pero se parece a algo que ya tienes.`,
-    );
-  }
-  return partes.join(' ');
-}
 
 const NIVEL_NOTA = { SALIDA: 'salida', CORAZON: 'corazón', FONDO: 'fondo' } as const;
 

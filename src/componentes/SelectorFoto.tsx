@@ -13,7 +13,7 @@
 import { useRef, useState } from 'react';
 import { LADO_FOTO, MAXIMO_FOTO } from '@/dominio/foto';
 
-async function reducirFoto(archivo: File): Promise<string> {
+export async function reducirFoto(archivo: File): Promise<string> {
   const url = URL.createObjectURL(archivo);
   try {
     const imagen = new Image();
@@ -42,14 +42,14 @@ async function reducirFoto(archivo: File): Promise<string> {
 export function SelectorFoto({
   valor,
   actual,
-  deFragrantica,
+  respaldo,
   onCambio,
 }: {
   valor: string | null | undefined;
   /** La foto propia ya guardada, al editar. */
   actual: string | null;
-  /** Hay foto de Fragrantica a la que volver si no se pone una propia. */
-  deFragrantica: boolean;
+  /** La foto a la que se vuelve si no se pone una propia, si la hay. */
+  respaldo: 'ficha' | 'fragrantica' | null;
   onCambio: (valor: string | null | undefined) => void;
 }) {
   const entrada = useRef<HTMLInputElement>(null);
@@ -109,8 +109,12 @@ export function SelectorFoto({
         <p className="aviso-error mt-2" role="alert">
           {error}
         </p>
-      ) : !vista && deFragrantica ? (
-        <p className="mt-1 text-xs text-texto-tenue">Sin foto propia se usa la de Fragrantica.</p>
+      ) : !vista && respaldo ? (
+        <p className="mt-1 text-xs text-texto-tenue">
+          {respaldo === 'ficha'
+            ? 'Sin foto propia se usa la del catálogo.'
+            : 'Sin foto propia se usa la de Fragrantica.'}
+        </p>
       ) : null}
     </div>
   );

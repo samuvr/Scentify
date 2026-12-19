@@ -7,17 +7,9 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { usuarioActual } from '@/servicios/auth';
 import { zonaDelUsuario } from '@/servicios/zona';
-import { hoyIso, usosPorDia } from '@/servicios/usos';
-import {
-  DIAS_SEMANA,
-  desplazarMes,
-  limitesDelMes,
-  mesDe,
-  mesOVacio,
-  nombreMes,
-  semanasDelMes,
-  type DiaCalendario,
-} from '@/dominio/calendario';
+import { hoyIso } from '@/servicios/usos';
+import { mesDelCalendario } from '@/servicios/pantalla-calendario';
+import { DIAS_SEMANA, desplazarMes, mesOVacio, nombreMes, type DiaCalendario } from '@/dominio/calendario';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Calendario' };
@@ -39,14 +31,11 @@ export default async function PaginaCalendario({
   if (!userId) redirect('/login');
 
   const hoy = hoyIso(await zonaDelUsuario());
-  const mesActual = mesDe(hoy);
-  const mes = mesOVacio((await searchParams).mes) ?? mesActual;
-  const { desde, hasta } = limitesDelMes(mes);
-  const semanas = semanasDelMes(mes, await usosPorDia(userId, desde, hasta), hoy);
-
-  const dias = semanas.flat().filter((d): d is DiaCalendario => d !== null);
-  const registrados = dias.filter((d) => d.estado === 'REGISTRADO').length;
-  const sinRegistro = dias.filter((d) => d.estado === 'SIN_REGISTRO').length;
+  const { mes, mesActual, semanas, registrados, sinRegistro } = await mesDelCalendario(
+    userId,
+    hoy,
+    mesOVacio((await searchParams).mes),
+  );
 
   const enlaceMes = (m: string) => `/mas/calendario?mes=${m}`;
   const [anio] = mes.split('-');

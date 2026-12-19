@@ -42,7 +42,7 @@
  * v13: fuera la lectura de Fragrantica y el importador. El alta y Evaluar
  *     con ?respuesta= (lo compartido desde el agente de IA) van a la red.
  */
-const VERSION = 'v14';
+const VERSION = 'v15';
 const CACHE_ARMAZON = `scentify-armazon-${VERSION}`;
 const CACHE_DATOS = `scentify-datos-${VERSION}`;
 const ETIQUETA_SYNC = 'sincronizar-usos';
@@ -196,6 +196,7 @@ self.addEventListener('fetch', (evento) => {
     (url.pathname === '/coleccion/nuevo' ||
       url.pathname === '/coleccion/varios' ||
       url.pathname === '/evaluar' ||
+      url.pathname === '/nueva' ||
       url.pathname === '/decant' ||
       url.pathname === '/muestra' ||
       /^\/coleccion\/[^/]+\/editar$/.test(url.pathname)) &&

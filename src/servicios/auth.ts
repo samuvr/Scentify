@@ -13,6 +13,15 @@ import { promisify } from 'node:util';
 import { cookies } from 'next/headers';
 import { eq, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
+import {
+  claves,
+  conReserva,
+  liberarIntento,
+  marcarSitioDeConfianza,
+  olvidarFallos,
+  reservarIntento,
+  sitioDeConfianza,
+} from './intentos';
 
 const COOKIE = 'scentify_sesion';
 const DURACION_DIAS = 90;
@@ -62,11 +71,46 @@ export async function passwordCorrecta(clave: string, hash: string): Promise<boo
  */
 let hashDeRelleno: Promise<string> | undefined;
 
-export async function iniciarSesion(email: string, clave: string): Promise<boolean> {
-  const userId = await comprobarCredenciales(email, clave);
-  if (!userId) return false;
-  await abrirSesion(userId);
-  return true;
+export type ResultadoEntrada =
+  | { ok: true; userId: string }
+  | { ok: false; esperar: null }
+  /** Demasiados fallos seguidos: ni se ha mirado la contraseña. */
+  | { ok: false; esperar: number };
+
+/**
+ * Comprueba el correo y la contraseña con el freno de `intentos.ts`: tras
+ * muchos fallos del mismo correo o de la misma IP, ni se comprueba.
+ */
+export async function entrar(
+  email: string,
+  clave: string,
+  ip: string | null,
+): Promise<ResultadoEntrada> {
+  const deEsteSitio = claves.loginCorreoIp(email, ip);
+  // Desde donde el dueño ya entro, el limite por cuenta no cuenta: si no,
+  // cualquiera podria dejarle fuera fallando a proposito desde otros sitios.
+  const porCuenta = (await sitioDeConfianza(email, ip)) ? [] : [claves.loginCuenta(email)];
+  const reserva = await reservarIntento([deEsteSitio, ...claves.loginIp(ip), ...porCuenta]);
+  if ('esperar' in reserva) return { ok: false, esperar: reserva.esperar };
+  const userId = await conReserva(reserva, () => comprobarCredenciales(email, clave));
+  // Si falla, lo apuntado se queda como fallo.
+  if (!userId) return { ok: false, esperar: null };
+  // Las erratas de antes desde aqui eran del dueño; las de otros sitios, no.
+  await olvidarFallos([deEsteSitio]);
+  await liberarIntento(reserva);
+  await marcarSitioDeConfianza(email, ip);
+  return { ok: true, userId };
+}
+
+/** `entrar` y, si casa, la cookie de sesion de la web. */
+export async function iniciarSesion(
+  email: string,
+  clave: string,
+  ip: string | null,
+): Promise<ResultadoEntrada> {
+  const resultado = await entrar(email, clave, ip);
+  if (resultado.ok) await abrirSesion(resultado.userId);
+  return resultado;
 }
 
 /**
@@ -122,25 +166,39 @@ function codigoInvitacionValido(codigo: string): boolean {
 
 export type ResultadoRegistro =
   | { ok: true; userId: string }
-  | { ok: false; motivo: 'CERRADO' | 'CODIGO' | 'EXISTE' };
+  | { ok: false; motivo: 'CERRADO' | 'CODIGO' | 'EXISTE' }
+  | { ok: false; motivo: 'ESPERA'; esperar: number };
 
 /**
  * Crea el usuario con sus contextos y umbrales por defecto —lo mismo que hace
  * `db:seed` con el primero— y lo deja con la sesion abierta.
  *
  * El codigo se comprueba antes de mirar el correo: sin codigo no se puede
- * averiguar que correos tienen cuenta.
+ * averiguar que correos tienen cuenta. Con `ip`, los fallos de codigo y de
+ * correo ya usado cuentan para el freno de `intentos.ts`: si no, se podria
+ * probar codigos sin fin.
  */
 export async function registrarUsuario(
   email: string,
   clave: string,
   codigo: string,
   /** La API no usa cookie: abre su sesion con un token. */
-  { conCookie = true }: { conCookie?: boolean } = {},
+  { conCookie = true, ip = null }: { conCookie?: boolean; ip?: string | null } = {},
 ): Promise<ResultadoRegistro> {
   if (!registroAbierto()) return { ok: false, motivo: 'CERRADO' };
+  // Sin `ip` (los tests, fuera de Vercel) no hay freno.
+  const reserva = await reservarIntento(claves.registroIp(ip));
+  if ('esperar' in reserva) return { ok: false, motivo: 'ESPERA', esperar: reserva.esperar };
   if (!codigoInvitacionValido(codigo)) return { ok: false, motivo: 'CODIGO' };
+  return conReserva(reserva, () => crearCuenta(email, clave, reserva, conCookie));
+}
 
+async function crearCuenta(
+  email: string,
+  clave: string,
+  reserva: { ids: string[] },
+  conCookie: boolean,
+): Promise<ResultadoRegistro> {
   const db = crearDb();
   const [creado] = await db
     .insert(schema.usuario)
@@ -158,6 +216,7 @@ export async function registrarUsuario(
     await db.delete(schema.usuario).where(eq(schema.usuario.id, creado.id));
     throw error;
   }
+  await liberarIntento(reserva);
   if (conCookie) await abrirSesion(creado.id);
   return { ok: true, userId: creado.id };
 }
@@ -183,6 +242,17 @@ export async function usuarioActual(): Promise<string | null> {
 }
 
 /** El correo de la cuenta, o null si ya no existe. */
+/**
+ * La sesion de la cookie solo si la cuenta sigue existiendo. La cookie no
+ * tiene tabla detras: tras borrar la cuenta desde otro navegador sigue siendo
+ * valida hasta caducar, y /login no debe mandar a Hoy a quien ya no existe.
+ */
+export async function usuarioConCuenta(): Promise<string | null> {
+  const userId = await usuarioActual();
+  if (!userId) return null;
+  return (await datosDeUsuario(userId)) ? userId : null;
+}
+
 export async function datosDeUsuario(userId: string): Promise<{ id: string; email: string } | null> {
   const [fila] = await crearDb()
     .select({ id: schema.usuario.id, email: schema.usuario.email })

@@ -15,7 +15,9 @@
  */
 import { NextResponse } from 'next/server';
 import { enviarRecordatoriosPendientes, limpiarRecordatoriosViejos } from '@/servicios/recordatorio';
+import { comprobarRecibos } from '@/servicios/push-app';
 import { borrarTokensCaducados } from '@/servicios/tokens';
+import { limpiarIntentosViejos } from '@/servicios/intentos';
 
 export const dynamic = 'force-dynamic';
 
@@ -31,8 +33,14 @@ export async function GET(peticion: Request) {
     return NextResponse.json({ error: 'No autorizado' }, { status: 401 });
   }
 
+  // Antes de enviar: las sesiones caducadas (y con ellas sus tokens de
+  // avisos) y los recibos de la pasada anterior, para no escribir a moviles
+  // que ya se sabe que no estan.
+  await borrarTokensCaducados();
+  const recibos = await comprobarRecibos();
   const resultado = await enviarRecordatoriosPendientes();
   await limpiarRecordatoriosViejos();
-  await borrarTokensCaducados();
-  return NextResponse.json(resultado);
+  // De paso, los intentos fallidos de entrar que ya no cuentan.
+  await limpiarIntentosViejos();
+  return NextResponse.json({ ...resultado, recibos });
 }

@@ -15,7 +15,8 @@ import {
   listarContextos,
   usadosRecientemente,
 } from '@/servicios/consultas';
-import { desplazarDias, esFinDeSemana, hoyIso, momentoDeAhora, usosDelDia } from '@/servicios/usos';
+import { esFinDeSemana, hoyIso, momentoDeAhora, usosDelDia } from '@/servicios/usos';
+import { diaDelCalendario } from '@/servicios/pantalla-calendario';
 import { esFechaIso, esUuid } from '@/dominio/navegacion';
 import { fechaLarga, mesDe } from '@/dominio/calendario';
 import type { Metadata } from 'next';
@@ -47,8 +48,7 @@ export default async function PaginaDiaCalendario({
 
   const zona = await zonaDelUsuario();
   const hoy = hoyIso(zona);
-  const esHoy = fecha === hoy;
-  const pasado = fecha <= hoy;
+  const { esHoy, pasado, anterior, siguiente } = diaDelCalendario(fecha, hoy);
   // Para hoy, el momento que toca por la hora; para otro dia, el de dia.
   const momento = esHoy ? momentoDeAhora(zona) : 'DIA';
   const finde = esFinDeSemana(fecha);
@@ -61,9 +61,6 @@ export default async function PaginaDiaCalendario({
     pasado ? contextoHabitual(userId, 'DIA', finde) : Promise.resolve(null),
     pasado ? contextoHabitual(userId, 'NOCHE', finde) : Promise.resolve(null),
   ]);
-
-  const anterior = desplazarDias(fecha, -1);
-  const siguiente = desplazarDias(fecha, 1);
 
   return (
     <div className="space-y-6">

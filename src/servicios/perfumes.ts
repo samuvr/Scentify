@@ -314,11 +314,25 @@ async function sobrescribirFicha(fichaId: string, datos: DatosFicha): Promise<st
   if (otra && otra !== fichaId) return otra;
 
   const db = crearDb();
+  const campos = camposFicha(datos);
+  const f = schema.ficha;
+  // Si cambia que perfume es, lo que un administrador vio ya no vale: con otro
+  // nombre o marca la foto seria la de otro frasco, y con cualquier cambio de
+  // clave la ficha vuelve a «Nuevas» para que alguien la mire. Se decide en el
+  // propio UPDATE, contra lo que habia en la fila.
+  const mismoPerfume = sql`${f.busquedaNormalizada} = ${campos.busquedaNormalizada}`;
+  const mismaClave = sql`${mismoPerfume} and ${f.concentracion} is not distinct from ${campos.concentracion}::concentracion`;
   try {
     await db
-      .update(schema.ficha)
-      .set({ ...camposFicha(datos), actualizadoEn: new Date() })
-      .where(eq(schema.ficha.id, fichaId));
+      .update(f)
+      .set({
+        ...campos,
+        foto: sql`case when ${mismoPerfume} then ${f.foto} end`,
+        fotoEn: sql`case when ${mismoPerfume} then ${f.fotoEn} end`,
+        revisadaEn: sql`case when ${mismaClave} then ${f.revisadaEn} end`,
+        actualizadoEn: new Date(),
+      })
+      .where(eq(f.id, fichaId));
   } catch (error) {
     // Alguien ha creado esa misma ficha entre la comprobacion y el update.
     if (esClaveRepetida(error)) {

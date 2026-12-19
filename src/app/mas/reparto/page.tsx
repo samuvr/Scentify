@@ -11,21 +11,11 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { usuarioActual } from '@/servicios/auth';
-import {
-  candidatosParaRecomendar,
-  frecuenciaRealDeContextos,
-  listarContextos,
-} from '@/servicios/consultas';
-import { hoyIso } from '@/servicios/usos';
+import { datosDeReparto, type CasillaDescrita } from '@/servicios/pantalla-analisis';
 import { zonaDelUsuario } from '@/servicios/zona';
 import { ESTACIONES } from '@/dominio/huecos';
-import { formatearFrecuencia, momentosDe } from '@/dominio/contextos';
-import {
-  describirRotacion,
-  repartoPorContexto,
-  type CasillaReparto,
-  type NivelReparto,
-} from '@/dominio/reparto';
+import { formatearFrecuencia } from '@/dominio/contextos';
+import type { NivelReparto } from '@/dominio/reparto';
 import type { Estacion, Momento } from '@/dominio/tipos';
 import type { Metadata } from 'next';
 
@@ -61,64 +51,38 @@ const TEXTO_NIVEL: Record<NivelReparto, string> = {
   'sin-frecuencia': '—',
 };
 
-const claveDe = (c: CasillaReparto) => `${c.contextoId}-${c.momento}-${c.estacion}`;
+const claveDe = (c: CasillaDescrita) => `${c.contextoId}-${c.momento}-${c.estacion}`;
 const decimal = (n: number) => n.toLocaleString('es-ES', { maximumFractionDigits: 1 });
 
 export default async function PaginaReparto() {
   const userId = await usuarioActual();
   if (!userId) redirect('/login');
 
-  const hoy = hoyIso(await zonaDelUsuario());
-  const [contextos, coleccion, real] = await Promise.all([
-    listarContextos(userId),
-    candidatosParaRecomendar(userId),
-    frecuenciaRealDeContextos(userId, hoy),
-  ]);
-  const { casillas } = repartoPorContexto(coleccion, contextos);
+  // Lo mismo que `GET /api/v1/analisis` (servicios/pantalla-analisis.ts).
+  const { contextos, porReforzar, holgadas, equilibrado, sinFrecuencia } = await datosDeReparto(
+    userId,
+    await zonaDelUsuario(),
+  );
 
-  const nombreContexto = (id: string) => contextos.find((c) => c.id === id)?.nombre ?? '—';
-  // Un contexto atemporal no tiene momento ni estacion: es una casilla sola.
-  const partes = (c: CasillaReparto) =>
-    c.momento && c.estacion
-      ? [nombreContexto(c.contextoId), NOMBRE_MOMENTO[c.momento], NOMBRE_ESTACION[c.estacion]]
-      : [nombreContexto(c.contextoId)];
-  const enlaceColeccion = (c: CasillaReparto) =>
+  const enlaceColeccion = (c: CasillaDescrita) =>
     `/coleccion?${new URLSearchParams({
       estado: 'LO_TENGO',
       contexto: c.contextoId,
       ...(c.momento ? { momento: c.momento } : {}),
       ...(c.estacion ? { estacion: c.estacion } : {}),
     }).toString()}`;
-  const enlaceWishlist = (c: CasillaReparto) =>
-    `/mas/wishlist?hueco=${encodeURIComponent(partes(c).join(' + '))}`;
-  /** «al 40 % del resto · cada ~12 semanas» */
-  const detalle = (c: CasillaReparto) =>
-    [
-      c.cobertura !== null ? `al ${Math.round(100 * c.cobertura)} % del resto` : null,
-      c.diasEntreUsos !== null ? describirRotacion(c.diasEntreUsos) : null,
-    ]
-      .filter(Boolean)
-      .join(' · ');
+  const enlaceWishlist = (c: CasillaDescrita) =>
+    `/mas/wishlist?hueco=${encodeURIComponent(c.textoWishlist)}`;
 
-  const cobertura = (c: CasillaReparto) => c.cobertura ?? 1;
-  const holgadas = casillas
-    .filter((c) => c.nivel === 'holgada')
-    .sort((a, b) => cobertura(b) - cobertura(a));
-  const porReforzar = casillas
-    .filter((c) => c.nivel === 'vacia' || c.nivel === 'escasa')
-    .sort((a, b) => cobertura(a) - cobertura(b) || (b.usosSemana ?? 0) - (a.usosSemana ?? 0));
-  const sinFrecuencia = contextos.filter((c) => c.usosSemana === null);
-  const juzgadas = casillas.filter((c) => c.nivel !== 'sin-uso' && c.nivel !== 'sin-frecuencia');
-
-  const Casilla = ({ c }: { c: CasillaReparto }) => {
+  const Casilla = ({ c }: { c: CasillaDescrita }) => {
     const apagada = c.nivel === 'sin-uso' || c.nivel === 'sin-frecuencia';
     return (
       <Link
         href={enlaceColeccion(c)}
         className={`flex min-h-tactil flex-col justify-center border-l-4 bg-superficie-alta px-3 py-1 ${BORDE_NIVEL[c.nivel]} ${apagada ? 'opacity-60' : ''}`}
-        aria-label={`${partes(c).join(', ')}: ${c.cuantos} perfumes, ${
+        aria-label={`${c.partes.join(', ')}: ${c.cuantos} perfumes, ${
           c.nivel === 'sin-frecuencia' ? 'sin frecuencia' : TEXTO_NIVEL[c.nivel].toLowerCase()
-        }${detalle(c) ? `, ${detalle(c)}` : ''}`}
+        }${c.detalle ? `, ${c.detalle}` : ''}`}
       >
         <span className="flex items-baseline justify-between gap-1">
           <span className="text-lg font-bold">{c.cuantos}</span>
@@ -166,9 +130,9 @@ export default async function PaginaReparto() {
                     <span
                       className={`block truncate ${c.nivel === 'vacia' ? 'text-id-nula' : 'text-id-parcial'}`}
                     >
-                      {partes(c).join(' · ')}
+                      {c.descripcion}
                     </span>
-                    <span className="block truncate text-xs text-texto-tenue">{detalle(c)}</span>
+                    <span className="block truncate text-xs text-texto-tenue">{c.detalle}</span>
                   </span>
                   <span className="etiqueta">{c.cuantos}</span>
                 </Link>
@@ -178,7 +142,7 @@ export default async function PaginaReparto() {
         </section>
       ) : null}
 
-      {juzgadas.length > 0 && holgadas.length === 0 && porReforzar.length === 0 ? (
+      {equilibrado ? (
         <p className="tarjeta text-sm text-texto">
           Reparto equilibrado: ninguna casilla va claramente por detrás ni por delante del resto.
         </p>
@@ -196,8 +160,8 @@ export default async function PaginaReparto() {
               <li key={claveDe(c)}>
                 <Link href={enlaceColeccion(c)} className="fila-toque justify-between">
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate">{partes(c).join(' · ')}</span>
-                    <span className="block truncate text-xs text-texto-tenue">{detalle(c)}</span>
+                    <span className="block truncate">{c.descripcion}</span>
+                    <span className="block truncate text-xs text-texto-tenue">{c.detalle}</span>
                   </span>
                   <span className="etiqueta">{c.cuantos}</span>
                 </Link>
@@ -207,16 +171,15 @@ export default async function PaginaReparto() {
         </section>
       ) : null}
 
-      {casillas.length === 0 ? (
+      {contextos.length === 0 ? (
         <p className="tarjeta text-sm text-texto-tenue">No tienes contextos creados.</p>
       ) : (
         contextos.map((contexto) => {
-          const delContexto = casillas.filter((c) => c.contextoId === contexto.id);
-          const momentos = momentosDe(contexto);
+          const delContexto = contexto.casillas;
+          const momentos = contexto.momentos;
           const en = (momento: Momento, estacion: Estacion) =>
             delContexto.find((c) => c.momento === momento && c.estacion === estacion)!;
-          const deVerdad = real.get(contexto.id);
-          const conNoche = !contexto.atemporal && momentos.length === 2;
+          const { real: deVerdad, conNoche } = contexto;
           return (
             <section key={contexto.id} className="tarjeta space-y-2">
               <div className="space-y-0.5">
@@ -232,8 +195,8 @@ export default async function PaginaReparto() {
                   )}
                   {' · '}
                   <span className="text-texto">
-                    real {formatearFrecuencia(deVerdad?.usosSemana ?? 0)}/semana
-                    {conNoche && deVerdad?.pctNoche != null ? ` · ${deVerdad.pctNoche} %` : ''}
+                    real {formatearFrecuencia(deVerdad.usosSemana)}/semana
+                    {conNoche && deVerdad.pctNoche != null ? ` · ${deVerdad.pctNoche} %` : ''}
                   </span>
                 </p>
               </div>

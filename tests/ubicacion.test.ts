@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   interpretarAjusteUbicacion,
+  redondearCoordenada,
   ubicacionDelMovil,
   ubicacionDesdeCabeceras,
 } from '@/dominio/ubicacion';
@@ -18,13 +19,28 @@ describe('interpretarAjusteUbicacion', () => {
   it('lee una ubicacion sin modo (filas antiguas) como fija', () => {
     expect(
       interpretarAjusteUbicacion({ lat: 38.4257, lon: -0.4009, etiqueta: 'El Campello, Alicante' }),
-    ).toEqual({ modo: 'fija', lat: 38.4257, lon: -0.4009, etiqueta: 'El Campello, Alicante' });
+    ).toEqual({ modo: 'fija', lat: 38.43, lon: -0.4, etiqueta: 'El Campello, Alicante' });
+  });
+
+  it('redondea a ~1 km las fijas guardadas con mas decimales', () => {
+    expect(interpretarAjusteUbicacion({ modo: 'fija', lat: 40.41651, lon: -3.70379 })).toMatchObject({
+      lat: 40.42,
+      lon: -3.7,
+    });
   });
 
   it('descarta valores sin coordenadas', () => {
     expect(interpretarAjusteUbicacion(null)).toBeNull();
     expect(interpretarAjusteUbicacion({ etiqueta: 'Madrid' })).toBeNull();
     expect(interpretarAjusteUbicacion('Madrid')).toBeNull();
+  });
+});
+
+describe('redondearCoordenada', () => {
+  it('deja dos decimales', () => {
+    expect(redondearCoordenada(38.43219)).toBe(38.43);
+    expect(redondearCoordenada(-0.39871)).toBe(-0.4);
+    expect(redondearCoordenada(0)).toBe(0);
   });
 });
 
@@ -39,7 +55,7 @@ describe('ubicacionDesdeCabeceras', () => {
           'x-vercel-ip-country': 'ES',
         }),
       ),
-    ).toEqual({ lat: 40.4165, lon: -3.7026, etiqueta: 'Alcalá de Henares, España' });
+    ).toEqual({ lat: 40.42, lon: -3.7, etiqueta: 'Alcalá de Henares, España' });
   });
 
   it('sin ciudad ni pais, una etiqueta generica', () => {

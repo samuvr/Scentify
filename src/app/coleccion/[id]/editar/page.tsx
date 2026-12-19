@@ -93,6 +93,7 @@ export default async function PaginaEditar({
             ? urlDeFotoPropia(ficha.perfume.id, ficha.perfume.actualizadoEn)
             : null
         }
+        hayFotoDeFicha={ficha.perfume.fotoDeFichaEn !== null}
       />
     </div>
   );

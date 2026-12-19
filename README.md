@@ -344,7 +344,70 @@ La migración `0003_fichas_compartidas` convierte los perfumes que ya hubiera en
 fichas + frascos sin perder nada: los ids de los perfumes no cambian, así que los
 usos, los descartes y la wishlist siguen apuntando donde estaban.
 
+### Portal de administración y fotos de ficha
+
+`/admin` es para quien administra: los **ids de usuario** de `SCENTIFY_ADMINS`,
+separados por comas (el tuyo es el de `SCENTIFY_USER_ID`). Para el resto la página no
+existe. Va por id y no por correo porque los correos no se verifican: con el código
+de invitación cualquiera podría registrarse con el correo de un administrador. Tiene dos listas:
+
+- **Nuevas**: las fichas dadas de alta a mano que nadie ha revisado, de la más
+  reciente. «Revisada, a la siguiente» las va despachando.
+- **Sin foto**: las que no tienen foto de catálogo, primero las que más gente tiene.
+
+En cada ficha se le pone, cambia o quita la **foto del catálogo**, que ven todos los
+que tengan ese perfume. Se reduce en el navegador igual que la foto propia (JPEG de
+600 px) y se guarda en `ficha.foto`; se sirve pública en `/api/fichas/:id/foto`. Una
+ficha que nadie tiene (una prueba, un duplicado mal escrito) se puede borrar.
+
+La foto que se enseña de un frasco va por este orden: **la propia → la de la ficha →
+la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el hueco.
+
+### Nueva fragancia
+
+En Hoy (y en el calendario), «Nueva fragancia» abre `/nueva`: lo que te pones y aún
+no está en tu colección, sea un frasco recién comprado o un decant, una muestra o un
+probador. Es el alta de siempre, con la ficha por IA y frasco o decant a elegir
+arriba; al guardar vuelves a registrar el uso con ese perfume ya elegido. Si al
+buscar en Hoy no sale nada, «Es un frasco nuevo» y «Es un decant» llevan allí con
+el nombre ya escrito. `/decant` y `/muestra` redirigen a `/nueva` con el decant
+elegido.
+
+### Límite de intentos
+
+Entrar, registrarse y borrar la cuenta frenan tras muchos fallos seguidos, en la web
+y en la API (`src/servicios/intentos.ts`, tabla `intento_fallido`; límites en
+`docs/api-v1.md`). La IP sale de `x-real-ip` / `x-forwarded-for`, que en Vercel pone
+el propio Vercel; sin ellas (en local), al entrar todas cuentan como la misma y el
+registro no tiene freno. El registro no tiene tope global (cualquiera podría
+cerrarlo a todos fallando a propósito desde unas pocas IP), así que
+`SCENTIFY_CODIGO_INVITACION` debe ser largo y aleatorio: con 16 caracteres no se
+adivina a 10 intentos por hora y por IP.
+
+### Privacidad y borrado de cuenta
+
+- `/privacidad`: la política de privacidad, pública. Si cambia lo que se guarda o con
+  quién se comparte, hay que cambiarla a la vez que los cuestionarios de las tiendas.
+- `/borrar-cuenta`: la página pública que pide Google Play para explicar cómo borrar
+  la cuenta sin tener la app.
+- **Más → Tu cuenta** (y `DELETE /api/v1/yo` en la app): borra la cuenta tras pedir la
+  contraseña. Se va todo lo de la cuenta en una transacción; las fichas del catálogo
+  que también tiene otra persona se quedan, sin autor.
+- `SCENTIFY_CONTACTO`: el correo de contacto que enseñan las dos páginas públicas.
+- `SCENTIFY_RESPONSABLE`: el nombre del responsable de los datos que pide el RGPD.
+  Hay que ponerlo antes de publicar en las tiendas.
+- Las coordenadas se redondean a dos decimales (~1 km) en el servidor, vengan de
+  donde vengan (`redondearCoordenada` en `src/dominio/ubicacion.ts`): la política lo
+  promete.
+- «Cerrar sesión» en la web da de baja antes los avisos de ese navegador.
+
 ### El recordatorio diario
+
+En la web va por Web Push; en la app nativa, el mismo aviso va por el servicio de
+avisos de Expo (`src/servicios/push-app.ts`, ver «Avisos» en `docs/api-v1.md`). Para
+la app no hace falta nada en el servidor: las credenciales de FCM y APNs se suben a
+Expo. Solo si en Expo se activa el envío con autenticación hay que poner
+`EXPO_ACCESS_TOKEN`.
 
 La sección 10.4 necesita tres cosas en producción, todas gratuitas:
 

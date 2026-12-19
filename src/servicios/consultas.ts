@@ -6,7 +6,7 @@
  * conocer el esquema.
  */
 import 'server-only';
-import { and, asc, desc, eq, gte, inArray, like, lte, ne, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, getTableColumns, gte, inArray, like, lte, ne, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import { idDeFichaFragrantica } from '@/dominio/fragrantica';
 import { parecidosValidos } from '@/dominio/parecidos';
@@ -541,9 +541,11 @@ export async function listarColeccion(userId: string, filtros: FiltrosColeccion 
       archivado: p.archivado,
       valoracion: p.valoracion,
       concentracion: f.concentracion,
+      fichaId: p.fichaId,
       fragranticaUrl: f.fragranticaUrl,
       // Solo si la hay: la foto en si se pide aparte, por su ruta.
       tieneFoto: sql<boolean>`${p.foto} is not null`,
+      fotoDeFichaEn: f.fotoEn,
       actualizadoEn: p.actualizadoEn,
       vecesUsado: agregados.vecesUsado,
       ultimoUso: agregados.ultimoUso,
@@ -701,7 +703,20 @@ export async function nombreDePerfume(userId: string, perfumeId: string): Promis
 export async function fichaDePerfume(userId: string, perfumeId: string) {
   const db = crearDb();
   const [fila] = await db
-    .select({ frasco: schema.perfume, ficha: schema.ficha })
+    .select({
+      frasco: schema.perfume,
+      // Sin `ficha.foto`, que es la imagen entera: basta saber cuando se puso.
+      ficha: {
+        id: schema.ficha.id,
+        nombre: schema.ficha.nombre,
+        marca: schema.ficha.marca,
+        concentracion: schema.ficha.concentracion,
+        anioLanzamiento: schema.ficha.anioLanzamiento,
+        fragranticaUrl: schema.ficha.fragranticaUrl,
+        fotoEn: schema.ficha.fotoEn,
+        parecidos: schema.ficha.parecidos,
+      },
+    })
     .from(schema.perfume)
     .innerJoin(schema.ficha, eq(schema.ficha.id, schema.perfume.fichaId))
     .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)))
@@ -721,6 +736,7 @@ export async function fichaDePerfume(userId: string, perfumeId: string) {
     concentracion: fila.ficha.concentracion,
     anioLanzamiento: fila.ficha.anioLanzamiento,
     fragranticaUrl: fila.ficha.fragranticaUrl,
+    fotoDeFichaEn: fila.ficha.fotoEn,
   };
 
   const [notas, familias, marcas, promedios, historial, [compartida]] = await Promise.all([
@@ -852,6 +868,8 @@ export async function buscarEnCatalogo(userId: string, texto: string, limite = 8
       marca: f.marca,
       concentracion: f.concentracion,
       anioLanzamiento: f.anioLanzamiento,
+      fragranticaUrl: f.fragranticaUrl,
+      fotoEn: f.fotoEn,
       // Calificado a mano: sin joins, Drizzle escribe las columnas sin tabla y
       // dentro de la subconsulta "id" seria el del perfume, no el de la ficha.
       /**
@@ -947,7 +965,13 @@ export async function loQueTengoDeFicha(
  */
 export async function fichaParaAlta(fichaId: string) {
   const db = crearDb();
-  const [ficha] = await db.select().from(schema.ficha).where(eq(schema.ficha.id, fichaId)).limit(1);
+  // Todo menos la foto, que es la imagen entera y se sirve por su ruta.
+  const { foto: _foto, ...columnas } = getTableColumns(schema.ficha);
+  const [ficha] = await db
+    .select(columnas)
+    .from(schema.ficha)
+    .where(eq(schema.ficha.id, fichaId))
+    .limit(1);
   if (!ficha) return null;
 
   const [notas, familias, [primero]] = await Promise.all([
@@ -978,6 +1002,7 @@ export async function fichaParaAlta(fichaId: string) {
     concentracion: ficha.concentracion,
     anioLanzamiento: ficha.anioLanzamiento,
     fragranticaUrl: ficha.fragranticaUrl,
+    fotoEn: ficha.fotoEn,
     notas,
     familiaIds: familias.map((f) => f.id),
     // Las del primer frasco; si nadie la tiene aun, las sugeridas del catalogo.

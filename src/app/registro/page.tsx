@@ -7,7 +7,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { INICIO } from '@/dominio/navegacion';
-import { registroAbierto, usuarioActual } from '@/servicios/auth';
+import { registroAbierto, usuarioConCuenta } from '@/servicios/auth';
 import { FormularioRegistro } from './FormularioRegistro';
 import type { Metadata } from 'next';
 
@@ -20,7 +20,7 @@ export default async function PaginaRegistro({
 }: {
   searchParams: Promise<{ codigo?: string; siguiente?: string }>;
 }) {
-  if (await usuarioActual()) redirect(INICIO);
+  if (await usuarioConCuenta()) redirect(INICIO);
   const { codigo, siguiente } = await searchParams;
   const abierto = registroAbierto();
 

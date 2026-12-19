@@ -5,9 +5,11 @@
  * de la sesion resuelto en el servidor: el cliente nunca manda un `user_id`.
  */
 import { revalidatePath } from 'next/cache';
+import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { destinoSeguro, esUuid } from '@/dominio/navegacion';
+import { redondearCoordenada } from '@/dominio/ubicacion';
 import {
   DURACIONES,
   ESTACIONES,
@@ -28,6 +30,8 @@ import {
   type ResultadoDelLote,
 } from '@/servicios/lote';
 import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
+import { borrarCuenta } from '@/servicios/cuenta';
+import { ipDe, MENSAJE_ESPERA } from '@/servicios/intentos';
 import {
   actualizarPerfume,
   archivarPerfume,
@@ -46,17 +50,8 @@ import {
   avisoDeSolapamiento,
   solapamientoConLaColeccion,
 } from '@/servicios/wishlist';
-import {
-  candidatosParaRecomendar,
-  listarContextos,
-  piramidesDeLaColeccion,
-} from '@/servicios/consultas';
-import { parecidosPorNotas } from '@/dominio/parecido-notas';
-import {
-  evaluarCompra,
-  parecidosEnLaColeccion,
-  type EvaluacionCompra,
-} from '@/dominio/evaluacion-compra';
+import type { EvaluacionCompra } from '@/dominio/evaluacion-compra';
+import { evaluarCompraDe } from '@/servicios/pantalla-evaluar';
 import { guardarSuscripcion, borrarSuscripcion, leerRecordatorio } from '@/servicios/recordatorio';
 import { guardarAjuste, guardarContextos, guardarUmbrales } from '@/servicios/ajustes';
 import { leerAjusteContexto, type AjusteContexto } from '@/dominio/contextos';
@@ -93,10 +88,16 @@ function desdeFormulario(datos: FormData): Record<string, unknown> {
 
 /* ------------------------------------------------------------------ sesion */
 
+async function ipDeLaPeticion(): Promise<string | null> {
+  const cabeceras = await headers();
+  return ipDe((n) => cabeceras.get(n));
+}
+
 export async function accionIniciarSesion(_previo: string | null, datos: FormData) {
   const email = String(datos.get('email') ?? '');
   const clave = String(datos.get('password') ?? '');
-  if (!(await iniciarSesion(email, clave))) return 'Correo o contraseña incorrectos.';
+  const resultado = await iniciarSesion(email, clave, await ipDeLaPeticion());
+  if (!resultado.ok) return resultado.esperar ? MENSAJE_ESPERA : 'Correo o contraseña incorrectos.';
   redirect(destinoSeguro(datos.get('siguiente')));
 }
 
@@ -123,7 +124,7 @@ export async function accionRegistrarse(
   if (!analisis.success) return conError(analisis.error.issues[0]?.message ?? 'Datos no válidos.');
 
   const { email, password, codigo } = analisis.data;
-  const resultado = await registrarUsuario(email, password, codigo);
+  const resultado = await registrarUsuario(email, password, codigo, { ip: await ipDeLaPeticion() });
   if (!resultado.ok) return conError(MENSAJES_REGISTRO[resultado.motivo]);
   redirect(destinoSeguro(datos.get('siguiente')));
 }
@@ -131,6 +132,25 @@ export async function accionRegistrarse(
 export async function accionCerrarSesion() {
   await cerrarSesion();
   redirect('/login');
+}
+
+/**
+ * Borra la cuenta entera tras pedir la contraseña y que se marque «entiendo
+ * que no se puede deshacer». Sale con la sesion cerrada a /login, que
+ * confirma que esta hecho.
+ */
+export async function accionBorrarCuenta(_previo: string | null, datos: FormData) {
+  const userId = await exigirUsuario();
+  if (datos.get('confirmo') !== 'si') return 'Marca la casilla para confirmar.';
+  const clave = String(datos.get('password') ?? '');
+  if (!clave) return 'Escribe tu contraseña.';
+  const borrado = await borrarCuenta(userId, clave);
+  if (borrado.resultado === 'esperar') return MENSAJE_ESPERA;
+  if (borrado.resultado === 'contrasena-incorrecta') return 'La contraseña no es correcta.';
+  await cerrarSesion();
+  // A /login y no a /borrar-cuenta: en /login el sincronizador offline olvida
+  // la cache y la cola de este navegador, que eran de la cuenta borrada.
+  redirect('/login?borrada=1');
 }
 
 /* -------------------------------------------------------------------- usos */
@@ -300,7 +320,12 @@ export async function accionGuardarConfiguracion(datos: FormData) {
   if (datos.get('modoUbicacion') === 'auto') {
     await guardarAjuste(userId, 'ubicacion', { modo: 'auto' });
   } else if (ubicacion.success) {
-    await guardarAjuste(userId, 'ubicacion', { modo: 'fija', ...ubicacion.data });
+    await guardarAjuste(userId, 'ubicacion', {
+      modo: 'fija',
+      ...ubicacion.data,
+      lat: redondearCoordenada(ubicacion.data.lat),
+      lon: redondearCoordenada(ubicacion.data.lon),
+    });
   }
 
   const umbrales = validarUmbrales(Object.fromEntries(datos.entries()));
@@ -524,33 +549,7 @@ export async function accionEvaluarCompra(entrada: unknown): Promise<RespuestaEv
   if (!analisis.success) {
     return { ok: false, error: analisis.error.issues[0]?.message ?? 'Datos no válidos.' };
   }
-  const d = analisis.data;
-  const [contextos, coleccion, piramides] = await Promise.all([
-    listarContextos(userId),
-    candidatosParaRecomendar(userId),
-    piramidesDeLaColeccion(userId),
-  ]);
-  const evaluacion = evaluarCompra({
-    candidato: {
-      nombre: d.nombre,
-      marca: d.marca,
-      contextos: d.contextoIds,
-      momentos: d.momentos,
-      estaciones: d.estaciones,
-    },
-    coleccion,
-    contextos,
-    parecidos: parecidosEnLaColeccion(
-      parecidosPorNotas(d.notas, piramides),
-      d.recuerdaA,
-      coleccion,
-    ),
-  });
-  return {
-    ok: true,
-    evaluacion,
-    nombres: Object.fromEntries(contextos.map((c) => [c.id, c.nombre])),
-  };
+  return { ok: true, ...(await evaluarCompraDe(userId, analisis.data)) };
 }
 
 /* ------------------------------------------------------ varios a la vez */

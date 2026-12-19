@@ -233,6 +233,20 @@ export const ficha = pgTable(
      * Volver a cargarlo solo toca estas fichas, nunca una dada de alta a mano.
      */
     deCatalogo: boolean('de_catalogo').notNull().default(false),
+    /**
+     * Foto de la ficha, como data URL (el mismo JPEG reducido que la propia de
+     * un frasco). La sube un administrador desde `/admin` y la ven todos los
+     * que tengan el perfume. Nunca se lee en los listados: se sirve en
+     * `/api/fichas/[id]/foto`.
+     */
+    foto: text('foto'),
+    /** Cuando se puso la foto: va en la direccion para no servir la cacheada. */
+    fotoEn: timestamp('foto_en', { withTimezone: true }),
+    /**
+     * Cuando la reviso un administrador. Las dadas de alta a mano entran sin
+     * revisar y salen en la lista de «nuevas» del portal hasta que se miran.
+     */
+    revisadaEn: timestamp('revisada_en', { withTimezone: true }),
     /** Quien la dio de alta. Si esa cuenta desaparece, la ficha sigue. */
     creadaPor: uuid('creada_por').references(() => usuario.id, { onDelete: 'set null' }),
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
@@ -587,6 +601,62 @@ export const pushSuscripcion = pgTable(
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('idx_push_usuario').on(t.userId)],
+);
+
+/**
+ * Token de avisos de la app nativa (Expo, que los entrega por FCM y APNs).
+ *
+ * Cuelga de la sesion del dispositivo (`token_api`), no solo del usuario: al
+ * cerrar sesion en ese movil, o al caducar la sesion, deja de recibir avisos
+ * sin que la app tenga que acordarse de darlo de baja. Si el mismo movil
+ * entra con otra cuenta, el token pasa a la nueva.
+ */
+export const pushTokenApp = pgTable(
+  'push_token_app',
+  {
+    token: text('token').primaryKey(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => usuario.id, { onDelete: 'cascade' }),
+    sesionId: uuid('sesion_id')
+      .notNull()
+      .references(() => tokenApi.id, { onDelete: 'cascade' }),
+    plataforma: text('plataforma').notNull(),
+    creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+    actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    index('idx_push_token_app_usuario').on(t.userId),
+    check('ck_push_token_app_plataforma', sql`${t.plataforma} in ('ios', 'android')`),
+  ],
+);
+
+/**
+ * Envios a Expo cuyo recibo aun no se ha mirado. Expo confirma la entrega
+ * aparte, minutos despues; la siguiente pasada del cron pregunta por estos y
+ * borra los tokens de los moviles que ya no existen (app desinstalada).
+ */
+export const pushReciboPendiente = pgTable('push_recibo_pendiente', {
+  ticketId: text('ticket_id').primaryKey(),
+  token: text('token').notNull(),
+  creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+});
+
+/**
+ * Intentos fallidos de entrar, de registrarse con el codigo o de confirmar
+ * con la contraseña, para frenar a quien prueba a ciegas
+ * (`servicios/intentos.ts`). Solo cuentan los de la ultima ventana; el cron
+ * borra los viejos. La clave dice de que y de quien: `login:correo:…`,
+ * `login:ip:…`, `registro:ip:…`, `cuenta:…`.
+ */
+export const intentoFallido = pgTable(
+  'intento_fallido',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    clave: text('clave').notNull(),
+    creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index('idx_intento_fallido_clave').on(t.clave, t.creadoEn)],
 );
 
 /**

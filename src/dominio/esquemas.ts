@@ -22,6 +22,7 @@ export const MENSAJES_REGISTRO = {
   CERRADO: 'El registro está cerrado.',
   CODIGO: 'El código de invitación no es correcto.',
   EXISTE: 'Ya hay una cuenta con ese correo. Entra con tu contraseña.',
+  ESPERA: 'Demasiados intentos. Espera unos minutos.',
 } as const;
 
 /* ------------------------------------------------------------------ usos */
@@ -52,6 +53,17 @@ export const esquemaValoracionRapida = z
   })
   .strict();
 
+/**
+ * Una foto ya reducida en el navegador (ver `reducirFoto`): la propia de un
+ * frasco o la de una ficha del catalogo. El tope deja margen sobre lo que sale
+ * de ahi y frena un envio a mano de una foto entera, que se serviria en cada
+ * visita.
+ */
+export const esquemaFoto = z
+  .string()
+  .max(MAXIMO_FOTO, 'La foto es demasiado grande.')
+  .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/, 'La foto no es válida.');
+
 export const esquemaPerfume = z.object({
   /** Ficha del catalogo elegida al dar de alta, si se ha elegido una. */
   fichaId: z.string().uuid().nullable().optional(),
@@ -67,17 +79,8 @@ export const esquemaPerfume = z.object({
   estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
   valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
   notasPersonales: z.string().max(4000).nullable().optional(),
-  /**
-   * Foto propia del frasco, ya reducida en el navegador (ver `reducirFoto`).
-   * El tope deja margen sobre lo que sale de ahi y frena un envio a mano de
-   * una foto entera, que se serviria en cada visita a la ficha.
-   */
-  foto: z
-    .string()
-    .max(MAXIMO_FOTO, 'La foto es demasiado grande.')
-    .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/, 'La foto no es válida.')
-    .nullable()
-    .optional(),
+  /** Foto propia del frasco. Sin el campo se queda la que hubiera; null la quita. */
+  foto: esquemaFoto.nullable().optional(),
   fragranticaUrl: z.string().url().max(500).nullable().optional(),
   /**
    * «Me recuerda a», si la respuesta de la IA lo trae en este alta o
