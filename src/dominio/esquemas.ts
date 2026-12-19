@@ -75,7 +75,16 @@ export const esquemaPerfume = z.object({
     .optional(),
   anioLanzamiento: z.coerce.number().int().min(1700).max(2200).nullable().optional(),
   volumenMl: z.coerce.number().int().positive().nullable().optional(),
-  fechaCompra: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional(),
+  fechaCompra: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'La fecha va en AAAA-MM-DD.')
+    // Que exista: «2025-02-30» no es una fecha (y la base de datos la rechazaria con un 500).
+    .refine((f) => {
+      const d = new Date(`${f}T00:00:00Z`);
+      return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === f;
+    }, 'Esa fecha no existe.')
+    .nullable()
+    .optional(),
   estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
   valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
   notasPersonales: z.string().max(4000).nullable().optional(),

@@ -16,8 +16,10 @@ import {
   type FiltrosColeccion,
   coleccionParaRegistro,
   contextoHabitual,
+  DIAS_HABITUAL,
   descartesDeHoy,
   listarContextos,
+  perfumeHabitual,
   usadosRecientemente,
   usoDeAyer,
 } from './consultas';
@@ -52,6 +54,7 @@ export async function datosDeHoy(userId: string, zona: string) {
     habitualNoche,
     candidatos,
     descartados,
+    habitual,
   ] = await Promise.all([
     listarContextos(userId),
     coleccionParaRegistro(userId),
@@ -65,6 +68,7 @@ export async function datosDeHoy(userId: string, zona: string) {
     contextoHabitual(userId, 'NOCHE', finde),
     candidatosParaRecomendar(userId),
     descartesDeHoy(userId, hoy),
+    perfumeHabitual(userId, desplazarDias(hoy, -DIAS_HABITUAL)),
   ]);
 
   // La sugerencia del dia: el mismo motor que Sugerir, con el momento por la
@@ -122,6 +126,11 @@ export async function datosDeHoy(userId: string, zona: string) {
     yaHoy,
     contextoPorMomento: { DIA: habitualDia, NOCHE: habitualNoche },
     sugerencias,
+    /**
+     * «Lo de siempre» (lo mismo que ofrece el aviso): el perfume mas usado en
+     * los ultimos 30 dias, con su momento, contexto y sprays mas habituales.
+     */
+    habitual,
   };
 }
 

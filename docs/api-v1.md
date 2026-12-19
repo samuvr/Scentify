@@ -83,8 +83,8 @@ Todos los errores tienen la misma forma:
 
 | Ruta | Devuelve |
 | --- | --- |
-| `GET /hoy` | La pantalla Hoy: `hoy`, `momento`, `estacion`, `contextos`, `coleccion`, `recientes`, `ayer`, `registrados`, `yaHoy`, `contextoPorMomento`, `sugerencias`. |
-| `GET /recomendacion?momento&contextoId&estaciones=OTONO,INVIERNO&manana=1` | Sugerir: `recomendaciones`, `sinRecomendacion` (el motivo cuando no hay ninguna), el contexto elegido o habitual y las estaciones. |
+| `GET /hoy` | La pantalla Hoy: `hoy`, `momento`, `estacion`, `contextos`, `coleccion`, `recientes`, `ayer`, `registrados`, `yaHoy`, `contextoPorMomento`, `sugerencias`, `habitual` («lo de siempre», o `null`: `{ perfumeId, nombre, momento, contextoId, contexto, sprays }`). |
+| `GET /recomendacion?momento&contextoId&estaciones=OTONO,INVIERNO&manana=1` | Sugerir: `recomendaciones` (cada `perfume` con su `fotoUrl`), `sinRecomendacion` (el motivo cuando no hay ninguna), el contexto elegido o habitual y las estaciones. |
 | `GET /perfumes?tipo=frascos\|decants&q&estado&marca&familia&nota&contexto&estacion&momento&valoracion&archivados=1&orden=nombre\|marca\|ultimo-uso\|mas-usado&dir` | Colección: `perfumes` (con `fotoUrl`), y `archivadosQueCoinciden` cuando no sale nada. |
 | `GET /perfumes/:id` | La ficha completa con `fotoUrl` y las `propuestas` (de archivar, etc.). |
 | `GET /perfumes/:id/foto?v=` | La foto propia (imagen; se cachea un año, y la `v` cambia al subir otra). |
@@ -92,7 +92,7 @@ Todos los errores tienen la misma forma:
 | `GET /vocabulario` | `contextos`, `familias`, `notas`, `marcas`: los desplegables y autocompletados del alta. |
 | `GET /catalogo?q=` · `GET /catalogo?id=` | Buscar en el catálogo común (con «ya lo tengo»), o una ficha entera para rellenar el alta. Cada ficha con su `fotoUrl` (la de la ficha o la de Fragrantica). |
 | `GET /idoneidad?perfumeId&fecha&momento&contextoId&estacionesForzadas` | Vista previa de la idoneidad mientras se rellena un uso. |
-| `GET /estadisticas?periodo=30d\|90d\|anio-en-curso\|365d\|personalizado&desde&hasta&momento&contexto` | `rango`, `estadisticas`, `propuestas`. |
+| `GET /estadisticas?periodo=30d\|90d\|anio-en-curso\|365d\|personalizado&desde&hasta&momento&contexto` | `rango`, `estadisticas` (con `heatmap` como objeto `{ "AAAA-MM-DD": registros }`), `propuestas`. |
 | `GET /wishlist?orden=prioridad\|antiguedad` | `deseos` (con `notasFondo`) y `conseguidos`. |
 | `GET /ajustes` | Umbrales, contextos (con uso semanal y % de noche) y recordatorio (con `horaMaxima`). |
 | `GET /calendario?mes=AAAA-MM` | El mes (por defecto, el de hoy en la zona del móvil): `mes`, `hoy`, `mesActual`, `anterior`, `siguiente`, `diaSemanaInicial` (huecos antes del día 1 con la semana en lunes: 0 = lunes … 6 = domingo), `dias` (cada uno `{ fecha, dia, usos, estado: REGISTRADO\|SIN_REGISTRO\|FUTURO, esHoy }`), `registrados` y `sinRegistro` (cuántos días de cada). Las semanas las monta la app. 400 si el mes no es válido. |

@@ -68,6 +68,8 @@ cuando('API v1: lecturas y ajustes', () => {
     expect(r.datos.contextos.length).toBeGreaterThan(0);
     expect(r.datos.coleccion.some((p: { id: string }) => p.id === perfumeId)).toBe(true);
     expect(Array.isArray(r.datos.sugerencias)).toBe(true);
+    // Sin usos en los ultimos 30 dias no hay «lo de siempre», pero la clave va.
+    expect(r.datos).toHaveProperty('habitual');
   });
 
   it('Sugerir: con contexto y estaciones a mano, y validando los parámetros', async () => {
@@ -78,6 +80,7 @@ cuando('API v1: lecturas y ajustes', () => {
     expect(r.estado).toBe(200);
     expect(r.datos).toMatchObject({ paraManana: true, momento: 'NOCHE', estacionesCompatibles: ['VERANO'] });
     expect(r.datos.recomendaciones[0]?.perfume.id).toBe(perfumeId);
+    expect(r.datos.recomendaciones[0]?.perfume).toHaveProperty('fotoUrl');
     const malo = await llamar(rutas.recomendacion.GET, {
       token: yo.token,
       ruta: '/api/v1/recomendacion?estaciones=MONZON',

@@ -14,15 +14,14 @@ import 'server-only';
 import { and, eq, inArray, sql } from 'drizzle-orm';
 import webpush from 'web-push';
 import { crearDb, schema } from '@/db';
-import { elegirZona, ZONA_POR_DEFECTO } from '@/dominio/zona';
+import { elegirZona, fechaEnZona, ZONA_POR_DEFECTO } from '@/dominio/zona';
 import { decidirAviso } from '@/dominio/aviso-diario';
 import { mensajeExpo, type MensajeExpo } from '@/dominio/aviso-app';
 import { enviarAExpo, tokensAppDe } from './push-app';
-import { perfumeHabitual, usoDeAyer } from './consultas';
+import { DIAS_HABITUAL, perfumeHabitual, usoDeAyer } from './consultas';
 import { desplazarDias, usosDelDia } from './usos';
 
 /** «Lo de siempre» se mira en este ultimo tramo, no en todo el historial. */
-const DIAS_HABITUAL = 30;
 
 export interface AjusteRecordatorio {
   activo: boolean;
@@ -73,7 +72,7 @@ export function horaLocal(zona = ZONA_POR_DEFECTO, ahora = new Date()): number {
 }
 
 export function fechaLocal(zona = ZONA_POR_DEFECTO, ahora = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: zona }).format(ahora);
+  return fechaEnZona(zona, ahora);
 }
 
 function configurarVapid(): boolean {

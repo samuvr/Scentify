@@ -9,6 +9,7 @@ import 'server-only';
 import { and, asc, desc, eq, getTableColumns, gte, inArray, like, lte, ne, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import { idDeFichaFragrantica } from '@/dominio/fragrantica';
+import { fotoDePerfume } from '@/dominio/foto';
 import { parecidosValidos } from '@/dominio/parecidos';
 import { sentidoPorDefecto, type OrdenColeccion, type SentidoOrden } from '@/dominio/orden-coleccion';
 import {
@@ -350,6 +351,9 @@ export async function usoDeAyer(userId: string, ayer: string) {
  * desde `desde`, con su momento y su contexto mas frecuentes y su media de
  * sprays. Solo entre los que sigues teniendo.
  */
+/** Ventana de «lo de siempre»: el mas usado de los ultimos 30 dias. */
+export const DIAS_HABITUAL = 30;
+
 export async function perfumeHabitual(userId: string, desde: string) {
   const db = crearDb();
   const u = schema.uso;
@@ -1014,3 +1018,27 @@ export async function fichaParaAlta(fichaId: string) {
 }
 
 export type FichaParaAlta = NonNullable<Awaited<ReturnType<typeof fichaParaAlta>>>;
+
+/**
+ * La foto de cada perfume (por id) en la forma de la app: para las listas que
+ * salen del motor de recomendacion, que no trae los datos de la foto.
+ */
+export async function fotosDePerfumes(userId: string, ids: string[]): Promise<Map<string, string | null>> {
+  if (ids.length === 0) return new Map();
+  const db = crearDb();
+  const p = schema.perfume;
+  const f = schema.ficha;
+  const filas = await db
+    .select({
+      id: p.id,
+      fichaId: p.fichaId,
+      fragranticaUrl: f.fragranticaUrl,
+      tieneFoto: sql<boolean>`${p.foto} is not null`,
+      fotoDeFichaEn: f.fotoEn,
+      actualizadoEn: p.actualizadoEn,
+    })
+    .from(p)
+    .innerJoin(f, eq(f.id, p.fichaId))
+    .where(and(eq(p.userId, userId), inArray(p.id, ids)));
+  return new Map(filas.map((fila) => [fila.id, fotoDePerfume(fila, 'miniatura', 'app')]));
+}
