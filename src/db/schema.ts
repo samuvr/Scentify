@@ -104,6 +104,12 @@ export const usuario = pgTable('usuario', {
   email: text('email').notNull().unique(),
   passwordHash: text('password_hash').notNull(),
   creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+  /**
+   * Las cookies de sesion de la web emitidas antes de esto ya no valen. Se
+   * pone al restablecer la contraseña: la cookie no tiene tabla detras y es
+   * la unica forma de cerrar las sesiones abiertas en otros navegadores.
+   */
+  sesionesDesde: timestamp('sesiones_desde', { withTimezone: true }),
 });
 
 /* -------------------------------------------------- vocabulario compartido */
@@ -657,6 +663,30 @@ export const intentoFallido = pgTable(
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('idx_intento_fallido_clave').on(t.clave, t.creadoEn)],
+);
+
+/**
+ * Enlaces para restablecer la contraseña (/recuperar). Como los tokens de la
+ * app, en la base solo queda el SHA-256 del token: el enlace en claro solo
+ * existe en el correo. Caducan a la hora y sirven una sola vez (`usadoEn`);
+ * pedir otro invalida los anteriores. El cron borra los caducados.
+ */
+export const enlaceRestablecer = pgTable(
+  'enlace_restablecer',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => usuario.id, { onDelete: 'cascade' }),
+    hash: text('hash').notNull(),
+    creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+    caducaEn: timestamp('caduca_en', { withTimezone: true }).notNull(),
+    usadoEn: timestamp('usado_en', { withTimezone: true }),
+  },
+  (t) => [
+    uniqueIndex('idx_enlace_restablecer_hash').on(t.hash),
+    index('idx_enlace_restablecer_usuario').on(t.userId),
+  ],
 );
 
 /**

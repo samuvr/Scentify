@@ -18,6 +18,7 @@ import { enviarRecordatoriosPendientes, limpiarRecordatoriosViejos } from '@/ser
 import { comprobarRecibos } from '@/servicios/push-app';
 import { borrarTokensCaducados } from '@/servicios/tokens';
 import { limpiarIntentosViejos } from '@/servicios/intentos';
+import { limpiarEnlacesCaducados } from '@/servicios/recuperar-clave';
 
 export const dynamic = 'force-dynamic';
 
@@ -40,7 +41,9 @@ export async function GET(peticion: Request) {
   const recibos = await comprobarRecibos();
   const resultado = await enviarRecordatoriosPendientes();
   await limpiarRecordatoriosViejos();
-  // De paso, los intentos fallidos de entrar que ya no cuentan.
+  // De paso, los intentos fallidos de entrar que ya no cuentan y los enlaces
+  // de restablecer la contraseña ya caducados.
   await limpiarIntentosViejos();
+  await limpiarEnlacesCaducados();
   return NextResponse.json({ ...resultado, recibos });
 }

@@ -30,7 +30,18 @@ export function elegirZona(...candidatas: (string | null | undefined)[]): string
   return ZONA_POR_DEFECTO;
 }
 
-/** Fecha 'YYYY-MM-DD' en una zona. */
+/**
+ * Fecha 'YYYY-MM-DD' en una zona. Se monta por partes: el formato de 'en-CA'
+ * depende de la version de ICU (en algunas da 'M/d/yyyy', p. ej. en el Intl
+ * de Hermes en Android).
+ */
 export function fechaEnZona(zona: string, ahora = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: zona }).format(ahora);
+  const partes = new Intl.DateTimeFormat('en-US', {
+    timeZone: zona,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(ahora);
+  const parte = (tipo: Intl.DateTimeFormatPartTypes) => partes.find((p) => p.type === tipo)?.value ?? '';
+  return `${parte('year')}-${parte('month')}-${parte('day')}`;
 }

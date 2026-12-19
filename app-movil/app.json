@@ -1,0 +1,89 @@
+{
+  "expo": {
+    "name": "Scentify",
+    "slug": "scentify",
+    "scheme": "scentify",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#14110e",
+    "ios": {
+      "bundleIdentifier": "app.scentify",
+      "supportsTablet": false,
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "Scentify usa tu ubicación aproximada (unos 1 km) solo para saber qué tiempo hace y sugerirte un perfume que encaje.",
+        "NSCameraUsageDescription": "Para hacer una foto de tus frascos.",
+        "NSPhotoLibraryUsageDescription": "Para elegir una foto de tus frascos.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.scentify",
+      "adaptiveIcon": {
+        "backgroundColor": "#14110e",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION"
+      ],
+      "blockedPermissions": [
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.RECORD_AUDIO"
+      ],
+      "predictiveBackGestureEnabled": true
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "backgroundColor": "#14110e"
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/notification-icon.png",
+          "color": "#d6a45e"
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Scentify usa tu ubicación aproximada (unos 1 km) solo para saber qué tiempo hace y sugerirte un perfume que encaje."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Para elegir una foto de tus frascos.",
+          "cameraPermission": "Para hacer una foto de tus frascos.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-secure-store",
+      "expo-localization",
+      "expo-font",
+      "expo-image",
+      "expo-sharing",
+      "@react-native-community/datetimepicker",
+      "expo-web-browser"
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "tsconfigPaths": true
+    },
+    "extra": {
+      "router": {}
+    }
+  }
+}

@@ -17,7 +17,7 @@ import { EVENTO_COLA, usosPendientes, vaciarCola } from '@/cliente/cola-offline'
 import { COOKIE_ZONA, zonaValida } from '@/dominio/zona';
 
 /** Pantallas sin sesion: no hay que pedir que se entre, ya se esta en ello. */
-const SIN_SESION = ['/login', '/registro'];
+const SIN_SESION = ['/login', '/registro', '/recuperar', '/restablecer'];
 
 export function SincronizadorOffline() {
   const router = useRouter();

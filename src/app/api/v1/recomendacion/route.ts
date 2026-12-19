@@ -7,6 +7,7 @@
 import { z } from 'zod';
 import { ESTACIONES } from '@/dominio/esquemas';
 import { consulta, conSesion, json, validar } from '@/servicios/api-v1';
+import { fotosDePerfumes } from '@/servicios/consultas';
 import { datosDeRecomendacion } from '@/servicios/pantallas';
 
 export const dynamic = 'force-dynamic';
@@ -24,12 +25,19 @@ const esquema = z.object({
 
 export const GET = conSesion(async ({ peticion, userId, zona }) => {
   const p = validar(esquema, consulta(peticion));
-  return json(
-    await datosDeRecomendacion(userId, zona, {
-      momento: p.momento,
-      contextoId: p.contextoId,
-      estaciones: p.estaciones,
-      paraManana: p.manana === '1',
-    }),
-  );
+  const datos = await datosDeRecomendacion(userId, zona, {
+    momento: p.momento,
+    contextoId: p.contextoId,
+    estaciones: p.estaciones,
+    paraManana: p.manana === '1',
+  });
+  // La app enseña la foto de cada recomendacion (la propia pide el token).
+  const fotos = await fotosDePerfumes(userId, datos.recomendaciones.map((r) => r.perfume.id));
+  return json({
+    ...datos,
+    recomendaciones: datos.recomendaciones.map((r) => ({
+      ...r,
+      perfume: { ...r.perfume, fotoUrl: fotos.get(r.perfume.id) ?? null },
+    })),
+  });
 });

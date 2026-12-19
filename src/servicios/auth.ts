@@ -3,9 +3,13 @@
  *
  * El primer usuario se crea con `db:seed`. Los demas se registran desde
  * /registro con el codigo de invitacion de `SCENTIFY_CODIGO_INVITACION`; sin
- * esa variable el registro esta cerrado. No hay recuperacion de clave.
- * La cookie lleva el id del usuario y una firma HMAC, asi que no hace falta
- * tabla de sesiones ni una consulta extra en cada peticion.
+ * esa variable el registro esta cerrado. La contraseña olvidada se cambia
+ * con un enlace por correo (`servicios/recuperar-clave.ts`).
+ * La cookie lleva el id del usuario, cuando caduca y una firma HMAC, asi que
+ * no hace falta tabla de sesiones. Si que se mira la cuenta en cada peticion:
+ * que siga existiendo y que la cookie no sea de antes de restablecer la
+ * contraseña (`usuario.sesiones_desde`), que es lo que cierra las sesiones
+ * abiertas en otros navegadores.
  */
 import 'server-only';
 import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
@@ -238,19 +242,28 @@ export async function usuarioActual(): Promise<string | null> {
 
   const [userId, expira] = carga.split('.');
   if (!userId || !expira || Number(expira) < Date.now()) return null;
+  if (!/^[0-9a-f-]{36}$/i.test(userId)) return null;
+
+  const [cuenta] = await crearDb()
+    .select({ sesionesDesde: schema.usuario.sesionesDesde })
+    .from(schema.usuario)
+    .where(eq(schema.usuario.id, userId))
+    .limit(1);
+  if (!cuenta) return null;
+  // La cookie se emitio `DURACION_DIAS` antes de caducar.
+  const emitida = Number(expira) - DURACION_DIAS * 86_400_000;
+  if (cuenta.sesionesDesde && emitida < cuenta.sesionesDesde.getTime()) return null;
   return userId;
 }
 
-/** El correo de la cuenta, o null si ya no existe. */
 /**
  * La sesion de la cookie solo si la cuenta sigue existiendo. La cookie no
  * tiene tabla detras: tras borrar la cuenta desde otro navegador sigue siendo
  * valida hasta caducar, y /login no debe mandar a Hoy a quien ya no existe.
+ * (`usuarioActual` ya lo comprueba; se mantiene por claridad en las paginas.)
  */
 export async function usuarioConCuenta(): Promise<string | null> {
-  const userId = await usuarioActual();
-  if (!userId) return null;
-  return (await datosDeUsuario(userId)) ? userId : null;
+  return usuarioActual();
 }
 
 export async function datosDeUsuario(userId: string): Promise<{ id: string; email: string } | null> {
