@@ -101,6 +101,12 @@ export default function PaginaPrivacidad() {
             contraseñas a ciegas. Se borra solo en un día como mucho; al entrar bien se olvidan los
             fallos desde ese sitio, y al borrar la cuenta, todo lo de tu correo.
           </li>
+          <li>
+            <strong>Enlaces para cambiar la contraseña</strong>: si pides uno desde «¿Has olvidado
+            la contraseña?», un resumen cifrado del enlace (no el enlace), cuándo caduca (en una
+            hora) y si ya se usó. Las peticiones cuentan para el freno de intentos con el correo
+            que escribiste y tu IP. Se borran al caducar, al pedir otro y al borrar la cuenta.
+          </li>
         </ul>
         <p>
           Las <strong>fichas del catálogo</strong> (nombre, marca, concentración, notas y familias
@@ -113,8 +119,9 @@ export default function PaginaPrivacidad() {
         <h2 className="subtitulo">Para qué</h2>
         <p>
           Para enseñarte tu colección, sugerirte qué ponerte según el día, el tiempo y lo que sueles
-          usar, sacar tus estadísticas, mandarte el recordatorio diario si lo activas y proteger tu
-          cuenta de quien prueba contraseñas. Nada más. No se usa para publicidad ni para perfiles
+          usar, sacar tus estadísticas, mandarte el recordatorio diario si lo activas, mandarte el
+          enlace para cambiar la contraseña si lo pides (el único correo que se envía) y proteger
+          tu cuenta de quien prueba contraseñas. Nada más. No se usa para publicidad ni para perfiles
           de ningún tipo.
         </p>
       </section>
@@ -141,6 +148,11 @@ export default function PaginaPrivacidad() {
             <strong>Mozilla</strong>, <strong>Apple</strong> o <strong>Microsoft</strong>, según
             cuál uses), si activas los avisos en la web: le llega el aviso cifrado, que solo tu
             navegador puede leer.
+          </li>
+          <li>
+            El servicio de envío de correo que esté configurado (hoy, <strong>Resend</strong>), si
+            pides cambiar la contraseña: recibe tu correo y el mensaje con el enlace para
+            mandártelo. Es el único correo que manda Scentify: no hay boletines ni publicidad.
           </li>
           <li>
             Durante la beta, algunas fotos de perfumes se cargan directamente desde{' '}

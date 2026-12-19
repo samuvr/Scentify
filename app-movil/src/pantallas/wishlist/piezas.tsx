@@ -235,12 +235,15 @@ export function EditorListaNotas({
   alCambiar,
   conocidas,
   marcador = 'Añadir nota…',
+  etiqueta,
   alPendiente,
 }: {
   notas: string[];
   alCambiar: (n: string[]) => void;
   conocidas: string[];
   marcador?: string;
+  /** Lo que lee el lector de pantalla (el placeholder deja de leerse en cuanto hay texto). */
+  etiqueta: string;
   alPendiente?: (texto: string) => void;
 }) {
   const [escrito, setEscrito] = useState('');
@@ -277,7 +280,10 @@ export function EditorListaNotas({
           campo.current?.focus();
         }}
         submitBehavior="submit"
-        returnKeyType="done"
+        // Intro añade la nota y el teclado sigue abierto: ni «Hecho» ni «Siguiente» en iOS.
+        returnKeyType={Platform.OS === 'ios' ? 'default' : 'next'}
+        accessibilityLabel={etiqueta}
+        accessibilityHint="Escribe una nota y pulsa Intro para añadirla"
         autoCapitalize="none"
         autoCorrect={false}
         placeholder={marcador}
@@ -328,6 +334,7 @@ export function EditorPiramide({
             notas={notas.filter((n) => n.nivel === nivel).map((n) => n.nombre)}
             conocidas={conocidas}
             marcador={`Nota de ${TEXTO_NIVEL_NOTA[nivel].toLowerCase()}…`}
+            etiqueta={`Notas de ${TEXTO_NIVEL_NOTA[nivel].toLowerCase()}`}
             alPendiente={alPendiente ? (t) => alPendiente(nivel, t) : undefined}
             alCambiar={(lista) =>
               alCambiar([
@@ -363,7 +370,9 @@ function AccionDeslizable({
       style={[estilos.accionDeslizable, { backgroundColor: fondo }]}
     >
       <Ionicons name={icono} size={22} color={color.texto} />
-      <Text style={estilos.textoAccionDeslizable}>{titulo}</Text>
+      <Text style={estilos.textoAccionDeslizable} numberOfLines={1} maxFontSizeMultiplier={1.6}>
+        {titulo}
+      </Text>
     </Pressable>
   );
 }
@@ -529,6 +538,6 @@ const estilos = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   textoEnlace: { fontSize: 15, fontWeight: '600', color: color.acento },
-  accionDeslizable: { width: 84, alignItems: 'center', justifyContent: 'center', gap: espacio.xs },
+  accionDeslizable: { minWidth: 84, paddingHorizontal: espacio.s, alignItems: 'center', justifyContent: 'center', gap: espacio.xs },
   textoAccionDeslizable: { fontSize: 13, fontWeight: '600', color: color.texto },
 });

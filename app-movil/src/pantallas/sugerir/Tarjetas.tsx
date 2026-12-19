@@ -94,11 +94,29 @@ function NombreYMarca({ r, grande }: { r: Recomendacion; grande?: boolean }) {
   );
 }
 
+function ejesQueFallan(r: Recomendacion): string {
+  return r.ejesQueFallan.map((e) => NOMBRE_EJE[e]).join(' y ');
+}
+
 function AvisoParcial({ r }: { r: Recomendacion }) {
   if (!r.parcial) return null;
-  return (
-    <Text style={estilos.parcial}>Parcial · falla {r.ejesQueFallan.map((e) => NOMBRE_EJE[e]).join(' y ')}</Text>
-  );
+  return <Text style={estilos.parcial}>Parcial · falla {ejesQueFallan(r)}</Text>;
+}
+
+/**
+ * Lo que lee el lector de pantalla de una tarjeta: con la etiqueta en el
+ * Pressable sus hijos no se leen, asi que aqui va todo lo que se ve.
+ */
+function etiquetaAccesible(r: Recomendacion, promedios: string | null): string {
+  return [
+    `${r.perfume.nombre}, de ${r.perfume.marca}${r.perfume.estado === 'DECANT' ? ', decant' : ''}`,
+    `Idoneidad ${r.idoneidad.pct}%, ${r.idoneidad.etiqueta}`,
+    r.parcial ? `Parcial, falla ${ejesQueFallan(r)}` : null,
+    r.motivo,
+    promedios,
+  ]
+    .filter((x): x is string => !!x)
+    .join('. ');
 }
 
 function Botones({ a, compacto }: { a: AccionesTarjeta; compacto?: boolean }) {
@@ -133,8 +151,8 @@ export function TarjetaPrincipal({ r, a }: { r: Recomendacion; a: AccionesTarjet
     <View style={[estilos.tarjeta, r.parcial ? estilos.tarjetaParcial : estilos.tarjetaPrincipal]}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${r.perfume.nombre}, de ${r.perfume.marca}. Abrir la ficha`}
-        accessibilityHint="Mantén pulsado para más acciones"
+        accessibilityLabel={etiquetaAccesible(r, promedios)}
+        accessibilityHint="Abre la ficha. Mantén pulsado para más acciones"
         onPress={() => {
           haptico.seleccion();
           a.alAbrir();
@@ -166,8 +184,8 @@ export function FilaRecomendacion({ r, a }: { r: Recomendacion; a: AccionesTarje
     <View style={estilos.fila}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={`${r.perfume.nombre}, de ${r.perfume.marca}. Abrir la ficha`}
-        accessibilityHint="Mantén pulsado para más acciones"
+        accessibilityLabel={etiquetaAccesible(r, promedios)}
+        accessibilityHint="Abre la ficha. Mantén pulsado para más acciones"
         onPress={() => {
           haptico.seleccion();
           a.alAbrir();

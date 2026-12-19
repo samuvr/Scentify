@@ -21,6 +21,9 @@ export type CodigoError =
   | 'CONFLICTO'
   | 'PROHIBIDO'
   | 'DEMASIADOS_INTENTOS'
+  | 'ENLACE_NO_VALIDO'
+  | 'ENLACE_USADO'
+  | 'ENLACE_CADUCADO'
   | 'ERROR_INTERNO'
   /** No se ha llegado al servidor. */
   | 'SIN_CONEXION';

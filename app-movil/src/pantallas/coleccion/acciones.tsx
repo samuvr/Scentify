@@ -7,7 +7,6 @@
 import { useSyncExternalStore } from 'react';
 import { ActionSheetIOS, Alert, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
 
 export interface Opcion {
@@ -26,8 +25,11 @@ let abierto: Menu | null = null;
 const oyentes = new Set<() => void>();
 const avisar = () => oyentes.forEach((o) => o());
 
+/**
+ * Sin haptico propio: quien abre el menu (BotonCabecera, FilaPulsable o el
+ * boton que sea) ya vibra al pulsar, y dos impactos seguidos parecen un fallo.
+ */
 export function abrirMenu(menu: Menu) {
-  haptico.toque();
   if (Platform.OS === 'ios') {
     const textos = [...menu.opciones.map((o) => o.texto), 'Cancelar'];
     ActionSheetIOS.showActionSheetWithOptions(

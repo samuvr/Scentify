@@ -20,8 +20,12 @@ export default function Datos() {
     setAviso(null);
     try {
       const nombre = await exportar(que, titulo);
-      haptico.exito();
-      if (Platform.OS === 'web') setAviso({ tipo: 'hecho', texto: `Descargado: ${nombre}` });
+      // En el movil, la hoja de compartir se resuelve igual si se cancela:
+      // no hay exito que celebrar. En la web si hay una descarga hecha.
+      if (Platform.OS === 'web') {
+        haptico.exito();
+        setAviso({ tipo: 'hecho', texto: `Descargado: ${nombre}` });
+      }
     } catch (e) {
       haptico.error();
       setAviso({

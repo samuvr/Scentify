@@ -6,8 +6,8 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useEffect, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { DIAS_SEMANA, desplazarMes, diasDelMes, nombreMes } from '@/dominio/calendario';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { DIAS_SEMANA, desplazarMes, diasDelMes, fechaLarga, nombreMes } from '@/dominio/calendario';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
 import { hoyMovil } from './fechas';
@@ -29,7 +29,6 @@ export function HojaFecha({
   alElegir: (fecha: string) => void;
   alCerrar: () => void;
 }) {
-  const margen = useSafeAreaInsets();
   const [mes, setMes] = useState(valor.slice(0, 7));
   useEffect(() => {
     if (visible) setMes(valor.slice(0, 7));
@@ -52,7 +51,8 @@ export function HojaFecha({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={alCerrar} statusBarTranslucent>
       <Pressable style={estilos.velo} onPress={alCerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
-      <View style={[estilos.hoja, { paddingBottom: margen.bottom + espacio.l }]}>
+      {/* Margen medido en nativo: dentro de una pestaña el del contexto incluye la barra. */}
+      <SafeAreaView edges={{ bottom: 'additive' }} style={[estilos.hoja, { paddingBottom: espacio.l }]}>
         <View style={estilos.asa} />
         <View style={estilos.cabecera}>
           <Text style={texto.etiqueta}>{titulo}</Text>
@@ -84,7 +84,8 @@ export function HojaFecha({
                 <Pressable
                   key={fecha}
                   accessibilityRole="button"
-                  accessibilityLabel={fecha}
+                  // «viernes, 18 de diciembre», no el ISO deletreado con guiones.
+                  accessibilityLabel={`${fecha === hoy ? 'Hoy, ' : ''}${fechaLarga(fecha)}`}
                   accessibilityState={{ selected: elegida, disabled: !!fuera }}
                   disabled={!!fuera}
                   onPress={() => {
@@ -98,6 +99,7 @@ export function HojaFecha({
                   ]}
                 >
                   <Text
+                    maxFontSizeMultiplier={1.6}
                     style={[
                       texto.cuerpo,
                       fecha === hoy && !elegida && { color: color.acento, fontWeight: '700' },
@@ -112,7 +114,7 @@ export function HojaFecha({
             })}
           </View>
         ))}
-      </View>
+      </SafeAreaView>
     </Modal>
   );
 }
@@ -167,6 +169,6 @@ const estilos = StyleSheet.create({
   mes: { flexDirection: 'row', alignItems: 'center', marginBottom: espacio.s },
   flecha: { width: TACTIL, height: TACTIL, alignItems: 'center', justifyContent: 'center' },
   semana: { flexDirection: 'row' },
-  celda: { flex: 1, height: TACTIL, alignItems: 'center', justifyContent: 'center' },
+  celda: { flex: 1, minHeight: TACTIL, alignItems: 'center', justifyContent: 'center' },
   celdaTexto: { flex: 1, textAlign: 'center', paddingVertical: espacio.xs },
 });

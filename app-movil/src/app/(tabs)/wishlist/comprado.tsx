@@ -9,13 +9,14 @@
 import { aIso, CampoFecha } from '~/componentes/CampoFecha';
 import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { ScrollView, StyleSheet, Text, View, type HostInstance, type ScrollViewInstance } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { ErrorApi } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Cargando, Chip, Etiqueta, ErrorConReintento, FilaChips, FotoPerfume } from '~/componentes/ui';
 import { confirmar, elegir } from '~/pantallas/wishlist/acciones';
 import { darDeAlta, leerBorrador, marcasDeLlegada, useLlegada, useVocabulario } from '~/pantallas/wishlist/datos';
+import { EvitarTeclado, mostrarCampoEnfocado } from '~/componentes/EvitarTeclado';
 import { conPendientes, FormularioMarcas, queFalta } from '~/pantallas/wishlist/FormularioMarcas';
 import { Estrellas, Segmentado, TextoCabecera } from '~/pantallas/wishlist/piezas';
 import { CONCENTRACIONES, hoyIso, TEXTO_CONCENTRACION } from '~/pantallas/wishlist/textos';
@@ -84,7 +85,8 @@ function Formulario({
   fotoUrl: string | null;
   miFrascoId?: string | null;
 }) {
-  const margen = useSafeAreaInsets();
+  const scroll = useRef<ScrollViewInstance>(null);
+  const pie = useRef<HostInstance>(null);
   const vocabulario = useVocabulario();
   const [marcas, setMarcas] = useState<Marcas>(inicial);
   const pendientes = useRef<Partial<Record<NivelNota, string>>>({}).current;
@@ -193,124 +195,138 @@ function Formulario({
   const textoBoton = guardando ? 'Guardando…' : estado === 'DECANT' ? 'Añadir a mis decants' : 'Añadir a la colección';
 
   return (
-    <View style={estilos.pantalla}>
-      <Stack.Screen
-        options={{
-          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => cancelar()} />,
-          // Con algo marcado, no se cierra al deslizar: hay que pasar por «Cancelar».
-          gestureEnabled: !tocado || saliendo,
-        }}
-      />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={estilos.contenido}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        automaticallyAdjustKeyboardInsets
-      >
-        <Aviso tipo="hecho">Enhorabuena. Revisa lo marcado, añade el volumen o la valoración si quieres, y guárdalo.</Aviso>
-        {miFrascoId ? (
-          <View style={{ gap: espacio.s }}>
-            <Aviso>Este perfume ya está en tu colección.</Aviso>
-            <Boton
-              titulo="Ver el que tienes"
-              variante="secundario"
-              alPulsar={() =>
-                salirCon(() => {
-                  router.dismissAll();
-                  router.push(`/coleccion/${miFrascoId}`, { withAnchor: true });
-                })
-              }
-            />
-          </View>
-        ) : null}
-
-        {nombreFijo ? (
-          <View style={estilos.perfume}>
-            <FotoPerfume url={fotoUrl} nombre={marcas.nombre || '?'} tamano={64} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={estilos.nombre} numberOfLines={2}>
-                {marcas.nombre}
-              </Text>
-              <Text style={texto.tenue}>{marcas.marca}</Text>
-            </View>
-          </View>
-        ) : null}
-
-        <View style={{ gap: espacio.s }}>
-          <Etiqueta>Qué es</Etiqueta>
-          <Segmentado etiqueta="Tipo" opciones={TIPOS} valor={estado} alCambiar={setEstado} />
-        </View>
-
-        <FormularioMarcas
-          marcas={marcas}
-          alCambiar={setMarcas}
-          vocabulario={vocabulario.data}
-          nombreFijo={nombreFijo}
-          pendientes={pendientes}
-        />
-
-        <View style={{ gap: espacio.m }}>
-          <Etiqueta>Concentración</Etiqueta>
-          <FilaChips>
-            {CONCENTRACIONES.map((c) => (
-              <Chip
-                key={c}
-                titulo={TEXTO_CONCENTRACION[c]}
-                activo={marcas.concentracion === c}
-                alPulsar={() => setMarcas({ ...marcas, concentracion: marcas.concentracion === c ? null : c })}
-              />
-            ))}
-          </FilaChips>
-        </View>
-
-        <View style={{ gap: espacio.l }}>
-          <Etiqueta>Inventario y valoración (opcional)</Etiqueta>
-          <View style={{ flexDirection: 'row', gap: espacio.m }}>
-            <View style={{ flex: 1 }}>
-              <Campo
-                etiqueta="Volumen (ml)"
-                value={volumen}
-                onChangeText={setVolumen}
-                keyboardType="number-pad"
-                placeholder={estado === 'DECANT' ? '10' : '100'}
-                error={errorVolumen}
-                accessibilityLabel="Volumen en mililitros"
-              />
-            </View>
-            <View style={{ flex: 1 }}>
-              <CampoFecha
-                etiqueta="Fecha de compra"
-                valor={fecha.trim() || null}
-                alCambiar={(v) => setFecha(v ?? '')}
-                maximo={aIso(new Date())}
-                vacio="Sin fecha"
-                borrable
-                corta
-                error={errorFecha}
-              />
-            </View>
-          </View>
-          <View style={{ gap: espacio.xs }}>
-            <Text style={texto.tenue}>Valoración</Text>
-            <Estrellas valor={valoracion} alCambiar={setValoracion} />
-          </View>
-          <Campo
-            etiqueta="Notas personales"
-            value={notasPersonales}
-            onChangeText={setNotasPersonales}
-            multiline
-            style={{ minHeight: 96, textAlignVertical: 'top' }}
-            accessibilityLabel="Notas personales"
+    <EvitarTeclado
+      style={estilos.pantalla}
+      alAjustar={(arriba) => mostrarCampoEnfocado(scroll.current, pie.current, arriba)}
+    >
+      {(tecladoArriba) => (
+        <>
+          <Stack.Screen
+            options={{
+              headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => cancelar()} />,
+              // Con algo marcado, no se cierra al deslizar: hay que pasar por «Cancelar».
+              gestureEnabled: !tocado || saliendo,
+            }}
           />
-        </View>
+          <ScrollView
+            ref={scroll}
+            contentInsetAdjustmentBehavior="automatic"
+            contentContainerStyle={estilos.contenido}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+          >
+            <Aviso tipo="hecho">Enhorabuena. Revisa lo marcado, añade el volumen o la valoración si quieres, y guárdalo.</Aviso>
+            {miFrascoId ? (
+              <View style={{ gap: espacio.s }}>
+                <Aviso>Este perfume ya está en tu colección.</Aviso>
+                <Boton
+                  titulo="Ver el que tienes"
+                  variante="secundario"
+                  alPulsar={() =>
+                    salirCon(() => {
+                      router.dismissAll();
+                      router.push(`/coleccion/${miFrascoId}`, { withAnchor: true });
+                    })
+                  }
+                />
+              </View>
+            ) : null}
 
-      </ScrollView>
-      <View style={[estilos.pie, { paddingBottom: Math.max(margen.bottom, espacio.l) }]}>
-        {error ? <Aviso tipo="error">{error}</Aviso> : null}
-        <Boton titulo={textoBoton} cargando={guardando} alPulsar={() => void guardar()} />
-      </View>
-    </View>
+            {nombreFijo ? (
+              <View style={estilos.perfume}>
+                <FotoPerfume url={fotoUrl} nombre={marcas.nombre || '?'} tamano={64} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={estilos.nombre} numberOfLines={2}>
+                    {marcas.nombre}
+                  </Text>
+                  <Text style={texto.tenue}>{marcas.marca}</Text>
+                </View>
+              </View>
+            ) : null}
+
+            <View style={{ gap: espacio.s }}>
+              <Etiqueta>Qué es</Etiqueta>
+              <Segmentado etiqueta="Tipo" opciones={TIPOS} valor={estado} alCambiar={setEstado} />
+            </View>
+
+            <FormularioMarcas
+              marcas={marcas}
+              alCambiar={setMarcas}
+              vocabulario={vocabulario.data}
+              nombreFijo={nombreFijo}
+              pendientes={pendientes}
+            />
+
+            <View style={{ gap: espacio.m }}>
+              <Etiqueta>Concentración</Etiqueta>
+              <FilaChips>
+                {CONCENTRACIONES.map((c) => (
+                  <Chip
+                    key={c}
+                    titulo={TEXTO_CONCENTRACION[c]}
+                    activo={marcas.concentracion === c}
+                    alPulsar={() => setMarcas({ ...marcas, concentracion: marcas.concentracion === c ? null : c })}
+                  />
+                ))}
+              </FilaChips>
+            </View>
+
+            <View style={{ gap: espacio.l }}>
+              <Etiqueta>Inventario y valoración (opcional)</Etiqueta>
+              <View style={{ flexDirection: 'row', gap: espacio.m }}>
+                <View style={{ flex: 1 }}>
+                  <Campo
+                    etiqueta="Volumen (ml)"
+                    value={volumen}
+                    onChangeText={setVolumen}
+                    keyboardType="number-pad"
+                    placeholder={estado === 'DECANT' ? '10' : '100'}
+                    error={errorVolumen}
+                    accessibilityLabel="Volumen en mililitros"
+                  />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <CampoFecha
+                    etiqueta="Fecha de compra"
+                    valor={fecha.trim() || null}
+                    alCambiar={(v) => setFecha(v ?? '')}
+                    maximo={aIso(new Date())}
+                    vacio="Sin fecha"
+                    borrable
+                    corta
+                    error={errorFecha}
+                  />
+                </View>
+              </View>
+              <View style={{ gap: espacio.xs }}>
+                <Text style={texto.tenue}>Valoración</Text>
+                <Estrellas valor={valoracion} alCambiar={setValoracion} />
+              </View>
+              <Campo
+                etiqueta="Notas personales"
+                value={notasPersonales}
+                onChangeText={setNotasPersonales}
+                multiline
+                style={{ minHeight: 96, textAlignVertical: 'top' }}
+                accessibilityLabel="Notas personales"
+              />
+            </View>
+
+          </ScrollView>
+          {/* La zona segura la mide la propia vista: con useSafeAreaInsets llegaba la
+              de la pestaña (con su barra), no la del modal, y el botón quedaba alto. */}
+          <View ref={pie} collapsable={false}>
+            <SafeAreaView
+              edges={{ bottom: tecladoArriba ? 'off' : 'maximum' }}
+              style={[estilos.pie, { paddingBottom: tecladoArriba ? espacio.m : espacio.l }]}
+            >
+              {error ? <Aviso tipo="error">{error}</Aviso> : null}
+              <Boton titulo={textoBoton} cargando={guardando} alPulsar={() => void guardar()} />
+            </SafeAreaView>
+          </View>
+        </>
+      )}
+    </EvitarTeclado>
   );
 }
 

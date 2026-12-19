@@ -2,8 +2,9 @@
 import * as WebBrowser from 'expo-web-browser';
 import * as Linking from 'expo-linking';
 import { useLocalSearchParams } from 'expo-router';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 import { useRef, useState, type ComponentRef } from 'react';
-import { KeyboardAvoidingView, Platform, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Text, TextInput, View } from 'react-native';
 import { URL_API } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Pantalla, Parrafo } from '~/componentes/ui';
@@ -12,6 +13,10 @@ import { color, espacio } from '~/tema';
 
 export default function Registro() {
   const { registrarse } = useSesion();
+  // El KeyboardAvoidingView mide su posicion respecto a su padre, no a la
+  // ventana: sin restar la cabecera nativa se queda corto y el boton queda
+  // bajo el teclado.
+  const alturaCabecera = useHeaderHeight();
   const params = useLocalSearchParams<{ codigo?: string }>();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -37,7 +42,7 @@ export default function Registro() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding" keyboardVerticalOffset={alturaCabecera}>
       <Pantalla bordes={['bottom']}>
         <View style={{ gap: espacio.l }}>
           <Campo

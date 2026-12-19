@@ -46,6 +46,14 @@ export const LIMITES = {
    */
   registroIp: { maximo: 10, ventanaMs: 60 * MINUTO },
   cuenta: { maximo: 5, ventanaMs: 15 * MINUTO },
+  /**
+   * «He olvidado la contraseña» manda un correo: pocos por correo (que no
+   * sirva para llenarle el buzon a nadie) y algo mas por IP.
+   */
+  recuperarCorreo: { maximo: 3, ventanaMs: 60 * MINUTO },
+  recuperarIp: { maximo: 10, ventanaMs: 60 * MINUTO },
+  /** Los enlaces son de 32 bytes: esto es solo para no dejar probar sin fin. */
+  restablecerIp: { maximo: 20, ventanaMs: 15 * MINUTO },
 } satisfies Record<string, Limite>;
 
 /** Las filas se guardan como mucho esto; el cron borra lo anterior. */
@@ -96,6 +104,14 @@ export const claves = {
   registroIp: (ip: string | null): ClaveLimitada[] =>
     ip ? [[`registro:ip:${claveDeIp(ip)}`, LIMITES.registroIp]] : [],
   cuenta: (userId: string): ClaveLimitada => [`cuenta:${userId}`, LIMITES.cuenta],
+  recuperarCorreo: (email: string): ClaveLimitada => [
+    `recuperar:correo:${correoNormal(email)}`,
+    LIMITES.recuperarCorreo,
+  ],
+  recuperarIp: (ip: string | null): ClaveLimitada[] =>
+    ip ? [[`recuperar:ip:${claveDeIp(ip)}`, LIMITES.recuperarIp]] : [],
+  restablecerIp: (ip: string | null): ClaveLimitada[] =>
+    ip ? [[`restablecer:ip:${claveDeIp(ip)}`, LIMITES.restablecerIp]] : [],
 };
 
 /**

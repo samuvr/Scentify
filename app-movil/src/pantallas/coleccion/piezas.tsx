@@ -53,7 +53,8 @@ export function FotoFrasco({
   if (!absoluta || fallida || (conToken && token === undefined)) {
     return (
       <View style={[estilos.hueco, { width: ancho, height: alto }]}>
-        <Text style={[estilos.inicial, { fontSize: Math.min(ancho, alto) * 0.42 }]}>
+        {/* Decorativa (el nombre va al lado) y en una caja fija: no escala con la letra del sistema. */}
+        <Text allowFontScaling={false} style={[estilos.inicial, { fontSize: Math.min(ancho, alto) * 0.42 }]}>
           {nombre.trim().charAt(0).toUpperCase()}
         </Text>
       </View>
@@ -141,7 +142,10 @@ export function BotonCabecera({
       <Ionicons name={icono} size={24} color={color.acento} />
       {insignia ? (
         <View style={estilos.insigniaNumero}>
-          <Text style={estilos.textoInsigniaNumero}>{insignia}</Text>
+          {/* El numero ya va en la etiqueta accesible; el circulo es fijo. */}
+          <Text allowFontScaling={false} style={estilos.textoInsigniaNumero}>
+            {insignia}
+          </Text>
         </View>
       ) : null}
     </Pressable>

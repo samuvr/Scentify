@@ -7,7 +7,6 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { Children, Fragment, isValidElement, type ComponentProps, type ReactNode } from 'react';
 import { Platform, Pressable, RefreshControl, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { haptico } from '~/componentes/hapticos';
-import { Etiqueta } from '~/componentes/ui';
 import { color, espacio, TACTIL, texto } from '~/tema';
 
 export type NombreIcono = ComponentProps<typeof Ionicons>['name'];
@@ -61,7 +60,12 @@ export function Grupo({ titulo, pie, children }: { titulo?: string; pie?: ReactN
   const filas = Children.toArray(children).filter(isValidElement);
   return (
     <View style={{ gap: espacio.s }}>
-      {titulo ? <Etiqueta style={{ paddingHorizontal: espacio.xs }}>{titulo}</Etiqueta> : null}
+      {titulo ? (
+        // Cabecera de seccion: el rotor de VoiceOver y TalkBack salta de una a otra.
+        <Text accessibilityRole="header" style={[texto.etiqueta, { paddingHorizontal: espacio.xs }]}>
+          {titulo}
+        </Text>
+      ) : null}
       <View style={estilos.grupo}>
         {filas.map((fila, i) => (
           <Fragment key={fila.key ?? i}>
@@ -157,12 +161,14 @@ export function Fila({
   return (
     <Pressable
       accessibilityRole={accesorio === 'externo' ? 'link' : 'button'}
-      accessibilityLabel={etiquetaAccesible ?? [titulo, valor].filter(Boolean).join(', ')}
-      accessibilityHint={subtitulo ?? undefined}
+      // El subtitulo es contenido (marca, «Real: 2/semana»…), no una pista:
+      // va en la etiqueta para que se lea aunque las pistas esten apagadas.
+      accessibilityLabel={etiquetaAccesible ?? [titulo, subtitulo, valor].filter(Boolean).join(', ')}
       accessibilityState={{ disabled: !!desactivada, selected: accesorio === 'check' }}
       disabled={desactivada}
       onPress={() => {
-        haptico.seleccion();
+        // Como en Ajustes: navegar no vibra; elegir una opcion, si.
+        if (accesorio === 'check') haptico.seleccion();
         alPulsar();
       }}
       android_ripple={{ color: color.superficieAlta }}
@@ -189,28 +195,39 @@ export function FilaSwitch({
   desactivado?: boolean;
   icono?: NombreIcono;
 }) {
+  const cambiar = (v: boolean) => {
+    haptico.seleccion();
+    alCambiar(v);
+  };
+  // Toda la fila cambia el interruptor (como en Android) y el lector de
+  // pantalla la lee como un solo control.
   return (
-    <View style={estilos.fila}>
+    <Pressable
+      style={estilos.fila}
+      onPress={() => !desactivado && cambiar(!valor)}
+      disabled={desactivado}
+      accessibilityRole="switch"
+      accessibilityLabel={[titulo, subtitulo].filter(Boolean).join(', ')}
+      accessibilityState={{ checked: valor, disabled: !!desactivado }}
+    >
       {icono ? <Icono nombre={icono} /> : null}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={texto.cuerpo}>{titulo}</Text>
         {subtitulo ? <Text style={[texto.tenue, { fontSize: 13, lineHeight: 18 }]}>{subtitulo}</Text> : null}
       </View>
       <Switch
-        accessibilityLabel={titulo}
+        accessible={false}
+        importantForAccessibility="no-hide-descendants"
         value={valor}
         disabled={desactivado}
-        onValueChange={(v) => {
-          haptico.seleccion();
-          alCambiar(v);
-        }}
+        onValueChange={cambiar}
         trackColor={{ false: color.superficieAlta, true: color.acento }}
         thumbColor={color.texto}
         ios_backgroundColor={color.superficieAlta}
         // En la vista web, el pulgar encendido es verde azulado si no se dice.
         {...(Platform.OS === 'web' ? ({ activeThumbColor: color.texto } as object) : {})}
       />
-    </View>
+    </Pressable>
   );
 }
 
@@ -248,7 +265,7 @@ export function FilaPasos({
       style={estilos.fila}
       accessible
       accessibilityRole="adjustable"
-      accessibilityLabel={titulo}
+      accessibilityLabel={[titulo, subtitulo].filter(Boolean).join(', ')}
       accessibilityValue={{ text: mostrar }}
       accessibilityActions={[{ name: 'increment' }, { name: 'decrement' }]}
       onAccessibilityAction={(e) => (e.nativeEvent.actionName === 'increment' ? subir() : bajar())}

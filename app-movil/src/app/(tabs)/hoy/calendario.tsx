@@ -7,7 +7,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { DIAS_SEMANA, desplazarMes, esMesIso, nombreMes, type DiaCalendario } from '@/dominio/calendario';
+import { DIAS_SEMANA, desplazarMes, esMesIso, fechaLarga, nombreMes, type DiaCalendario } from '@/dominio/calendario';
 import { Cargando, Chip, ErrorConReintento } from '~/componentes/ui';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
@@ -15,9 +15,11 @@ import { useCalendario, useRefresco } from '~/pantallas/hoy/datos';
 import { Desplazable } from '~/pantallas/hoy/Desplazable';
 import { hoyDelMovil } from '~/pantallas/hoy/fechas';
 
+// Con el dia de la semana y si es hoy: en la cuadricula solo se ve con el color.
 function etiquetaDia(d: DiaCalendario): string {
-  if (d.usos > 0) return `${d.dia}: ${d.usos} ${d.usos === 1 ? 'perfume' : 'perfumes'}`;
-  return `${d.dia}: ${d.estado === 'FUTURO' ? 'todavía no ha llegado' : 'sin registrar'}`;
+  const dia = `${d.esHoy ? 'Hoy, ' : ''}${fechaLarga(d.fecha).replace(/ de \d{4}$/, '')}`;
+  if (d.usos > 0) return `${dia}: ${d.usos} ${d.usos === 1 ? 'perfume' : 'perfumes'}`;
+  return `${dia}: ${d.estado === 'FUTURO' ? 'todavía no ha llegado' : 'sin registrar'}`;
 }
 
 export default function Calendario() {
@@ -103,8 +105,11 @@ export default function Calendario() {
             accessibilityLabel={`Calendario de ${nombreMes(datos.mes)}`}
           >
             {DIAS_SEMANA.map((d) => (
-              <View key={d} style={estilos.celda}>
-                <Text style={[texto.etiqueta, { textAlign: 'center' }]}>{d}</Text>
+              // Las iniciales sueltas («X») no dicen nada leidas; el dia ya va en cada celda.
+              <View key={d} style={estilos.celda} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                <Text maxFontSizeMultiplier={1.4} style={[texto.etiqueta, { textAlign: 'center' }]}>
+                  {d}
+                </Text>
               </View>
             ))}
             {Array.from({ length: Math.max(0, datos.diaSemanaInicial) }, (_, i) => (
@@ -131,7 +136,9 @@ export default function Calendario() {
                     pressed && { opacity: 0.6 },
                   ]}
                 >
+                  {/* La celda es cuadrada y fija: con letra muy grande el texto se saldria. */}
                   <Text
+                    maxFontSizeMultiplier={1.4}
                     style={[
                       estilos.numero,
                       d.estado === 'FUTURO' && { color: color.textoTenue },
@@ -140,7 +147,7 @@ export default function Calendario() {
                   >
                     {d.dia}
                   </Text>
-                  <Text style={estilos.marca}>
+                  <Text maxFontSizeMultiplier={1.4} style={estilos.marca}>
                     {d.estado === 'REGISTRADO' ? (
                       <Text style={{ color: color.acento }}>{d.usos > 1 ? `●${d.usos}` : '●'}</Text>
                     ) : d.estado === 'SIN_REGISTRO' ? (

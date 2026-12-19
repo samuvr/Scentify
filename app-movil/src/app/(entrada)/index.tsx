@@ -1,14 +1,15 @@
 /** Entrar con correo y contraseña. */
 import { Link } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
-import { KeyboardAvoidingView, Platform, StyleSheet, Text, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Pantalla, Parrafo } from '~/componentes/ui';
 import { useSesion } from '~/sesion/sesion';
 import { color, espacio, fuente } from '~/tema';
 
 export default function Entrar() {
-  const { entrar } = useSesion();
+  const { entrar, estado } = useSesion();
+  const caducada = estado.fase === 'fuera' && estado.motivo === 'caducada';
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
@@ -35,7 +36,7 @@ export default function Entrar() {
   }
 
   return (
-    <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Pantalla bordes={['top', 'bottom']}>
         <View style={estilos.cabecera}>
           <Text style={estilos.marca}>Scentify</Text>
@@ -65,8 +66,18 @@ export default function Entrar() {
             returnKeyType="go"
             onSubmitEditing={() => void enviar()}
           />
+          {caducada && !error ? (
+            <Aviso tipo="info">
+              Tu sesión ha caducado o se ha cerrado desde otro dispositivo. Vuelve a entrar.
+            </Aviso>
+          ) : null}
           {error ? <Aviso tipo="error">{error}</Aviso> : null}
           <Boton titulo="Entrar" alPulsar={enviar} cargando={enviando} />
+          <Link href={{ pathname: '/recuperar', params: email.trim() ? { email: email.trim() } : {} }} asChild>
+            <Text style={estilos.enlace} accessibilityRole="link">
+              ¿Has olvidado la contraseña?
+            </Text>
+          </Link>
         </View>
         <Link href="/registro" asChild>
           <Text style={estilos.enlace} accessibilityRole="link">

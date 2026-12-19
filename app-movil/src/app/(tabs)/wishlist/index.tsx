@@ -7,7 +7,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { Pressable, RefreshControl, SectionList, StyleSheet, Text, View } from 'react-native';
+import { Pressable, RefreshControl, ScrollView, SectionList, StyleSheet, Text, View } from 'react-native';
 import { esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Cargando, ErrorConReintento, Vacio } from '~/componentes/ui';
@@ -116,13 +116,15 @@ export default function Wishlist() {
     return (
       <View style={estilos.pantalla}>
         {cabecera}
-        <View style={{ padding: espacio.l, paddingTop: espacio.xxl * 2 }}>
+        {/* Con el título grande la cabecera es translúcida: sin el ajuste de la
+            ScrollView, la espera y el error quedarían debajo de ella. */}
+        <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={{ padding: espacio.l }}>
           {lista.isError ? (
             <ErrorConReintento error={lista.error} alReintentar={() => void lista.refetch()} />
           ) : (
             <Cargando />
           )}
-        </View>
+        </ScrollView>
       </View>
     );
   }

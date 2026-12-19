@@ -9,19 +9,55 @@ import { z } from 'zod';
 import { MAXIMO_FOTO } from './foto';
 import { esquemaParecido, MAXIMO_PARECIDOS } from './parecidos';
 
+const esquemaEmail = z.string().trim().email('Ese correo no es válido.').max(200);
+
+/** La misma regla al crear la cuenta y al restablecer la contraseña. */
+export const esquemaPassword = z
+  .string()
+  .min(8, 'La contraseña necesita al menos 8 caracteres.')
+  .max(200, 'La contraseña es demasiado larga.');
+
 export const esquemaRegistro = z.object({
-  email: z.string().trim().email('Ese correo no es válido.').max(200),
-  password: z
-    .string()
-    .min(8, 'La contraseña necesita al menos 8 caracteres.')
-    .max(200, 'La contraseña es demasiado larga.'),
+  email: esquemaEmail,
+  password: esquemaPassword,
   codigo: z.string().trim().min(1, 'Falta el código de invitación.').max(200),
+});
+
+/** «He olvidado la contraseña»: solo el correo. */
+export const esquemaRecuperar = z.object({ email: esquemaEmail });
+
+/** La nueva contraseña con el token del enlace del correo. */
+export const esquemaRestablecer = z.object({
+  token: z.string().trim().min(1, 'Falta el enlace.').max(200, 'El enlace no es válido.'),
+  password: esquemaPassword,
 });
 
 export const MENSAJES_REGISTRO = {
   CERRADO: 'El registro está cerrado.',
   CODIGO: 'El código de invitación no es correcto.',
   EXISTE: 'Ya hay una cuenta con ese correo. Entra con tu contraseña.',
+  ESPERA: 'Demasiados intentos. Espera unos minutos.',
+} as const;
+
+/** Lo que se contesta al pedir el enlace, haya o no cuenta con ese correo. */
+export const MENSAJE_RECUPERAR =
+  'Si hay una cuenta con ese correo, te hemos mandado un enlace para cambiar la contraseña. Caduca en una hora; si no lo ves, mira en la carpeta de spam.';
+
+/**
+ * Al pasarse del limite de enlaces: cuanto falta y, sobre todo, que el ultimo
+ * correo que haya llegado sigue valiendo. Pedir uno anula el anterior, asi que
+ * el ultimo siempre es bueno durante su hora, aunque lo pidiera otro: quien
+ * pide enlaces con tu correo no te deja sin poder cambiar la contraseña.
+ */
+export function mensajeEsperaRecuperar(segundos: number): string {
+  const cuando = segundos < 90 ? 'en un minuto' : `dentro de ${Math.ceil(segundos / 60)} minutos`;
+  return `Ya se han pedido varios enlaces para este correo. Usa el del último correo que te haya llegado (vale una hora) o vuelve a probar ${cuando}.`;
+}
+
+export const MENSAJES_RESTABLECER = {
+  NO_VALIDO: 'Este enlace no es válido o ya no sirve. Pide otro desde «¿Has olvidado la contraseña?».',
+  USADO: 'Este enlace ya se ha usado. Si necesitas cambiar la contraseña otra vez, pide otro.',
+  CADUCADO: 'Este enlace ha caducado (dura una hora). Pide otro.',
   ESPERA: 'Demasiados intentos. Espera unos minutos.',
 } as const;
 

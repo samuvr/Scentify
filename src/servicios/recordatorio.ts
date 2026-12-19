@@ -39,16 +39,24 @@ export interface AjusteRecordatorio {
 export const RECORDATORIO_POR_DEFECTO: AjusteRecordatorio = { activo: false, hora: 21, cierre: true };
 
 /**
- * La hora mas tardia que la pasada diaria alcanza todo el año.
+ * La hora mas tardia a la que puede salir el aviso.
  *
  * El cron de `vercel.json` corre una vez al dia a las 20:00 UTC (el plan
  * Hobby no admite mas): las 21:00 en invierno y las 22:00 en verano en la
- * España peninsular, que es para la que esta pensada la app. El aviso
- * sale si la hora local ya ha pasado la configurada, asi que una hora mas
- * tardia que la de esa pasada no saldria nunca. Si se cambia el cron, hay que
- * cambiar esto.
+ * España peninsular. El aviso sale si la hora local ya ha pasado la
+ * configurada, asi que una hora mas tardia que la de esa pasada no saldria
+ * nunca: el tope es 21.
+ *
+ * Con una pasada cada hora (`SCENTIFY_CRON_CADA_HORA=1`: el workflow
+ * `.github/workflows/recordatorio-cada-hora.yml`, o un cron horario en un
+ * plan Pro) el aviso sale a la hora local de cada uno, en cualquier zona, y
+ * el tope sube a las 23.
  */
-export const HORA_MAXIMA_RECORDATORIO = 21;
+export function horaMaximaSegun(cadaHora: string | undefined): number {
+  return cadaHora === '1' ? 23 : 21;
+}
+
+export const HORA_MAXIMA_RECORDATORIO = horaMaximaSegun(process.env.SCENTIFY_CRON_CADA_HORA);
 
 export { ZONA_POR_DEFECTO };
 

@@ -6,6 +6,7 @@
 import { Image } from 'expo-image';
 import { useEffect, useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import {
+  AccessibilityInfo,
   ActivityIndicator,
   Pressable,
   RefreshControl,
@@ -146,10 +147,8 @@ export function Tarjeta({
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={etiquetaAccesible}
-      onPress={() => {
-        haptico.seleccion();
-        alPulsar();
-      }}
+      // Sin haptico: abrir una tarjeta es navegar, no confirmar nada.
+      onPress={alPulsar}
       style={({ pressed }) => [estilos.tarjeta, pressed && estilos.pulsado, style]}
     >
       {children}
@@ -182,12 +181,14 @@ export function Boton({
   return (
     <Pressable
       accessibilityRole="button"
+      // Con `cargando` el texto se cambia por el indicador: la etiqueta
+      // mantiene el nombre del boton para VoiceOver/TalkBack.
+      accessibilityLabel={titulo}
       accessibilityState={{ disabled: !!inactivo, busy: !!cargando }}
       disabled={inactivo}
-      onPress={() => {
-        haptico.toque();
-        alPulsar();
-      }}
+      // Sin haptico al pulsar: se reserva para confirmar el resultado
+      // (haptico.exito/error), y asi no vibra dos veces por accion.
+      onPress={alPulsar}
       style={({ pressed }) => [
         estilos.boton,
         estilos[variante],
@@ -276,8 +277,20 @@ export function Cargando() {
 
 export function Aviso({ tipo = 'info', children }: { tipo?: 'info' | 'error' | 'hecho'; children: ReactNode }) {
   const borde = tipo === 'error' ? color.idNula : tipo === 'hecho' ? color.idTotal : color.borde;
+  const anunciar = tipo !== 'info';
+  // El rol 'alert' no hace que VoiceOver lea nada, ni crea una region viva en
+  // Android: los errores y confirmaciones se anuncian a mano al aparecer o
+  // cambiar de texto.
+  const textoAnuncio = typeof children === 'string' || typeof children === 'number' ? String(children) : null;
+  useEffect(() => {
+    if (anunciar && textoAnuncio) AccessibilityInfo.announceForAccessibility(textoAnuncio);
+  }, [anunciar, textoAnuncio]);
   return (
-    <View accessibilityRole={tipo === 'error' ? 'alert' : undefined} style={[estilos.aviso, { borderColor: borde }]}>
+    <View
+      accessibilityRole={tipo === 'error' ? 'alert' : undefined}
+      accessibilityLiveRegion={anunciar && !textoAnuncio ? 'assertive' : undefined}
+      style={[estilos.aviso, { borderColor: borde }]}
+    >
       <Text style={texto.cuerpo}>{children}</Text>
     </View>
   );
@@ -342,6 +355,9 @@ export function FotoPerfume({
     return (
       <View style={[estilos.hueco, marco]}>
         <Text
+          // El tamaño ya depende del hueco (fijo): si escalara con la letra
+          // del sistema se saldria de el.
+          allowFontScaling={false}
           style={[
             texto.subtitulo,
             { color: color.textoTenue, fontSize: Math.min(tamano, alto ?? tamano) * 0.4, lineHeight: Math.min(tamano, alto ?? tamano) * 0.5 },
@@ -399,7 +415,7 @@ const estilos = StyleSheet.create({
   peligro: { backgroundColor: 'transparent', borderColor: color.idNula },
   textoBoton: { fontSize: 16, fontWeight: '600', color: color.texto },
   chip: {
-    minHeight: 40,
+    minHeight: TACTIL,
     paddingHorizontal: espacio.m,
     justifyContent: 'center',
     borderWidth: 1,

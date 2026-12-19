@@ -5,8 +5,8 @@
  * desarrollo, la misma hoja inferior y `window.confirm`.
  */
 import { useIsFocused } from 'expo-router';
-import { useSyncExternalStore } from 'react';
-import { ActionSheetIOS, Alert, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useRef, useSyncExternalStore } from 'react';
+import { ActionSheetIOS, Alert, Animated, Easing, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
@@ -100,11 +100,31 @@ export function HojaAcciones() {
   // Cada pantalla de la pila monta la suya y las de debajo siguen montadas:
   // solo la que esta delante la enseña, o saldrian varias hojas a la vez.
   const enFoco = useIsFocused();
+  const visible = menu !== null && enFoco;
+  // Como una hoja Material: el velo aparece con un fundido (el del Modal) y
+  // solo la hoja sube desde abajo.
+  const subida = useRef(new Animated.Value(0)).current;
+  useEffect(() => {
+    if (!visible) return;
+    subida.setValue(0);
+    Animated.timing(subida, {
+      toValue: 1,
+      duration: 250,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: Platform.OS !== 'web',
+    }).start();
+  }, [visible, subida]);
   if (Platform.OS === 'ios') return null;
   return (
-    <Modal visible={menu !== null && enFoco} transparent animationType="slide" onRequestClose={cerrar} statusBarTranslucent>
+    <Modal visible={visible} transparent animationType="fade" onRequestClose={cerrar} statusBarTranslucent>
       <Pressable style={estilos.velo} onPress={cerrar} accessibilityLabel="Cerrar" accessibilityRole="button" />
-      <View style={[estilos.hoja, { paddingBottom: margen.bottom + espacio.s }]}>
+      <Animated.View
+        style={[
+          estilos.hoja,
+          { paddingBottom: margen.bottom + espacio.s },
+          { transform: [{ translateY: subida.interpolate({ inputRange: [0, 1], outputRange: [400, 0] }) }] },
+        ]}
+      >
         <View style={estilos.asa} />
         {menu?.titulo ? <Text style={[texto.etiqueta, estilos.titulo]}>{menu.titulo}</Text> : null}
         {menu?.mensaje ? <Text style={[texto.tenue, estilos.titulo]}>{menu.mensaje}</Text> : null}
@@ -129,7 +149,7 @@ export function HojaAcciones() {
         >
           <Text style={[texto.cuerpo, { color: color.textoTenue }]}>Cancelar</Text>
         </Pressable>
-      </View>
+      </Animated.View>
     </Modal>
   );
 }

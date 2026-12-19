@@ -12,7 +12,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
+import { ScrollView, StyleSheet, Text, View, type HostInstance, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Cargando, ErrorConReintento, FotoPerfume } from '~/componentes/ui';
@@ -26,6 +26,7 @@ import {
   useVocabulario,
   type EntradaLlegada,
 } from '~/pantallas/wishlist/datos';
+import { EvitarTeclado, mostrarCampoEnfocado } from '~/componentes/EvitarTeclado';
 import { conPendientes, FormularioMarcas, queFalta } from '~/pantallas/wishlist/FormularioMarcas';
 import { InsigniaPrioridad } from '~/pantallas/wishlist/piezas';
 import { ResultadoEvaluacion } from '~/pantallas/wishlist/ResultadoEvaluacion';
@@ -51,6 +52,7 @@ export default function Evaluar() {
   const params = useLocalSearchParams<{ deseoId?: string; url?: string; nombre?: string; marca?: string }>();
   const margen = useSafeAreaInsets();
   const scroll = useRef<ScrollViewInstance>(null);
+  const pie = useRef<HostInstance>(null);
   const vocabulario = useVocabulario();
 
   // Lo que se pide al servidor: lo de la URL de entrada o el enlace buscado a mano.
@@ -115,8 +117,9 @@ export default function Evaluar() {
     try {
       const r = await evaluar(completas);
       haptico.exito();
+      // La ScrollView se vuelve a montar (su `key`) y empieza arriba del todo:
+      // un scrollTo({ y: 0 }) dejaría el principio bajo la cabecera translúcida.
       setResultado(r);
-      scroll.current?.scrollTo({ y: 0, animated: false });
     } catch (e) {
       haptico.error();
       setError(e instanceof Error ? e.message : 'No se ha podido valorar. Inténtalo otra vez.');
@@ -187,147 +190,157 @@ export default function Evaluar() {
   const nombreFijo = Boolean(deseo || ficha);
 
   return (
-    <View style={estilos.pantalla}>
-      <Stack.Screen options={{ title: resultado ? 'El veredicto' : '¿Merece la pena?' }} />
-      <ScrollView
-        ref={scroll}
-        contentInsetAdjustmentBehavior="automatic"
-        contentContainerStyle={estilos.contenido}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-        automaticallyAdjustKeyboardInsets
-      >
-        {nombreFijo ? (
-          <View style={estilos.perfume}>
-            <FotoPerfume url={ficha?.fotoUrl} nombre={marcas.nombre || '?'} tamano={64} />
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={estilos.nombre} numberOfLines={2}>
-                {marcas.nombre}
-              </Text>
-              <Text style={texto.tenue}>{marcas.marca}</Text>
-            </View>
-            {deseo ? <InsigniaPrioridad prioridad={deseo.prioridad} /> : null}
-          </View>
-        ) : null}
-        {ficha && !deseo && !resultado ? (
-          <Boton
-            titulo="No es este perfume"
-            variante="fantasma"
-            style={{ alignSelf: 'flex-start', marginTop: -espacio.m }}
-            alPulsar={() => {
-              setEntrada({});
-              setBusquedaManual(false);
-              setEnlace('');
-              // Todo lo que rellenó la ficha equivocada (notas, familias,
-              // concentración, año…) se va con ella; solo queda lo marcado a mano.
-              for (const nivel of Object.keys(pendientes) as NivelNota[]) delete pendientes[nivel];
-              setMarcas((m) => ({ ...VACIAS, contextoIds: m.contextoIds }));
-            }}
-          />
-        ) : null}
-
-        {resultado ? (
-          <ResultadoEvaluacion resultado={resultado}>
-            <View style={{ gap: espacio.m }}>
-              {error ? <Aviso tipo="error">{error}</Aviso> : null}
-              <Boton
-                titulo="Lo he comprado"
-                icono={<Ionicons name="bag-check-outline" size={18} color={color.sobreAcento} />}
-                alPulsar={loHeComprado}
-              />
-              {deseo ? null : enWishlist === 'si' ? (
-                <Aviso tipo="hecho">Guardado en la wishlist.</Aviso>
-              ) : (
-                <Boton
-                  titulo="Guardar en la wishlist"
-                  variante="secundario"
-                  cargando={enWishlist === 'guardando'}
-                  alPulsar={() => void aLaWishlist()}
-                />
-              )}
-              <Boton titulo="Cambiar lo marcado" variante="fantasma" alPulsar={() => setResultado(null)} />
-            </View>
-          </ResultadoEvaluacion>
-        ) : (
-          <>
-            <Text style={texto.tenue}>
-              Marca para qué lo usarías y te digo si llena huecos de tu colección o cae donde ya vas servido. No se
-              guarda nada hasta que lo compres.
-            </Text>
-            {llegada.data?.miFrascoId ? (
-              <View style={{ gap: espacio.s }}>
-                <Aviso>Este perfume ya está en tu colección.</Aviso>
-                <Boton
-                  titulo="Ver el que tienes"
-                  variante="secundario"
-                  alPulsar={() => router.push(`/coleccion/${llegada.data?.miFrascoId}`, { withAnchor: true })}
-                />
-              </View>
-            ) : null}
-            {llegada.data?.sinFrecuencia ? (
-              <Aviso>
-                Ninguno de tus contextos tiene dicho cuántas veces lo usas a la semana, y sin eso no se puede valorar.
-                Ponlo en Tú › Ajustes.
-              </Aviso>
-            ) : null}
-            {llegada.data?.sinFrecuencia ? (
-              <Boton titulo="Ir a Ajustes" variante="secundario" alPulsar={() => router.navigate('/tu/ajustes', { withAnchor: true })} />
-            ) : null}
-
-            {nombreFijo ? null : (
-              <View style={{ gap: espacio.s }}>
-                <Campo
-                  etiqueta="Enlace de Fragrantica (opcional)"
-                  value={enlace}
-                  onChangeText={(t) => {
-                    setEnlace(t);
-                    setErrorEnlace(null);
-                  }}
-                  error={errorEnlace}
-                  placeholder="https://www.fragrantica.es/perfume/…"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  keyboardType="url"
-                  returnKeyType="search"
-                  onSubmitEditing={buscarEnlace}
-                  accessibilityLabel="Enlace de Fragrantica"
-                />
-                {enlace.trim() ? (
-                  <Boton
-                    titulo="Buscar su ficha en el catálogo"
-                    variante="secundario"
-                    cargando={llegada.isFetching}
-                    alPulsar={buscarEnlace}
-                  />
-                ) : null}
-                {busquedaManual && llegada.isError && !llegada.isFetching ? (
-                  <Aviso tipo="error">{llegada.error instanceof Error ? llegada.error.message : 'No se ha podido buscar.'}</Aviso>
-                ) : null}
-                {llegada.data && entrada.url && !ficha && !llegada.data.miFrascoId ? (
-                  <Text style={[texto.tenue, { fontSize: 13 }]}>
-                    No está en el catálogo: rellénalo a mano o con IA.
+    <EvitarTeclado
+      style={estilos.pantalla}
+      alAjustar={(arriba) => mostrarCampoEnfocado(scroll.current, pie.current, arriba)}
+    >
+      {(tecladoArriba) => (
+        <>
+          <Stack.Screen options={{ title: resultado ? 'El veredicto' : '¿Merece la pena?' }} />
+          <ScrollView
+            key={resultado ? 'veredicto' : 'formulario'}
+            ref={scroll}
+            contentInsetAdjustmentBehavior="automatic"
+            contentContainerStyle={estilos.contenido}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+          >
+            {nombreFijo ? (
+              <View style={estilos.perfume}>
+                <FotoPerfume url={ficha?.fotoUrl} nombre={marcas.nombre || '?'} tamano={64} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={estilos.nombre} numberOfLines={2}>
+                    {marcas.nombre}
                   </Text>
-                ) : null}
+                  <Text style={texto.tenue}>{marcas.marca}</Text>
+                </View>
+                {deseo ? <InsigniaPrioridad prioridad={deseo.prioridad} /> : null}
               </View>
-            )}
+            ) : null}
+            {ficha && !deseo && !resultado ? (
+              <Boton
+                titulo="No es este perfume"
+                variante="fantasma"
+                style={{ alignSelf: 'flex-start', marginTop: -espacio.m }}
+                alPulsar={() => {
+                  setEntrada({});
+                  setBusquedaManual(false);
+                  setEnlace('');
+                  // Todo lo que rellenó la ficha equivocada (notas, familias,
+                  // concentración, año…) se va con ella; solo queda lo marcado a mano.
+                  for (const nivel of Object.keys(pendientes) as NivelNota[]) delete pendientes[nivel];
+                  setMarcas((m) => ({ ...VACIAS, contextoIds: m.contextoIds }));
+                }}
+              />
+            ) : null}
 
-            <FormularioMarcas
-              marcas={marcas}
-              alCambiar={setMarcas}
-              vocabulario={vocabulario.data}
-              nombreFijo={nombreFijo}
-              pendientes={pendientes}
-            />
-          </>
-        )}
-      </ScrollView>
-      {resultado ? null : (
-        <View style={[estilos.pie, { paddingBottom: Math.max(margen.bottom, espacio.l) }]}>
-          {error ? <Aviso tipo="error">{error}</Aviso> : null}
-          <Boton titulo={valorando ? 'Valorando…' : '¿Merece la pena?'} cargando={valorando} alPulsar={() => void valorar()} />
-        </View>
+            {resultado ? (
+              <ResultadoEvaluacion resultado={resultado}>
+                <View style={{ gap: espacio.m }}>
+                  {error ? <Aviso tipo="error">{error}</Aviso> : null}
+                  <Boton
+                    titulo="Lo he comprado"
+                    icono={<Ionicons name="bag-check-outline" size={18} color={color.sobreAcento} />}
+                    alPulsar={loHeComprado}
+                  />
+                  {deseo ? null : enWishlist === 'si' ? (
+                    <Aviso tipo="hecho">Guardado en la wishlist.</Aviso>
+                  ) : (
+                    <Boton
+                      titulo="Guardar en la wishlist"
+                      variante="secundario"
+                      cargando={enWishlist === 'guardando'}
+                      alPulsar={() => void aLaWishlist()}
+                    />
+                  )}
+                  <Boton titulo="Cambiar lo marcado" variante="fantasma" alPulsar={() => setResultado(null)} />
+                </View>
+              </ResultadoEvaluacion>
+            ) : (
+              <>
+                <Text style={texto.tenue}>
+                  Marca para qué lo usarías y te digo si llena huecos de tu colección o cae donde ya vas servido. No se
+                  guarda nada hasta que lo compres.
+                </Text>
+                {llegada.data?.miFrascoId ? (
+                  <View style={{ gap: espacio.s }}>
+                    <Aviso>Este perfume ya está en tu colección.</Aviso>
+                    <Boton
+                      titulo="Ver el que tienes"
+                      variante="secundario"
+                      alPulsar={() => router.push(`/coleccion/${llegada.data?.miFrascoId}`, { withAnchor: true })}
+                    />
+                  </View>
+                ) : null}
+                {llegada.data?.sinFrecuencia ? (
+                  <Aviso>
+                    Ninguno de tus contextos tiene dicho cuántas veces lo usas a la semana, y sin eso no se puede valorar.
+                    Ponlo en Tú › Ajustes.
+                  </Aviso>
+                ) : null}
+                {llegada.data?.sinFrecuencia ? (
+                  <Boton titulo="Ir a Ajustes" variante="secundario" alPulsar={() => router.navigate('/tu/ajustes', { withAnchor: true })} />
+                ) : null}
+
+                {nombreFijo ? null : (
+                  <View style={{ gap: espacio.s }}>
+                    <Campo
+                      etiqueta="Enlace de Fragrantica (opcional)"
+                      value={enlace}
+                      onChangeText={(t) => {
+                        setEnlace(t);
+                        setErrorEnlace(null);
+                      }}
+                      error={errorEnlace}
+                      placeholder="https://www.fragrantica.es/perfume/…"
+                      autoCapitalize="none"
+                      autoCorrect={false}
+                      keyboardType="url"
+                      returnKeyType="search"
+                      onSubmitEditing={buscarEnlace}
+                      accessibilityLabel="Enlace de Fragrantica"
+                    />
+                    {enlace.trim() ? (
+                      <Boton
+                        titulo="Buscar su ficha en el catálogo"
+                        variante="secundario"
+                        cargando={llegada.isFetching}
+                        alPulsar={buscarEnlace}
+                      />
+                    ) : null}
+                    {busquedaManual && llegada.isError && !llegada.isFetching ? (
+                      <Aviso tipo="error">{llegada.error instanceof Error ? llegada.error.message : 'No se ha podido buscar.'}</Aviso>
+                    ) : null}
+                    {llegada.data && entrada.url && !ficha && !llegada.data.miFrascoId ? (
+                      <Text style={[texto.tenue, { fontSize: 13 }]}>
+                        No está en el catálogo: rellénalo a mano o con IA.
+                      </Text>
+                    ) : null}
+                  </View>
+                )}
+
+                <FormularioMarcas
+                  marcas={marcas}
+                  alCambiar={setMarcas}
+                  vocabulario={vocabulario.data}
+                  nombreFijo={nombreFijo}
+                  pendientes={pendientes}
+                />
+              </>
+            )}
+          </ScrollView>
+          {resultado ? null : (
+            <View
+              ref={pie}
+              style={[estilos.pie, { paddingBottom: tecladoArriba ? espacio.m : Math.max(margen.bottom, espacio.l) }]}
+            >
+              {error ? <Aviso tipo="error">{error}</Aviso> : null}
+              <Boton titulo={valorando ? 'Valorando…' : '¿Merece la pena?'} cargando={valorando} alPulsar={() => void valorar()} />
+            </View>
+          )}
+        </>
       )}
-    </View>
+    </EvitarTeclado>
   );
 }
 

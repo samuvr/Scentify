@@ -4,6 +4,7 @@
  * desde dentro de la app.
  */
 import { router } from 'expo-router';
+import { useRef, useState } from 'react';
 import { api, esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { useSesion } from '~/sesion/sesion';
@@ -15,6 +16,10 @@ import { Fila, Grupo, Lienzo } from '~/pantallas/tu/piezas';
 export default function Cuenta() {
   const yo = useYo();
   const { salir, olvidarTodo } = useSesion();
+  // Cerrar todas las sesiones va por red: se ve que esta en marcha y no se
+  // puede lanzar dos veces (con mala cobertura tarda segundos).
+  const [cerrando, setCerrando] = useState(false);
+  const cerrandoRef = useRef(false);
 
   function cerrarSesion() {
     abrirMenu({
@@ -32,7 +37,10 @@ export default function Cuenta() {
         {
           texto: 'Cerrar sesión en todos los dispositivos',
           destructiva: true,
-          accion: () =>
+          accion: () => {
+            if (cerrandoRef.current) return;
+            cerrandoRef.current = true;
+            setCerrando(true);
             void api('DELETE', '/sesion?todas=1')
               .then(async () => {
                 haptico.exito();
@@ -47,7 +55,12 @@ export default function Cuenta() {
                       ? e.message
                       : 'Inténtalo de nuevo.',
                 ),
-              ),
+              )
+              .finally(() => {
+                cerrandoRef.current = false;
+                setCerrando(false);
+              });
+          },
         },
       ],
     });
@@ -65,7 +78,15 @@ export default function Cuenta() {
       </Grupo>
 
       <Grupo>
-        <Fila icono="log-out-outline" titulo="Cerrar sesión" destructiva accesorio="nada" alPulsar={cerrarSesion} />
+        <Fila
+          icono="log-out-outline"
+          titulo="Cerrar sesión"
+          valor={cerrando ? 'Cerrando todas…' : null}
+          desactivada={cerrando}
+          destructiva
+          accesorio="nada"
+          alPulsar={cerrarSesion}
+        />
       </Grupo>
 
       <Grupo

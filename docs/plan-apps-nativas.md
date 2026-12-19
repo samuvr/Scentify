@@ -139,7 +139,7 @@ caché local y cola sin conexión, ubicación automática, push, cámara, compar
 la app, borrado de cuenta. TestFlight externo y prueba cerrada en Google Play desde
 el primer día (para que corran los 14 días).
 
-**Fase 3. Antes de publicar**: recuperar contraseña, quitar fotos de Fragrantica,
+**Fase 3. Antes de publicar**: recuperar contraseña (hecho: falta configurar Resend), quitar fotos de Fragrantica,
 cron por zonas horarias (cada hora), registro de errores (Sentry), fichas de las
 tiendas.
 

@@ -7,8 +7,20 @@
  *
  * `<HojaAcciones />` va una vez en la pila de la pestaña.
  */
-import { useSyncExternalStore } from 'react';
-import { ActionSheetIOS, Alert, Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { type ReactNode, useEffect, useRef, useSyncExternalStore } from 'react';
+import {
+  ActionSheetIOS,
+  Alert,
+  Animated,
+  Easing,
+  Modal,
+  Platform,
+  Pressable,
+  StyleSheet,
+  Text,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, TACTIL, texto } from '~/tema';
@@ -108,7 +120,12 @@ export function elegir(
   );
 }
 
-/** La hoja inferior de Android y de la web. En iOS no pinta nada. */
+/**
+ * La hoja inferior de Android y de la web. En iOS no pinta nada.
+ *
+ * El Modal entra y sale con un fundido (el velo se oscurece en su sitio, como
+ * el scrim de Material) y solo la hoja sube desde abajo.
+ */
 export function HojaAcciones() {
   const menu = useSyncExternalStore(
     (oyente) => {
@@ -118,45 +135,72 @@ export function HojaAcciones() {
     () => menuAbierto,
   );
   const margen = useSafeAreaInsets();
+  // Mientras se funde al cerrar, la hoja sigue enseñando lo que tenía.
+  const ultimo = useRef<Menu | null>(null);
+  // Cada apertura vuelve a montar la hoja para que suba otra vez.
+  const abiertoAntes = useRef(false);
+  const aperturas = useRef(0);
+  if (menu && !abiertoAntes.current) aperturas.current += 1;
+  abiertoAntes.current = menu !== null;
+  if (menu) ultimo.current = menu;
   if (Platform.OS === 'ios') return null;
+  const contenido = menu ?? ultimo.current;
   return (
     <Modal
       visible={menu !== null}
       transparent
-      animationType="slide"
+      animationType="fade"
       statusBarTranslucent
       navigationBarTranslucent
       onRequestClose={cerrar}
     >
       <Pressable style={estilos.velo} onPress={cerrar} accessibilityLabel="Cerrar" />
-      <View style={[estilos.hoja, { paddingBottom: margen.bottom + espacio.s }]}>
-        {menu?.titulo || menu?.mensaje ? (
-          <View style={estilos.cabecera}>
-            {menu.titulo ? <Text style={estilos.titulo}>{menu.titulo}</Text> : null}
-            {menu.mensaje ? <Text style={texto.tenue}>{menu.mensaje}</Text> : null}
-          </View>
-        ) : null}
-        {menu?.opciones.map((o) => (
-          <Pressable
-            key={o.texto}
-            accessibilityRole="button"
-            android_ripple={{ color: color.superficieAlta }}
-            style={({ pressed }) => [estilos.opcion, pressed && Platform.OS === 'web' && { opacity: 0.7 }]}
-            onPress={() => {
-              cerrar();
-              haptico.seleccion();
-              o.accion();
-            }}
-          >
-            <Text style={[texto.cuerpo, o.destructiva && { color: color.idNula }]}>{o.texto}</Text>
+      <HojaQueSube key={aperturas.current}>
+        <View style={[estilos.hoja, { paddingBottom: margen.bottom + espacio.s }]}>
+          {contenido?.titulo || contenido?.mensaje ? (
+            <View style={estilos.cabecera}>
+              {contenido.titulo ? <Text style={estilos.titulo}>{contenido.titulo}</Text> : null}
+              {contenido.mensaje ? <Text style={texto.tenue}>{contenido.mensaje}</Text> : null}
+            </View>
+          ) : null}
+          {contenido?.opciones.map((o) => (
+            <Pressable
+              key={o.texto}
+              accessibilityRole="button"
+              android_ripple={{ color: color.superficieAlta }}
+              style={({ pressed }) => [estilos.opcion, pressed && Platform.OS === 'web' && { opacity: 0.7 }]}
+              onPress={() => {
+                if (!menu) return;
+                cerrar();
+                haptico.seleccion();
+                o.accion();
+              }}
+            >
+              <Text style={[texto.cuerpo, o.destructiva && { color: color.idNula }]}>{o.texto}</Text>
+            </Pressable>
+          ))}
+          <Pressable accessibilityRole="button" style={estilos.opcion} onPress={cerrar}>
+            <Text style={[texto.cuerpo, { color: color.textoTenue }]}>Cancelar</Text>
           </Pressable>
-        ))}
-        <Pressable accessibilityRole="button" style={estilos.opcion} onPress={cerrar}>
-          <Text style={[texto.cuerpo, { color: color.textoTenue }]}>Cancelar</Text>
-        </Pressable>
-      </View>
+        </View>
+      </HojaQueSube>
     </Modal>
   );
+}
+
+/** Sube desde fuera de la pantalla al montarse (se vuelve a montar en cada apertura). */
+function HojaQueSube({ children }: { children: ReactNode }) {
+  const { height } = useWindowDimensions();
+  const desplazamiento = useRef(new Animated.Value(height)).current;
+  useEffect(() => {
+    Animated.timing(desplazamiento, {
+      toValue: 0,
+      duration: 250,
+      easing: Easing.out(Easing.cubic),
+      useNativeDriver: Platform.OS !== 'web',
+    }).start();
+  }, [desplazamiento]);
+  return <Animated.View style={{ transform: [{ translateY: desplazamiento }] }}>{children}</Animated.View>;
 }
 
 const estilos = StyleSheet.create({

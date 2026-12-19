@@ -8,6 +8,7 @@
 import DateTimePicker, { DateTimePickerAndroid } from '@react-native-community/datetimepicker';
 import { createElement, useState } from 'react';
 import { Modal, Platform, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { color, espacio, TACTIL, texto } from '~/tema';
 import { haptico } from './hapticos';
 import { Boton } from './ui';
@@ -136,8 +137,10 @@ export function CampoFecha({
 
       {Platform.OS === 'ios' ? (
         <Modal visible={abierto} transparent animationType="slide" onRequestClose={() => setAbierto(false)}>
-          <Pressable style={estilos.velo} onPress={() => setAbierto(false)} accessibilityLabel="Cerrar" />
-          <View style={estilos.hoja}>
+          <Pressable style={estilos.velo} onPress={() => setAbierto(false)} accessibilityRole="button" accessibilityLabel="Cerrar" />
+          {/* Margen medido en nativo: en las hojas de las pestañas el del contexto
+              incluye la barra de pestañas, y el Modal ocupa toda la pantalla. */}
+          <SafeAreaView edges={{ bottom: 'additive' }} style={[estilos.hoja, { paddingBottom: espacio.l }]}>
             <DateTimePicker
               value={provisional}
               mode="date"
@@ -155,7 +158,7 @@ export function CampoFecha({
                 setAbierto(false);
               }}
             />
-          </View>
+          </SafeAreaView>
         </Modal>
       ) : null}
     </View>
@@ -178,7 +181,6 @@ const estilos = StyleSheet.create({
   hoja: {
     backgroundColor: color.superficie,
     padding: espacio.l,
-    paddingBottom: espacio.xxl,
     gap: espacio.m,
   },
 });

@@ -39,6 +39,47 @@ POST /api/v1/sesion
 - 403 `REGISTRO_CERRADO` o `CODIGO_INVITACION`, según cómo esté configurado
   el registro.
 
+### Contraseña olvidada
+
+Las dos rutas son públicas (sin token).
+
+```http
+POST /api/v1/recuperar
+{ "email": "ana@ejemplo.com" }
+
+202 { "mensaje": "Si hay una cuenta con ese correo, te hemos mandado un enlace…" }
+```
+
+- Responde **202 con el mismo mensaje exista o no la cuenta**, y tarda lo mismo
+  (hay un tiempo mínimo de respuesta de ~1 s): no sirve para saber quién tiene
+  cuenta. Solo 400 `DATOS_NO_VALIDOS` si el correo está mal escrito y 429 al
+  pasarse del límite (3 por correo y hora, 10 por IP), con `reintentarEn` en
+  segundos. Como pedir uno anula el anterior, el último correo que haya llegado
+  sigue valiendo mientras dure el límite: el mensaje del 429 lo recuerda.
+- Si hay cuenta, le llega un correo con `{SCENTIFY_URL}/restablecer?token=…`
+  (`SCENTIFY_URL` es obligatoria en producción; solo en desarrollo se usa el
+  origen de la petición). El enlace caduca en una hora,
+  sirve una sola vez y pedir otro anula el anterior. En la base solo queda el
+  SHA-256 del token.
+- El cambio se hace en la web, desde el enlace. La app solo pide el correo.
+
+```http
+POST /api/v1/restablecer
+{ "token": "…", "password": "nueva contraseña" }
+
+204
+```
+
+- La contraseña sigue la regla del registro (8 caracteres o más).
+- Cierra **todas** las sesiones de la cuenta: las cookies de la web y los tokens
+  de la app (con sus avisos). Tras el cambio, los tokens anteriores dan 401.
+- Errores: 400 `DATOS_NO_VALIDOS` (contraseña corta, o `token`/`password` que no
+  son texto), 400 `ENLACE_NO_VALIDO` (no existe, se anuló al pedir otro, vacío o
+  demasiado largo), 410 `ENLACE_USADO`, 410 `ENLACE_CADUCADO` y 429
+  `DEMASIADOS_INTENTOS`.
+- Si el cambio falla a medias (la base), el enlace no queda gastado: se puede
+  reintentar con el mismo.
+
 `GET /api/v1/yo` → `{ id, email }`.
 
 `DELETE /api/v1/yo` con `{ "password": "…" }` **borra la cuenta** y todo lo suyo
@@ -73,10 +114,12 @@ Todos los errores tienen la misma forma:
 | 400 | `DATOS_NO_VALIDOS` | El cuerpo o la consulta no cumplen el esquema (`campo` dice cuál), o el cuerpo no es JSON. |
 | 401 | `NO_AUTENTICADO` / `CREDENCIALES_INCORRECTAS` | Falta el token o no vale, o el email y la contraseña no coinciden. |
 | 403 | `REGISTRO_CERRADO` / `CODIGO_INVITACION` / `PROHIBIDO` | |
+| 400 | `ENLACE_NO_VALIDO` | El enlace de restablecer la contraseña no existe o se ha anulado. |
 | 404 | `NO_ENCONTRADO` | No existe **o no es de esta cuenta**: nunca se distingue entre los dos casos. |
 | 409 | `DUPLICADO` / `CONFLICTO` | En un perfume duplicado, la respuesta trae el `perfumeId` del que ya tienes. |
+| 410 | `ENLACE_USADO` / `ENLACE_CADUCADO` | El enlace de restablecer la contraseña ya se usó o pasó su hora. |
 | 422 | `DATOS_NO_VALIDOS` | El formato es válido pero la regla de negocio no se cumple (p. ej., umbrales desordenados; `motivo` dice cuál). |
-| 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar, registrarse o confirmar con la contraseña. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
+| 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar, registrarse o confirmar con la contraseña, o demasiadas peticiones de enlace para cambiarla. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
 | 500 | `ERROR_INTERNO` | Se registra en el servidor; el mensaje es genérico. |
 
 ## Pantallas (lectura)
@@ -167,7 +210,7 @@ ve ni toca lo de la otra. Se saltan solas si no hay `DATABASE_URL`.
 
 ## Límite de intentos
 
-`POST /sesion`, `POST /registro` y `DELETE /yo` apuntan cada intento antes de
+`POST /sesion`, `POST /registro`, `POST /recuperar`, `POST /restablecer` y `DELETE /yo` apuntan cada intento antes de
 comprobarlo (`src/servicios/intentos.ts`; así no se cuelan muchos a la vez) y,
 pasado el límite, contestan 429 sin comprobar nada. Un intento rechazado no
 alarga la espera.
@@ -179,6 +222,9 @@ alarga la espera.
 | Entrar | la cuenta, desde cualquier sitio | 50 fallos en 15 min. No se aplica desde un sitio donde el dueño entró bien en el último día: si no, cualquiera que sepa su correo podría dejarle fuera. |
 | Registrarse | la IP | 10 códigos malos o correos ya usados en 1 h. Sin tope global (cerraría el registro a todos); por eso el código de invitación debe ser largo. |
 | Borrar la cuenta | la cuenta | 5 contraseñas malas en 15 min |
+| Pedir el enlace (`/recuperar`) | el correo | 3 peticiones en 1 h, haya o no cuenta (cada una manda un correo: cuentan todas, no solo los fallos) |
+| Pedir el enlace (`/recuperar`) | la IP | 10 peticiones en 1 h |
+| Usar el enlace (`/restablecer`) | la IP | 20 enlaces que no valen en 15 min |
 
 Una IPv6 cuenta por su /64. Si algo falla en el servidor tras apuntar el intento,
 no cuenta como fallo.
@@ -188,7 +234,6 @@ un día.
 
 ## Pendiente
 
-- Recuperar la contraseña (fase 3, antes de abrir al público).
 - El resumen de la evaluación y las descripciones del análisis vienen ya en
   español del servidor; si algún día hay más idiomas, la app tendrá que
   montarlas con los campos que las acompañan.

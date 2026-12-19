@@ -66,6 +66,9 @@ export function FormularioMarcas({
             value={marcas.nombre}
             onChangeText={(nombre) => cambiar({ nombre, fichaId: null })}
             autoCapitalize="words"
+            autoCorrect={false}
+            spellCheck={false}
+            autoComplete="off"
             accessibilityLabel="Nombre"
           />
           <Campo
@@ -73,6 +76,9 @@ export function FormularioMarcas({
             value={marcas.marca}
             onChangeText={(marca) => cambiar({ marca, fichaId: null })}
             autoCapitalize="words"
+            autoCorrect={false}
+            spellCheck={false}
+            autoComplete="off"
             accessibilityLabel="Marca"
           />
         </View>
