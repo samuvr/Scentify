@@ -48,14 +48,14 @@ La lógica de dominio pura se comparte con la web desde `../src/dominio`
 
 Pendiente de la fase 0 (cuentas de Apple y Google):
 
-1. `npx eas-cli@latest init` — crea el proyecto y escribe `extra.eas.projectId`
+1. ~~`npx eas-cli@latest init`~~ (hecho) — crea el proyecto y escribe `extra.eas.projectId`
    en `app.json`. Sin él los avisos no se registran (en desarrollo no pasa nada).
 2. Cambiar `ios.bundleIdentifier` y `android.package` (ahora `app.scentify`,
    provisional) por los definitivos.
 3. Subir la clave de APNs y la de FCM con `npx eas-cli@latest credentials`;
    el servidor manda los avisos por la API de Expo (`EXPO_ACCESS_TOKEN` en Vercel).
-4. `EXPO_PUBLIC_API_URL` en el entorno de EAS (`eas env:create`) con la URL de
-   producción.
+4. `EXPO_PUBLIC_API_URL` va en cada perfil de `eas.json` (la URL de
+   producción; no es secreta).
 5. `npx eas-cli@latest build --profile preview` y repartir el enlace; para las
    tiendas, `--profile production` y `eas submit`.
 
