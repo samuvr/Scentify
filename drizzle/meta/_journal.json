@@ -302,6 +302,13 @@
       "when": 1797960568243,
       "tag": "0042_llamada_ia",
       "breakpoints": true
+    },
+    {
+      "idx": 43,
+      "version": "7",
+      "when": 1797965624045,
+      "tag": "0043_llamada_ia_sin_dueno",
+      "breakpoints": true
     }
   ]
 }

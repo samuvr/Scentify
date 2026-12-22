@@ -1,12 +1,13 @@
 /**
  * El perfume que se quiere no esta en Scentify: se da de alta como al añadirlo
- * a la coleccion (con el prompt para la IA), pero solo se crea su ficha.
+ * a la coleccion (con la IA o con su prompt), pero solo se crea su ficha.
  */
 import { redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import { VALORES_VACIOS } from '@/componentes/valores-perfume';
 import { usuarioActual } from '@/servicios/auth';
 import { listarContextos, listarFamilias, listarNotas } from '@/servicios/consultas';
+import { opcionesIa } from '@/servicios/ia/config';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Perfume nuevo' };
@@ -21,7 +22,8 @@ export default async function PaginaFichaNueva({
   const userId = await usuarioActual();
   if (!userId) redirect('/login');
   const { nombre, marca, volver } = await searchParams;
-  const [contextos, familias, notas] = await Promise.all([
+  const [ia, contextos, familias, notas] = await Promise.all([
+    opcionesIa(userId),
     listarContextos(userId),
     listarFamilias(),
     listarNotas(),
@@ -37,6 +39,7 @@ export default async function PaginaFichaNueva({
         </p>
       </header>
       <FormularioPerfume
+        ia={ia}
         // Solo los parametros: el destino es siempre la pantalla del deseo.
         paraWishlist={{ alElegir: `/mas/wishlist/nuevo${volver ? `?${new URLSearchParams(volver)}` : ''}` }}
         iniciales={{ ...VALORES_VACIOS, nombre: nombre ?? '', marca: marca ?? '' }}

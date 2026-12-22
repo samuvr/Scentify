@@ -6,6 +6,8 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import type { Consumo } from '@/dominio/coste-ia';
 import type { LlamadaIa, ValoracionFicha } from '@/dominio/estadisticas-ia';
+import { normalizar } from '@/dominio/texto';
+import { esAdmin } from '../admin';
 import type { FichaDePrompt } from '@/dominio/ficha-por-prompt';
 import { configIa, ErrorIa } from './config';
 
@@ -22,6 +24,25 @@ export async function usadasHoy(userId: string, tipo: 'FOTO' | 'FICHA'): Promise
   return fila?.n ?? 0;
 }
 
+/** Lo que se cuenta por una llamada que aun no ha dicho cuanto ha costado. Por arriba. */
+const RESERVA = { FOTO: 0.002, FICHA: 0.03 };
+
+/** Dolares gastados hoy entre todos, con lo que esta en marcha. */
+export async function gastadoHoy(): Promise<number> {
+  const [fila] = await crearDb()
+    .select({
+      total: sql<number>`coalesce(sum(coalesce(${t.coste}, case when ${t.tipo} = 'FOTO' then ${RESERVA.FOTO}::float8 else ${RESERVA.FICHA}::float8 end)), 0)::float8`,
+    })
+    .from(t)
+    .where(esDeHoy);
+  return Number(fila?.total ?? 0);
+}
+
+export async function topesDe(userId: string) {
+  const c = configIa();
+  return (await esAdmin(userId)) ? c.topesAdmin : c.topes;
+}
+
 /**
  * Apunta la llamada antes de hacerla y comprueba el tope contandola ya. Asi
  * dos peticiones a la vez no se cuelan las dos por el ultimo hueco: en el peor
@@ -33,13 +54,21 @@ export async function reservarLlamada(
 ): Promise<string> {
   const db = crearDb();
   const [fila] = await db.insert(t).values({ userId, ...datos }).returning({ id: t.id });
-  const tope = configIa().topes[datos.tipo];
-  if ((await usadasHoy(userId, datos.tipo)) > tope) {
+  const [topes, usadas, gastado] = await Promise.all([
+    topesDe(userId),
+    usadasHoy(userId, datos.tipo),
+    gastadoHoy(),
+  ]);
+  const tope = topes[datos.tipo];
+  const motivo =
+    usadas > tope
+      ? `Has llegado al tope de hoy (${tope} ${datos.tipo === 'FOTO' ? 'fotos' : 'fichas'}). Mañana se reinicia.`
+      : gastado > configIa().topeGasto
+        ? 'La IA de Scentify ha llegado a su límite de hoy. Mañana vuelve a funcionar.'
+        : null;
+  if (motivo) {
     await db.delete(t).where(eq(t.id, fila!.id));
-    throw new ErrorIa(
-      'TOPE',
-      `Has llegado al tope de hoy (${tope} ${datos.tipo === 'FOTO' ? 'fotos' : 'fichas'}). Mañana se reinicia.`,
-    );
+    throw new ErrorIa('TOPE', motivo);
   }
   return fila!.id;
 }
@@ -111,6 +140,28 @@ export async function fichaDeComparacion(id: string) {
     .where(and(eq(t.id, id), eq(t.origen, 'COMPARACION'), eq(t.estado, 'OK')));
   if (!fila?.resultado) return null;
   return { ...fila, ficha: fila.resultado as Omit<FichaDePrompt, 'contextoIds'> };
+}
+
+/**
+ * El resumen y las fuentes de una ficha buscada con la IA de la app. Se leen
+ * de lo registrado y no de lo que mande el navegador: la ficha es de todos, y
+ * nadie debe poder colar en ella un texto o un enlace. Solo valen las propias
+ * y para ese perfume; si no cuadra, el alta sigue sin ellas.
+ */
+export async function procedenciaDeFicha(
+  userId: string,
+  id: string | null | undefined,
+  nombre: string,
+): Promise<{ resumen?: string; fuentes?: string[] }> {
+  if (!id) return {};
+  const [fila] = await crearDb()
+    .select({ nombre: t.nombre, resultado: t.resultado })
+    .from(t)
+    .where(and(eq(t.id, id), eq(t.userId, userId), eq(t.tipo, 'FICHA'), eq(t.estado, 'OK')));
+  const ficha = fila?.resultado as Pick<FichaDePrompt, 'nombre' | 'resumen' | 'fuentes'> | null | undefined;
+  if (!ficha) return {};
+  const suyo = [fila!.nombre, ficha.nombre].some((n) => n && normalizar(n) === normalizar(nombre));
+  return suyo ? { resumen: ficha.resumen ?? undefined, fuentes: ficha.fuentes } : {};
 }
 
 /** Todas las llamadas de la prueba, de la mas reciente, sin el resultado entero. */

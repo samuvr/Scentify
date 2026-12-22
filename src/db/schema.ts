@@ -778,9 +778,11 @@ export const llamadaIa = pgTable(
   'llamada_ia',
   {
     id: uuid('id').primaryKey().defaultRandom(),
-    userId: uuid('user_id')
-      .notNull()
-      .references(() => usuario.id, { onDelete: 'cascade' }),
+    /**
+     * Null si se borro la cuenta: la llamada se queda sin dueño, porque lo ya
+     * gastado cuenta para el tope del dia aunque quien lo gasto se vaya.
+     */
+    userId: uuid('user_id').references(() => usuario.id, { onDelete: 'set null' }),
     tipo: text('tipo').$type<'FOTO' | 'FICHA'>().notNull(),
     origen: text('origen').$type<'FOTO' | 'FORMULARIO' | 'COMPARACION'>().notNull(),
     modelo: text('modelo').notNull(),

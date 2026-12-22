@@ -22,6 +22,7 @@ import type { ParecidosLeidos } from '@/dominio/parecidos';
 import { claveBusqueda, normalizar } from '@/dominio/texto';
 import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
 import { esAdmin } from './admin';
+import { procedenciaDeFicha } from './ia/registro';
 
 export interface NotaDeEntrada {
   nombre: string;
@@ -58,7 +59,9 @@ export interface DatosPerfume {
    * trae) no borra el de una lectura anterior.
    */
   parecidos?: ParecidosLeidos | null;
-  /** De la busqueda con IA. Solo se guardan si quien da de alta administra. */
+  /** La busqueda con IA de la que sale: ver `procedenciaDeFicha`. */
+  llamadaIaId?: string;
+  /** Nunca de fuera: los pone `conProcedencia` o quien administra al comparar. */
   resumen?: string;
   fuentes?: string[];
   notas: NotaDeEntrada[];
@@ -79,6 +82,7 @@ export type DatosFicha = Pick<
   | 'anioLanzamiento'
   | 'fragranticaUrl'
   | 'parecidos'
+  | 'llamadaIaId'
   | 'resumen'
   | 'fuentes'
   | 'notas'
@@ -404,16 +408,17 @@ async function sobrescribirFicha(fichaId: string, datos: DatosFicha): Promise<st
   return fichaId;
 }
 
+/** Añade el resumen y las fuentes de la busqueda con IA, si la hubo. */
+async function conProcedencia<D extends DatosFicha>(userId: string, datos: D): Promise<D> {
+  return { ...datos, ...(await procedenciaDeFicha(userId, datos.llamadaIaId, datos.nombre)) };
+}
+
 /**
  * Busca la ficha por su clave y, si no existe, la crea. Si existe solo rellena
  * lo que le falte. Es la via del alta.
  */
 export async function resolverFicha(userId: string, entrada: DatosFicha): Promise<string> {
-  // El resumen y las fuentes los ven todos: de momento solo los pone quien
-  // administra, que es quien tiene la busqueda con IA.
-  const datos = (await esAdmin(userId))
-    ? entrada
-    : { ...entrada, resumen: undefined, fuentes: undefined };
+  const datos = await conProcedencia(userId, entrada);
   const existente = await fichaConLaMismaClave(datos);
   if (existente) {
     await completarFicha(userId, existente, datos);
@@ -584,7 +589,7 @@ export async function crearPerfume(userId: string, entrada: DatosPerfume): Promi
   const fichaId = !datos.fichaId
     ? await resolverFicha(userId, datos)
     : (await esAdmin(userId))
-      ? await sobrescribirFicha(datos.fichaId, datos)
+      ? await sobrescribirFicha(datos.fichaId, await conProcedencia(userId, datos))
       : datos.fichaId;
 
   const db = crearDb();
@@ -622,7 +627,7 @@ export async function actualizarPerfume(
   if (!frasco) throw new ErrorValidacion('Perfume no encontrado.');
 
   const fichaFinal = (await esAdmin(userId))
-    ? await sobrescribirFicha(frasco.fichaId, datos)
+    ? await sobrescribirFicha(frasco.fichaId, await conProcedencia(userId, datos))
     : frasco.fichaId;
   if (fichaFinal !== frasco.fichaId) {
     await db
