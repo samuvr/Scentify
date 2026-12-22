@@ -5,8 +5,8 @@
  * Cada lote es un fichero JSON en `datos/catalogo/` con una lista de fichas en
  * el mismo formato que contesta el agente del alta por prompt (ver
  * `ficha-por-prompt.ts`), sin los contextos, que son de cada usuario. Las
- * fichas se escriben a partir de lo que publican las marcas y las tiendas;
- * nunca se copian votos ni textos de Fragrantica.
+ * fichas se escriben a partir de lo que publican las marcas, las tiendas y
+ * Fragrantica; nunca se copian sus votos ni sus textos.
  *
  * Aqui se valida un lote con mas exigencia que una respuesta pegada a mano
  * (en el catalogo no hay nadie revisando el formulario antes de guardar) y se
@@ -163,7 +163,6 @@ export function leerLote(texto: string): LecturaLote {
     if (f.concentracion === 'OTRO') problemas.push('concentración no reconocida');
     if (f.descartado.length > 0) problemas.push(`no se entiende: ${f.descartado.join(', ')}`);
     if (f.fuentes.length === 0) problemas.push('sin fuentes');
-    if (f.fuentes.some((u) => /fragrantica\./i.test(u))) problemas.push('Fragrantica no vale como fuente');
     if (problemas.length > 0) {
       errores.push(`${quien}: ${problemas.join('; ')}.`);
       return;

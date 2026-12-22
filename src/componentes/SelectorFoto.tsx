@@ -11,15 +11,28 @@
  * «quitarla» y un data URL es la nueva.
  */
 import { useRef, useState } from 'react';
-import { LADO_FOTO, MAXIMO_FOTO } from '@/dominio/foto';
+import { LADO_FOTO, LADO_FOTO_IA, MAXIMO_FOTO, MAXIMO_FOTO_IA } from '@/dominio/foto';
 
-export async function reducirFoto(archivo: File): Promise<string> {
+/** La foto que se guarda. */
+export const reducirFoto = (archivo: File) =>
+  reducir(archivo, LADO_FOTO, MAXIMO_FOTO, [0.82, 0.7, 0.55]);
+
+/** La que se manda a la IA para leer la etiqueta: mas grande, y no se guarda. */
+export const reducirFotoParaIa = (archivo: File) =>
+  reducir(archivo, LADO_FOTO_IA, MAXIMO_FOTO_IA, [0.85, 0.7, 0.55]);
+
+async function reducir(
+  archivo: File,
+  lado: number,
+  maximo: number,
+  calidades: number[],
+): Promise<string> {
   const url = URL.createObjectURL(archivo);
   try {
     const imagen = new Image();
     imagen.src = url;
     await imagen.decode();
-    const escala = Math.min(1, LADO_FOTO / Math.max(imagen.naturalWidth, imagen.naturalHeight));
+    const escala = Math.min(1, lado / Math.max(imagen.naturalWidth, imagen.naturalHeight));
     const lienzo = document.createElement('canvas');
     lienzo.width = Math.max(1, Math.round(imagen.naturalWidth * escala));
     lienzo.height = Math.max(1, Math.round(imagen.naturalHeight * escala));
@@ -29,9 +42,9 @@ export async function reducirFoto(archivo: File): Promise<string> {
     ctx.fillStyle = '#fff';
     ctx.fillRect(0, 0, lienzo.width, lienzo.height);
     ctx.drawImage(imagen, 0, 0, lienzo.width, lienzo.height);
-    for (const calidad of [0.82, 0.7, 0.55]) {
+    for (const calidad of calidades) {
       const dataUrl = lienzo.toDataURL('image/jpeg', calidad);
-      if (dataUrl.length <= MAXIMO_FOTO) return dataUrl;
+      if (dataUrl.length <= maximo) return dataUrl;
     }
     throw new Error('Demasiado grande');
   } finally {

@@ -63,6 +63,9 @@ export default async function PaginaAdmin() {
         <Link href="/admin/umbrales" className="boton-secundario w-full text-sm">
           Umbrales de temperatura
         </Link>
+        <Link href="/admin/prueba-ia" className="boton-secundario w-full text-sm">
+          Prueba de IA
+        </Link>
       </section>
 
       <ColumnasPorSemana

@@ -20,6 +20,7 @@ import {
   check,
   date,
   decimal,
+  doublePrecision,
   index,
   integer,
   jsonb,
@@ -36,6 +37,7 @@ import {
 } from 'drizzle-orm/pg-core';
 // Relativa y solo de tipo: drizzle-kit carga este fichero sin los alias de tsconfig.
 import type { ParecidosLeidos } from '../dominio/parecidos';
+import type { ValoracionFicha } from '../dominio/estadisticas-ia';
 
 /* ------------------------------------------------------------------ enums */
 
@@ -763,6 +765,58 @@ export const climaDiario = pgTable(
     obtenidoEn: timestamp('obtenido_en', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ name: 'pk_clima_diario', columns: [t.lat, t.lon, t.fecha] })],
+);
+
+/* --------------------------------------------------------------------- ia */
+
+/**
+ * Cada llamada a la IA del alta: leer una foto o buscar una ficha. Sirve para
+ * el tope diario (la fila se crea ANTES de llamar) y para medir acierto y
+ * coste en `/admin/prueba-ia`. Nunca se guarda la foto ni ninguna clave.
+ */
+export const llamadaIa = pgTable(
+  'llamada_ia',
+  {
+    id: uuid('id').primaryKey().defaultRandom(),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => usuario.id, { onDelete: 'cascade' }),
+    tipo: text('tipo').$type<'FOTO' | 'FICHA'>().notNull(),
+    origen: text('origen').$type<'FOTO' | 'FORMULARIO' | 'COMPARACION'>().notNull(),
+    modelo: text('modelo').notNull(),
+    estado: text('estado').$type<'EN_CURSO' | 'OK' | 'ERROR'>().notNull().default('EN_CURSO'),
+    /** Lo leido en la foto, o el perfume que se pidio buscar. */
+    nombre: text('nombre'),
+    marca: text('marca'),
+    concentracion: text('concentracion'),
+    /** La lectura de la foto o la ficha generada, tal como se enseño. */
+    resultado: jsonb('resultado'),
+    /** Las fichas del catalogo que se ofrecieron, por nombre. */
+    candidatos: text('candidatos').array(),
+    tokensEntrada: integer('tokens_entrada').notNull().default(0),
+    tokensCacheLectura: integer('tokens_cache_lectura').notNull().default(0),
+    tokensCacheEscritura: integer('tokens_cache_escritura').notNull().default(0),
+    tokensSalida: integer('tokens_salida').notNull().default(0),
+    busquedas: integer('busquedas').notNull().default(0),
+    paginas: integer('paginas').notNull().default(0),
+    ms: integer('ms'),
+    /** Dolares, estimado con los precios de `coste-ia.ts` del momento. */
+    coste: doublePrecision('coste'),
+    error: text('error'),
+    /** Lo que marca quien prueba. Null, sin marcar. */
+    aciertoMarca: boolean('acierto_marca'),
+    aciertoNombre: boolean('acierto_nombre'),
+    aciertoConcentracion: boolean('acierto_concentracion'),
+    enCandidatos: boolean('en_candidatos'),
+    valoracion: text('valoracion').$type<ValoracionFicha>(),
+    nota: text('nota'),
+    creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    check('ck_llamada_ia_tipo', sql`${t.tipo} in ('FOTO', 'FICHA')`),
+    check('ck_llamada_ia_estado', sql`${t.estado} in ('EN_CURSO', 'OK', 'ERROR')`),
+    index('idx_llamada_ia_tope').on(t.userId, t.tipo, t.creadoEn),
+  ],
 );
 
 /* ------------------------------------------------------------- relaciones */

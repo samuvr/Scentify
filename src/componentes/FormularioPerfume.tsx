@@ -33,6 +33,11 @@ import { VALORES_VACIOS, type Nivel, type ValoresPerfume } from '@/componentes/v
 import { Parecidos } from '@/componentes/Parecidos';
 import { AltaPorPrompt } from '@/componentes/AltaPorPrompt';
 import { SelectorFoto } from '@/componentes/SelectorFoto';
+import { BuscarInfoIa } from '@/componentes/ia/BuscarInfoIa';
+import { FotoIa } from '@/componentes/ia/FotoIa';
+import { MarcarFicha, MarcarFoto } from '@/componentes/ia/MarcasIa';
+import { accionMarcarIa } from '@/app/admin/prueba-ia/acciones';
+import type { OpcionesIa } from '@/servicios/ia/config';
 import {
   leerRespuestaFicha,
   promptFichaManual,
@@ -122,7 +127,13 @@ export function FormularioPerfume({
   recienComprado = false,
   fotoActual = null,
   hayFotoDeFicha = false,
+  ia = null,
 }: {
+  /**
+   * La IA de la propia app (foto y busqueda en internet), si quien da de alta
+   * puede usarla. Sin ella, el prompt para copiar y pegar, como siempre.
+   */
+  ia?: OpcionesIa | null;
   /** Al editar: la foto propia ya guardada, si la hay. */
   fotoActual?: string | null;
   /** La ficha del catalogo tiene foto: es la que se ve sin una propia. */
@@ -201,6 +212,12 @@ export function FormularioPerfume({
   const [prompt, setPrompt] = useState<string | null>(null);
   /** La ficha que ha devuelto el agente de IA, en un alta mediante prompt. */
   const [fichaPrompt, setFichaPrompt] = useState<FichaDePrompt | null>(null);
+  /** Lo que ha hecho la IA en esta alta, para marcar si ha acertado. */
+  const [fotoIa, setFotoIa] = useState<{ id: string; elegida: boolean } | null>(null);
+  const [fichaIa, setFichaIa] = useState<string | null>(null);
+  /** El perfume cuyos candidatos ya se han descartado: no se vuelven a enseñar. */
+  const [descartadoIa, setDescartadoIa] = useState<string | null>(null);
+  const claveIa = JSON.stringify([v.nombre, v.marca, v.concentracion]);
   /** El resultado de «¿Merece la pena?», mientras se enseña. */
   const [evaluacion, setEvaluacion] = useState<Extract<RespuestaEvaluacion, { ok: true }> | null>(
     null,
@@ -360,6 +377,9 @@ export function FormularioPerfume({
       if (!r.ok || !datos.ficha) throw new Error();
       setV((previo) => conFicha(previo, datos.ficha));
       setFichaId(id);
+      // Lo que hubiera traido la IA era de otro perfume.
+      setFichaPrompt(null);
+      setFichaIa(null);
       setFichaConFoto(Boolean(datos.ficha.fotoEn));
       setCatalogo([]);
       setPaso(PRIMER_PASO_PERSONAL);
@@ -396,8 +416,9 @@ export function FormularioPerfume({
    * que sustituye lo que hubiera (salvo nombre y marca, que ya ha escrito el).
    * Acaba en la revision, donde se corrige lo que haga falta.
    */
-  function aplicarFichaDePrompt(f: FichaDePrompt) {
+  function aplicarFichaDePrompt(f: FichaDePrompt, llamadaId: string | null = null) {
     setFichaPrompt(f);
+    setFichaIa(llamadaId);
     setPendientes({ SALIDA: '', CORAZON: '', FONDO: '' });
     setV((previo) => ({
       ...previo,
@@ -429,9 +450,30 @@ export function FormularioPerfume({
           )
         }
         leer={(texto) => leerRespuestaFicha(texto, familias, contextos)}
-        aplicar={aplicarFichaDePrompt}
+        aplicar={(f) => aplicarFichaDePrompt(f)}
       />
     );
+
+  const buscarConIa = () =>
+    fichaId && !perfumeId ? null : (
+      <BuscarInfoIa
+        nombre={v.nombre}
+        marca={v.marca}
+        concentracion={v.concentracion}
+        origen={fotoIa ? 'FOTO' : 'FORMULARIO'}
+        sinCatalogo={Boolean(perfumeId) || descartadoIa === claveIa}
+        ocupado={cargandoFicha}
+        elegir={(id) => void usarFicha(id)}
+        aplicar={aplicarFichaDePrompt}
+        respaldo={altaPorPrompt()}
+      />
+    );
+
+  /** El resumen y las fuentes van a la ficha solo si los ha buscado la app. */
+  const procedencia = () =>
+    fichaIa && fichaPrompt
+      ? { resumen: fichaPrompt.resumen ?? undefined, fuentes: fichaPrompt.fuentes }
+      : {};
 
   /** Lo comun del perfume, para el catalogo. */
   const comoFicha = (notas: ValoresPerfume['notas']) => ({
@@ -441,6 +483,7 @@ export function FormularioPerfume({
     anioLanzamiento: v.anioLanzamiento || null,
     fragranticaUrl: v.fragranticaUrl || null,
     parecidos: fichaPrompt && fichaPrompt.parecidos.length > 0 ? fichaPrompt.parecidos : undefined,
+    ...procedencia(),
     notas: notas.map((n, orden) => ({ ...n, orden })),
     familiaIds: v.familiaIds,
     estaciones: v.estaciones,
@@ -470,6 +513,7 @@ export function FormularioPerfume({
         fragranticaUrl: v.fragranticaUrl || null,
         // Solo si la respuesta de la IA los trae: si no, se quedan los que hubiera.
         parecidos: fichaPrompt && fichaPrompt.parecidos.length > 0 ? fichaPrompt.parecidos : undefined,
+        ...procedencia(),
         notas: notas.map((n, orden) => ({ ...n, orden })),
         familiaIds: v.familiaIds,
         contextoIds: v.contextoIds,
@@ -638,6 +682,29 @@ export function FormularioPerfume({
 
   const seccionNombre = () => (
       <section className="space-y-4">
+        {ia?.foto && !perfumeId ? (
+          <FotoIa
+            ocupado={cargandoFicha}
+            alLeer={(id) => setFotoIa({ id, elegida: false })}
+            elegir={(id) => {
+              // Elegir uno ya dice que el bueno estaba entre los candidatos.
+              if (fotoIa) {
+                setFotoIa({ ...fotoIa, elegida: true });
+                void accionMarcarIa({ id: fotoIa.id, enCandidatos: true }).catch(() => {});
+              }
+              void usarFicha(id);
+            }}
+            ninguno={(l) => {
+              const leido = {
+                nombre: l.nombre ?? '',
+                marca: l.marca ?? '',
+                concentracion: l.concentracion ?? '',
+              };
+              cambiar(leido);
+              setDescartadoIa(JSON.stringify([leido.nombre, leido.marca, leido.concentracion]));
+            }}
+          />
+        ) : null}
         <div>
           <label htmlFor="nombre">Nombre</label>
           <input
@@ -663,7 +730,10 @@ export function FormularioPerfume({
             {campoConcentracion()}
             {campoAnio()}
           </div>
+        ) : ia ? (
+          campoConcentracion()
         ) : null}
+        {ia?.ficha ? buscarConIa() : null}
         {catalogo.length > 0 ? (
           <div className="tarjeta space-y-3">
             <p className="font-medium">Ya está en Scentify</p>
@@ -701,7 +771,15 @@ export function FormularioPerfume({
       </section>
   );
 
-  const seccionIa = () => (
+  const seccionIa = () => ia?.ficha ? (
+      <section className="space-y-4">
+        <p className="text-sm text-texto-tenue">
+          Opcional. La IA busca el perfume en internet y rellena la ficha. Si prefieres, sigue a
+          mano con «Siguiente».
+        </p>
+        {buscarConIa()}
+      </section>
+  ) : (
       <section className="space-y-4">
         <p className="text-sm text-texto-tenue">
           Opcional. Copia el prompt en tu agente de IA (ChatGPT, Claude, Gemini…), pega aquí su
@@ -1064,7 +1142,14 @@ export function FormularioPerfume({
               </button>
             )}
           </div>
-          {fichaPrompt ? <ResumenDePrompt ficha={fichaPrompt} /> : null}
+          {fichaPrompt ? (
+            <ResumenDePrompt
+              ficha={fichaPrompt}
+              deLaApp={fichaIa !== null}
+              escrito={v}
+              usarNombre={(nombre, marca) => cambiar({ nombre, marca })}
+            />
+          ) : null}
           {/* Lo que propone la IA: se guarda en la ficha al terminar. */}
           {fichaPrompt && fichaPrompt.parecidos.length > 0 ? (
             <div className="space-y-1 text-sm">
@@ -1240,6 +1325,22 @@ export function FormularioPerfume({
       {modo === 'pasos' && paso === 7 ? seccionInventario() : null}
 
       {modo === 'revision' ? revision() : null}
+
+      {fotoIa || fichaIa ? (
+        <details className="tarjeta" open={modo === 'revision'}>
+          <summary className="cursor-pointer font-medium">Prueba de IA: ¿ha acertado?</summary>
+          <div className="space-y-4 pt-3">
+            {fotoIa ? (
+              <MarcarFoto
+                key={`${fotoIa.id}${fotoIa.elegida}`}
+                id={fotoIa.id}
+                iniciales={fotoIa.elegida ? { enCandidatos: true } : undefined}
+              />
+            ) : null}
+            {fichaIa ? <MarcarFicha key={fichaIa} id={fichaIa} /> : null}
+          </div>
+        </details>
+      ) : null}
 
       {error ? (
         <p className="aviso-error" role="alert">
@@ -1420,10 +1521,42 @@ function PromptDeContextos({
  * En la revision de un alta mediante prompt: lo que cuenta el agente, de
  * donde lo ha sacado y lo que no se ha podido usar, para revisarlo con ojo.
  */
-function ResumenDePrompt({ ficha }: { ficha: FichaDePrompt }) {
+function ResumenDePrompt({
+  ficha,
+  deLaApp,
+  escrito,
+  usarNombre,
+}: {
+  ficha: FichaDePrompt;
+  /** La ha buscado la propia app, no un agente al que se le pego el prompt. */
+  deLaApp: boolean;
+  escrito: { nombre: string; marca: string };
+  usarNombre: (nombre: string, marca: string) => void;
+}) {
+  const { nombre, marca } = ficha;
+  // Lo escrito manda, pero con otra grafia saldria una ficha repetida.
+  const otroNombre =
+    deLaApp &&
+    nombre &&
+    marca &&
+    (nombre !== escrito.nombre.trim() || marca !== escrito.marca.trim());
   return (
     <div className="space-y-1 border-t border-borde pt-3 text-xs text-texto-tenue">
-      <p>Rellenado con la respuesta de tu agente de IA: revísalo antes de guardar.</p>
+      <p>
+        {deLaApp ? 'Buscado en internet con IA' : 'Rellenado con la respuesta de tu agente de IA'}:
+        revísalo antes de guardar.
+      </p>
+      {otroNombre ? (
+        <p className="text-sm text-texto">
+          Según lo encontrado es «{nombre}» de {marca}.{' '}
+          <button type="button" onClick={() => usarNombre(nombre, marca)} className="underline">
+            Usar ese nombre
+          </button>
+        </p>
+      ) : null}
+      {deLaApp && ficha.fuentes.length === 0 ? (
+        <p className="aviso-atencion">No ha citado ninguna página de la búsqueda: revísalo bien.</p>
+      ) : null}
       {ficha.resumen ? <p className="text-texto">{ficha.resumen}</p> : null}
       {ficha.fuentes.length > 0 ? (
         <p>
