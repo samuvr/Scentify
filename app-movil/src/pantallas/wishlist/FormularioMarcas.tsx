@@ -1,17 +1,22 @@
 /**
  * Lo que se marca de un perfume que aun no tienes, igual que en el alta de la
- * web: la ficha con IA (se comparte el prompt con cualquier asistente y se
- * pega su respuesta), la piramide de notas, las estaciones, el momento y los
+ * web: la ficha con IA (la foto y la busqueda de la app, o el prompt para otro
+ * asistente), la piramide de notas, las estaciones, el momento y los
  * contextos. Lo usan «¿Merece la pena?» y «Lo he comprado».
  */
 import { entregarPrompt } from '~/componentes/prompt';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useState } from 'react';
+import { router } from 'expo-router';
+import { useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { leerRespuestaFicha, promptFichaManual, type FichaDePrompt } from '@/dominio/ficha-por-prompt';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Etiqueta } from '~/componentes/ui';
 import { color, espacio, TACTIL, texto } from '~/tema';
+import { fichaDelCatalogo } from '~/pantallas/coleccion/datos';
+import { BuscarInfoIa, claveDePerfume } from '~/pantallas/ia/BuscarInfoIa';
+import { mensajeDeFallo, useIa, type LecturaFoto } from '~/pantallas/ia/datos';
+import { FotoIa } from '~/pantallas/ia/FotoIa';
 import { EditorPiramide, SelectorChips } from './piezas';
 import { ESTACIONES, MOMENTOS, TEXTO_ESTACION, TEXTO_MOMENTO } from './textos';
 import type { Marcas, NivelNota, Vocabulario } from './tipos';
@@ -57,8 +62,82 @@ export function FormularioMarcas({
   const contextos = (vocabulario?.contextos ?? []).filter((c) => !c.archivado);
   const conocidas = (vocabulario?.notas ?? []).map((n) => n.nombre);
 
+  const ia = useIa();
+  const [cargandoFicha, setCargandoFicha] = useState(false);
+  /** La ficha que se ha elegido aquí, para poder deshacerlo. */
+  const [elegida, setElegida] = useState<string | null>(null);
+  const [errorFicha, setErrorFicha] = useState<string | null>(null);
+  const [descartadoIa, setDescartadoIa] = useState<string | null>(null);
+  // Al volver del servidor se parte de lo marcado entonces, no al pulsar.
+  const ultimas = useRef(marcas);
+  ultimas.current = marcas;
+
+  /** Es uno del catálogo: su ficha rellena lo común y propone lo que falte. */
+  async function usarFicha(id: string) {
+    setCargandoFicha(true);
+    setErrorFicha(null);
+    try {
+      const f = await fichaDelCatalogo(id);
+      const m = ultimas.current;
+      alCambiar({
+        ...m,
+        fichaId: f.id,
+        nombre: f.nombre,
+        marca: f.marca,
+        concentracion: f.concentracion,
+        anioLanzamiento: f.anioLanzamiento,
+        fragranticaUrl: f.fragranticaUrl ?? m.fragranticaUrl,
+        notas: f.notas,
+        familiaIds: f.familiaIds,
+        estaciones: m.estaciones.length > 0 ? m.estaciones : f.estaciones,
+        momentos: m.momentos.length > 0 ? m.momentos : f.momentos,
+        parecidos: [],
+        llamadaIaId: undefined,
+      });
+      setElegida(f.id);
+      haptico.exito();
+    } catch (e) {
+      haptico.error();
+      setErrorFicha(mensajeDeFallo(e));
+    } finally {
+      setCargandoFicha(false);
+    }
+  }
+
+  function usarLectura(l: LecturaFoto) {
+    const m = ultimas.current;
+    const nombre = l.nombre ?? m.nombre;
+    const marca = l.marca ?? m.marca;
+    const concentracion = l.concentracion ?? m.concentracion;
+    alCambiar({ ...m, nombre, marca, concentracion, fichaId: null });
+    setDescartadoIa(claveDePerfume(nombre, marca, concentracion));
+  }
+
+  const verMio = (id: string) => router.push(`/coleccion/${id}`, { withAnchor: true });
+
   return (
     <View style={{ gap: espacio.xl }}>
+      {ia.foto && !nombreFijo && !marcas.fichaId ? (
+        <FotoIa
+          ocupado={cargandoFicha}
+          elegir={(c) => void usarFicha(c.id)}
+          ninguno={usarLectura}
+          verMio={verMio}
+        />
+      ) : null}
+      {errorFicha ? <Aviso tipo="error">{errorFicha}</Aviso> : null}
+      {elegida && marcas.fichaId === elegida ? (
+        <View style={{ gap: espacio.s }}>
+          <Aviso tipo="hecho">Usando la ficha de Scentify de {marcas.nombre}.</Aviso>
+          <Boton
+            titulo="No es este"
+            variante="fantasma"
+            alPulsar={() =>
+              cambiar({ fichaId: null, notas: [], familiaIds: [], concentracion: null, anioLanzamiento: null, fragranticaUrl: '' })
+            }
+          />
+        </View>
+      ) : null}
       {nombreFijo ? null : (
         <View style={{ gap: espacio.l }}>
           <Campo
@@ -84,7 +163,21 @@ export function FormularioMarcas({
         </View>
       )}
 
-      <FichaConIa marcas={marcas} alCambiar={alCambiar} vocabulario={vocabulario} />
+      {ia.ficha && !marcas.fichaId ? (
+        <BuscarInfoIa
+          nombre={marcas.nombre}
+          marca={marcas.marca}
+          concentracion={marcas.concentracion}
+          deFoto={descartadoIa !== null}
+          sinCatalogo={descartadoIa === claveDePerfume(marcas.nombre, marcas.marca, marcas.concentracion)}
+          ocupado={cargandoFicha}
+          elegir={(c) => void usarFicha(c.id)}
+          aplicar={(f, llamadaIaId) => alCambiar({ ...aplicarFicha(ultimas.current, f), llamadaIaId })}
+          verMio={verMio}
+        />
+      ) : null}
+
+      <FichaConIa marcas={marcas} alCambiar={alCambiar} vocabulario={vocabulario} conLaApp={ia.ficha} />
 
       <View style={{ gap: espacio.m }}>
         <Etiqueta>Notas</Etiqueta>
@@ -150,10 +243,13 @@ function FichaConIa({
   marcas,
   alCambiar,
   vocabulario,
+  conLaApp,
 }: {
   marcas: Marcas;
   alCambiar: (m: Marcas) => void;
   vocabulario: Vocabulario | undefined;
+  /** La app ya busca sola: esto queda para quien prefiera otro asistente. */
+  conLaApp: boolean;
 }) {
   const [abierta, setAbierta] = useState(false);
   const [pegado, setPegado] = useState('');
@@ -173,7 +269,7 @@ function FichaConIa({
     setError(null);
     setLeida(lectura.ficha);
     setPegado('');
-    alCambiar(aplicarFicha(marcas, lectura.ficha));
+    alCambiar({ ...aplicarFicha(marcas, lectura.ficha), llamadaIaId: undefined });
   }
 
   return (
@@ -189,7 +285,9 @@ function FichaConIa({
       >
         <Ionicons name="sparkles-outline" size={20} color={color.acento} />
         <View style={{ flex: 1 }}>
-          <Text style={[texto.cuerpo, { fontWeight: '600' }]}>Rellenar con IA</Text>
+          <Text style={[texto.cuerpo, { fontWeight: '600' }]}>
+            {conLaApp ? 'Usar otro agente de IA' : 'Rellenar con IA'}
+          </Text>
           <Text style={[texto.tenue, { fontSize: 13 }]}>
             {leida ? 'Ficha leída. Revisa lo marcado abajo.' : 'Notas, estaciones, momento y contextos de golpe.'}
           </Text>

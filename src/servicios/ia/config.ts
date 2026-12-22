@@ -107,3 +107,11 @@ export async function exigirIa(userId: string, que: 'foto' | 'ficha'): Promise<v
     throw new ErrorIa('APAGADA', 'La búsqueda con IA está apagada o le falta una clave.');
   }
 }
+
+/** Los de configuracion (una clave, el saldo) solo le sirven a quien administra. */
+export async function mensajeDeErrorIa(error: ErrorIa, userId: string): Promise<string> {
+  const interno = error.codigo === 'PROVEEDOR' || error.codigo === 'APAGADA';
+  return interno && !(await esAdmin(userId))
+    ? 'La IA no ha podido con esto ahora mismo. Prueba más tarde.'
+    : error.message;
+}

@@ -26,6 +26,9 @@ export type CodigoError =
   | 'ENLACE_NO_VALIDO'
   | 'ENLACE_USADO'
   | 'ENLACE_CADUCADO'
+  /** La IA del alta: se ha llegado al limite de hoy, o no ha podido. */
+  | 'TOPE_IA'
+  | 'IA_NO_DISPONIBLE'
   | 'ERROR_INTERNO';
 
 /** Un error que ya sabe con que estado y codigo responder. */
@@ -60,7 +63,7 @@ export function demasiadosIntentos(
   });
 }
 
-function respuestaDeError(error: unknown): Response {
+export function respuestaDeError(error: unknown): Response {
   if (error instanceof ErrorApi) {
     const respuesta = json(
       { error: { codigo: error.codigo, mensaje: error.message, ...error.extra } },

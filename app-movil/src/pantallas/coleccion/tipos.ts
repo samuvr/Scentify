@@ -190,6 +190,8 @@ export interface CuerpoPerfume {
   foto?: string | null;
   fragranticaUrl: string | null;
   parecidos?: Parecido[];
+  /** La búsqueda con IA de la que sale: el servidor saca de ella el resumen y las fuentes. */
+  llamadaIaId?: string;
   notas: { nombre: string; nivel: Nivel; orden: number }[];
   familiaIds: string[];
   contextoIds: string[];

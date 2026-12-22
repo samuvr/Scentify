@@ -142,6 +142,8 @@ Todos los errores tienen la misma forma:
 | 410 | `ENLACE_USADO` / `ENLACE_CADUCADO` | El enlace de restablecer la contraseña ya se usó o pasó su hora. |
 | 422 | `DATOS_NO_VALIDOS` | El formato es válido pero la regla de negocio no se cumple (p. ej., umbrales desordenados; `motivo` dice cuál). |
 | 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar o confirmar con la contraseña, o demasiados registros o demasiadas peticiones de enlace para cambiarla. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
+| 429 | `TOPE_IA` | Se ha llegado al límite de IA de hoy. |
+| 502, 503, 504 | `IA_NO_DISPONIBLE` | La IA no ha podido: apagada, fallo del proveedor o demasiado tiempo. |
 | 500 | `ERROR_INTERNO` | Se registra en el servidor; el mensaje es genérico. |
 
 ## Pantallas (lectura)
@@ -156,6 +158,7 @@ Todos los errores tienen la misma forma:
 | `GET /api/fichas/:id/foto?v=` | La foto de la ficha del catálogo. **Pública**, sin token, y fuera de `/api/v1`: es la misma para la web y la app. |
 | `GET /vocabulario` | `contextos`, `familias`, `notas`, `marcas`: los desplegables y autocompletados del alta. |
 | `GET /catalogo?q=` · `GET /catalogo?id=` | Buscar en el catálogo común (con «ya lo tengo»), o una ficha entera para rellenar el alta. Cada ficha con su `fotoUrl` (la de la ficha o la de Fragrantica). |
+| `GET /ia` | Qué se enseña de la IA del alta: `{ ia: { foto, ficha } }`, o `{ ia: null }` si está apagada o no es para esta cuenta. |
 | `GET /idoneidad?perfumeId&fecha&momento&contextoId&estacionesForzadas` | Vista previa de la idoneidad mientras se rellena un uso. |
 | `GET /estadisticas?periodo=30d\|90d\|anio-en-curso\|365d\|personalizado&desde&hasta&momento&contexto` | `rango`, `estadisticas` (con `heatmap` como objeto `{ "AAAA-MM-DD": registros }`), `propuestas`. |
 | `GET /wishlist?orden=prioridad\|antiguedad` | `deseos` y `conseguidos`. Cada deseo trae `fichaId` (su ficha del catálogo; `null` en uno antiguo que no encaja con ninguna), `fotoUrl`, `concentracion`, `contextoIds`, `notasFondo` (las de la ficha) y `valoracion` (`veredicto`, `titulo`, `resumen` y `parecidos` con `perfumeId` y `nombre`; `null` sin ficha). |
@@ -190,6 +193,9 @@ son relativas al servidor.
 | `DELETE /usos/:id` | | 204 |
 | `POST /descartes` | `{ perfumeId, para: hoy\|manana, contextoId?, momento? }` | 204 |
 | `POST /catalogo` | La ficha: `{ nombre, marca, concentracion?, anioLanzamiento?, notas, familiaIds, estaciones, momentos }`. Para la wishlist, cuando lo que se busca no está. | 201 `{ ficha }`: la nueva, o la que ya hubiera igual. No la añade a la colección. |
+| `POST /ia/foto` | `{ foto }`: JPEG como data URL, hasta 1.500.000 caracteres. No se guarda. | `{ llamadaId, lectura, candidatos }`, con latido (ver abajo) |
+| `POST /ia/candidatos` | `{ nombre, marca, concentracion? }`. No llama a la IA ni gasta tope. | `{ candidatos }`: fichas parecidas del catálogo, con `igual`, `porColor?`, `miPerfumeId` y `fotoUrl`. |
+| `POST /ia/ficha` | `{ nombre, marca, concentracion?, origen: FOTO\|FORMULARIO }`. Busca en internet; no guarda nada. | `{ llamadaId, ficha }`, con latido. El `llamadaId` se manda como `llamadaIaId` en `POST /perfumes`, `POST /catalogo` o la `ficha` de `POST /wishlist`: de ahí saca el servidor el resumen y las fuentes. |
 | `POST /wishlist` | `{ fichaId, prioridad, precioObjetivo?, notas?, contextoIds? }`. En vez de `fichaId` admite `ficha` (como en `POST /catalogo`, la crea) y, de versiones anteriores de la app, `nombre`, `marca` y `notasFondo?`. | 201 `{ id, aviso, valoracion }` (`aviso` si se parece a algo que ya tienes); 409 `DUPLICADO` con `deseoId` si ya estaba. |
 | `PUT /wishlist/:id` | Como el `POST`. | `{ id, aviso, valoracion }` |
 | `DELETE /wishlist/:id` | | 204 |
@@ -225,6 +231,14 @@ acción:
 Una acción con `registrar` se guarda con `POST /usos` (el `id` lo genera la app); una
 con `completar`, con `PATCH /usos/:id` y su `duracionPercibida`. El canal de Android
 es `recordatorio`.
+
+### Respuestas con latido
+
+`POST /ia/foto` y `POST /ia/ficha` pueden tardar más de 60 s, y iOS corta una petición que
+pasa ese tiempo sin recibir nada. Contestan **200 enseguida**, mandan un espacio cada 5 s y
+al final el JSON, que se lee igual (los espacios de delante no cuentan). Como el estado ya
+ha salido, un fallo posterior llega **en el cuerpo de un 200** como `{ error: { codigo, mensaje } }`;
+los de token, permiso o esquema siguen llegando con su estado. En la app, `apiLarga`.
 
 ## Pruebas
 
