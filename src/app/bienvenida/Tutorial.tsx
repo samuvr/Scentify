@@ -1,68 +1,138 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { DESTINOS } from '@/componentes/NavegacionInferior';
 import { accionTutorialVisto } from '../acciones';
+
+type Destino = (typeof DESTINOS)[number]['href'];
+
+interface Captura {
+  /** En `public/tutorial`: 780 px de ancho (390 a 2x), con una coleccion de ejemplo. */
+  src: string;
+  alto: number;
+  alt: string;
+  /** La pestaña de la barra inferior donde esta la seccion. */
+  destino: Destino;
+}
 
 interface Paso {
   titulo: string;
   texto: string;
   puntos: string[];
-  /** Trazo del icono, en 24 × 24. */
-  icono: string;
+  captura?: Captura;
 }
 
 const PASOS: Paso[] = [
   {
     titulo: 'Te damos la bienvenida',
-    texto: 'Tu colección de perfumes, y qué ponerte cada día según el tiempo y el plan.',
+    texto: 'Scentify guarda los perfumes que tienes y te ayuda a decidir cuál ponerte cada día.',
     puntos: [
-      'Guardas los perfumes que tienes.',
-      'Apuntas cuál te pones, en un toque.',
-      'Te sugiere el que mejor encaja hoy.',
+      'Ahora te enseñamos las cuatro secciones que más vas a usar y dónde está cada una.',
+      'Si prefieres descubrirlo por tu cuenta, pulsa «Saltar». Puedes volver a verlo en «Más → Cómo funciona».',
     ],
-    icono: 'M9 3h6v4H9zM7 9h10l1 12H6z',
   },
   {
-    titulo: 'Llena tu colección',
-    texto: 'En «Colección» añades tus frascos y decants.',
+    titulo: 'Añade tus perfumes',
+    texto: 'En «Colección» están los frascos y los decants que tienes.',
     puntos: [
-      'Escribe el nombre: si ya está en el catálogo, la ficha se rellena sola.',
-      '¿Tienes muchos? Con «Varios» pegas una lista y los das de alta de golpe.',
-      'Marca para qué estación, momento y contexto te gusta cada uno: de ahí salen las sugerencias.',
+      'Busca el perfume por su nombre. Si no está en el catálogo, lo añades en un minuto con ayuda de tu IA preferida: ChatGPT, Claude, Gemini…',
+      'Si tienes muchos, pulsa «Varios» y añádelos todos a la vez.',
+      'En cada uno marcas en qué estación, momento del día y ocasión te gusta llevarlo. Scentify se basa en eso para recomendarte.',
     ],
-    icono: 'M4 6h16M4 12h16M4 18h16',
+    captura: {
+      src: '/tutorial/coleccion.webp',
+      alto: 830,
+      alt: 'La colección: la lista de perfumes, con los botones «Varios» y «Añadir» arriba.',
+      destino: '/coleccion',
+    },
   },
   {
-    titulo: 'Apunta lo que llevas',
-    texto: 'En «Hoy» registras el perfume que te has puesto.',
+    titulo: 'Apunta el que te pones',
+    texto: 'En «Hoy» dices qué perfume llevas. Los que más usas salen a mano y se apuntan con un toque.',
     puntos: [
-      'Los que más usas salen a mano: un toque y listo.',
-      'Por la noche, di qué tal te ha ido y cuánto te ha durado.',
-      'Funciona sin conexión: se envía al volver la cobertura.',
+      'Se guarda en tu historial, así que siempre puedes ver qué día te pusiste cada perfume y para qué ocasión.',
+      'Por la noche puedes añadir cuánto te ha durado y qué tal te ha ido.',
+      'Al cabo de unas semanas ya se ve cuáles usas de verdad y cuáles tienes olvidados.',
     ],
-    icono: 'M12 3v18M3 12h18',
+    captura: {
+      src: '/tutorial/hoy.webp',
+      alto: 950,
+      alt: 'La pantalla de hoy: el buscador y los perfumes que se apuntan con un toque.',
+      destino: '/',
+    },
   },
   {
-    titulo: 'Deja que te sugiera',
-    texto: '«Sugerir» elige entre los tuyos según el tiempo, la hora y a dónde vas.',
+    titulo: '¿Qué me pongo hoy?',
+    texto:
+      'Elige cuándo y para qué necesitas el perfume, y Scentify te recomienda el perfecto de entre los tuyos.',
     puntos: [
-      'Da prioridad a los que hace más que no te pones.',
-      '¿No te apetece? Pulsa «Otro».',
-      'En «Más → Configuración» ajustas la ubicación y tus contextos.',
+      'Tiene en cuenta dónde estás y el tiempo que hace: no te propone lo mismo con 5 grados que con 30.',
+      'Vale para la oficina, una cita, el gimnasio o una ocasión elegante, de día o de noche. También puedes dejar elegido el de mañana.',
+      'Entre los que encajan, te propone primero el que llevas más tiempo sin ponerte, para que no acabes siempre con los mismos.',
     ],
-    icono: 'M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 13.8 2 9.4h7.6z',
+    captura: {
+      src: '/tutorial/sugerir.webp',
+      alto: 1216,
+      alt: 'La recomendación: se elige la ocasión y sale un perfume de la colección con el motivo.',
+      destino: '/recomendacion',
+    },
   },
   {
-    titulo: 'Compra con cabeza',
-    texto: '«Evaluar» te dice si un perfume nuevo te aporta algo o ya tienes uno parecido.',
+    titulo: '¿Merece la pena o es un capricho?',
+    texto: 'En «Más → Wishlist» llevas la lista de los perfumes que quieres comprar.',
     puntos: [
-      'En «Más» tienes la wishlist, tus estadísticas y el modo viaje.',
-      'También el recordatorio diario, si quieres que te avise.',
-      'Este tutorial sigue ahí, en «Cómo funciona».',
+      'Ordénalos por prioridad y ponle a cada uno un precio objetivo: lo máximo que pagarías por él.',
+      'Antes de comprarlo, pulsa «¿Merece la pena?». Scentify lo compara con tu colección y te dice si te aporta algo o si ya tienes uno parecido.',
+      'Si estás en la tienda y te tienta uno que no tenías en la lista, compáralo en «Evaluar».',
     ],
-    icono: 'M6 8h12l-1 12H7L6 8zM9 8V7a3 3 0 0 1 6 0v1',
+    captura: {
+      src: '/tutorial/wishlist.webp',
+      alto: 760,
+      alt: 'La wishlist: cada perfume con su prioridad, su precio objetivo y el botón «¿Merece la pena?».',
+      destino: '/mas',
+    },
   },
 ];
+
+/**
+ * El trozo de pantalla y, debajo, la barra inferior con su pestaña marcada. La
+ * barra se pinta con los iconos de verdad: en la captura no se leerian, y asi
+ * no se queda vieja si cambian.
+ */
+function CapturaDeSeccion({ captura }: { captura: Captura }) {
+  return (
+    <figure className="mx-auto w-full max-w-[16.5rem] border border-borde">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={captura.src} alt={captura.alt} width={780} height={captura.alto} className="block h-auto w-full" />
+      <div className="flex border-t border-borde bg-superficie" aria-hidden="true">
+        {DESTINOS.map(({ href, etiqueta, icono }) => {
+          const activo = href === captura.destino;
+          return (
+            <span
+              key={href}
+              className={`-mt-px flex flex-1 flex-col items-center gap-0.5 border-t-2 py-1.5 text-[0.625rem] ${
+                activo ? 'border-acento bg-superficie-alta font-semibold text-acento' : 'border-transparent text-texto-tenue'
+              }`}
+            >
+              <svg
+                viewBox="0 0 24 24"
+                className="h-5 w-5"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth={activo ? 2.4 : 1.8}
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d={icono} />
+              </svg>
+              {etiqueta}
+            </span>
+          );
+        })}
+      </div>
+    </figure>
+  );
+}
 
 export function Tutorial({ siguiente }: { siguiente?: string }) {
   const [indice, setIndice] = useState(0);
@@ -75,7 +145,10 @@ export function Tutorial({ siguiente }: { siguiente?: string }) {
   const primera = useRef(true);
   useEffect(() => {
     if (primera.current) primera.current = false;
-    else titulo.current?.focus();
+    else {
+      titulo.current?.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
   }, [indice]);
 
   return (
@@ -93,22 +166,11 @@ export function Tutorial({ siguiente }: { siguiente?: string }) {
       </div>
 
       <div className="flex-1 space-y-5">
-        <svg
-          viewBox="0 0 24 24"
-          className="h-16 w-16 text-acento"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={1.2}
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-        >
-          <path d={paso.icono} />
-        </svg>
         <h1 ref={titulo} tabIndex={-1} className="titulo focus:outline-none">
           {paso.titulo}
         </h1>
         <p>{paso.texto}</p>
+        {paso.captura ? <CapturaDeSeccion key={paso.captura.src} captura={paso.captura} /> : null}
         <ul className="space-y-3 text-sm text-texto-tenue">
           {paso.puntos.map((punto) => (
             <li key={punto} className="border-l-2 border-acento/60 pl-3">
@@ -118,53 +180,54 @@ export function Tutorial({ siguiente }: { siguiente?: string }) {
         </ul>
       </div>
 
-      <div className="space-y-3">
+      {/* Fijos sobre la barra inferior: con la captura, el paso no cabe entero. */}
+      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 space-y-3 bg-fondo px-4 py-3">
         <div className="flex gap-1" aria-hidden="true">
           {PASOS.map((p, i) => (
             <span key={p.titulo} className={`h-1 flex-1 ${i <= indice ? 'bg-acento' : 'bg-borde'}`} />
           ))}
         </div>
-        {ultimo ? (
-          siguiente ? (
-            <button key="seguir" type="submit" className="boton-primario w-full">
+        {ultimo && !siguiente ? (
+          <button
+            key="anadir"
+            type="submit"
+            name="siguiente"
+            value="/coleccion/nuevo"
+            className="boton-primario w-full"
+          >
+            Añadir un perfume
+          </button>
+        ) : null}
+        <div className="flex gap-2">
+          {indice > 0 ? (
+            <button
+              key="atras"
+              type="button"
+              onClick={() => setIndice(indice - 1)}
+              className="boton-fantasma px-4 text-sm"
+            >
+              Atrás
+            </button>
+          ) : null}
+          {!ultimo ? (
+            <button
+              key="siguiente"
+              type="button"
+              onClick={() => setIndice(indice + 1)}
+              className="boton-primario flex-1"
+            >
+              Siguiente
+            </button>
+          ) : siguiente ? (
+            <button key="seguir" type="submit" className="boton-primario flex-1">
               Continuar
             </button>
           ) : (
-            <>
-              <button
-                key="anadir"
-                type="submit"
-                name="siguiente"
-                value="/coleccion/nuevo"
-                className="boton-primario w-full"
-              >
-                Añadir un perfume
-              </button>
-              <button key="entrar" type="submit" className="boton-secundario w-full">
-                Entrar en la app
-              </button>
-            </>
-          )
-        ) : (
-          <button
-            key="siguiente"
-            type="button"
-            onClick={() => setIndice(indice + 1)}
-            className="boton-primario w-full"
-          >
-            Siguiente
-          </button>
-        )}
-        {indice > 0 ? (
-          <button
-            key="atras"
-            type="button"
-            onClick={() => setIndice(indice - 1)}
-            className="boton-fantasma w-full text-sm"
-          >
-            Atrás
-          </button>
-        ) : null}
+            <button key="entrar" type="submit" className="boton-secundario flex-1">
+              Entrar en la app
+            </button>
+          )}
+        </div>
       </div>
     </form>
   );

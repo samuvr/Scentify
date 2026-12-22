@@ -42,7 +42,7 @@ export function TarjetaDeseo({
   return (
     <li className="tarjeta space-y-2">
       {children}
-      <Link href={hrefEvaluar} className="boton-secundario block w-full text-center text-sm">
+      <Link href={hrefEvaluar} className="boton-secundario w-full text-sm">
         ¿Merece la pena?
       </Link>
       <div className="flex gap-2">

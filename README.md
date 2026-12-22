@@ -305,6 +305,11 @@ pueden saltar. Se recuerda en `usuario.tutorial_visto_en` y se puede repasar en 
 «Cómo funciona» (en la app, Tú → «Cómo funciona»). Las cuentas anteriores al tutorial
 constan como que ya lo han visto.
 
+Cada sección va con una captura (`public/tutorial` en la web, `app-movil/assets/tutorial`
+en la app) y, debajo, la barra inferior con su icono marcado, que se pinta con código. Si
+una de esas pantallas cambia mucho, hay que repetir su captura: 390 px de ancho a 2x, con
+una colección de ejemplo y sin la barra inferior.
+
 ### Entrar con Google
 
 Un solo cliente de Google sirve para la web y para la app:

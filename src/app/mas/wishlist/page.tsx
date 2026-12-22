@@ -19,6 +19,11 @@ const PRIORIDAD: Record<string, { texto: string; clase: string }> = {
   EN_EL_RADAR: { texto: 'En el radar', clase: '' },
 };
 
+/** «150 €» o «89,90 €»: la base lo guarda como «150.00». */
+function formatearPrecio(precio: string): string {
+  return `${precio.replace(/\.00$/, '').replace('.', ',')} €`;
+}
+
 /** Cuanto lleva un deseo esperando: la pregunta de "¿por qué no lo he comprado?". */
 function mesesDesde(iso: string): number {
   return Math.floor((Date.now() - Date.parse(iso)) / (30 * 86_400_000));
@@ -100,7 +105,7 @@ export default async function PaginaWishlist({
                 </span>
               </div>
               <p className="text-sm text-texto-tenue">
-                {d.precioObjetivo ? `Hasta ${d.precioObjetivo} € · ` : ''}
+                {d.precioObjetivo ? `Hasta ${formatearPrecio(d.precioObjetivo)} · ` : ''}
                 desde {formatearFecha(d.creadoEn.toISOString().slice(0, 10))}
                 {meses >= 3 ? ` · lleva ${meses} meses ahí` : ''}
               </p>
