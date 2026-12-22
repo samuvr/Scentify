@@ -114,6 +114,12 @@ export default function PaginaPrivacidad() {
             hora) y si ya se usó. Las peticiones cuentan para el freno de intentos con el correo
             que escribiste y tu IP. Se borran al caducar, al pedir otro y al borrar la cuenta.
           </li>
+          <li>
+            <strong>Lo que pides a la IA</strong>: si haces una foto a un frasco para identificarlo
+            o buscas su información con IA, qué perfume era, lo que respondió, cuándo y cuánto
+            costó, para poner un límite diario y comprobar que acierta. Esa foto no se guarda. Al
+            borrar la cuenta, esos apuntes se quedan sin nada que los relacione contigo.
+          </li>
         </ul>
         <p>
           Las <strong>fichas del catálogo</strong> (nombre, marca, concentración, notas y familias
@@ -124,7 +130,8 @@ export default function PaginaPrivacidad() {
         <p>
           <strong>Quien administra la app</strong> ve un panel con cuántas cuentas hay y, de cada
           una, el correo, si entra con Google, cuándo se creó, cuándo se usó por última vez y
-          cuántos perfumes y usos tiene. El panel no enseña qué perfumes son ni tus notas.
+          cuántos perfumes y usos tiene. El panel no enseña qué perfumes son ni tus notas. También
+          ve los perfumes que se han consultado a la IA, sin decir quién lo hizo.
         </p>
       </section>
 
@@ -172,6 +179,16 @@ export default function PaginaPrivacidad() {
             mandártelo. Es el único correo que manda Scentify: no hay boletines ni publicidad.
           </li>
           <li>
+            <strong>Anthropic</strong> (la IA Claude), solo si usas la foto o la búsqueda con IA:
+            recibe la foto del frasco o el nombre del perfume y los nombres de tus contextos, para
+            proponerte cuáles le van. No recibe tu correo ni quién eres. Procura que en la foto no
+            salga nadie, y no pongas datos personales en los nombres de tus contextos.
+          </li>
+          <li>
+            <strong>Serper</strong> (búsquedas en Google), solo si buscas la información de un
+            perfume con IA: recibe lo que se busca sobre ese perfume, sin tu cuenta.
+          </li>
+          <li>
             Durante la beta, algunas fotos de perfumes se cargan directamente desde{' '}
             <strong>Fragrantica</strong>, que ve la petición de tu dispositivo como en cualquier
             web, sin saber desde qué página se hace.
@@ -190,7 +207,9 @@ export default function PaginaPrivacidad() {
           solo con tu consentimiento: los activas tú y los puedes quitar cuando quieras desde los
           ajustes del móvil o de la app. Los intentos de entrar y la
           fecha de tu última actividad se guardan por interés legítimo (art. 6.1.f): proteger tu
-          cuenta y saber si la app se usa.
+          cuenta y saber si la app se usa. La IA solo interviene cuando la usas, para darte lo que
+          le pides (art. 6.1.b), y el apunte de cada consulta se guarda por interés legítimo:
+          controlar el gasto y corregir sus fallos.
         </p>
       </section>
 
@@ -199,7 +218,8 @@ export default function PaginaPrivacidad() {
         <p>
           Mientras tengas la cuenta. Las sesiones de la app caducan solas tras 180 días sin usarla,
           y los avisos se dan de baja al cerrar sesión. Si borras la cuenta se borra todo, salvo las
-          fichas del catálogo que también tienen otras personas, que se quedan sin autor.
+          fichas del catálogo que también tienen otras personas y los apuntes de la IA, que se
+          quedan sin autor.
         </p>
         <p>
           Antes de cada actualización de la base de datos se hace una copia de seguridad; se

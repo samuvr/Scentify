@@ -20,6 +20,7 @@ import { esUuid } from '@/dominio/navegacion';
 import { esDecant } from '@/dominio/tipos';
 import { hoyIso } from '@/servicios/usos';
 import { zonaDelUsuario } from '@/servicios/zona';
+import { opcionesIa } from '@/servicios/ia/config';
 import type { Metadata } from 'next';
 
 export async function generateMetadata({
@@ -48,7 +49,8 @@ export default async function PaginaEditar({
   const { id } = await params;
   const { ia, comprado } = await searchParams;
   if (!esUuid(id)) notFound();
-  const [ficha, contextos, familias, notas, fichaEditable] = await Promise.all([
+  const [opciones, ficha, contextos, familias, notas, fichaEditable] = await Promise.all([
+    opcionesIa(userId),
     fichaDePerfume(userId, id),
     listarContextos(userId),
     listarFamilias(),
@@ -87,6 +89,8 @@ export default async function PaginaEditar({
         iniciales={iniciales}
         compartidaCon={ficha.compartidaCon}
         fichaEditable={fichaEditable}
+        // Lo que trae es de la ficha, y esa solo la cambia quien administra.
+        ia={fichaEditable ? opciones : null}
         contextos={contextos.map((c) => ({ id: c.id, nombre: c.nombre }))}
         familias={familias.map((f) => ({ id: f.id, slug: f.slug, nombre: f.nombre }))}
         notasConocidas={notas.map((n) => n.nombre)}

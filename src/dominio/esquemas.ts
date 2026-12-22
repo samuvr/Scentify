@@ -180,16 +180,10 @@ export const esquemaPerfume = z.object({
         : undefined;
     }),
   /**
-   * Lo que trae la busqueda con IA. Solo se guardan si quien da de alta
-   * administra, y tampoco bloquean nunca un alta.
+   * La busqueda con la IA de la app de la que sale la ficha. De ella se toman
+   * el resumen y las fuentes; si no vale, no bloquea el alta.
    */
-  resumen: z.string().trim().min(1).max(1000).optional().catch(undefined),
-  fuentes: z
-    .array(z.string().url().regex(/^https?:/).max(500))
-    .min(1)
-    .max(10)
-    .optional()
-    .catch(undefined),
+  llamadaIaId: z.string().uuid().optional().catch(undefined),
   notas: z.array(
     z.object({
       nombre: z.string().min(1).max(80),
@@ -227,8 +221,7 @@ export const esquemaFichaNueva = esquemaPerfume
     anioLanzamiento: true,
     fragranticaUrl: true,
     parecidos: true,
-    resumen: true,
-    fuentes: true,
+    llamadaIaId: true,
     notas: true,
     familiaIds: true,
     estaciones: true,

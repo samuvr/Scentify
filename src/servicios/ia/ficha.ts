@@ -23,7 +23,7 @@ import {
 } from '@/dominio/ficha-por-prompt';
 import type { CampoDeIa } from '@/dominio/esquemas';
 import { normalizar } from '@/dominio/texto';
-import { fichaParaRevisar } from '../admin';
+import { esAdmin, fichaParaRevisar } from '../admin';
 import { listarContextos, listarFamilias } from '../consultas';
 import { editarFicha } from '../perfumes';
 import { buscarEnInternet, BusquedaFallida } from './buscador-web';
@@ -111,9 +111,11 @@ export async function generarFicha(
 
 /**
  * Genera la ficha de un perfume que YA esta en el catalogo, sin guardarla, y
- * la devuelve junto a la que hay. A la IA no se le enseña la existente.
+ * la devuelve junto a la que hay. A la IA no se le enseña la existente. Es de
+ * la prueba: solo quien administra, aunque la IA este abierta a todos.
  */
 export async function compararConCatalogo(userId: string, fichaId: string) {
+  if (!(await esAdmin(userId))) throw new ErrorIa('SIN_PERMISO', 'No encontrado.');
   await exigirIa(userId, 'ficha');
   const [existente, familias] = await Promise.all([fichaParaRevisar(fichaId), listarFamilias()]);
   if (!existente) throw new ErrorIa('NO_ENCONTRADO', 'Esa ficha ya no existe.');

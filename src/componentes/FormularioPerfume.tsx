@@ -212,7 +212,7 @@ export function FormularioPerfume({
   const [prompt, setPrompt] = useState<string | null>(null);
   /** La ficha que ha devuelto el agente de IA, en un alta mediante prompt. */
   const [fichaPrompt, setFichaPrompt] = useState<FichaDePrompt | null>(null);
-  /** Lo que ha hecho la IA en esta alta, para marcar si ha acertado. */
+  /** Lo que ha hecho la IA en esta alta. */
   const [fotoIa, setFotoIa] = useState<{ id: string; enCandidatos: boolean | null } | null>(
     null,
   );
@@ -471,11 +471,8 @@ export function FormularioPerfume({
       />
     );
 
-  /** El resumen y las fuentes van a la ficha solo si los ha buscado la app. */
-  const procedencia = () =>
-    fichaIa && fichaPrompt
-      ? { resumen: fichaPrompt.resumen ?? undefined, fuentes: fichaPrompt.fuentes }
-      : {};
+  /** De que busqueda sale: el servidor saca de ella el resumen y las fuentes. */
+  const procedencia = () => (fichaIa ? { llamadaIaId: fichaIa } : {});
 
   /** Lo comun del perfume, para el catalogo. */
   const comoFicha = (notas: ValoresPerfume['notas']) => ({
@@ -692,7 +689,9 @@ export function FormularioPerfume({
               // Elegir uno ya dice si el bueno estaba entre los tres primeros.
               if (fotoIa) {
                 setFotoIa({ ...fotoIa, enCandidatos });
-                void accionMarcarIa({ id: fotoIa.id, enCandidatos }).catch(() => {});
+                if (ia.marcas) {
+                  void accionMarcarIa({ id: fotoIa.id, enCandidatos }).catch(() => {});
+                }
               }
               void usarFicha(id);
             }}
@@ -1328,7 +1327,7 @@ export function FormularioPerfume({
 
       {modo === 'revision' ? revision() : null}
 
-      {fotoIa || fichaIa ? (
+      {ia?.marcas && (fotoIa || fichaIa) ? (
         <details className="tarjeta" open={modo === 'revision'}>
           <summary className="cursor-pointer font-medium">Prueba de IA: ¿ha acertado?</summary>
           <div className="space-y-4 pt-3">

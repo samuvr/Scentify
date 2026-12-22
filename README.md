@@ -437,10 +437,13 @@ ficha que nadie tiene (una prueba, un duplicado mal escrito) se puede borrar.
 La foto que se enseña de un frasco va por este orden: **la propia → la de la ficha →
 la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el hueco.
 
-### Alta con IA (en pruebas)
+### Alta con IA
 
-Con `SCENTIFY_IA=1` y las claves puestas, quien administra ve en «Añadir perfume» y en
-«Nueva fragancia» dos cosas más; el resto sigue con el prompt para copiar y pegar.
+Con `SCENTIFY_IA=1` y las claves puestas, todas las cuentas ven dos cosas más en la web al
+añadir un perfume, en «Nueva fragancia», en «¿Merece la pena?» y en el perfume nuevo de la
+wishlist (al editar, solo quien administra, que es quien puede cambiar la ficha). Con
+`SCENTIFY_IA=admin` solo las ve quien administra. El prompt para copiar y pegar sigue
+estando, y es lo único en la app móvil y en «Varios a la vez».
 
 - **Hacer una foto** (o elegirla de la galería): Claude Haiku lee marca, nombre y concentración, y se enseñan hasta
   tres fichas parecidas del catálogo, con su foto si la hay, y más versiones de la línea si
@@ -455,13 +458,19 @@ Con `SCENTIFY_IA=1` y las claves puestas, quien administra ve en «Añadir perfu
 a 1.000 y 10.000 altas, el CSV y un comparador que genera la ficha de un perfume del
 catálogo sin guardarla; con «Usar lo de la IA» se pasa a la ficha lo que se elija (notas,
 año, familias, o resumen y fuentes). Cada llamada queda en la tabla `llamada_ia`, que también lleva el
-tope diario por persona (600 fotos y 300 fichas; el día cambia a medianoche de Madrid).
+tope diario; el día cambia a medianoche de Madrid. Son 30 fotos y 10 fichas por persona (600
+y 300 quien administra) y **3 $ entre todos**, porque el registro es libre y sin un techo
+común bastaría con crear cuentas para vaciar el saldo. Al borrar una cuenta sus llamadas se
+quedan sin dueño, para que lo gastado siga contando.
+
+El resumen y las fuentes de una ficha nueva los toma el servidor de la llamada registrada
+(`procedenciaDeFicha`), nunca de lo que mande el navegador: esa ficha la ven todos.
 
 El permiso está solo en `puedeUsarIa` (`src/servicios/ia/config.ts`) y los precios, en
 `src/dominio/coste-ia.ts`. Para llevarlo a otra pantalla basta con pasar
-`ia={await opcionesIa(userId)}` a `FormularioPerfume`. Antes de abrirlo a todos hay que
-contarlo en `/privacidad`: la foto y los nombres de los contextos van a Anthropic, y las
-búsquedas, a Serper.
+`ia={await opcionesIa(userId)}` a `FormularioPerfume`. `/privacidad` cuenta que la foto y los
+nombres de los contextos van a Anthropic, y las búsquedas, a Serper: si cambia, hay que
+cambiarlo allí.
 
 ### Nueva fragancia
 

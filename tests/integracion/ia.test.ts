@@ -67,9 +67,11 @@ cuando('IA del alta', () => {
   beforeEach(async () => {
     const { crearDb, schema } = await import('@/db');
     await crearDb().delete(schema.llamadaIa).where(eq(schema.llamadaIa.userId, admin));
+    await crearDb().delete(schema.llamadaIa).where(eq(schema.llamadaIa.userId, normal));
     Object.assign(process.env, {
-      SCENTIFY_ADMINS: admin, SCENTIFY_IA: '1', ANTHROPIC_API_KEY: 'x', SERPER_API_KEY: 'y',
-      SCENTIFY_IA_TOPE_FOTOS: '600', SCENTIFY_IA_TOPE_FICHAS: '300', SCENTIFY_IA_BUSQUEDAS: '6',
+      SCENTIFY_ADMINS: admin, SCENTIFY_IA: 'admin', ANTHROPIC_API_KEY: 'x', SERPER_API_KEY: 'y',
+      SCENTIFY_IA_TOPE_FOTOS: '30', SCENTIFY_IA_TOPE_FICHAS: '10', SCENTIFY_IA_TOPE_FOTOS_ADMIN: '600',
+      SCENTIFY_IA_TOPE_FICHAS_ADMIN: '300', SCENTIFY_IA_TOPE_GASTO: '1000', SCENTIFY_IA_BUSQUEDAS: '6',
     });
     delete process.env.SCENTIFY_IA_MODELO_FICHA;
     delete process.env.SCENTIFY_IA_MODELO_FOTO;
@@ -87,7 +89,7 @@ cuando('IA del alta', () => {
     await borrarUsuarioDePruebas(normal);
   });
 
-  it('sin sesión, 401; sin administrar, 404, y no se llama a nada', async () => {
+  it('en pruebas: sin sesión, 401; sin administrar, 404, y no se llama a nada', async () => {
     const { GET } = await import('@/app/api/ia/csv/route');
     for (const [sesion, estado] of [[null, 401], [normal, 404]] as const) {
       falso.sesion = sesion;
@@ -113,9 +115,9 @@ cuando('IA del alta', () => {
 
   it('apagada o sin clave no se ofrece ni funciona', async () => {
     const { opcionesIa } = await import('@/servicios/ia/config');
-    expect(await opcionesIa(admin)).toEqual({ foto: true, ficha: true });
+    expect(await opcionesIa(admin)).toEqual({ foto: true, ficha: true, marcas: true });
     delete process.env.SERPER_API_KEY;
-    expect(await opcionesIa(admin)).toEqual({ foto: true, ficha: false });
+    expect(await opcionesIa(admin)).toEqual({ foto: true, ficha: false, marcas: true });
     expect((await pedir('ficha', PEDIDO)).estado).toBe(503);
     process.env.SCENTIFY_IA = '0';
     expect(await opcionesIa(admin)).toBeNull();
@@ -227,7 +229,7 @@ cuando('IA del alta', () => {
   });
 
   it('el tope diario no se pasa ni con peticiones a la vez', async () => {
-    process.env.SCENTIFY_IA_TOPE_FOTOS = '2';
+    process.env.SCENTIFY_IA_TOPE_FOTOS_ADMIN = '2';
     falso.crear = vi.fn(async () => responde('refusal'));
     const r = await Promise.all(Array.from({ length: 5 }, () => pedir('foto', { foto: FOTO })));
     expect(r.filter((x) => x.estado === 429).length).toBeGreaterThanOrEqual(3);
@@ -311,31 +313,93 @@ cuando('IA del alta', () => {
     expect((await registradas(admin))[0]).toMatchObject({ aciertoMarca: true, enCandidatos: false, aciertoNombre: null });
   });
 
-  it('al guardar, resumen y fuentes solo entran si quien da de alta administra', async () => {
+  it('al guardar, resumen y fuentes salen de la llamada propia y nunca del navegador', async () => {
+    process.env.SCENTIFY_IA = '1';
+    const { esquemaPerfume } = await import('@/dominio/esquemas');
+    const { crearPerfume } = await import('@/servicios/perfumes');
     const { crearDb, schema } = await import('@/db');
-    const { accionGuardarPerfume } = await import('@/app/acciones');
     const { listarContextos } = await import('@/servicios/consultas');
-    const guardar = async (userId: string, nombre: string) => {
-      falso.sesion = userId;
+    const guardar = async (userId: string, nombre: string, llamadaIaId?: string) => {
       const [c] = await listarContextos(userId);
-      const r = await accionGuardarPerfume(null, {
-        nombre, marca: 'Casa IA', concentracion: 'EDP', estado: 'LO_TENGO',
-        notas: [{ nombre: 'Iris', nivel: 'CORAZON' }], familiaIds: [], contextoIds: [c!.id],
-        estaciones: ['VERANO'], momentos: ['DIA'],
-        resumen: 'Un iris.', fuentes: ['https://casa.example.com/a'],
-      });
-      if (!r.ok) throw new Error(r.error);
-      const [f] = await crearDb().select().from(schema.ficha)
-        .innerJoin(schema.perfume, eq(schema.perfume.fichaId, schema.ficha.id))
-        .where(eq(schema.perfume.id, r.id));
-      return f!.ficha;
+      const id = await crearPerfume(userId, esquemaPerfume.parse({
+        nombre, marca: 'Casa IA', estado: 'LO_TENGO', notas: [], familiaIds: [], contextoIds: [c!.id],
+        estaciones: ['VERANO'], momentos: ['DIA'], llamadaIaId,
+        resumen: 'Colado a mano', fuentes: ['https://spam.example.com'],
+      }) as never);
+      const [f] = await crearDb().select({
+        resumen: schema.ficha.resumen, fuentes: schema.ficha.fuentes,
+        revisadaEn: schema.ficha.revisadaEn, creadaPor: schema.ficha.creadaPor,
+      }).from(schema.perfume).innerJoin(schema.ficha, eq(schema.ficha.id, schema.perfume.fichaId)).where(eq(schema.perfume.id, id));
+      return f;
     };
-    const mia = await guardar(admin, `De admin ${RONDA}`);
-    expect(mia).toMatchObject({
-      resumen: 'Un iris.', fuentes: ['https://casa.example.com/a'], deCatalogo: false, revisadaEn: null, creadaPor: admin,
+    const generar = async (userId: string, nombre: string) => {
+      falso.sesion = userId;
+      falso.crear = vi.fn()
+        .mockResolvedValueOnce(responde('tool_use', busca('a')))
+        .mockResolvedValueOnce(responde('end_turn', texto(JSON.stringify({ ...FICHA, nombre }))));
+      const r = await pedir('ficha', { ...PEDIDO, nombre });
+      expect(r.estado).toBe(200);
+      return (await registradas(userId)).find((l) => l.nombre === nombre)!.id;
+    };
+    const vacia = { resumen: null, fuentes: null };
+    const mia = await generar(normal, `Mia ${RONDA}`);
+    const ajena = await generar(admin, `Ajena ${RONDA}`);
+    // Sin llamada, con la de otra persona o con la de otro perfume, nada.
+    expect(await guardar(normal, `A mano ${RONDA}`)).toMatchObject(vacia);
+    expect(await guardar(normal, `Ajena ${RONDA}`, ajena)).toMatchObject(vacia);
+    expect(await guardar(normal, `Otro ${RONDA}`, mia)).toMatchObject(vacia);
+    expect(await guardar(normal, `Mia ${RONDA}`, mia)).toMatchObject({
+      resumen: 'Un iris de prueba.', fuentes: ['https://casa.example.com/a'], revisadaEn: null, creadaPor: normal,
     });
-    expect(await guardar(normal, `De otro ${RONDA}`)).toMatchObject({ resumen: null, fuentes: null });
-    // Otra persona con el mismo perfume va a la misma ficha.
-    expect((await guardar(normal, `De admin ${RONDA}`)).id).toBe(mia.id);
+  });
+
+  it('abierta a todos: cada uno con su tope, y lo de administrar sigue cerrado', async () => {
+    process.env.SCENTIFY_IA = '1';
+    process.env.SCENTIFY_IA_TOPE_FOTOS = '1';
+    const { opcionesIa } = await import('@/servicios/ia/config');
+    expect(await opcionesIa(normal)).toEqual({ foto: true, ficha: true, marcas: false });
+    falso.sesion = normal;
+    const lectura = { marca: 'Dior', nombre: 'Sauvage', concentracion: 'EDT', texto: 'SAUVAGE', color: null, versionPorColor: null, confianza: 'ALTA' };
+    falso.crear = vi.fn(async () => responde('end_turn', texto(JSON.stringify(lectura))));
+    expect((await pedir('foto', { foto: FOTO })).estado).toBe(200);
+    expect((await pedir('foto', { foto: FOTO })).estado).toBe(429);
+    falso.sesion = admin;
+    expect((await pedir('foto', { foto: FOTO })).estado).toBe(200);
+    expect((await pedir('foto', { foto: FOTO })).estado).toBe(200);
+
+    falso.sesion = normal;
+    falso.crear.mockClear();
+    const { GET } = await import('@/app/api/ia/csv/route');
+    expect((await pedir('comparar', { fichaId: crypto.randomUUID() })).estado).toBe(404);
+    expect((await GET()).status).toBe(404);
+    const { accionMarcarIa } = await import('@/app/admin/prueba-ia/acciones');
+    await expect(accionMarcarIa({ id: crypto.randomUUID(), valoracion: 'BUENA' })).rejects.toThrow();
+    expect(falso.crear).not.toHaveBeenCalled();
+  });
+
+  it('el gasto de todos tiene un techo, que borrar la cuenta no baja', async () => {
+    process.env.SCENTIFY_IA = '1';
+    const { crearDb, schema } = await import('@/db');
+    const { gastadoHoy } = await import('@/servicios/ia/registro');
+    const { borrarTodoDe } = await import('@/servicios/cuenta');
+    const fugaz = await crearUsuarioDePruebas('ia-fugaz');
+    const antes = await gastadoHoy();
+    const [fila] = await crearDb().insert(schema.llamadaIa)
+      .values({ userId: fugaz, tipo: 'FICHA', origen: 'FORMULARIO', modelo: 'x', estado: 'OK', coste: 5 })
+      .returning({ id: schema.llamadaIa.id });
+    try {
+      await borrarTodoDe(fugaz);
+      expect(await gastadoHoy()).toBeCloseTo(antes + 5);
+      process.env.SCENTIFY_IA_TOPE_GASTO = '4';
+      for (const quien of [normal, admin]) {
+        falso.sesion = quien;
+        const n = (await registradas(quien)).length;
+        expect(await pedir('ficha', PEDIDO)).toMatchObject({ estado: 429, datos: { codigo: 'TOPE' } });
+        expect(await registradas(quien)).toHaveLength(n);
+      }
+      expect(falso.crear).not.toHaveBeenCalled();
+    } finally {
+      await crearDb().delete(schema.llamadaIa).where(eq(schema.llamadaIa.id, fila!.id));
+    }
   });
 });

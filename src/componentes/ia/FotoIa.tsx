@@ -97,7 +97,8 @@ export function FotoIa({
       />
       {!leida && !error ? (
         <p className="text-sm text-texto-tenue">
-          Del frasco o de la caja, con la etiqueta bien visible. La lee Claude y no se guarda.
+          Del frasco o de la caja, con la etiqueta bien visible. La lee una IA (Claude, de
+          Anthropic) y Scentify no la guarda.
         </p>
       ) : null}
       {error ? (

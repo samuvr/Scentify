@@ -1,13 +1,13 @@
 /**
- * Prueba del alta con IA: acierto, coste y tiempo de cada llamada, y lo que
- * costaria a escala. Se puede mirar aunque la IA este apagada.
+ * El alta con IA: acierto, coste y tiempo de cada llamada (de todos, sin decir
+ * de quien) y lo que costaria a escala. Se puede mirar aunque la IA este apagada.
  */
 import Link from 'next/link';
 import { MarcarFicha, MarcarFoto } from '@/componentes/ia/MarcasIa';
 import { proyectar, resumirLlamadas, type Acierto, type LlamadaIa } from '@/dominio/estadisticas-ia';
 import { exigirAdmin } from '@/servicios/admin';
 import { configIa, opcionesIa } from '@/servicios/ia/config';
-import { listarLlamadas, usadasHoy } from '@/servicios/ia/registro';
+import { gastadoHoy, listarLlamadas, topesDe, usadasHoy } from '@/servicios/ia/registro';
 import { Comparador } from './Comparador';
 import type { Metadata } from 'next';
 
@@ -30,11 +30,13 @@ const acierto = ({ si, de }: Acierto) =>
 export default async function PaginaPruebaIa() {
   const userId = await exigirAdmin();
   const c = configIa();
-  const [opciones, llamadas, fotosHoy, fichasHoy] = await Promise.all([
+  const [opciones, llamadas, fotosHoy, fichasHoy, topes, gastado] = await Promise.all([
     opcionesIa(userId),
     listarLlamadas(),
     usadasHoy(userId, 'FOTO'),
     usadasHoy(userId, 'FICHA'),
+    topesDe(userId),
+    gastadoHoy(),
   ]);
   const resumen = resumirLlamadas(llamadas);
   const falta = [
@@ -51,7 +53,14 @@ export default async function PaginaPruebaIa() {
         </Link>
         <h1 className="titulo">Prueba de IA</h1>
         <p className="text-sm text-texto-tenue">
-          Hoy: {fotosHoy} de {c.topes.FOTO} fotos y {fichasHoy} de {c.topes.FICHA} fichas.
+          {!c.encendida
+            ? 'Apagada'
+            : c.paraTodos
+              ? 'Abierta a todas las cuentas'
+              : 'Abierta solo a quien administra'}
+          . Hoy, entre todos:{' '}
+          {dolares(gastado, 2)} de {dolares(c.topeGasto, 2)}. Tú: {fotosHoy} de {topes.FOTO} fotos y{' '}
+          {fichasHoy} de {topes.FICHA} fichas; los demás, {c.topes.FOTO} y {c.topes.FICHA} al día.
         </p>
       </header>
 
@@ -93,7 +102,7 @@ export default async function PaginaPruebaIa() {
 
       {resumen.length > 0 ? (
         <section className="tarjeta space-y-2 text-sm">
-          <h2 className="text-base font-semibold">Si se abre a todos</h2>
+          <h2 className="text-base font-semibold">Lo que costaría</h2>
           <div className="tabla-scroll">
             <table className="w-full text-left">
               <thead className="text-texto-tenue">

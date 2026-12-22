@@ -22,6 +22,7 @@ import {
   listarNotas,
   miFrascoDeFicha,
 } from '@/servicios/consultas';
+import { opcionesIa } from '@/servicios/ia/config';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: '¿Merece la pena?' };
@@ -46,7 +47,8 @@ export default async function PaginaEvaluar({
   if (!userId) redirect('/login');
 
   const previos = await searchParams;
-  const [contextos, familias, notas, fichaDeLaUrl] = await Promise.all([
+  const [ia, contextos, familias, notas, fichaDeLaUrl] = await Promise.all([
+    opcionesIa(userId),
     listarContextos(userId),
     listarFamilias(),
     listarNotas(),
@@ -86,6 +88,7 @@ export default async function PaginaEvaluar({
       <FormularioPerfume
         key={previos.respuesta ?? previos.url ?? ''}
         evaluar
+        ia={ia}
         iniciales={{
           ...VALORES_VACIOS,
           nombre: previos.nombre || '',
