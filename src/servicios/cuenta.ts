@@ -16,18 +16,22 @@
 import 'server-only';
 import { and, eq, inArray, notExists, sql } from 'drizzle-orm';
 import { crearDb, enUnaTransaccion, schema } from '@/db';
-import { passwordCorrecta } from './auth';
+import { passwordCorrecta, SIN_CLAVE } from './auth';
 import { claves, conReserva, olvidarCorreo, olvidarFallos, reservarIntento } from './intentos';
 
-/** Comprueba la contraseña de la cuenta, para confirmar algo irreversible. */
-export async function contrasenaDeLaCuenta(userId: string, clave: string): Promise<boolean> {
+/**
+ * Confirma algo irreversible: con la contraseña o, si la cuenta no tiene
+ * (entra solo con Google), escribiendo su correo.
+ */
+async function confirmaLaCuenta(userId: string, confirmacion: string): Promise<boolean> {
   const [usuario] = await crearDb()
-    .select({ hash: schema.usuario.passwordHash })
+    .select({ hash: schema.usuario.passwordHash, email: schema.usuario.email })
     .from(schema.usuario)
     .where(eq(schema.usuario.id, userId))
     .limit(1);
   if (!usuario) return false;
-  return passwordCorrecta(clave, usuario.hash);
+  if (usuario.hash === SIN_CLAVE) return confirmacion.trim().toLowerCase() === usuario.email;
+  return passwordCorrecta(confirmacion, usuario.hash);
 }
 
 export type ResultadoBorrado =
@@ -36,14 +40,17 @@ export type ResultadoBorrado =
   /** Demasiados fallos: quien tiene la sesion robada no puede probar sin fin. */
   | { resultado: 'esperar'; segundos: number };
 
-/** Borra la cuenta entera si la contraseña es la suya. */
-export async function borrarCuenta(userId: string, clave: string): Promise<ResultadoBorrado> {
+/** Borra la cuenta entera si la contraseña (o, sin ella, el correo) es la suya. */
+export async function borrarCuenta(
+  userId: string,
+  confirmacion: string,
+): Promise<ResultadoBorrado> {
   const limitadas = [claves.cuenta(userId)];
   const reserva = await reservarIntento(limitadas);
   if ('esperar' in reserva) return { resultado: 'esperar', segundos: reserva.esperar };
   return conReserva(reserva, async () => {
     // Si no es la suya, lo apuntado se queda como fallo.
-    if (!(await contrasenaDeLaCuenta(userId, clave))) {
+    if (!(await confirmaLaCuenta(userId, confirmacion))) {
       return { resultado: 'contrasena-incorrecta' as const };
     }
     const [usuario] = await crearDb()

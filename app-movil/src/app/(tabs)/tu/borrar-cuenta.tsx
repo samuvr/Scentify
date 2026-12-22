@@ -1,6 +1,6 @@
 /**
- * Hoja para borrar la cuenta (`DELETE /yo`): pide la contraseña y una
- * confirmación explícita. Con otra contraseña (403) la sesión sigue y se
+ * Hoja para borrar la cuenta (`DELETE /yo`): pide la contraseña (o el correo,
+ * si solo entra con Google) y una confirmación explícita. Con otra (403) la sesión sigue y se
  * dice en el campo; tras muchos fallos (429) se dice cuánto esperar. Al
  * terminar no queda nada de la cuenta en el móvil.
  */
@@ -12,6 +12,7 @@ import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Parrafo } from '~/componentes/ui';
 import { useSesion } from '~/sesion/sesion';
 import { confirmar } from '~/pantallas/tu/acciones';
+import { useYo } from '~/pantallas/tu/datos';
 import { FilaSwitch, Grupo, Lienzo, TextoCabecera } from '~/pantallas/tu/piezas';
 import { espacio } from '~/tema';
 
@@ -22,13 +23,15 @@ function espera(segundos: number): string {
 
 export default function BorrarCuenta() {
   const { olvidarTodo } = useSesion();
-  const [password, setPassword] = useState('');
+  // Sin saberlo aun (o con un servidor anterior), la contraseña.
+  const conCorreo = useYo().data?.tieneContrasena === false;
+  const [confirmacion, setConfirmacion] = useState('');
   const [entiendo, setEntiendo] = useState(false);
   const [borrando, setBorrando] = useState(false);
   const [errorClave, setErrorClave] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const listo = password.length > 0 && entiendo && !borrando;
+  const listo = confirmacion.length > 0 && entiendo && !borrando;
 
   async function borrar() {
     if (!listo) return;
@@ -42,14 +45,14 @@ export default function BorrarCuenta() {
     setError(null);
     setErrorClave(null);
     try {
-      await api('DELETE', '/yo', { password });
+      await api('DELETE', '/yo', conCorreo ? { email: confirmacion } : { password: confirmacion });
       haptico.exito();
       // El servidor ya no tiene nada: fuera token, cache y cola. La app vuelve a la entrada.
       await olvidarTodo();
     } catch (e) {
       haptico.error();
       if (e instanceof ErrorApi && e.estado === 403) {
-        setErrorClave('La contraseña no es correcta.');
+        setErrorClave(e.message);
       } else if (e instanceof ErrorApi && e.codigo === 'DEMASIADOS_INTENTOS') {
         const s = typeof e.extra.reintentarEn === 'number' ? e.extra.reintentarEn : null;
         setError(s ? `Demasiados intentos. Vuelve a probar ${espera(s)}.` : e.message);
@@ -75,17 +78,18 @@ export default function BorrarCuenta() {
         {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
         <Campo
-          etiqueta="Tu contraseña"
-          value={password}
+          etiqueta={conCorreo ? 'Escribe tu correo para confirmar' : 'Tu contraseña'}
+          value={confirmacion}
           onChangeText={(t) => {
-            setPassword(t);
+            setConfirmacion(t);
             setErrorClave(null);
           }}
-          secureTextEntry
+          secureTextEntry={!conCorreo}
+          keyboardType={conCorreo ? 'email-address' : 'default'}
           autoCapitalize="none"
           autoCorrect={false}
-          autoComplete="current-password"
-          textContentType="password"
+          autoComplete={conCorreo ? 'off' : 'current-password'}
+          textContentType={conCorreo ? 'none' : 'password'}
           returnKeyType="done"
           error={errorClave}
         />

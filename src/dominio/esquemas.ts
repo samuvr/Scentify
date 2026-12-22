@@ -20,7 +20,6 @@ export const esquemaPassword = z
 export const esquemaRegistro = z.object({
   email: esquemaEmail,
   password: esquemaPassword,
-  codigo: z.string().trim().min(1, 'Falta el código de invitación.').max(200),
 });
 
 /** «He olvidado la contraseña»: solo el correo. */
@@ -33,8 +32,6 @@ export const esquemaRestablecer = z.object({
 });
 
 export const MENSAJES_REGISTRO = {
-  CERRADO: 'El registro está cerrado.',
-  CODIGO: 'El código de invitación no es correcto.',
   EXISTE: 'Ya hay una cuenta con ese correo. Entra con tu contraseña.',
   ESPERA: 'Demasiados intentos. Espera unos minutos.',
 } as const;

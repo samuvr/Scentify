@@ -109,11 +109,11 @@ portal de administración.
   de las tiendas: correo, usos, fotos, ubicación aproximada, Open-Meteo. Formularios
   «App Privacy» (Apple) y «Seguridad de los datos» (Google).
 - Sin asistente ni IA en el servidor no hace falta consentimiento de IA de terceros.
-- **Login**: correo y contraseña. Sign in with Apple solo es obligatorio si se añade
-  otro login social (entonces van juntos). Hace falta **recuperar contraseña** antes
+- **Login**: correo y contraseña, y Google. Con Google, Apple exige ofrecer también una
+  opción como Sign in with Apple: **pendiente antes de publicar en iOS**. Hace falta **recuperar contraseña** antes
   de abrir al público.
-- **Cuenta de prueba** para la revisión de Apple y Google (el registro va con código
-  de invitación).
+- **Cuenta de prueba** para la revisión de Apple y Google (con algún perfume
+  ya dado de alta).
 - **Cuentas de desarrollador**: Apple 99 $/año (particular o empresa con D-U-N-S;
   declaración de comerciante DSA en la UE). Google 25 $ una vez; una cuenta personal
   nueva necesita **prueba cerrada con ≥12 testers durante 14 días** antes de publicar.
@@ -144,7 +144,7 @@ cron por zonas horarias (cada hora), registro de errores (Sentry), fichas de las
 tiendas.
 
 **Fase 4. Público y creadores**: login social con Sign in with Apple, moderación,
-quitar o ampliar el código de invitación, revisar planes de Neon y Vercel.
+registro libre (hecho), revisar planes de Neon y Vercel.
 
 ## 5. Quién hace qué
 

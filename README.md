@@ -1,7 +1,7 @@
 # Scentify
 
 Webapp personal de gestión de colección de perfumes. Una cuenta por persona, cada
-una con su colección, abierta a invitados con código (ver «Cuentas para amigos»); uso principal
+una con su colección y registro libre (ver «Cuentas»); uso principal
 desde el móvil, de pie, por la mañana, en menos de diez segundos.
 
 La especificación funcional completa vive en [`spec-webapp-perfumes.md`](./spec-webapp-perfumes.md).
@@ -164,7 +164,9 @@ MVP y fase 2 completos.
 | Solapamiento en wishlist (secc. 10.2) | Hecho, con tests |
 | Modo viaje (secc. 10.3) | Hecho, con tests |
 | Recordatorio diario (secc. 10.4) | Hecho, con tests |
-| Cuentas para amigos con código de invitación | Hecho, con tests |
+| Cuentas con registro libre, con correo o con Google | Hecho, con tests |
+| Tutorial en el primer inicio de sesión | Hecho |
+| Panel de administración: usuarios, actividad y fichas pendientes | Hecho, con tests |
 | Fichas de perfume compartidas entre cuentas | Hecho, con tests |
 
 ---
@@ -256,9 +258,12 @@ Neon (base) → variables en Vercel → importar el repo → sembrar el usuario
    y si no se da se conserva la que hubiera. La salida dice siempre en qué estado
    queda el acceso, leyéndolo de la base.
 
-Para que tus amigos puedan crearse cuenta hace falta además
-`SCENTIFY_CODIGO_INVITACION` (ver «Cuentas para amigos»). Sin ella el registro está
-cerrado y la app sigue siendo solo tuya.
+Para que salga «Continuar con Google» hacen falta `GOOGLE_CLIENT_ID` y
+`GOOGLE_CLIENT_SECRET` (ver «Entrar con Google»). Sin ellas el botón no aparece y se
+entra con correo y contraseña.
+
+Para ver el panel de administración hace falta `SCENTIFY_ADMINS` con tu id de usuario
+(ver «Panel de administración y fotos de ficha»). Sin ella `/admin` no existe para nadie.
 
 Para el recordatorio diario hacen falta además `VAPID_PUBLIC_KEY`,
 `VAPID_PRIVATE_KEY`, `NEXT_PUBLIC_VAPID_PUBLIC_KEY`, `VAPID_SUBJECT` y `CRON_SECRET`
@@ -284,25 +289,48 @@ src/servicios/      Acceso a datos, auth, clima, exportación
 tests/              Tests de dominio; tests/integracion/ contra PostgreSQL
 ```
 
-### Cuentas para amigos
+### Cuentas
 
 Cada cuenta tiene su propia colección, sus usos, su wishlist, sus contextos y sus
 umbrales, y nadie ve los de nadie. Lo que sí es común son las **fichas** de los
 perfumes (ver «Fichas compartidas») y el vocabulario de notas y familias.
 
-El registro está en `/registro` y **solo funciona con código de invitación**:
+El registro está en `/registro` y es **libre**: con correo y contraseña o con Google.
+Al crear la cuenta se siembran los seis contextos y los umbrales por defecto —lo mismo
+que hace `db:seed` contigo— y se entra directamente. Lo único que lo frena es el límite
+por IP (ver «Límite de intentos»).
 
-1. En Vercel, añade la variable `SCENTIFY_CODIGO_INVITACION` con el código que
-   quieras (algo largo: es lo único que separa tu base de Neon de cualquiera que
-   encuentre la URL) y vuelve a desplegar.
-2. Pásale a tu amigo el enlace con el código ya puesto:
-   `https://<tu-app>.vercel.app/registro?codigo=<el código>`. También puede ir al
-   login y pulsar «Crea tu cuenta».
-3. Al crear la cuenta se le siembran los seis contextos y los umbrales por defecto
-   —lo mismo que hace `db:seed` contigo— y entra directamente.
+La primera vez que alguien entra ve el **tutorial** (`/bienvenida`), cinco pasos que se
+pueden saltar. Se recuerda en `usuario.tutorial_visto_en` y se puede repasar en Más →
+«Cómo funciona» (en la app, Tú → «Cómo funciona»). Las cuentas anteriores al tutorial
+constan como que ya lo han visto.
 
-Para cerrar el registro, borra la variable y vuelve a desplegar; las cuentas que ya
-existan siguen funcionando. Cambiar el código invalida los enlaces que hayas pasado.
+### Entrar con Google
+
+Un solo cliente de Google sirve para la web y para la app:
+
+1. En [Google Cloud Console](https://console.cloud.google.com), configura la pantalla de
+   consentimiento (externa, ámbitos `openid` y `email`) y **publícala**: en modo prueba
+   solo entran los usuarios de prueba.
+2. Crea un «ID de cliente de OAuth» de tipo **Aplicación web** con este URI de
+   redirección autorizado: `<SCENTIFY_URL>/api/auth/google/callback`. Para probar en
+   local, añade también `http://localhost:3000/api/auth/google/callback`.
+3. En Vercel, añade `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET`, comprueba que
+   `SCENTIFY_URL` es la misma dirección del paso 2 y vuelve a desplegar.
+
+De Google solo se guardan el identificador de la cuenta y el correo. Si ya había una
+cuenta con ese correo:
+
+- Si Google responde de ese correo (Gmail o Google Workspace), se entra en ella. Como al
+  registrarse no se comprueba el correo, cualquiera pudo crearla con uno ajeno: si nunca
+  se había comprobado, se anula su contraseña y se cierran sus sesiones. Se puede poner
+  otra con «¿Has olvidado la contraseña?».
+- Si no (una cuenta de Google con un correo de otro proveedor), se pide entrar con la
+  contraseña.
+
+La app abre el navegador del sistema y vuelve por `scentify://google` con un código de
+dos minutos que solo sirve junto a un secreto que no ha salido del móvil. Apple exige
+ofrecer también una opción como Sign in with Apple si la app de iOS tiene Google.
 
 ### Contraseña olvidada
 
@@ -371,12 +399,23 @@ La migración `0003_fichas_compartidas` convierte los perfumes que ya hubiera en
 fichas + frascos sin perder nada: los ids de los perfumes no cambian, así que los
 usos, los descartes y la wishlist siguen apuntando donde estaban.
 
-### Portal de administración y fotos de ficha
+### Panel de administración y fotos de ficha
 
 `/admin` es para quien administra: los **ids de usuario** de `SCENTIFY_ADMINS`,
 separados por comas (el tuyo es el de `SCENTIFY_USER_ID`). Para el resto la página no
-existe. Va por id y no por correo porque los correos no se verifican: con el código
-de invitación cualquiera podría registrarse con el correo de un administrador. Tiene dos listas:
+existe. Va por id y no por correo porque los correos no se verifican al registrarse:
+cualquiera podría crear una cuenta con el correo de un administrador.
+
+- `/admin`: el panel. Lo pendiente (fichas por revisar y sin foto), usuarios registrados
+  y activos, altas y usos por semana y hasta dónde llega la gente (añadir un perfume,
+  apuntar un uso).
+- `/admin/usuarios`: cada cuenta con su alta, su última actividad y cuántos perfumes y
+  usos tiene. No enseña qué perfumes son ni sus notas.
+
+«Activo» es quien ha abierto la web o la app. Se apunta en `usuario.ultima_actividad_en`,
+como mucho una vez por hora; no hay analítica de terceros.
+
+`/admin/fichas` tiene dos listas:
 
 - **Nuevas**: las fichas dadas de alta a mano que nadie ha revisado, de la más
   reciente. «Revisada, a la siguiente» las va despachando.
@@ -402,14 +441,12 @@ elegido.
 
 ### Límite de intentos
 
-Entrar, registrarse y borrar la cuenta frenan tras muchos fallos seguidos, en la web
-y en la API (`src/servicios/intentos.ts`, tabla `intento_fallido`; límites en
+Entrar y borrar la cuenta frenan tras muchos fallos seguidos, y registrarse, tras 10
+intentos por hora desde la misma IP (salgan bien o mal), en la web y en la API (`src/servicios/intentos.ts`, tabla `intento_fallido`; límites en
 `docs/api-v1.md`). La IP sale de `x-real-ip` / `x-forwarded-for`, que en Vercel pone
 el propio Vercel; sin ellas (en local), al entrar todas cuentan como la misma y el
-registro no tiene freno. El registro no tiene tope global (cualquiera podría
-cerrarlo a todos fallando a propósito desde unas pocas IP), así que
-`SCENTIFY_CODIGO_INVITACION` debe ser largo y aleatorio: con 16 caracteres no se
-adivina a 10 intentos por hora y por IP.
+registro no tiene freno. El registro no tiene tope global: cualquiera podría cerrarlo a
+todos gastándolo a propósito desde unas pocas IP.
 
 ### Privacidad y borrado de cuenta
 
@@ -418,7 +455,7 @@ adivina a 10 intentos por hora y por IP.
 - `/borrar-cuenta`: la página pública que pide Google Play para explicar cómo borrar
   la cuenta sin tener la app.
 - **Más → Tu cuenta** (y `DELETE /api/v1/yo` en la app): borra la cuenta tras pedir la
-  contraseña. Se va todo lo de la cuenta en una transacción; las fichas del catálogo
+  contraseña (o el correo, si solo se entra con Google). Se va todo lo de la cuenta en una transacción; las fichas del catálogo
   que también tiene otra persona se quedan, sin autor.
 - `SCENTIFY_CONTACTO`: el correo de contacto que enseñan las dos páginas públicas.
 - `SCENTIFY_RESPONSABLE`: el nombre del responsable de los datos que pide el RGPD.

@@ -9,6 +9,7 @@ import 'server-only';
 import { createHash, randomBytes } from 'node:crypto';
 import { and, eq, gt, lt } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
+import { apuntarActividad } from './actividad';
 
 const PREFIJO = 'sct_';
 const DURACION_MS = 180 * 86_400_000;
@@ -49,8 +50,10 @@ export async function sesionDeToken(token: string): Promise<SesionApi | null> {
       id: schema.tokenApi.id,
       userId: schema.tokenApi.userId,
       usadoEn: schema.tokenApi.usadoEn,
+      ultimaActividadEn: schema.usuario.ultimaActividadEn,
     })
     .from(schema.tokenApi)
+    .innerJoin(schema.usuario, eq(schema.usuario.id, schema.tokenApi.userId))
     .where(and(eq(schema.tokenApi.hash, resumen(token)), gt(schema.tokenApi.caducaEn, ahora)))
     .limit(1);
   if (!fila) return null;
@@ -62,6 +65,7 @@ export async function sesionDeToken(token: string): Promise<SesionApi | null> {
       .set({ usadoEn: ahora, caducaEn: new Date(ahora.getTime() + DURACION_MS) })
       .where(eq(schema.tokenApi.id, fila.id));
   }
+  await apuntarActividad(fila.userId, fila.ultimaActividadEn, ahora);
   return { userId: fila.userId, tokenId: fila.id };
 }
 

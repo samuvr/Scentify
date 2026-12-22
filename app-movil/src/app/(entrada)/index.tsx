@@ -3,6 +3,7 @@ import { Image } from 'expo-image';
 import { Link } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { BotonGoogle } from '~/componentes/BotonGoogle';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Pantalla, Parrafo } from '~/componentes/ui';
 import { useSesion } from '~/sesion/sesion';
@@ -51,6 +52,7 @@ export default function Entrar() {
           <Parrafo tenue>Tu colección de perfumes</Parrafo>
         </View>
         <View style={{ gap: espacio.l }}>
+          <BotonGoogle />
           <Campo
             etiqueta="Correo"
             value={email}
@@ -89,7 +91,7 @@ export default function Entrar() {
         </View>
         <Link href="/registro" asChild>
           <Text style={estilos.enlace} accessibilityRole="link">
-            ¿Te han invitado? Crea tu cuenta
+            ¿Aún no tienes cuenta? Créala
           </Text>
         </Link>
       </Pantalla>

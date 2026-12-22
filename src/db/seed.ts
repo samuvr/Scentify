@@ -56,8 +56,8 @@ try {
    * sobre un usuario que ya la tenia le borraria el acceso.
    */
   const [usuario] = await sql`
-    insert into usuario (id, email, password_hash)
-    values (${userId}, ${email}, ${passwordHash})
+    insert into usuario (id, email, password_hash, correo_verificado_en)
+    values (${userId}, ${email}, ${passwordHash}, now())
     on conflict (email) do update set
       password_hash = case
         when ${Boolean(password)} then excluded.password_hash

@@ -102,6 +102,7 @@ export const origenEstacionEnum = pgEnum('origen_estacion', [
 export const usuario = pgTable('usuario', {
   id: uuid('id').primaryKey().defaultRandom(),
   email: text('email').notNull().unique(),
+  /** '!' si no tiene contraseña (entra con Google, o se sembro sin ella). */
   passwordHash: text('password_hash').notNull(),
   creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
   /**
@@ -110,6 +111,18 @@ export const usuario = pgTable('usuario', {
    * la unica forma de cerrar las sesiones abiertas en otros navegadores.
    */
   sesionesDesde: timestamp('sesiones_desde', { withTimezone: true }),
+  /** El `sub` de su cuenta de Google, si entra con ella. No cambia aunque cambie el correo. */
+  googleSub: text('google_sub').unique(),
+  /**
+   * Cuando se supo que el correo es suyo: entro con Google o siguio el enlace
+   * del correo. Al registrarse con contraseña no se comprueba, asi que hasta
+   * entonces la cuenta la pudo crear otro (ver `servicios/google.ts`).
+   */
+  correoVerificadoEn: timestamp('correo_verificado_en', { withTimezone: true }),
+  /** Cuando termino (o salto) el tutorial. Null: se enseña al entrar. */
+  tutorialVistoEn: timestamp('tutorial_visto_en', { withTimezone: true }),
+  /** Ultima vez que uso la web o la app; se apunta como mucho cada hora. */
+  ultimaActividadEn: timestamp('ultima_actividad_en', { withTimezone: true }),
 });
 
 /* -------------------------------------------------- vocabulario compartido */
@@ -649,7 +662,7 @@ export const pushReciboPendiente = pgTable('push_recibo_pendiente', {
 });
 
 /**
- * Intentos fallidos de entrar, de registrarse con el codigo o de confirmar
+ * Intentos fallidos de entrar, de registrarse o de confirmar
  * con la contraseña, para frenar a quien prueba a ciegas
  * (`servicios/intentos.ts`). Solo cuentan los de la ultima ventana; el cron
  * borra los viejos. La clave dice de que y de quien: `login:correo:…`,

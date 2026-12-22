@@ -57,7 +57,7 @@ export default async function PaginaFichaAdmin({
   return (
     <div className="space-y-5">
       <header className="space-y-2">
-        <Link href={lista === 'nuevas' ? '/admin' : '/admin?lista=sin-foto'} className="text-sm underline">
+        <Link href={lista === 'nuevas' ? '/admin/fichas' : '/admin/fichas?lista=sin-foto'} className="text-sm underline">
           ← {lista === 'nuevas' ? 'Nuevas' : 'Sin foto'}
         </Link>
         <h1 className="titulo">{ficha.nombre}</h1>

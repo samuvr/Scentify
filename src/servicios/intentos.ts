@@ -1,5 +1,5 @@
 /**
- * Freno para quien prueba contraseñas o codigos de invitacion a ciegas.
+ * Freno para quien prueba contraseñas a ciegas o crea cuentas en serie.
  *
  * Cada intento deja una fila en `intento_fallido` con una clave que dice de
  * que y de quien (`login:correo-ip:ana@…:1.2.3.4`, `login:ip:1.2.3.4`…).
@@ -41,8 +41,7 @@ export const LIMITES = {
   loginCuenta: { maximo: 50, ventanaMs: 15 * MINUTO },
   /**
    * Sin tope global: un atacante con unas pocas IP lo llenaria y cerraria el
-   * registro a todos. Contra el que prueba desde muchas IP, el codigo de
-   * invitacion tiene que ser largo (ver README).
+   * registro a todos. Cuentan tambien los registros que salen bien.
    */
   registroIp: { maximo: 10, ventanaMs: 60 * MINUTO },
   cuenta: { maximo: 5, ventanaMs: 15 * MINUTO },

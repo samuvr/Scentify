@@ -13,8 +13,6 @@ export const URL_API = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/$/, ''
 export type CodigoError =
   | 'NO_AUTENTICADO'
   | 'CREDENCIALES_INCORRECTAS'
-  | 'REGISTRO_CERRADO'
-  | 'CODIGO_INVITACION'
   | 'DATOS_NO_VALIDOS'
   | 'NO_ENCONTRADO'
   | 'DUPLICADO'

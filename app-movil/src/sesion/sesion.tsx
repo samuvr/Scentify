@@ -6,16 +6,18 @@ import { reiniciarFiltros } from '~/pantallas/coleccion/filtros';
 import { olvidarRecordados } from '~/pantallas/tu/recordados';
 import * as Device from 'expo-device';
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { AppState } from 'react-native';
+import { Alert, AppState } from 'react-native';
 import { api, cuandoSePierdaLaSesion } from '~/api/cliente';
 import { olvidarCache } from '~/datos/consultas';
 import { asignarCola, olvidarCola, vaciarCola } from '~/datos/cola';
 import { olvidarUbicacion } from '~/ubicacion/ubicacion';
+import { pedirCodigoDeGoogle } from './google';
 import { borrarToken, guardarToken, leerToken } from './token';
 
 export interface Usuario {
   id: string;
   email: string;
+  tutorialVisto: boolean;
 }
 
 interface RespuestaSesion {
@@ -28,12 +30,15 @@ type Estado =
   | { fase: 'cargando' }
   /** `motivo: 'caducada'`: el servidor la cerro (401); la entrada lo explica. */
   | { fase: 'fuera'; motivo?: 'caducada' }
-  | { fase: 'dentro' };
+  /** `tutorial`: acaba de entrar y aun no lo ha visto. */
+  | { fase: 'dentro'; tutorial?: boolean };
 
 interface Sesion {
   estado: Estado;
   entrar(email: string, password: string): Promise<void>;
-  registrarse(email: string, password: string, codigo: string): Promise<void>;
+  registrarse(email: string, password: string): Promise<void>;
+  /** Entra o crea la cuenta. False si se ha dejado a medias. */
+  entrarConGoogle(): Promise<boolean>;
   /** Cierra la sesion de este movil (y la del servidor si hay red). */
   salir(): Promise<void>;
   /** Tras borrar la cuenta: el servidor ya no tiene nada que cerrar. */
@@ -110,7 +115,8 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
   const abrir = useCallback(async (r: RespuestaSesion) => {
     await asignarCola(r.usuario.id).catch(() => undefined);
     await guardarToken(r.token);
-    setEstado({ fase: 'dentro' });
+    // `=== false`: un servidor anterior no lo dice.
+    setEstado({ fase: 'dentro', tutorial: r.usuario.tutorialVisto === false });
     void vaciarCola().catch(() => undefined);
   }, []);
 
@@ -119,10 +125,24 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
       estado,
       entrar: async (email, password) =>
         abrir(await api<RespuestaSesion>('POST', '/sesion', { email, password, dispositivo: dispositivo() })),
-      registrarse: async (email, password, codigo) =>
-        abrir(
-          await api<RespuestaSesion>('POST', '/registro', { email, password, codigo, dispositivo: dispositivo() }),
-        ),
+      registrarse: async (email, password) =>
+        abrir(await api<RespuestaSesion>('POST', '/registro', { email, password, dispositivo: dispositivo() })),
+      entrarConGoogle: async () => {
+        const vuelta = await pedirCodigoDeGoogle();
+        if (!vuelta) return false;
+        const r = await api<RespuestaSesion & { contrasenaAnulada: boolean }>('POST', '/sesion/google', {
+          ...vuelta,
+          dispositivo: dispositivo(),
+        });
+        await abrir(r);
+        if (r.contrasenaAnulada) {
+          Alert.alert(
+            'Cuenta vinculada con Google',
+            'Ya había una cuenta con tu correo sin comprobar. Por seguridad hemos quitado su contraseña y cerrado las demás sesiones. Si quieres una, usa «¿Has olvidado la contraseña?».',
+          );
+        }
+        return true;
+      },
       salir: async () => {
         // Sin red (o si no contesta pronto) tambien se sale: el token
         // caducara solo.

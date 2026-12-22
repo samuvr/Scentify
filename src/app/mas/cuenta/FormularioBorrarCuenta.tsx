@@ -3,18 +3,22 @@
 import { useActionState } from 'react';
 import { accionBorrarCuenta } from '../../acciones';
 
-export function FormularioBorrarCuenta() {
+/** Sin contraseña (cuenta solo de Google) se confirma escribiendo el correo. */
+export function FormularioBorrarCuenta({ conContrasena }: { conContrasena: boolean }) {
   const [error, accion, pendiente] = useActionState(accionBorrarCuenta, null);
 
   return (
     <form action={accion} className="space-y-3">
       <div>
-        <label htmlFor="password">Tu contraseña</label>
+        <input type="hidden" name="con" value={conContrasena ? 'contrasena' : 'correo'} />
+        <label htmlFor="confirmacion">
+          {conContrasena ? 'Tu contraseña' : 'Escribe tu correo para confirmar'}
+        </label>
         <input
-          id="password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
+          id="confirmacion"
+          name="confirmacion"
+          type={conContrasena ? 'password' : 'email'}
+          autoComplete={conContrasena ? 'current-password' : 'off'}
           required
           className="mt-1"
         />

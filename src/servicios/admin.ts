@@ -3,8 +3,8 @@
  * foto (ver docs/plan-apps-nativas.md, «Fotos y portal de revision»).
  *
  * Quien administra se decide por id de usuario, en `SCENTIFY_ADMINS`
- * (separados por comas). Por id y no por correo: los correos no se verifican,
- * y cualquiera con el codigo de invitacion podria registrarse con el de un
+ * (separados por comas). Por id y no por correo: los correos no se verifican
+ * al registrarse, y cualquiera podria crear una cuenta con el de un
  * administrador que aun no tuviera cuenta. Asi tampoco hace falta tocar la
  * base para dar o quitar el permiso, y una cuenta no puede darselo a si misma.
  *

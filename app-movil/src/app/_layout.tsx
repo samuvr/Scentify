@@ -4,7 +4,7 @@
  */
 import { Fraunces_400Regular, Fraunces_600SemiBold, useFonts } from '@expo-google-fonts/fraunces';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
-import { Stack } from 'expo-router';
+import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
@@ -27,6 +27,10 @@ function Navegacion() {
   useEffect(() => {
     if (estado.fase !== 'cargando') void SplashScreen.hideAsync();
   }, [estado.fase]);
+  const tutorial = estado.fase === 'dentro' && estado.tutorial;
+  useEffect(() => {
+    if (tutorial) router.push('/bienvenida');
+  }, [tutorial]);
   if (estado.fase === 'cargando') return null;
 
   return (
@@ -38,6 +42,7 @@ function Navegacion() {
           name="nuevo-uso"
           options={{ presentation: 'formSheet', headerShown: true, title: 'Registrar', sheetGrabberVisible: true }}
         />
+        <Stack.Screen name="bienvenida" options={{ presentation: 'fullScreenModal', gestureEnabled: false }} />
       </Stack.Protected>
       <Stack.Protected guard={!dentro}>
         <Stack.Screen name="(entrada)" />

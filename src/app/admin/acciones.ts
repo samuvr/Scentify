@@ -37,6 +37,7 @@ export async function accionFotoDeFicha(
     return { ok: false, error: 'La foto no es válida.' };
   }
   revalidatePath('/admin');
+  revalidatePath('/admin/fichas');
   revalidatePath(`/admin/fichas/${fichaId}`);
   // La foto se ve en las colecciones de quien tenga el perfume.
   revalidatePath('/coleccion', 'layout');
@@ -54,10 +55,11 @@ const esquemaRevisada = z.object({
 export async function accionMarcarRevisada(formData: FormData): Promise<void> {
   await exigirAdmin();
   const analisis = esquemaRevisada.safeParse(Object.fromEntries(formData));
-  if (!analisis.success) redirect('/admin');
+  if (!analisis.success) redirect('/admin/fichas');
   const { fichaId, revisada, siguiente, lista = 'nuevas' } = analisis.data;
   await marcarRevisada(fichaId, revisada === '1');
   revalidatePath('/admin');
+  revalidatePath('/admin/fichas');
   revalidatePath(`/admin/fichas/${fichaId}`);
   redirect(`/admin/fichas/${siguiente || fichaId}?lista=${lista}`);
 }
@@ -65,9 +67,10 @@ export async function accionMarcarRevisada(formData: FormData): Promise<void> {
 export async function accionBorrarFicha(formData: FormData): Promise<void> {
   await exigirAdmin();
   const fichaId = String(formData.get('fichaId') ?? '');
-  if (!esUuid(fichaId)) redirect('/admin');
+  if (!esUuid(fichaId)) redirect('/admin/fichas');
   const resultado = await borrarFichaSinFrascos(fichaId);
   if (resultado === 'con-frascos') redirect(`/admin/fichas/${fichaId}?error=con-frascos`);
   revalidatePath('/admin');
-  redirect('/admin?borrada=1');
+  revalidatePath('/admin/fichas');
+  redirect('/admin/fichas?borrada=1');
 }

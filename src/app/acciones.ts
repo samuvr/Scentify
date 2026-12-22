@@ -33,7 +33,14 @@ import {
   loQueYaTengo,
   type ResultadoDelLote,
 } from '@/servicios/lote';
-import { cerrarSesion, exigirUsuario, iniciarSesion, registrarUsuario } from '@/servicios/auth';
+import {
+  cerrarSesion,
+  destinoTrasEntrar,
+  exigirUsuario,
+  iniciarSesion,
+  marcarTutorialVisto,
+  registrarUsuario,
+} from '@/servicios/auth';
 import { borrarCuenta } from '@/servicios/cuenta';
 import { ipDe, MENSAJE_ESPERA } from '@/servicios/intentos';
 import { pedirRestablecimiento, restablecerClave } from '@/servicios/recuperar-clave';
@@ -103,16 +110,15 @@ export async function accionIniciarSesion(_previo: string | null, datos: FormDat
   const clave = String(datos.get('password') ?? '');
   const resultado = await iniciarSesion(email, clave, await ipDeLaPeticion());
   if (!resultado.ok) return resultado.esperar ? MENSAJE_ESPERA : 'Correo o contraseña incorrectos.';
-  redirect(destinoSeguro(datos.get('siguiente')));
+  redirect(await destinoTrasEntrar(resultado.userId, datos.get('siguiente')));
 }
 
 /**
- * Devuelve el correo y el codigo junto al error porque React vacia el
- * formulario al terminar la accion, y reescribir los tres campos en el movil
- * por una errata en uno solo es justo lo que hace abandonar. La contrasenia
- * no vuelve al navegador.
+ * Devuelve el correo junto al error porque React vacia el formulario al
+ * terminar la accion, y reescribirlo en el movil por una errata en la
+ * contrasenia es justo lo que hace abandonar. Ella no vuelve al navegador.
  */
-export type EstadoRegistro = { error: string; email: string; codigo: string };
+export type EstadoRegistro = { error: string; email: string };
 
 export async function accionRegistrarse(
   _previo: EstadoRegistro | null,
@@ -121,16 +127,21 @@ export async function accionRegistrarse(
   const entrada = {
     email: String(datos.get('email') ?? ''),
     password: String(datos.get('password') ?? ''),
-    codigo: String(datos.get('codigo') ?? ''),
   };
-  const conError = (error: string) => ({ error, email: entrada.email, codigo: entrada.codigo });
+  const conError = (error: string) => ({ error, email: entrada.email });
 
   const analisis = esquemaRegistro.safeParse(entrada);
   if (!analisis.success) return conError(analisis.error.issues[0]?.message ?? 'Datos no válidos.');
 
-  const { email, password, codigo } = analisis.data;
-  const resultado = await registrarUsuario(email, password, codigo, { ip: await ipDeLaPeticion() });
+  const { email, password } = analisis.data;
+  const resultado = await registrarUsuario(email, password, { ip: await ipDeLaPeticion() });
   if (!resultado.ok) return conError(MENSAJES_REGISTRO[resultado.motivo]);
+  redirect(await destinoTrasEntrar(resultado.userId, datos.get('siguiente')));
+}
+
+/** Termina o salta el tutorial y sigue a donde se iba (o a donde se pida). */
+export async function accionTutorialVisto(datos: FormData): Promise<void> {
+  await marcarTutorialVisto(await exigirUsuario());
   redirect(destinoSeguro(datos.get('siguiente')));
 }
 
@@ -183,18 +194,21 @@ export async function accionCerrarSesion() {
 }
 
 /**
- * Borra la cuenta entera tras pedir la contraseña y que se marque «entiendo
+ * Borra la cuenta entera tras pedir la contraseña (o el correo, si solo entra
+ * con Google) y que se marque «entiendo
  * que no se puede deshacer». Sale con la sesion cerrada a /login, que
  * confirma que esta hecho.
  */
 export async function accionBorrarCuenta(_previo: string | null, datos: FormData) {
   const userId = await exigirUsuario();
   if (datos.get('confirmo') !== 'si') return 'Marca la casilla para confirmar.';
-  const clave = String(datos.get('password') ?? '');
-  if (!clave) return 'Escribe tu contraseña.';
-  const borrado = await borrarCuenta(userId, clave);
+  const confirmacion = String(datos.get('confirmacion') ?? '');
+  if (!confirmacion) return 'Rellena el campo para confirmar.';
+  const borrado = await borrarCuenta(userId, confirmacion);
   if (borrado.resultado === 'esperar') return MENSAJE_ESPERA;
-  if (borrado.resultado === 'contrasena-incorrecta') return 'La contraseña no es correcta.';
+  if (borrado.resultado === 'contrasena-incorrecta') {
+    return datos.get('con') === 'correo' ? 'Ese no es el correo de tu cuenta.' : 'La contraseña no es correcta.';
+  }
   await cerrarSesion();
   // A /login y no a /borrar-cuenta: en /login el sincronizador offline olvida
   // la cache y la cola de este navegador, que eran de la cuenta borrada.

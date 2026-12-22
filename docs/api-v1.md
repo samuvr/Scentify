@@ -17,7 +17,7 @@ La app no usa la cookie de la web. Usa un token propio por dispositivo:
 POST /api/v1/sesion
 { "email": "…", "password": "…", "dispositivo": "iPhone de Ana" }
 
-201 { "token": "sct_…", "caducaEn": "2027-06-16T…", "usuario": { "id", "email" } }
+201 { "token": "sct_…", "caducaEn": "2027-06-16T…", "usuario": { "id", "email", … } }
 ```
 
 - Cada petición lleva el token en `Authorization: Bearer sct_…`. La app lo
@@ -31,13 +31,32 @@ POST /api/v1/sesion
   `DELETE /api/v1/sesion?todas=1` cierra la de todos. Las dos responden 204.
 - El cron diario borra los tokens caducados.
 
-`POST /api/v1/registro` crea la cuenta con
-`{ email, password, codigo?, dispositivo? }` y responde lo mismo que el inicio de sesión
-(201 con token). Hay dos casos de error:
+`POST /api/v1/registro` crea la cuenta con `{ email, password, dispositivo? }` y
+responde lo mismo que el inicio de sesión (201 con token). El registro es libre. Si el
+email ya tiene cuenta, 409 `CONFLICTO`.
 
-- 409 `CONFLICTO` si el email ya tiene cuenta.
-- 403 `REGISTRO_CERRADO` o `CODIGO_INVITACION`, según cómo esté configurado
-  el registro.
+### Con Google
+
+`GET /api/v1/acceso` → `{ google }` (público): si es `false`, el servidor no tiene
+configurado Google y la app no enseña el botón.
+
+1. La app genera un secreto aleatorio (`verificador`) y abre en el navegador del sistema
+   `/api/auth/google?reto=<SHA-256 del verificador en base64url>`.
+2. Al acabar, el servidor vuelve a `scentify://google?codigo=…` o, si no ha podido ser, a
+   `scentify://google?error=` con `cancelado`, `correo` (ya hay una cuenta con ese correo:
+   hay que entrar con la contraseña) o `error`.
+3. La app canjea el código, que caduca a los dos minutos:
+
+```http
+POST /api/v1/sesion/google
+{ "codigo": "…", "verificador": "…", "dispositivo": "iPhone de Ana" }
+
+201 { "token": "sct_…", "caducaEn": "…", "usuario": { … }, "contrasenaAnulada": false }
+```
+
+`contrasenaAnulada` es `true` si la cuenta ya existía con un correo sin comprobar: por
+seguridad se ha quitado su contraseña y se han cerrado sus otras sesiones. Un código
+caducado o con otro verificador da 401 `CREDENCIALES_INCORRECTAS`.
 
 ### Contraseña olvidada
 
@@ -80,9 +99,12 @@ POST /api/v1/restablecer
 - Si el cambio falla a medias (la base), el enlace no queda gastado: se puede
   reintentar con el mismo.
 
-`GET /api/v1/yo` → `{ id, email }`.
+`GET /api/v1/yo` → `{ id, email, tieneContrasena, conGoogle, tutorialVisto }`, lo mismo
+que el `usuario` de las respuestas de inicio de sesión. Con `tutorialVisto: false` la app
+enseña el tutorial; al acabarlo o saltarlo, `POST /api/v1/yo/tutorial` (204) lo apunta.
 
-`DELETE /api/v1/yo` con `{ "password": "…" }` **borra la cuenta** y todo lo suyo
+`DELETE /api/v1/yo` con `{ "password": "…" }` (o `{ "email": "…" }` con el correo de la
+cuenta, si `tieneContrasena` es `false`) **borra la cuenta** y todo lo suyo
 (colección, fotos, usos, wishlist, ajustes, sesiones y avisos) y responde 204. Con
 otra contraseña, 403 `CREDENCIALES_INCORRECTAS`: la sesión sigue valiendo y la app
 no debe echar al usuario. Apple y Google exigen que se pueda hacer desde la app; la
@@ -113,13 +135,13 @@ Todos los errores tienen la misma forma:
 | --- | --- | --- |
 | 400 | `DATOS_NO_VALIDOS` | El cuerpo o la consulta no cumplen el esquema (`campo` dice cuál), o el cuerpo no es JSON. |
 | 401 | `NO_AUTENTICADO` / `CREDENCIALES_INCORRECTAS` | Falta el token o no vale, o el email y la contraseña no coinciden. |
-| 403 | `REGISTRO_CERRADO` / `CODIGO_INVITACION` / `PROHIBIDO` | |
+| 403 | `CREDENCIALES_INCORRECTAS` / `PROHIBIDO` | La contraseña (o el correo) con que se confirma el borrado de la cuenta no es la suya. |
 | 400 | `ENLACE_NO_VALIDO` | El enlace de restablecer la contraseña no existe o se ha anulado. |
 | 404 | `NO_ENCONTRADO` | No existe **o no es de esta cuenta**: nunca se distingue entre los dos casos. |
 | 409 | `DUPLICADO` / `CONFLICTO` | En un perfume duplicado, la respuesta trae el `perfumeId` del que ya tienes. |
 | 410 | `ENLACE_USADO` / `ENLACE_CADUCADO` | El enlace de restablecer la contraseña ya se usó o pasó su hora. |
 | 422 | `DATOS_NO_VALIDOS` | El formato es válido pero la regla de negocio no se cumple (p. ej., umbrales desordenados; `motivo` dice cuál). |
-| 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar, registrarse o confirmar con la contraseña, o demasiadas peticiones de enlace para cambiarla. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
+| 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar o confirmar con la contraseña, o demasiados registros o demasiadas peticiones de enlace para cambiarla. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
 | 500 | `ERROR_INTERNO` | Se registra en el servidor; el mensaje es genérico. |
 
 ## Pantallas (lectura)
@@ -220,7 +242,7 @@ alarga la espera.
 | Entrar | el correo **y** la IP | 10 fallos en 15 min (al acertar desde ahí se olvidan) |
 | Entrar | la IP | 30 fallos en 15 min |
 | Entrar | la cuenta, desde cualquier sitio | 50 fallos en 15 min. No se aplica desde un sitio donde el dueño entró bien en el último día: si no, cualquiera que sepa su correo podría dejarle fuera. |
-| Registrarse | la IP | 10 códigos malos o correos ya usados en 1 h. Sin tope global (cerraría el registro a todos); por eso el código de invitación debe ser largo. |
+| Registrarse | la IP | 10 registros en 1 h, salgan bien o mal. Sin tope global: cerraría el registro a todos. Con Google no cuenta. |
 | Borrar la cuenta | la cuenta | 5 contraseñas malas en 15 min |
 | Pedir el enlace (`/recuperar`) | el correo | 3 peticiones en 1 h, haya o no cuenta (cada una manda un correo: cuentan todas, no solo los fallos) |
 | Pedir el enlace (`/recuperar`) | la IP | 10 peticiones en 1 h |
