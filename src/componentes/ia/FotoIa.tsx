@@ -23,7 +23,7 @@ export function FotoIa({
   ocupado: boolean;
   /** Ya hay lectura: para poder marcar despues si ha acertado. */
   alLeer: (llamadaId: string) => void;
-  elegir: (fichaId: string) => void;
+  elegir: (fichaId: string, entreLosPrimeros: boolean) => void;
   /** No esta en el catalogo: lo leido va al formulario. */
   ninguno: (lectura: LecturaFoto) => void;
 }) {
@@ -113,12 +113,18 @@ export function FotoIa({
             <span className="text-texto-tenue"> (confianza {CONFIANZA[l.confianza]})</span>
           </p>
           {l.texto ? <p className="text-xs text-texto-tenue">En la etiqueta: {l.texto}</p> : null}
+          {l.color ? <p className="text-xs text-texto-tenue">Color: {l.color}</p> : null}
+          {l.versionPorColor ? (
+            <p className="text-xs text-texto-tenue">
+              Por el color podría ser {l.versionPorColor}: compruébalo.
+            </p>
+          ) : null}
         </div>
       ) : null}
       {leida && leida.candidatos.length > 0 && !descartados ? (
         <div className="space-y-3">
           <p className="font-medium">¿Es alguno de estos?</p>
-          <Candidatos candidatos={leida.candidatos} ocupado={ocupado} elegir={elegir} />
+          <Candidatos key={leida.llamadaId} candidatos={leida.candidatos} ocupado={ocupado} elegir={elegir} />
           <button
             type="button"
             onClick={() => {

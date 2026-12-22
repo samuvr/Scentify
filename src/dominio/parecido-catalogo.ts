@@ -35,6 +35,8 @@ export type Candidato<F extends FichaBuscable = FichaBuscable> = F & {
 };
 
 export const MAXIMO_CANDIDATOS = 3;
+/** Los que se pueden ver pidiendo mas: una linea entera con sus versiones. */
+export const MAXIMO_VERSIONES = 9;
 const MINIMO_PUNTOS = 0.6;
 /** Por debajo, dos palabras son distintas y no una errata. */
 const MINIMO_ERRATA = 0.78;
@@ -172,6 +174,65 @@ export function puntuar(buscado: PerfumeBuscado, ficha: FichaBuscable): { puntos
     puntos: Math.max(0, Math.min(1, puntos)),
     igual: nombre >= 0.95 && (marca ?? 0) >= 0.8 && (!comparables || mismaConcentracion),
   };
+}
+
+/** Lo que lleva cualquier etiqueta: que aparezca no dice que version es. */
+const DE_ETIQUETA = new Set([
+  'eau', 'perfume', 'parfum', 'cologne', 'natural', 'spray', 'vaporisateur', 'ml', 'oz', 'fl',
+  'paris', 'london', 'milano', 'dubai', 'new', 'york',
+]);
+
+/**
+ * El nombre con la version que falta, si la etiqueta la dice: leido «Yara» en
+ * un frasco donde tambien pone «Moi», y habiendo un «Yara Moi» de esa marca en
+ * el catalogo, es «Yara Moi». Si no hay una sola version que encaje mejor, lo
+ * deja como estaba.
+ */
+export function completarNombre(
+  buscado: PerfumeBuscado,
+  etiqueta: string | null,
+  fichas: FichaBuscable[],
+): string {
+  if (!etiqueta || !buscado.marca) return buscado.nombre;
+  const enEtiqueta = new Set(palabras(etiqueta));
+  const leido = trocear(buscado);
+  let mejor = { nombre: buscado.nombre, extras: 0 };
+  let empate = false;
+  for (const f of fichas) {
+    const suyo = trocear(f);
+    if (parecidoDeMarca(leido.marca, suyo.marca) < 0.8) continue;
+    const deMarca = new Set([...leido.marca, ...suyo.marca]);
+    const base = sin(leido.nombre, (p) => deMarca.has(p));
+    const nombre = sin(suyo.nombre, (p) => deMarca.has(p));
+    const extras = nombre.filter((p) => !base.includes(p));
+    const cabe =
+      base.every((p) => nombre.includes(p)) &&
+      extras.every((p) => enEtiqueta.has(p)) &&
+      extras.some((p) => !DE_ETIQUETA.has(p));
+    if (!cabe || extras.length < mejor.extras) continue;
+    // El mismo perfume en otra concentracion no es un empate.
+    empate = extras.length === mejor.extras && normalizar(f.nombre) !== normalizar(mejor.nombre);
+    if (extras.length > mejor.extras) mejor = { nombre: f.nombre, extras: extras.length };
+  }
+  return empate ? buscado.nombre : mejor.nombre;
+}
+
+/**
+ * Mete entre los que se enseñan primero la version que sugiere el color. Va
+ * detras de lo que dice la etiqueta, que manda mas.
+ */
+export function conVersionPorColor<F extends FichaBuscable>(
+  candidatos: Candidato<F>[],
+  porColor: Candidato<F> | undefined,
+): (Candidato<F> & { porColor: boolean })[] {
+  const marcados = candidatos.map((c) => ({ ...c, porColor: c.id === porColor?.id }));
+  if (!porColor || marcados.slice(0, MAXIMO_CANDIDATOS).some((c) => c.porColor)) return marcados;
+  const resto = marcados.filter((c) => !c.porColor);
+  return [
+    ...resto.slice(0, MAXIMO_CANDIDATOS - 1),
+    { ...porColor, porColor: true },
+    ...resto.slice(MAXIMO_CANDIDATOS - 1),
+  ].slice(0, MAXIMO_VERSIONES);
 }
 
 /** Los mejores candidatos, del mas parecido al menos. */

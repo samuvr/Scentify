@@ -124,18 +124,37 @@ cuando('IA del alta', () => {
   });
 
   it('lee la foto, da candidatos y registra el gasto sin la foto', async () => {
-    const lectura = { marca: 'Dior', nombre: 'Sauvage', concentracion: 'EDT', texto: 'SAUVAGE', confianza: 'ALTA' };
+    const lectura = { marca: 'Dior', nombre: 'Sauvage', concentracion: 'EDT', texto: 'SAUVAGE', color: 'azul oscuro', versionPorColor: null, confianza: 'ALTA' };
     falso.crear = vi.fn(async () => responde('end_turn', { type: 'thinking', thinking: '' }, texto(JSON.stringify(lectura))));
     const r = await pedir('foto', { foto: FOTO });
     expect(r.estado).toBe(200);
     expect(r.datos.lectura).toEqual(lectura);
     expect(r.datos.candidatos[0]).toMatchObject({ nombre: 'Sauvage', marca: 'Dior', concentracion: 'EDT', igual: true, miPerfumeId: null });
-    expect(r.datos.candidatos.length).toBeLessThanOrEqual(3);
     const [fila] = await registradas(admin);
+    expect(fila!.candidatos!.length).toBeLessThanOrEqual(3);
     expect(fila).toMatchObject({ tipo: 'FOTO', estado: 'OK', tokensEntrada: 1000, tokensSalida: 100, nombre: 'Sauvage' });
     expect(fila!.coste).toBeCloseTo(0.00015, 8);
     expect(JSON.stringify(fila)).not.toContain('AAAAAAAA');
     expect((await pedir('foto', { foto: 'data:image/png;base64,AAAA' })).estado).toBe(400);
+  });
+
+  it('distingue la versión por la letra pequeña o por el color', async () => {
+    const yara = { marca: 'Lattafa', nombre: 'Yara', concentracion: 'EDP', color: 'blanco', confianza: 'ALTA' };
+    const leer = async (l: object) => {
+      falso.crear = vi.fn(async () => responde('end_turn', texto(JSON.stringify({ ...yara, ...l }))));
+      return (await pedir('foto', { foto: FOTO })).datos;
+    };
+    const letra = await leer({ texto: 'YARA Lattafa Moi EAU DE PERFUME', versionPorColor: null });
+    expect(letra.lectura.nombre).toBe('Yara Moi');
+    expect(letra.candidatos[0]).toMatchObject({ nombre: 'Yara Moi', igual: true });
+
+    const color = await leer({ texto: 'YARA Lattafa', versionPorColor: 'Yara Moi' });
+    expect(color.lectura.nombre).toBe('Yara');
+    expect(color.candidatos[0].nombre).toBe('Yara');
+    expect(color.candidatos.slice(0, 3).find((c: any) => c.porColor)).toMatchObject({ nombre: 'Yara Moi' });
+
+    const inventada = await leer({ texto: 'YARA Lattafa', versionPorColor: 'Yara Inexistente' });
+    expect(inventada.candidatos.some((c: any) => c.porColor)).toBe(false);
   });
 
   it('busca, sigue tras una pausa y devuelve la ficha para revisar, sin guardarla', async () => {

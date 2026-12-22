@@ -213,7 +213,9 @@ export function FormularioPerfume({
   /** La ficha que ha devuelto el agente de IA, en un alta mediante prompt. */
   const [fichaPrompt, setFichaPrompt] = useState<FichaDePrompt | null>(null);
   /** Lo que ha hecho la IA en esta alta, para marcar si ha acertado. */
-  const [fotoIa, setFotoIa] = useState<{ id: string; elegida: boolean } | null>(null);
+  const [fotoIa, setFotoIa] = useState<{ id: string; enCandidatos: boolean | null } | null>(
+    null,
+  );
   const [fichaIa, setFichaIa] = useState<string | null>(null);
   /** El perfume cuyos candidatos ya se han descartado: no se vuelven a enseñar. */
   const [descartadoIa, setDescartadoIa] = useState<string | null>(null);
@@ -685,12 +687,12 @@ export function FormularioPerfume({
         {ia?.foto && !perfumeId ? (
           <FotoIa
             ocupado={cargandoFicha}
-            alLeer={(id) => setFotoIa({ id, elegida: false })}
-            elegir={(id) => {
-              // Elegir uno ya dice que el bueno estaba entre los candidatos.
+            alLeer={(id) => setFotoIa({ id, enCandidatos: null })}
+            elegir={(id, enCandidatos) => {
+              // Elegir uno ya dice si el bueno estaba entre los tres primeros.
               if (fotoIa) {
-                setFotoIa({ ...fotoIa, elegida: true });
-                void accionMarcarIa({ id: fotoIa.id, enCandidatos: true }).catch(() => {});
+                setFotoIa({ ...fotoIa, enCandidatos });
+                void accionMarcarIa({ id: fotoIa.id, enCandidatos }).catch(() => {});
               }
               void usarFicha(id);
             }}
@@ -1332,9 +1334,9 @@ export function FormularioPerfume({
           <div className="space-y-4 pt-3">
             {fotoIa ? (
               <MarcarFoto
-                key={`${fotoIa.id}${fotoIa.elegida}`}
+                key={`${fotoIa.id}${fotoIa.enCandidatos}`}
                 id={fotoIa.id}
-                iniciales={fotoIa.elegida ? { enCandidatos: true } : undefined}
+                iniciales={{ enCandidatos: fotoIa.enCandidatos }}
               />
             ) : null}
             {fichaIa ? <MarcarFicha key={fichaIa} id={fichaIa} /> : null}

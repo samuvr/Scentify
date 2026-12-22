@@ -7,6 +7,7 @@ import {
   PROMPT_LECTURA_FOTO,
   type LecturaFoto,
 } from '@/dominio/lectura-foto';
+import { MAXIMO_CANDIDATOS } from '@/dominio/parecido-catalogo';
 import { candidatosDelCatalogo, etiquetaDeCandidato, type CandidatoDelCatalogo } from './catalogo';
 import { clienteClaude, comoErrorIa, errorDeParada, textoDe, tokensDe } from './claude';
 import { configIa, ErrorIa, exigirIa } from './config';
@@ -56,19 +57,22 @@ export async function leerFoto(userId: string, foto: string): Promise<FotoLeida>
     );
     consumo = sumarPeticion(consumo, modelo, tokensDe(respuesta.usage));
     if (respuesta.stop_reason !== 'end_turn') throw errorDeParada(respuesta.stop_reason);
-    const lectura = leerLecturaFoto(textoDe(respuesta.content));
-    if (!lectura) throw new ErrorIa('PROVEEDOR', 'La lectura de la foto no se entiende. Prueba otra vez.');
+    const leida = leerLecturaFoto(textoDe(respuesta.content));
+    if (!leida) throw new ErrorIa('PROVEEDOR', 'La lectura de la foto no se entiende. Prueba otra vez.');
     const ms = performance.now() - inicio;
 
     // Sin nombre no hay con que buscar.
-    const candidatos = lectura.nombre
-      ? await candidatosDelCatalogo(userId, { ...lectura, nombre: lectura.nombre })
-      : [];
+    const encontrado = leida.nombre
+      ? await candidatosDelCatalogo(userId, { ...leida, nombre: leida.nombre }, leida)
+      : { nombre: null, candidatos: [] };
+    const lectura = { ...leida, nombre: encontrado.nombre };
+    const { candidatos } = encontrado;
     await cerrarLlamada(llamadaId, {
       consumo,
       ms,
-      resultado: lectura,
-      candidatos: candidatos.map(etiquetaDeCandidato),
+      // Lo que dijo el modelo, sin completar: es lo que se mide.
+      resultado: leida,
+      candidatos: candidatos.slice(0, MAXIMO_CANDIDATOS).map(etiquetaDeCandidato),
       nombre: lectura.nombre,
       marca: lectura.marca,
       concentracion: lectura.concentracion,
