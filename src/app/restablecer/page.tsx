@@ -6,6 +6,7 @@
 import Link from 'next/link';
 import { FormularioRestablecer } from './FormularioRestablecer';
 import type { Metadata } from 'next';
+import { Logo } from '@/componentes/Logo';
 
 export const metadata: Metadata = { title: 'Nueva contraseña', referrer: 'no-referrer' };
 
@@ -20,7 +21,9 @@ export default async function PaginaRestablecer({
   return (
     <div className="space-y-6 pt-10">
       <header className="space-y-1 text-center">
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-acento">Scentify</h1>
+        <h1>
+          <Logo className="mx-auto h-16 w-auto" />
+        </h1>
         <p className="text-sm text-texto-tenue">Elige una contraseña nueva</p>
       </header>
       {token ? (

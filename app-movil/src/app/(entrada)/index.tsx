@@ -1,11 +1,12 @@
 /** Entrar con correo y contraseña. */
+import { Image } from 'expo-image';
 import { Link } from 'expo-router';
 import { useRef, useState, type ComponentRef } from 'react';
 import { KeyboardAvoidingView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Pantalla, Parrafo } from '~/componentes/ui';
 import { useSesion } from '~/sesion/sesion';
-import { color, espacio, fuente } from '~/tema';
+import { color, espacio } from '~/tema';
 
 export default function Entrar() {
   const { entrar, estado } = useSesion();
@@ -39,7 +40,14 @@ export default function Entrar() {
     <KeyboardAvoidingView style={{ flex: 1 }} behavior="padding">
       <Pantalla bordes={['top', 'bottom']}>
         <View style={estilos.cabecera}>
-          <Text style={estilos.marca}>Scentify</Text>
+          <Image
+            source={require('../../../assets/logo-nombre.png')}
+            style={estilos.marca}
+            contentFit="contain"
+            accessible
+            accessibilityRole="header"
+            accessibilityLabel="Scentify"
+          />
           <Parrafo tenue>Tu colección de perfumes</Parrafo>
         </View>
         <View style={{ gap: espacio.l }}>
@@ -91,6 +99,6 @@ export default function Entrar() {
 
 const estilos = StyleSheet.create({
   cabecera: { alignItems: 'center', gap: espacio.s, paddingTop: espacio.xxl * 2 },
-  marca: { fontFamily: fuente.display, fontSize: 48, lineHeight: 56, color: color.acento },
+  marca: { width: 194, height: 64 },
   enlace: { color: color.acento, textAlign: 'center', fontSize: 16, padding: espacio.m },
 });

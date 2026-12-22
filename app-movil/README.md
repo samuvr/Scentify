@@ -59,6 +59,6 @@ Pendiente de la fase 0 (cuentas de Apple y Google):
 5. `npx eas-cli@latest build --profile preview` y repartir el enlace; para las
    tiendas, `--profile production` y `eas submit`.
 
-Los iconos (`assets/`) salen del de la web (`public/icono.svg`): el frasco
-ámbar sobre el fondo oscuro, con versión adaptativa y monocroma para Android y
+Los iconos (`assets/`) salen del de la web (`public/icono.svg`): el frasco con la S calada,
+en ámbar sobre el fondo oscuro, con versión adaptativa y monocroma para Android y
 la silueta blanca para la barra de estado.

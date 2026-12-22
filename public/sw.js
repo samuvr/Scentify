@@ -43,8 +43,9 @@
  *     con ?respuesta= (lo compartido desde el agente de IA) van a la red.
  * v16: /recuperar y /restablecer van siempre a la red y no se guardan: la
  *     segunda lleva en la pagina el token del enlace del correo.
+ * v17: logo nuevo. Cambian icono.svg y los PNG.
  */
-const VERSION = 'v16';
+const VERSION = 'v17';
 const CACHE_ARMAZON = `scentify-armazon-${VERSION}`;
 const CACHE_DATOS = `scentify-datos-${VERSION}`;
 const ETIQUETA_SYNC = 'sincronizar-usos';
