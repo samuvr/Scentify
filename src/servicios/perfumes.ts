@@ -440,11 +440,11 @@ export async function resolverFicha(userId: string, entrada: DatosFicha): Promis
 /**
  * Corrige una ficha desde el portal, la tenga o no quien administra. Quien
  * llama comprueba el permiso. Lo que el portal no enseña («me recuerda a», la
- * URL de Fragrantica) se queda como estaba.
+ * URL de Fragrantica) se queda como estaba; el resumen y las fuentes, si no vienen.
  */
 export async function editarFicha(
   fichaId: string,
-  datos: Omit<DatosFicha, 'fragranticaUrl' | 'parecidos' | 'resumen' | 'fuentes'>,
+  datos: Omit<DatosFicha, 'fragranticaUrl' | 'parecidos'>,
 ): Promise<'guardada' | 'ya-existe' | 'no-existe'> {
   const [actual] = await crearDb()
     .select({ fragranticaUrl: schema.ficha.fragranticaUrl })

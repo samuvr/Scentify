@@ -235,6 +235,52 @@ cuando('IA del alta', () => {
     expect((await registradas(admin))[0]!.origen).toBe('COMPARACION');
   });
 
+  it('usa en el catálogo solo lo elegido de una comparación', async () => {
+    const { crearDb, schema } = await import('@/db');
+    const { accionUsarIa } = await import('@/app/admin/prueba-ia/acciones');
+    const { fichaParaRevisar } = await import('@/servicios/admin');
+    const { resolverFicha } = await import('@/servicios/perfumes');
+    const crear = (nombre: string) =>
+      resolverFicha(admin, {
+        nombre, marca: 'Casa IA', concentracion: 'EDP', anioLanzamiento: 1999,
+        notas: [{ nombre: 'Oud', nivel: 'FONDO', orden: 0 }], familiaIds: [],
+        resumen: 'El de antes.', fuentes: ['https://antes.example.com/x'],
+      });
+    const [id, otra] = [await crear(`Comparada ${RONDA}`), await crear(`Otra ${RONDA}`)];
+    const comparar = async (ficha: object) => {
+      const turnos = [responde('tool_use', busca('1')), responde('end_turn', texto(JSON.stringify(ficha)))];
+      falso.crear = vi.fn(async () => turnos.shift());
+      return (await pedir('comparar', { fichaId: id })).datos.llamadaId as string;
+    };
+    const llamadaId = await comparar(FICHA);
+
+    falso.sesion = normal;
+    await expect(accionUsarIa({ fichaId: id, llamadaId, campos: ['notas'] })).rejects.toThrow();
+    falso.sesion = admin;
+    expect((await accionUsarIa({ fichaId: id, llamadaId, campos: [] })).ok).toBe(false);
+    expect((await accionUsarIa({ fichaId: otra, llamadaId, campos: ['notas'] })).ok).toBe(false);
+    expect((await fichaParaRevisar(id))!.notas).toEqual([{ nombre: 'Oud', nivel: 'FONDO' }]);
+
+    expect(await accionUsarIa({ fichaId: id, llamadaId, campos: ['notas'] })).toEqual({ ok: true });
+    expect(await fichaParaRevisar(id)).toMatchObject({
+      nombre: `Comparada ${RONDA}`, anioLanzamiento: 1999, familias: [], resumen: 'El de antes.',
+      notas: [{ nombre: 'Bergamota' }, { nombre: 'Iris' }, { nombre: 'Vainilla' }],
+    });
+    expect(await accionUsarIa({ fichaId: id, llamadaId, campos: ['anio', 'familias', 'resumen'] })).toEqual({ ok: true });
+    const entera = {
+      anioLanzamiento: 2020, familias: ['Floral'], resumen: 'Un iris de prueba.',
+      fuentes: ['https://casa.example.com/a'],
+      notas: [{ nombre: 'Bergamota' }, { nombre: 'Iris' }, { nombre: 'Vainilla' }],
+    };
+    expect(await fichaParaRevisar(id)).toMatchObject(entera);
+
+    // Lo que la IA no encuentra no borra lo que hay.
+    const pobre = await comparar({ ...FICHA, anio: null, familias: [], resumen: null });
+    expect(await accionUsarIa({ fichaId: id, llamadaId: pobre, campos: ['anio', 'familias', 'resumen'] })).toEqual({ ok: true });
+    expect(await fichaParaRevisar(id)).toMatchObject(entera);
+    await crearDb().delete(schema.ficha).where(eq(schema.ficha.marca, 'Casa IA')).catch(() => {});
+  });
+
   it('marca el acierto', async () => {
     falso.crear = vi.fn(async () => responde('refusal'));
     await pedir('foto', { foto: FOTO });

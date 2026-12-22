@@ -5,7 +5,9 @@ import { useState, type FormEvent } from 'react';
 import { MarcarFicha } from '@/componentes/ia/MarcasIa';
 import { pedirIa } from '@/componentes/ia/pedir';
 import { compararListas } from '@/dominio/estadisticas-ia';
+import type { CampoDeIa } from '@/dominio/esquemas';
 import type { Comparacion } from '@/servicios/ia/ficha';
+import { accionUsarIa } from './acciones';
 
 interface Resultado {
   id: string;
@@ -56,8 +58,8 @@ export function Comparador() {
     <section className="tarjeta space-y-3">
       <h2 className="font-semibold">Comparar con el catálogo</h2>
       <p className="text-sm text-texto-tenue">
-        Genera la ficha de un perfume que ya está y la enseña junto a la que hay. No guarda nada en
-        el catálogo, pero cuenta para el tope y el coste.
+        Genera la ficha de un perfume que ya está y la enseña junto a la que hay. No cambia el
+        catálogo salvo que luego lo elijas, y cuenta para el tope y el coste.
       </p>
       <form onSubmit={buscar} className="flex gap-2">
         <input
@@ -104,7 +106,16 @@ export function Comparador() {
           {error}
         </p>
       ) : null}
-      {comparacion ? <Tabla c={comparacion} /> : null}
+      {comparacion ? (
+        <>
+          <Tabla c={comparacion} />
+          <UsarIa
+            key={comparacion.llamadaId}
+            c={comparacion}
+            guardado={(existente) => setComparacion({ ...comparacion, existente })}
+          />
+        </>
+      ) : null}
     </section>
   );
 }
@@ -165,7 +176,18 @@ function Tabla({ c }: { c: Comparacion }) {
           </tbody>
         </table>
       </div>
-      {b.resumen ? <p className="text-sm">{b.resumen}</p> : null}
+      {a.resumen ? (
+        <p className="text-sm">
+          <span className="text-texto-tenue">Resumen del catálogo: </span>
+          {a.resumen}
+        </p>
+      ) : null}
+      {b.resumen ? (
+        <p className="text-sm">
+          <span className="text-texto-tenue">Resumen de la IA: </span>
+          {b.resumen}
+        </p>
+      ) : null}
       {b.fuentes.length > 0 ? (
         <p className="break-words text-xs text-texto-tenue">
           Fuentes de la IA:{' '}
@@ -180,6 +202,123 @@ function Tabla({ c }: { c: Comparacion }) {
         </p>
       ) : null}
       <MarcarFicha key={c.llamadaId} id={c.llamadaId} />
+    </div>
+  );
+}
+
+const CAMPOS: { clave: CampoDeIa; texto: string }[] = [
+  { clave: 'notas', texto: 'Notas' },
+  { clave: 'anio', texto: 'Año' },
+  { clave: 'familias', texto: 'Familias' },
+  { clave: 'resumen', texto: 'Resumen y fuentes' },
+];
+
+/** Los campos que la IA trae y que no son ya iguales a los del catalogo. */
+function camposDistintos({ existente: a, generada: b }: Comparacion): CampoDeIa[] {
+  const notas = (f: Comparacion['generada']) => f.notas.map((n) => `${n.nivel}|${n.nombre}`).join();
+  return CAMPOS.map((c) => c.clave).filter((clave) => {
+    if (clave === 'notas') return b.notas.length > 0 && notas(a) !== notas(b);
+    if (clave === 'anio') return b.anio !== null && a.anio !== b.anio;
+    if (clave === 'familias') return b.familias.length > 0 && a.familias.join() !== b.familias.join();
+    return Boolean(b.resumen) && a.resumen !== b.resumen;
+  });
+}
+
+/** Pasar al catalogo lo que la IA haya sacado mejor. Nada viene elegido. */
+function UsarIa({
+  c,
+  guardado,
+}: {
+  c: Comparacion;
+  guardado: (existente: Comparacion['existente']) => void;
+}) {
+  const [abierto, setAbierto] = useState(false);
+  const [elegidos, setElegidos] = useState<CampoDeIa[]>([]);
+  const [guardando, setGuardando] = useState(false);
+  const [hecho, setHecho] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const distintos = camposDistintos(c);
+
+  async function guardar() {
+    setGuardando(true);
+    setError(null);
+    const r = await accionUsarIa({ fichaId: c.fichaId, llamadaId: c.llamadaId, campos: elegidos }).catch(
+      () => ({ ok: false as const, error: 'No se ha podido guardar. Inténtalo otra vez.' }),
+    );
+    setGuardando(false);
+    if (!r.ok) return setError(r.error);
+    const { existente: a, generada: b } = c;
+    const usa = (campo: CampoDeIa) => elegidos.includes(campo);
+    guardado({
+      ...a,
+      notas: usa('notas') ? b.notas : a.notas,
+      anio: usa('anio') ? b.anio : a.anio,
+      familias: usa('familias') ? b.familias : a.familias,
+      resumen: usa('resumen') ? b.resumen : a.resumen,
+      fuentes: usa('resumen') && b.fuentes.length > 0 ? b.fuentes : a.fuentes,
+    });
+    setHecho(true);
+    setAbierto(false);
+    setElegidos([]);
+  }
+
+  return (
+    <div className="space-y-3 border-t border-borde pt-3">
+      {hecho ? (
+        <p className="aviso-hecho" role="status">
+          Guardado en el catálogo.
+        </p>
+      ) : null}
+      {distintos.length === 0 ? null : !abierto ? (
+        <button
+          type="button"
+          onClick={() => {
+            setAbierto(true);
+            setHecho(false);
+          }}
+          className="boton-secundario w-full"
+        >
+          Usar lo de la IA
+        </button>
+      ) : (
+        <>
+          <p className="text-sm">
+            ¿Qué cambio en la ficha de {c.existente.nombre}? Sustituye a lo que hay y lo ve todo el
+            que tenga el perfume.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {CAMPOS.filter((x) => distintos.includes(x.clave)).map(({ clave, texto }) => (
+              <button
+                key={clave}
+                type="button"
+                aria-pressed={elegidos.includes(clave)}
+                onClick={() =>
+                  setElegidos((e) => (e.includes(clave) ? e.filter((x) => x !== clave) : [...e, clave]))
+                }
+                className="chip"
+              >
+                {texto}
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            disabled={elegidos.length === 0 || guardando}
+            onClick={() => void guardar()}
+            className="boton-primario w-full"
+          >
+            {guardando ? 'Guardando…' : 'Guardar en el catálogo'}
+          </button>
+          <button type="button" onClick={() => setAbierto(false)} className="boton-fantasma w-full text-sm">
+            Cancelar
+          </button>
+        </>
+      )}
+      {error ? (
+        <p className="aviso-error" role="alert">
+          {error}
+        </p>
+      ) : null}
     </div>
   );
 }
