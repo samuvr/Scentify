@@ -2,7 +2,7 @@
  * «Nueva fragancia» desde Hoy o el calendario: lo que te pones ahora y aun no
  * esta en tu coleccion. Un frasco recien comprado, o un decant, una muestra o
  * el probador de una tienda. Se busca en el catalogo comun (que trae notas y
- * familias) o se escribe a mano; se marca cuando te lo pondrias y, al
+ * familias), con una foto o en internet con la IA, o se escribe a mano; se marca cuando te lo pondrias y, al
  * guardar, se pasa a registrar el uso. La ficha completa (foto, notas, IA) se
  * termina despues desde Colección.
  *
@@ -29,6 +29,9 @@ import { EvitarTeclado } from '~/componentes/EvitarTeclado';
 import { useHoy } from '~/pantallas/hoy/datos';
 import { ESTACIONES, hoyDelMovil, momentoDelMovil, textoMomento } from '~/pantallas/hoy/fechas';
 import { Segmentos } from '~/pantallas/hoy/piezas';
+import { BuscarInfoIa, claveDePerfume } from '~/pantallas/ia/BuscarInfoIa';
+import { useIa, type FichaDePrompt, type LecturaFoto } from '~/pantallas/ia/datos';
+import { FotoIa } from '~/pantallas/ia/FotoIa';
 import type { Estacion, FichaEncontrada, FichaParaAlta, Momento } from '~/pantallas/hoy/tipos';
 
 type Tipo = 'decant' | 'frasco';
@@ -55,6 +58,18 @@ export default function NuevaFragancia() {
   // el nombre cambia la busqueda y su resultado deja de estar a mano.
   const [miPerfumeDeFicha, setMiPerfumeDeFicha] = useState<string | null>(null);
   const [cargandoFicha, setCargandoFicha] = useState(false);
+  const ia = useIa();
+  // Al volver la foto se parte de lo escrito entonces, no al hacerla.
+  const escrito = useRef({ nombre, marca });
+  escrito.current = { nombre, marca };
+  /** Lo leído en la foto, y lo que ha encontrado la IA para ese nombre y esa marca. */
+  const [deFoto, setDeFoto] = useState<LecturaFoto | null>(null);
+  const [descartadoIa, setDescartadoIa] = useState<string | null>(null);
+  const [generada, setGenerada] = useState<{ clave: string; ficha: FichaDePrompt; llamadaIaId: string } | null>(null);
+  const concentracionLeida = deFoto?.concentracion ?? null;
+  const claveIa = claveDePerfume(nombre, marca, concentracionLeida);
+  // Si se cambia el nombre después, lo encontrado era de otro perfume.
+  const deIa = !ficha && generada?.clave === claveIa ? generada : null;
   const [momentos, setMomentos] = useState<Momento[]>([fecha && fecha !== hoyDelMovil() ? 'DIA' : momentoDelMovil()]);
   const [estaciones, setEstaciones] = useState<Estacion[]>([]);
   const [contextoIds, setContextoIds] = useState<string[]>([]);
@@ -84,7 +99,7 @@ export default function NuevaFragancia() {
     placeholderData: keepPreviousData,
   });
 
-  async function elegirFicha(f: FichaEncontrada) {
+  async function elegirFicha(f: Pick<FichaEncontrada, 'id' | 'miPerfumeId'>) {
     haptico.seleccion();
     setCargandoFicha(true);
     setError(null);
@@ -101,6 +116,23 @@ export default function NuevaFragancia() {
     } finally {
       setCargandoFicha(false);
     }
+  }
+
+  function usarLectura(l: LecturaFoto) {
+    const n = l.nombre ?? escrito.current.nombre;
+    const m = l.marca ?? escrito.current.marca;
+    setNombre(n);
+    setMarca(m);
+    setDeFoto(l);
+    setDescartadoIa(claveDePerfume(n, m, l.concentracion));
+  }
+
+  function aplicarIa(f: FichaDePrompt, llamadaIaId: string) {
+    setGenerada({ clave: claveIa, ficha: f, llamadaIaId });
+    setTocado(true);
+    if (f.momentos.length > 0) setMomentos(f.momentos);
+    if (f.estaciones.length > 0) setEstaciones(f.estaciones);
+    if (f.contextoIds.length > 0) setContextoIds(f.contextoIds);
   }
 
   // ¿Ya lo tengo? Como frasco lo dice el catalogo; como decant, la coleccion.
@@ -134,12 +166,14 @@ export default function NuevaFragancia() {
         fichaId: ficha?.id ?? null,
         nombre: nombre.trim(),
         marca: marca.trim(),
-        concentracion: ficha?.concentracion ?? null,
-        anioLanzamiento: ficha?.anioLanzamiento ?? null,
+        concentracion: ficha ? ficha.concentracion : (deIa?.ficha.concentracion ?? concentracionLeida),
+        anioLanzamiento: ficha?.anioLanzamiento ?? deIa?.ficha.anio ?? null,
         fragranticaUrl: ficha?.fragranticaUrl ?? null,
         estado: tipo === 'frasco' ? 'LO_TENGO' : 'DECANT',
-        notas: (ficha?.notas ?? []).map((n, orden) => ({ ...n, orden })),
-        familiaIds: ficha?.familiaIds ?? [],
+        notas: (ficha?.notas ?? deIa?.ficha.notas ?? []).map((n, orden) => ({ ...n, nombre: n.nombre.slice(0, 80), orden })),
+        familiaIds: ficha?.familiaIds ?? deIa?.ficha.familiaIds ?? [],
+        ...(deIa ? { llamadaIaId: deIa.llamadaIaId } : {}),
+        ...(deIa && deIa.ficha.parecidos.length > 0 ? { parecidos: deIa.ficha.parecidos } : {}),
         contextoIds,
         estaciones,
         momentos,
@@ -231,13 +265,17 @@ export default function NuevaFragancia() {
               </View>
             ) : (
               <View style={{ gap: espacio.m }}>
+                {ia.foto ? (
+                  <FotoIa ocupado={cargandoFicha} elegir={(c) => void elegirFicha(c)} ninguno={usarLectura} />
+                ) : null}
                 <Campo
                   etiqueta="Nombre"
                   value={nombre}
                   onChangeText={setNombre}
                   placeholder="Busca en el catálogo o escríbelo"
                   autoCorrect={false}
-                  autoFocus={!nombre}
+                  // Con la foto delante, el teclado la taparía.
+                  autoFocus={!nombre && !ia.foto}
                   maxLength={200}
                   returnKeyType="next"
                   submitBehavior="submit"
@@ -304,6 +342,28 @@ export default function NuevaFragancia() {
                   maxLength={200}
                   returnKeyType="done"
                 />
+                {deIa ? (
+                  <Aviso tipo="hecho">
+                    {[
+                      'Encontrado en internet.',
+                      deIa.ficha.resumen,
+                      deIa.ficha.notas.length > 0 ? `Notas: ${deIa.ficha.notas.map((n) => n.nombre).join(', ')}.` : null,
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                  </Aviso>
+                ) : ia.ficha ? (
+                  <BuscarInfoIa
+                    nombre={nombre}
+                    marca={marca}
+                    concentracion={concentracionLeida}
+                    deFoto={deFoto !== null}
+                    sinCatalogo={descartadoIa === claveIa}
+                    ocupado={cargandoFicha}
+                    elegir={(c) => void elegirFicha(c)}
+                    aplicar={aplicarIa}
+                  />
+                ) : null}
               </View>
             )}
 
@@ -365,7 +425,9 @@ export default function NuevaFragancia() {
                   </FilaChips>
                 </View>
                 <Text style={[texto.tenue, { fontSize: 13 }]}>
-                  Las notas, la foto y el resto de la ficha se completan después desde Colección.
+                  {deIa || ficha
+                    ? 'La foto y el inventario se completan después desde Colección.'
+                    : 'Las notas, la foto y el resto de la ficha se completan después desde Colección.'}
                 </Text>
               </>
             )}

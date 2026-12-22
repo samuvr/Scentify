@@ -439,11 +439,11 @@ la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el h
 
 ### Alta con IA
 
-Con `SCENTIFY_IA=1` y las claves puestas, todas las cuentas ven dos cosas más en la web al
-añadir un perfume, en «Nueva fragancia», en «¿Merece la pena?» y en el perfume nuevo de la
+Con `SCENTIFY_IA=1` y las claves puestas, todas las cuentas ven dos cosas más, en la app
+móvil y en la web, al añadir un perfume, en «Nueva fragancia», en «¿Merece la pena?» y en el perfume nuevo de la
 wishlist (al editar, solo quien administra, que es quien puede cambiar la ficha). Con
 `SCENTIFY_IA=admin` solo las ve quien administra. El prompt para copiar y pegar sigue
-estando, y es lo único en la app móvil y en «Varios a la vez».
+estando, y es lo único en «Varios a la vez».
 
 - **Hacer una foto** (o elegirla de la galería): Claude Haiku lee marca, nombre y concentración, y se enseñan hasta
   tres fichas parecidas del catálogo, con su foto si la hay, y más versiones de la línea si
@@ -468,7 +468,8 @@ El resumen y las fuentes de una ficha nueva los toma el servidor de la llamada r
 
 El permiso está solo en `puedeUsarIa` (`src/servicios/ia/config.ts`) y los precios, en
 `src/dominio/coste-ia.ts`. Para llevarlo a otra pantalla basta con pasar
-`ia={await opcionesIa(userId)}` a `FormularioPerfume`. `/privacidad` cuenta que la foto y los
+`ia={await opcionesIa(userId)}` a `FormularioPerfume`. La app pregunta a `GET /api/v1/ia` y
+usa `/api/v1/ia/*`: mismos servicios, permisos y topes (`src/servicios/ia/para-app.ts`). `/privacidad` cuenta que la foto y los
 nombres de los contextos van a Anthropic, y las búsquedas, a Serper: si cambia, hay que
 cambiarlo allí.
 

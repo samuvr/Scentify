@@ -56,6 +56,7 @@ export async function olvidarCache() {
 /** Claves de consulta: un sitio para que invalidar sea facil y sin erratas. */
 export const claves = {
   hoy: ['hoy'] as const,
+  ia: ['ia'] as const,
   recomendacion: (p: object) => ['recomendacion', p] as const,
   perfumes: (p: object) => ['perfumes', p] as const,
   perfume: (id: string) => ['perfume', id] as const,

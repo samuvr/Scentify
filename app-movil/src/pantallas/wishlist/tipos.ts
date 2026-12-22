@@ -80,6 +80,8 @@ export interface FichaNueva {
   anioLanzamiento: number | null;
   fragranticaUrl?: string | null;
   parecidos?: ParecidoIa[];
+  /** La búsqueda con IA de la que sale: el servidor saca de ella el resumen y las fuentes. */
+  llamadaIaId?: string;
   notas: (NotaConNivel & { orden: number })[];
   familiaIds: string[];
   estaciones: Estacion[];
@@ -198,6 +200,8 @@ export interface Marcas {
   momentos: Momento[];
   contextoIds: string[];
   parecidos: ParecidoIa[];
+  /** La búsqueda con IA de la que sale la ficha. */
+  llamadaIaId?: string;
 }
 
 /** POST /perfumes */

@@ -22,6 +22,8 @@ export type CodigoError =
   | 'ENLACE_NO_VALIDO'
   | 'ENLACE_USADO'
   | 'ENLACE_CADUCADO'
+  | 'TOPE_IA'
+  | 'IA_NO_DISPONIBLE'
   | 'ERROR_INTERNO'
   /** No se ha llegado al servidor. */
   | 'SIN_CONEXION';
@@ -126,6 +128,34 @@ export async function api<T>(metodo: Metodo, ruta: string, cuerpo?: unknown, esp
   } catch {
     // Un 200 con HTML: una wifi con portal cautivo, no el servidor.
     throw sinConexion();
+  }
+}
+
+/**
+ * Para lo que tarda minutos (la IA): el servidor contesta 200 enseguida, manda
+ * espacios para que no se corte y al final el JSON, que puede ser un error.
+ * El limite cubre tambien la lectura: con la red caida a medias, Android
+ * esperaria para siempre.
+ */
+export async function apiLarga<T>(ruta: string, cuerpo: unknown, esperaMs: number): Promise<T> {
+  let temporizador: ReturnType<typeof setTimeout> | undefined;
+  const limite = new Promise<never>((_, rechazar) => {
+    temporizador = setTimeout(() => rechazar(sinConexion()), esperaMs);
+  });
+  try {
+    const datos = await Promise.race([api<unknown>('POST', ruta, cuerpo, esperaMs), limite]);
+    const error = (datos as { error?: { codigo?: CodigoError; mensaje?: string } } | undefined)?.error;
+    // Sin cuerpo: el servidor se ha cortado a medias.
+    if (!datos || error) {
+      throw new ErrorApi(
+        502,
+        error?.codigo ?? 'ERROR_INTERNO',
+        error?.mensaje ?? 'No se ha podido completar. Inténtalo otra vez.',
+      );
+    }
+    return datos as T;
+  } finally {
+    clearTimeout(temporizador);
   }
 }
 

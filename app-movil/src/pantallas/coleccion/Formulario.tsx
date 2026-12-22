@@ -3,8 +3,9 @@
  * va por pasos; en el movil, una hoja con secciones se recorre con el pulgar
  * y se ve todo lo marcado). Lo comun de la ficha (nombre, marca, notas,
  * familias, concentracion, año) es de todas las cuentas: elegir una ficha del
- * catalogo lo rellena y deja solo lo personal. «Rellenar con IA» comparte el
- * prompt con el agente que se use y lee su respuesta pegada.
+ * catalogo lo rellena y deja solo lo personal. La IA de la app lee la foto del
+ * frasco y busca la ficha en internet; si no esta disponible, o se prefiere,
+ * se comparte el prompt con otro agente y se lee su respuesta pegada.
  */
 import { CampoFecha } from '~/componentes/CampoFecha';
 import { entregarPrompt } from '~/componentes/prompt';
@@ -34,6 +35,9 @@ import { actualizarPerfume, crearPerfume, fichaDelCatalogo, useCatalogo } from '
 import { elegirFoto, type Origen } from './foto';
 import { FotoFrasco, Segmentado, TextoCabecera } from './piezas';
 import { crearFicha } from '~/pantallas/wishlist/datos';
+import { BuscarInfoIa, claveDePerfume } from '~/pantallas/ia/BuscarInfoIa';
+import { useIa, type LecturaFoto } from '~/pantallas/ia/datos';
+import { FotoIa } from '~/pantallas/ia/FotoIa';
 import {
   CONCENTRACIONES,
   esDecant,
@@ -166,6 +170,8 @@ export function FormularioPerfume({
   const { contextos, familias } = vocabulario;
   const editando = Boolean(perfumeId);
   const [v, setV] = useState<Valores>(() => (fichaInicial ? conFicha(iniciales, fichaInicial) : iniciales));
+  const ultimos = useRef(v);
+  ultimos.current = v;
   const [fichaId, setFichaId] = useState<string | null>(fichaInicial?.id ?? null);
   /** La ficha ya esta en el catalogo y no la puede cambiar: se edita solo lo suyo. */
   const fichaCerrada = !fichaEditable && (editando || fichaId !== null);
@@ -182,6 +188,12 @@ export function FormularioPerfume({
     setPendientesEstado(nuevo);
   };
   const [fichaPrompt, setFichaPrompt] = useState<FichaDePrompt | null>(null);
+  const ia = useIa();
+  /** La busqueda de la app de la que sale `fichaPrompt`; null si es una respuesta pegada. */
+  const [llamadaIaId, setLlamadaIaId] = useState<string | null>(null);
+  /** Lo leido en una foto que no estaba en el catalogo: no hace falta volver a mirarlo. */
+  const [descartadoIa, setDescartadoIa] = useState<string | null>(null);
+  const [conPrompt, setConPrompt] = useState(false);
   const [respuesta, setRespuesta] = useState('');
   const [errorIa, setErrorIa] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -256,6 +268,9 @@ export function FormularioPerfume({
       }
       setV((p) => conFicha(p, ficha));
       setFichaId(id);
+      // Lo que hubiera traido la IA era de otro perfume.
+      setFichaPrompt(null);
+      setLlamadaIaId(null);
       setFotoDeFicha(ficha.fotoUrl);
       haptico.exito();
     } catch {
@@ -286,8 +301,23 @@ export function FormularioPerfume({
   const listoParaIa = v.nombre.trim() !== '' && v.marca.trim() !== '';
   const compartirPrompt = entregarPrompt;
 
-  const aplicarFichaDePrompt = (f: FichaDePrompt) => {
+  /** Lo leido en la foto que no esta en el catalogo: al formulario, para corregirlo. */
+  const usarLectura = (l: LecturaFoto) => {
+    // Lo que haya ahora, no lo que habia al hacer la foto.
+    const actual = ultimos.current;
+    const nombre = l.nombre ?? actual.nombre;
+    const marca = l.marca ?? actual.marca;
+    const concentracion = l.concentracion ?? actual.concentracion;
+    cambiar({ nombre, marca, concentracion });
+    setDescartadoIa(claveDePerfume(nombre, marca, concentracion || null));
+  };
+  const verMio = paraWishlist
+    ? undefined
+    : (id: string) => router.push({ pathname: '/coleccion/[id]', params: { id, desde: 'modal' } });
+
+  const aplicarFichaDePrompt = (f: FichaDePrompt, llamadaId: string | null = null) => {
     setFichaPrompt(f);
+    setLlamadaIaId(llamadaId);
     setPendientes({ SALIDA: '', CORAZON: '', FONDO: '' });
     setV((p) => ({
       ...p,
@@ -391,6 +421,7 @@ export function FormularioPerfume({
           concentracion: v.concentracion || null,
           anioLanzamiento: anio,
           ...(fichaPrompt && fichaPrompt.parecidos.length > 0 ? { parecidos: fichaPrompt.parecidos } : {}),
+          ...(llamadaIaId ? { llamadaIaId } : {}),
           notas: notas.map((n, orden) => ({ nombre: n.nombre.slice(0, 80), nivel: n.nivel, orden })),
           familiaIds: v.familiaIds,
           estaciones: v.estaciones,
@@ -426,6 +457,7 @@ export function FormularioPerfume({
       fragranticaUrl: v.fragranticaUrl || null,
       // Solo si la respuesta de la IA los trae: si no, se quedan los que hubiera.
       ...(fichaPrompt && fichaPrompt.parecidos.length > 0 ? { parecidos: fichaPrompt.parecidos } : {}),
+      ...(llamadaIaId ? { llamadaIaId } : {}),
       notas: notas.map((n, orden) => ({ nombre: n.nombre.slice(0, 80), nivel: n.nivel, orden })),
       familiaIds: v.familiaIds,
       contextoIds: v.contextoIds,
@@ -499,6 +531,8 @@ export function FormularioPerfume({
       </FilaChips>
     </>
   );
+  /** Con la busqueda de la app va junto a ella, que la usa. */
+  const concentracionArriba = ia.ficha && !fichaCerrada;
   const campoAnio = (
     <Campo
       etiqueta="Año"
@@ -509,8 +543,8 @@ export function FormularioPerfume({
       inputMode="numeric"
     />
   );
-  const seccionIa = fichaCerrada ? null : (
-    <Seccion titulo="Rellenar con IA" detalle="Opcional">
+  const alternativaPrompt = (
+    <>
       <Parrafo tenue style={{ fontSize: 14 }}>
         Envía el prompt a tu agente de IA (ChatGPT, Claude, Gemini…) con la búsqueda en internet activada, copia
         su respuesta y pégala aquí: se rellenan las notas, las familias, las estaciones, el momento y los contextos.
@@ -546,7 +580,35 @@ export function FormularioPerfume({
         autoCapitalize="none"
       />
       <Boton titulo="Rellenar con la respuesta" desactivado={!respuesta.trim()} alPulsar={leerRespuesta} />
-      {fichaPrompt ? <ResumenDePrompt ficha={fichaPrompt} familias={familias} /> : null}
+    </>
+  );
+  const seccionIa = fichaCerrada ? null : (
+    <Seccion titulo="Rellenar con IA" detalle="Opcional">
+      {ia.ficha ? (
+        <>
+          {campoConcentracion}
+          <BuscarInfoIa
+            nombre={v.nombre}
+            marca={v.marca}
+            concentracion={v.concentracion || null}
+            deFoto={descartadoIa !== null}
+            sinCatalogo={editando || descartadoIa === claveDePerfume(v.nombre, v.marca, v.concentracion || null)}
+            ocupado={cargandoFicha}
+            elegir={(c) => void usarFicha(c.id)}
+            aplicar={aplicarFichaDePrompt}
+            verMio={verMio}
+          />
+          <Boton
+            titulo={conPrompt ? 'Ocultar el prompt' : 'Usar otro agente de IA con un prompt'}
+            variante="fantasma"
+            alPulsar={() => setConPrompt((c) => !c)}
+          />
+        </>
+      ) : null}
+      {!ia.ficha || conPrompt ? alternativaPrompt : null}
+      {fichaPrompt ? (
+        <ResumenDePrompt ficha={fichaPrompt} familias={familias} deLaApp={llamadaIaId !== null} />
+      ) : null}
     </Seccion>
   );
 
@@ -630,6 +692,10 @@ export function FormularioPerfume({
         ) : null}
 
         {abrirConIa ? seccionIa : null}
+
+        {ia.foto && !editando && !fichaId ? (
+          <FotoIa ocupado={cargandoFicha} elegir={(c) => void usarFicha(c.id)} ninguno={usarLectura} verMio={verMio} />
+        ) : null}
 
         <Seccion titulo="Perfume">
           <Campo
@@ -798,8 +864,8 @@ export function FormularioPerfume({
         </Seccion>
 
         {paraWishlist ? (
-          <Seccion titulo="Concentración y año" detalle="Opcional">
-            {campoConcentracion}
+          <Seccion titulo={concentracionArriba ? 'Año' : 'Concentración y año'} detalle="Opcional">
+            {concentracionArriba ? null : campoConcentracion}
             {campoAnio}
           </Seccion>
         ) : (
@@ -839,7 +905,7 @@ export function FormularioPerfume({
                 alCambiar={(estado) => cambiar({ estado })}
                 etiquetaAccesible="Estado"
               />
-              {fichaCerrada ? null : campoConcentracion}
+              {fichaCerrada || concentracionArriba ? null : campoConcentracion}
               <View style={{ flexDirection: 'row', gap: espacio.m }}>
                 <View style={{ flex: 1 }}>
                   <Campo
@@ -1044,7 +1110,16 @@ function EditorNotas({
 }
 
 /** Lo que cuenta el agente, de donde lo saca y lo que no se ha podido usar. */
-function ResumenDePrompt({ ficha, familias }: { ficha: FichaDePrompt; familias: { id: string; slug: string; nombre: string }[] }) {
+function ResumenDePrompt({
+  ficha,
+  familias,
+  deLaApp,
+}: {
+  ficha: FichaDePrompt;
+  familias: { id: string; slug: string; nombre: string }[];
+  /** La ha buscado la app, no un agente de fuera. */
+  deLaApp: boolean;
+}) {
   const sinFamilia = ficha.acordes.filter((a) => familiasDeAcordes([a], familias).length === 0);
   const hosts = ficha.fuentes
     .map((u) => {
@@ -1057,7 +1132,9 @@ function ResumenDePrompt({ ficha, familias }: { ficha: FichaDePrompt; familias: 
     .filter(Boolean);
   return (
     <View style={[estilos.tarjeta, { borderColor: color.idTotal }]}>
-      <Text style={[texto.cuerpo, { fontWeight: '600' }]}>Rellenado con la respuesta de tu agente de IA</Text>
+      <Text style={[texto.cuerpo, { fontWeight: '600' }]}>
+        {deLaApp ? 'Rellenado con lo encontrado en internet' : 'Rellenado con la respuesta de tu agente de IA'}
+      </Text>
       <Parrafo tenue style={{ fontSize: 14 }}>Revísalo antes de guardar.</Parrafo>
       {ficha.resumen ? <Parrafo style={{ fontSize: 15 }}>{ficha.resumen}</Parrafo> : null}
       {ficha.acordes.length > 0 ? (
