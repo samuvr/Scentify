@@ -93,6 +93,8 @@ export interface FichaPerfume {
   };
   /** Cuantas personas mas tienen este perfume y veran lo que se cambie en la ficha. */
   compartidaCon: number;
+  /** Lo comun solo lo cambia quien administra. Falta en lo guardado por versiones anteriores. */
+  fichaEditable?: boolean;
   notas: { id: string; nombre: string; nivel: Nivel; orden: number }[];
   familias: { id: string; nombre: string; orden: number }[];
   parecidos: { leidosEn: string; perfumes: Parecido[] } | null;

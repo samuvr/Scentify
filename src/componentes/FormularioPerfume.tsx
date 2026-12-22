@@ -11,7 +11,8 @@
  *
  * La ficha (nombre, marca, notas, familias, concentracion, anio) es comun a
  * todas las cuentas. Al escribir el nombre se busca en ese catalogo, y elegir
- * una ficha rellena todo eso de golpe: solo queda lo personal.
+ * una ficha rellena todo eso de golpe: solo queda lo personal. Una ficha que
+ * ya existe solo la cambia quien administra (`fichaEditable`).
  */
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
@@ -109,6 +110,7 @@ export function FormularioPerfume({
   notasConocidas,
   fichaCatalogo,
   compartidaCon = 0,
+  fichaEditable = false,
   abrirConIa = false,
   respuestaInicial,
   deseoId,
@@ -154,12 +156,16 @@ export function FormularioPerfume({
   fichaCatalogo?: FichaParaAlta | null;
   /** Al editar: cuantas personas mas tienen este perfume y veran la ficha. */
   compartidaCon?: number;
+  /** Si quien edita administra: la ficha es de todos y solo la cambia esa persona. */
+  fichaEditable?: boolean;
   contextos: { id: string; nombre: string }[];
   familias: { id: string; slug: string; nombre: string }[];
   notasConocidas: string[];
 }) {
   const router = useRouter();
-  const [paso, setPaso] = useState(fichaCatalogo ? PRIMER_PASO_PERSONAL : abrirConIa ? 1 : 0);
+  const [paso, setPaso] = useState(
+    fichaCatalogo || (perfumeId && !fichaEditable) ? PRIMER_PASO_PERSONAL : abrirConIa ? 1 : 0,
+  );
   /**
    * Con la ficha ya hecha —rellenada por la IA o elegida del catalogo— ir
    * paso a paso es pulsar «Siguiente» sobre cosas ya rellenas. La revision
@@ -197,6 +203,12 @@ export function FormularioPerfume({
   const [enWishlist, setEnWishlist] = useState<'no' | 'guardando' | 'si'>('no');
   /** Evaluando no hay nada que perder al salir; tras «Lo he comprado», si. */
   const soloEvaluar = evaluar && !comprado;
+  /**
+   * La ficha ya esta en el catalogo y no la puede cambiar: solo se enseña, y
+   * se edita lo suyo. Evaluando si, porque ahi no se guarda nada.
+   */
+  const fichaCerrada = !fichaEditable && !soloEvaluar && Boolean(perfumeId || fichaId);
+  const primerPaso = fichaCerrada ? PRIMER_PASO_PERSONAL : 0;
   const avisarAlSalir = useRef(!evaluar);
   useEffect(() => {
     avisarAlSalir.current = !soloEvaluar;
@@ -828,22 +840,24 @@ export function FormularioPerfume({
             ))}
           </div>
         </div>
-        <div>
-          <label htmlFor="concentracion">Concentración</label>
-          <select
-            id="concentracion"
-            value={v.concentracion}
-            onChange={(e) => cambiar({ concentracion: e.target.value })}
-            className="mt-1"
-          >
-            <option value="">Sin indicar</option>
-            {['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'].map((c) => (
-              <option key={c} value={c}>
-                {c}
-              </option>
-            ))}
-          </select>
-        </div>
+        {fichaCerrada ? null : (
+          <div>
+            <label htmlFor="concentracion">Concentración</label>
+            <select
+              id="concentracion"
+              value={v.concentracion}
+              onChange={(e) => cambiar({ concentracion: e.target.value })}
+              className="mt-1"
+            >
+              <option value="">Sin indicar</option>
+              {['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'].map((c) => (
+                <option key={c} value={c}>
+                  {c}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="volumen">Volumen (ml)</label>
@@ -857,17 +871,19 @@ export function FormularioPerfume({
               className="mt-1"
             />
           </div>
-          <div>
-            <label htmlFor="anio">Año</label>
-            <input
-              id="anio"
-              type="number"
-              inputMode="numeric"
-              value={v.anioLanzamiento}
-              onChange={(e) => cambiar({ anioLanzamiento: e.target.value })}
-              className="mt-1"
-            />
-          </div>
+          {fichaCerrada ? null : (
+            <div>
+              <label htmlFor="anio">Año</label>
+              <input
+                id="anio"
+                type="number"
+                inputMode="numeric"
+                value={v.anioLanzamiento}
+                onChange={(e) => cambiar({ anioLanzamiento: e.target.value })}
+                className="mt-1"
+              />
+            </div>
+          )}
         </div>
         <div>
           <label htmlFor="compra">Fecha de compra</label>
@@ -951,7 +967,7 @@ export function FormularioPerfume({
                 {[v.marca, v.concentracion, v.anioLanzamiento].filter(Boolean).join(' · ') || 'Sin marca'}
               </p>
             </div>
-            {fichaId && !perfumeId ? (
+            {fichaCerrada && perfumeId ? null : fichaId && !perfumeId ? (
               <button type="button" onClick={noEsEste} className="shrink-0 text-sm underline">
                 No es este
               </button>
@@ -970,18 +986,22 @@ export function FormularioPerfume({
                 </p>
               ))}
             </div>
-            <button type="button" onClick={() => irAPaso(2)} className="shrink-0 underline">
-              Editar
-            </button>
+            {fichaCerrada ? null : (
+              <button type="button" onClick={() => irAPaso(2)} className="shrink-0 underline">
+                Editar
+              </button>
+            )}
           </div>
           <div className="flex items-start justify-between gap-3 text-sm">
             <p className="min-w-0">
               <span className="text-texto-tenue">Familias: </span>
               {familiasElegidas.join(', ') || '—'}
             </p>
-            <button type="button" onClick={() => irAPaso(3)} className="shrink-0 underline">
-              Editar
-            </button>
+            {fichaCerrada ? null : (
+              <button type="button" onClick={() => irAPaso(3)} className="shrink-0 underline">
+                Editar
+              </button>
+            )}
           </div>
           {fichaPrompt ? <ResumenDePrompt ficha={fichaPrompt} /> : null}
           {/* Lo que propone la IA: se guarda en la ficha al terminar. */}
@@ -991,7 +1011,12 @@ export function FormularioPerfume({
               <Parecidos perfumes={fichaPrompt.parecidos} />
             </div>
           ) : null}
-          {perfumeId ? (
+          {fichaCerrada && perfumeId ? (
+            <p className="text-xs text-texto-tenue">
+              La ficha es común a todos y la revisa quien administra Scentify.
+            </p>
+          ) : null}
+          {perfumeId && !fichaCerrada ? (
             <button type="button" onClick={() => irAPaso(1)} className="text-sm underline">
               Rehacer la ficha con IA
             </button>
@@ -1110,7 +1135,7 @@ export function FormularioPerfume({
         </div>
       ) : null}
 
-      {perfumeId && compartidaCon > 0 ? (
+      {perfumeId && fichaEditable && compartidaCon > 0 ? (
         <p className="aviso-atencion">
           {compartidaCon === 1 ? 'Otra persona tiene' : `Otras ${compartidaCon} personas tienen`} este
           perfume. Lo que cambies en nombre, marca, notas, familias, concentración o año lo verán
@@ -1204,7 +1229,7 @@ export function FormularioPerfume({
       ) : null}
 
       <div className={modo === 'pasos' ? 'flex gap-2' : 'hidden'}>
-        {paso > 0 ? (
+        {paso > primerPaso ? (
           <button type="button" onClick={() => setPaso(paso - 1)} className="boton-secundario flex-1">
             Atrás
           </button>

@@ -17,7 +17,7 @@ La app no usa la cookie de la web. Usa un token propio por dispositivo:
 POST /api/v1/sesion
 { "email": "…", "password": "…", "dispositivo": "iPhone de Ana" }
 
-201 { "token": "sct_…", "caducaEn": "2027-06-16T…", "usuario": { "id", "email" } }
+201 { "token": "sct_…", "caducaEn": "2027-06-16T…", "usuario": { "id", "email", … } }
 ```
 
 - Cada petición lleva el token en `Authorization: Bearer sct_…`. La app lo
@@ -31,13 +31,32 @@ POST /api/v1/sesion
   `DELETE /api/v1/sesion?todas=1` cierra la de todos. Las dos responden 204.
 - El cron diario borra los tokens caducados.
 
-`POST /api/v1/registro` crea la cuenta con
-`{ email, password, codigo?, dispositivo? }` y responde lo mismo que el inicio de sesión
-(201 con token). Hay dos casos de error:
+`POST /api/v1/registro` crea la cuenta con `{ email, password, dispositivo? }` y
+responde lo mismo que el inicio de sesión (201 con token). El registro es libre. Si el
+email ya tiene cuenta, 409 `CONFLICTO`.
 
-- 409 `CONFLICTO` si el email ya tiene cuenta.
-- 403 `REGISTRO_CERRADO` o `CODIGO_INVITACION`, según cómo esté configurado
-  el registro.
+### Con Google
+
+`GET /api/v1/acceso` → `{ google }` (público): si es `false`, el servidor no tiene
+configurado Google y la app no enseña el botón.
+
+1. La app genera un secreto aleatorio (`verificador`) y abre en el navegador del sistema
+   `/api/auth/google?reto=<SHA-256 del verificador en base64url>`.
+2. Al acabar, el servidor vuelve a `scentify://google?codigo=…` o, si no ha podido ser, a
+   `scentify://google?error=` con `cancelado`, `correo` (ya hay una cuenta con ese correo:
+   hay que entrar con la contraseña) o `error`.
+3. La app canjea el código, que caduca a los dos minutos:
+
+```http
+POST /api/v1/sesion/google
+{ "codigo": "…", "verificador": "…", "dispositivo": "iPhone de Ana" }
+
+201 { "token": "sct_…", "caducaEn": "…", "usuario": { … }, "contrasenaAnulada": false }
+```
+
+`contrasenaAnulada` es `true` si la cuenta ya existía con un correo sin comprobar: por
+seguridad se ha quitado su contraseña y se han cerrado sus otras sesiones. Un código
+caducado o con otro verificador da 401 `CREDENCIALES_INCORRECTAS`.
 
 ### Contraseña olvidada
 
@@ -80,9 +99,12 @@ POST /api/v1/restablecer
 - Si el cambio falla a medias (la base), el enlace no queda gastado: se puede
   reintentar con el mismo.
 
-`GET /api/v1/yo` → `{ id, email }`.
+`GET /api/v1/yo` → `{ id, email, tieneContrasena, conGoogle, tutorialVisto }`, lo mismo
+que el `usuario` de las respuestas de inicio de sesión. Con `tutorialVisto: false` la app
+enseña el tutorial; al acabarlo o saltarlo, `POST /api/v1/yo/tutorial` (204) lo apunta.
 
-`DELETE /api/v1/yo` con `{ "password": "…" }` **borra la cuenta** y todo lo suyo
+`DELETE /api/v1/yo` con `{ "password": "…" }` (o `{ "email": "…" }` con el correo de la
+cuenta, si `tieneContrasena` es `false`) **borra la cuenta** y todo lo suyo
 (colección, fotos, usos, wishlist, ajustes, sesiones y avisos) y responde 204. Con
 otra contraseña, 403 `CREDENCIALES_INCORRECTAS`: la sesión sigue valiendo y la app
 no debe echar al usuario. Apple y Google exigen que se pueda hacer desde la app; la
@@ -113,13 +135,13 @@ Todos los errores tienen la misma forma:
 | --- | --- | --- |
 | 400 | `DATOS_NO_VALIDOS` | El cuerpo o la consulta no cumplen el esquema (`campo` dice cuál), o el cuerpo no es JSON. |
 | 401 | `NO_AUTENTICADO` / `CREDENCIALES_INCORRECTAS` | Falta el token o no vale, o el email y la contraseña no coinciden. |
-| 403 | `REGISTRO_CERRADO` / `CODIGO_INVITACION` / `PROHIBIDO` | |
+| 403 | `CREDENCIALES_INCORRECTAS` / `PROHIBIDO` | La contraseña (o el correo) con que se confirma el borrado de la cuenta no es la suya. |
 | 400 | `ENLACE_NO_VALIDO` | El enlace de restablecer la contraseña no existe o se ha anulado. |
 | 404 | `NO_ENCONTRADO` | No existe **o no es de esta cuenta**: nunca se distingue entre los dos casos. |
 | 409 | `DUPLICADO` / `CONFLICTO` | En un perfume duplicado, la respuesta trae el `perfumeId` del que ya tienes. |
 | 410 | `ENLACE_USADO` / `ENLACE_CADUCADO` | El enlace de restablecer la contraseña ya se usó o pasó su hora. |
 | 422 | `DATOS_NO_VALIDOS` | El formato es válido pero la regla de negocio no se cumple (p. ej., umbrales desordenados; `motivo` dice cuál). |
-| 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar, registrarse o confirmar con la contraseña, o demasiadas peticiones de enlace para cambiarla. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
+| 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar o confirmar con la contraseña, o demasiados registros o demasiadas peticiones de enlace para cambiarla. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
 | 500 | `ERROR_INTERNO` | Se registra en el servidor; el mensaje es genérico. |
 
 ## Pantallas (lectura)
@@ -129,7 +151,7 @@ Todos los errores tienen la misma forma:
 | `GET /hoy` | La pantalla Hoy: `hoy`, `momento`, `estacion`, `contextos`, `coleccion`, `recientes`, `ayer`, `registrados`, `yaHoy`, `contextoPorMomento`, `sugerencias`, `habitual` («lo de siempre», o `null`: `{ perfumeId, nombre, momento, contextoId, contexto, sprays }`). |
 | `GET /recomendacion?momento&contextoId&estaciones=OTONO,INVIERNO&manana=1` | Sugerir: `recomendaciones` (cada `perfume` con su `fotoUrl`), `sinRecomendacion` (el motivo cuando no hay ninguna), el contexto elegido o habitual y las estaciones. |
 | `GET /perfumes?tipo=frascos\|decants&q&estado&marca&familia&nota&contexto&estacion&momento&valoracion&archivados=1&orden=nombre\|marca\|ultimo-uso\|mas-usado&dir` | Colección: `perfumes` (con `fotoUrl`), y `archivadosQueCoinciden` cuando no sale nada. |
-| `GET /perfumes/:id` | La ficha completa con `fotoUrl` y las `propuestas` (de archivar, etc.). |
+| `GET /perfumes/:id` | La ficha completa con `fotoUrl` las `propuestas` (de archivar, etc.) y `fichaEditable`: si la cuenta administra y puede cambiar lo común (nombre, marca, concentración, año, notas, familias). |
 | `GET /perfumes/:id/foto?v=` | La foto propia (imagen; se cachea un año, y la `v` cambia al subir otra). |
 | `GET /api/fichas/:id/foto?v=` | La foto de la ficha del catálogo. **Pública**, sin token, y fuera de `/api/v1`: es la misma para la web y la app. |
 | `GET /vocabulario` | `contextos`, `familias`, `notas`, `marcas`: los desplegables y autocompletados del alta. |
@@ -156,7 +178,7 @@ son relativas al servidor.
 | Ruta | Cuerpo | Respuesta |
 | --- | --- | --- |
 | `POST /perfumes` | El mismo que el alta de la web, con `deseoId?` opcional. | 201 `{ id, deseoConvertido }`; 409 `DUPLICADO` (repetir con `confirmarDuplicado: true`). |
-| `PUT /perfumes/:id` | La ficha entera (edición). | `{ id }` |
+| `PUT /perfumes/:id` | La ficha entera (edición). Si `fichaEditable` es `false`, lo común se ignora y se guarda solo lo del frasco. | `{ id }` |
 | `PATCH /perfumes/:id` | `{ estado?: LO_TENGO\|LO_TUVE, archivado?, decantGastado? }` | `{ id }`; 422 si `decantGastado` se aplica a algo que no es un decant. |
 | `POST /perfumes/:id/marcas` | `{ eje, valor, accion: añadir\|quitar\|rechazar }` | 204 |
 | `POST /perfumes/lote` | De 1 a 12 fichas (la respuesta del prompt de varios). | `{ resultados }`, uno por ficha. |
@@ -220,7 +242,7 @@ alarga la espera.
 | Entrar | el correo **y** la IP | 10 fallos en 15 min (al acertar desde ahí se olvidan) |
 | Entrar | la IP | 30 fallos en 15 min |
 | Entrar | la cuenta, desde cualquier sitio | 50 fallos en 15 min. No se aplica desde un sitio donde el dueño entró bien en el último día: si no, cualquiera que sepa su correo podría dejarle fuera. |
-| Registrarse | la IP | 10 códigos malos o correos ya usados en 1 h. Sin tope global (cerraría el registro a todos); por eso el código de invitación debe ser largo. |
+| Registrarse | la IP | 10 registros en 1 h, salgan bien o mal. Sin tope global: cerraría el registro a todos. Con Google no cuenta. |
 | Borrar la cuenta | la cuenta | 5 contraseñas malas en 15 min |
 | Pedir el enlace (`/recuperar`) | el correo | 3 peticiones en 1 h, haya o no cuenta (cada una manda un correo: cuentan todas, no solo los fallos) |
 | Pedir el enlace (`/recuperar`) | la IP | 10 peticiones en 1 h |

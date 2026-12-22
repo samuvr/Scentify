@@ -3,20 +3,20 @@
  * foto (ver docs/plan-apps-nativas.md, «Fotos y portal de revision»).
  *
  * Quien administra se decide por id de usuario, en `SCENTIFY_ADMINS`
- * (separados por comas). Por id y no por correo: los correos no se verifican,
- * y cualquiera con el codigo de invitacion podria registrarse con el de un
+ * (separados por comas). Por id y no por correo: los correos no se verifican
+ * al registrarse, y cualquiera podria crear una cuenta con el de un
  * administrador que aun no tuviera cuenta. Asi tampoco hace falta tocar la
  * base para dar o quitar el permiso, y una cuenta no puede darselo a si misma.
  *
  * Las fichas son comunes a todas las cuentas: lo que se cambie aqui lo ve
- * cualquiera que tenga ese perfume. Por eso solo se toca lo que no es juicio
- * de nadie: la foto, la marca de revisada y el borrado de fichas sin frascos.
+ * cualquiera que tenga ese perfume. Por eso solo las edita quien administra.
  */
 import 'server-only';
 import { and, asc, desc, eq, isNull, sql } from 'drizzle-orm';
 import { notFound, redirect } from 'next/navigation';
 import { crearDb, schema } from '@/db';
 import { decodificarFoto } from '@/dominio/foto';
+import { normalizar } from '@/dominio/texto';
 import { usuarioActual } from './auth';
 
 /** Los ids con permiso, en minusculas. Lo que no parezca un id se ignora. */
@@ -110,6 +110,18 @@ export async function fichasSinFoto(): Promise<FichaDeLista[]> {
     .limit(LIMITE);
 }
 
+/** Cualquier ficha, revisada o no: para corregir una que ya no esta en las listas. */
+export async function buscarFichas(texto: string): Promise<FichaDeLista[]> {
+  const palabras = normalizar(texto).split(/\s+/).filter(Boolean).slice(0, 8);
+  if (palabras.length === 0) return [];
+  return crearDb()
+    .select(columnasDeLista)
+    .from(f)
+    .where(and(...palabras.map((p) => sql`position(${p} in ${f.busquedaNormalizada}) > 0`)))
+    .orderBy(asc(f.nombre), asc(f.marca))
+    .limit(LIMITE);
+}
+
 export async function resumenDelPortal(): Promise<{ nuevas: number; sinFoto: number }> {
   const [fila] = await crearDb()
     .select({
@@ -138,13 +150,18 @@ export async function fichaParaRevisar(fichaId: string) {
       .where(eq(schema.fichaNota.fichaId, fichaId))
       .orderBy(asc(schema.fichaNota.orden)),
     db
-      .select({ nombre: schema.familia.nombre })
+      .select({ id: schema.familia.id, nombre: schema.familia.nombre })
       .from(schema.fichaFamilia)
       .innerJoin(schema.familia, eq(schema.familia.id, schema.fichaFamilia.familiaId))
       .where(eq(schema.fichaFamilia.fichaId, fichaId))
       .orderBy(asc(schema.fichaFamilia.orden)),
   ]);
-  return { ...ficha, notas, familias: familias.map((x) => x.nombre) };
+  return {
+    ...ficha,
+    notas,
+    familias: familias.map((x) => x.nombre),
+    familiaIds: familias.map((x) => x.id),
+  };
 }
 
 export type FichaParaRevisar = NonNullable<Awaited<ReturnType<typeof fichaParaRevisar>>>;

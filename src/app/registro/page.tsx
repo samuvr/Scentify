@@ -1,13 +1,10 @@
-/**
- * Alta de cuentas nuevas, solo con codigo de invitacion.
- *
- * El codigo puede venir ya en el enlace (/registro?codigo=...), que es lo
- * comodo para pasarselo a alguien por mensaje.
- */
+/** Alta de cuentas nuevas, libre: con correo y contraseña o con Google. */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { INICIO } from '@/dominio/navegacion';
-import { registroAbierto, usuarioConCuenta } from '@/servicios/auth';
+import { BotonGoogle } from '@/componentes/BotonGoogle';
+import { usuarioConCuenta } from '@/servicios/auth';
+import { googleDisponible } from '@/servicios/google';
 import { FormularioRegistro } from './FormularioRegistro';
 import type { Metadata } from 'next';
 import { Logo } from '@/componentes/Logo';
@@ -19,11 +16,10 @@ export const dynamic = 'force-dynamic';
 export default async function PaginaRegistro({
   searchParams,
 }: {
-  searchParams: Promise<{ codigo?: string; siguiente?: string }>;
+  searchParams: Promise<{ siguiente?: string }>;
 }) {
   if (await usuarioConCuenta()) redirect(INICIO);
-  const { codigo, siguiente } = await searchParams;
-  const abierto = registroAbierto();
+  const { siguiente } = await searchParams;
 
   return (
     <div className="space-y-6 pt-10">
@@ -33,13 +29,15 @@ export default async function PaginaRegistro({
         </h1>
         <p className="text-sm text-texto-tenue">Crea tu cuenta</p>
       </header>
-      {abierto ? (
-        <FormularioRegistro codigo={codigo} siguiente={siguiente} />
-      ) : (
-        <p className="tarjeta text-sm text-texto-tenue">
-          El registro está cerrado. Pide acceso a quien te pasó la app.
-        </p>
-      )}
+      {googleDisponible() ? <BotonGoogle siguiente={siguiente} /> : null}
+      <FormularioRegistro siguiente={siguiente} />
+      <p className="text-center text-xs text-texto-tenue">
+        Al crear la cuenta aceptas la{' '}
+        <Link href="/privacidad" className="underline">
+          política de privacidad
+        </Link>
+        .
+      </p>
       <p className="text-center text-sm text-texto-tenue">
         ¿Ya tienes cuenta?{' '}
         <Link

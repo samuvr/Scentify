@@ -281,6 +281,13 @@
       "when": 1797620661353,
       "tag": "0039_recuperar_clave",
       "breakpoints": true
+    },
+    {
+      "idx": 40,
+      "version": "7",
+      "when": 1797951005742,
+      "tag": "0040_registro_libre_y_google",
+      "breakpoints": true
     }
   ]
 }

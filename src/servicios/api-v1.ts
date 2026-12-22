@@ -17,8 +17,6 @@ import { sesionDeToken, type SesionApi } from './tokens';
 export type CodigoError =
   | 'NO_AUTENTICADO'
   | 'CREDENCIALES_INCORRECTAS'
-  | 'REGISTRO_CERRADO'
-  | 'CODIGO_INVITACION'
   | 'DATOS_NO_VALIDOS'
   | 'NO_ENCONTRADO'
   | 'DUPLICADO'

@@ -1,10 +1,9 @@
 /**
  * Autenticacion simple (seccion 2): cookie de sesion firmada.
  *
- * El primer usuario se crea con `db:seed`. Los demas se registran desde
- * /registro con el codigo de invitacion de `SCENTIFY_CODIGO_INVITACION`; sin
- * esa variable el registro esta cerrado. La contraseña olvidada se cambia
- * con un enlace por correo (`servicios/recuperar-clave.ts`).
+ * El primer usuario se crea con `db:seed`. Los demas se registran libremente
+ * desde /registro, o entran con Google (`servicios/google.ts`). La contraseña
+ * olvidada se cambia con un enlace por correo (`servicios/recuperar-clave.ts`).
  * La cookie lleva el id del usuario, cuando caduca y una firma HMAC, asi que
  * no hace falta tabla de sesiones. Si que se mira la cuenta en cada peticion:
  * que siga existiendo y que la cookie no sea de antes de restablecer la
@@ -12,11 +11,13 @@
  * abiertas en otros navegadores.
  */
 import 'server-only';
-import { createHash, createHmac, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+import { createHmac, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
 import { promisify } from 'node:util';
 import { cookies } from 'next/headers';
-import { eq, sql } from 'drizzle-orm';
+import { and, eq, isNull, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
+import { destinoSeguro, INICIO } from '@/dominio/navegacion';
+import { apuntarActividad } from './actividad';
 import {
   claves,
   conReserva,
@@ -29,6 +30,9 @@ import {
 
 const COOKIE = 'scentify_sesion';
 const DURACION_DIAS = 90;
+
+/** Lo que hay en `password_hash` cuando no hay contraseña: ninguna casa con el. */
+export const SIN_CLAVE = '!';
 
 function secreto(): string {
   const valor = process.env.AUTH_SECRET;
@@ -129,7 +133,8 @@ export async function comprobarCredenciales(email: string, clave: string): Promi
     .where(eq(schema.usuario.email, email.trim().toLowerCase()))
     .limit(1);
 
-  if (!usuario) {
+  // Sin contraseña (solo Google) se tarda lo mismo, por lo mismo.
+  if (!usuario || usuario.passwordHash === SIN_CLAVE) {
     hashDeRelleno ??= hashearPassword(randomBytes(16).toString('hex'));
     await passwordCorrecta(clave, await hashDeRelleno);
     return null;
@@ -137,7 +142,7 @@ export async function comprobarCredenciales(email: string, clave: string): Promi
   return (await passwordCorrecta(clave, usuario.passwordHash)) ? usuario.id : null;
 }
 
-async function abrirSesion(userId: string): Promise<void> {
+export async function abrirSesion(userId: string): Promise<void> {
   const expira = Date.now() + DURACION_DIAS * 86_400_000;
   const carga = `${userId}.${expira}`;
   const almacen = await cookies();
@@ -152,64 +157,50 @@ async function abrirSesion(userId: string): Promise<void> {
 
 /* ----------------------------------------------------------------- registro */
 
-/** El registro solo existe si hay codigo de invitacion configurado. */
-export function registroAbierto(): boolean {
-  return Boolean(process.env.SCENTIFY_CODIGO_INVITACION?.trim());
-}
-
-/**
- * Comparacion en tiempo constante. Se comparan los resumenes y no los textos
- * para que tampoco se filtre la longitud del codigo.
- */
-function codigoInvitacionValido(codigo: string): boolean {
-  const esperado = process.env.SCENTIFY_CODIGO_INVITACION?.trim();
-  if (!esperado) return false;
-  const resumen = (texto: string) => createHash('sha256').update(texto).digest();
-  return timingSafeEqual(resumen(codigo.trim()), resumen(esperado));
-}
-
 export type ResultadoRegistro =
   | { ok: true; userId: string }
-  | { ok: false; motivo: 'CERRADO' | 'CODIGO' | 'EXISTE' }
+  | { ok: false; motivo: 'EXISTE' }
   | { ok: false; motivo: 'ESPERA'; esperar: number };
 
 /**
  * Crea el usuario con sus contextos y umbrales por defecto —lo mismo que hace
  * `db:seed` con el primero— y lo deja con la sesion abierta.
  *
- * El codigo se comprueba antes de mirar el correo: sin codigo no se puede
- * averiguar que correos tienen cuenta. Con `ip`, los fallos de codigo y de
- * correo ya usado cuentan para el freno de `intentos.ts`: si no, se podria
- * probar codigos sin fin.
+ * El registro es libre, asi que con `ip` cuenta cada intento, salga bien o
+ * mal: el limite de `intentos.ts` frena tanto a quien crea cuentas en serie
+ * como a quien prueba correos para ver cuales ya tienen cuenta.
  */
 export async function registrarUsuario(
   email: string,
   clave: string,
-  codigo: string,
   /** La API no usa cookie: abre su sesion con un token. */
   { conCookie = true, ip = null }: { conCookie?: boolean; ip?: string | null } = {},
 ): Promise<ResultadoRegistro> {
-  if (!registroAbierto()) return { ok: false, motivo: 'CERRADO' };
   // Sin `ip` (los tests, fuera de Vercel) no hay freno.
   const reserva = await reservarIntento(claves.registroIp(ip));
   if ('esperar' in reserva) return { ok: false, motivo: 'ESPERA', esperar: reserva.esperar };
-  if (!codigoInvitacionValido(codigo)) return { ok: false, motivo: 'CODIGO' };
-  return conReserva(reserva, () => crearCuenta(email, clave, reserva, conCookie));
+  return conReserva(reserva, async () => {
+    const userId = await crearCuenta({
+      email: email.trim().toLowerCase(),
+      passwordHash: await hashearPassword(clave),
+    });
+    if (!userId) return { ok: false, motivo: 'EXISTE' };
+    if (conCookie) await abrirSesion(userId);
+    return { ok: true, userId };
+  });
 }
 
-async function crearCuenta(
-  email: string,
-  clave: string,
-  reserva: { ids: string[] },
-  conCookie: boolean,
-): Promise<ResultadoRegistro> {
+/** Inserta la cuenta y la siembra. Null si el correo (o el Google) ya tiene una. */
+export async function crearCuenta(
+  valores: typeof schema.usuario.$inferInsert,
+): Promise<string | null> {
   const db = crearDb();
   const [creado] = await db
     .insert(schema.usuario)
-    .values({ email: email.trim().toLowerCase(), passwordHash: await hashearPassword(clave) })
-    .onConflictDoNothing({ target: schema.usuario.email })
+    .values(valores)
+    .onConflictDoNothing()
     .returning({ id: schema.usuario.id });
-  if (!creado) return { ok: false, motivo: 'EXISTE' };
+  if (!creado) return null;
 
   try {
     await db.execute(sql`select sembrar_usuario(${creado.id}::uuid)`);
@@ -220,9 +211,28 @@ async function crearCuenta(
     await db.delete(schema.usuario).where(eq(schema.usuario.id, creado.id));
     throw error;
   }
-  await liberarIntento(reserva);
-  if (conCookie) await abrirSesion(creado.id);
-  return { ok: true, userId: creado.id };
+  return creado.id;
+}
+
+/* --------------------------------------------------------------- tutorial */
+
+/**
+ * A donde ir tras entrar o registrarse: la primera vez, al tutorial, que
+ * luego sigue a donde se iba.
+ */
+export async function destinoTrasEntrar(userId: string, siguiente: unknown): Promise<string> {
+  const destino = destinoSeguro(siguiente);
+  const usuario = await datosDeUsuario(userId);
+  if (!usuario || usuario.tutorialVisto) return destino;
+  return destino === INICIO ? '/bienvenida' : `/bienvenida?siguiente=${encodeURIComponent(destino)}`;
+}
+
+/** Terminado o saltado: no se vuelve a enseñar solo. */
+export async function marcarTutorialVisto(userId: string): Promise<void> {
+  await crearDb()
+    .update(schema.usuario)
+    .set({ tutorialVistoEn: new Date() })
+    .where(and(eq(schema.usuario.id, userId), isNull(schema.usuario.tutorialVistoEn)));
 }
 
 export async function cerrarSesion(): Promise<void> {
@@ -245,7 +255,10 @@ export async function usuarioActual(): Promise<string | null> {
   if (!/^[0-9a-f-]{36}$/i.test(userId)) return null;
 
   const [cuenta] = await crearDb()
-    .select({ sesionesDesde: schema.usuario.sesionesDesde })
+    .select({
+      sesionesDesde: schema.usuario.sesionesDesde,
+      ultimaActividadEn: schema.usuario.ultimaActividadEn,
+    })
     .from(schema.usuario)
     .where(eq(schema.usuario.id, userId))
     .limit(1);
@@ -253,6 +266,7 @@ export async function usuarioActual(): Promise<string | null> {
   // La cookie se emitio `DURACION_DIAS` antes de caducar.
   const emitida = Number(expira) - DURACION_DIAS * 86_400_000;
   if (cuenta.sesionesDesde && emitida < cuenta.sesionesDesde.getTime()) return null;
+  await apuntarActividad(userId, cuenta.ultimaActividadEn);
   return userId;
 }
 
@@ -266,9 +280,24 @@ export async function usuarioConCuenta(): Promise<string | null> {
   return usuarioActual();
 }
 
-export async function datosDeUsuario(userId: string): Promise<{ id: string; email: string } | null> {
+export interface DatosDeUsuario {
+  id: string;
+  email: string;
+  /** Sin ella (solo Google), borrar la cuenta se confirma con el correo. */
+  tieneContrasena: boolean;
+  conGoogle: boolean;
+  tutorialVisto: boolean;
+}
+
+export async function datosDeUsuario(userId: string): Promise<DatosDeUsuario | null> {
   const [fila] = await crearDb()
-    .select({ id: schema.usuario.id, email: schema.usuario.email })
+    .select({
+      id: schema.usuario.id,
+      email: schema.usuario.email,
+      tieneContrasena: sql<boolean>`${schema.usuario.passwordHash} <> ${SIN_CLAVE}`,
+      conGoogle: sql<boolean>`${schema.usuario.googleSub} is not null`,
+      tutorialVisto: sql<boolean>`${schema.usuario.tutorialVistoEn} is not null`,
+    })
     .from(schema.usuario)
     .where(eq(schema.usuario.id, userId))
     .limit(1);

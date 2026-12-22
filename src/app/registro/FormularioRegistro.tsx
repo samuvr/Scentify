@@ -3,7 +3,7 @@
 import { useActionState } from 'react';
 import { accionRegistrarse } from '../acciones';
 
-export function FormularioRegistro({ codigo, siguiente }: { codigo?: string; siguiente?: string }) {
+export function FormularioRegistro({ siguiente }: { siguiente?: string }) {
   const [estado, accion, pendiente] = useActionState(accionRegistrarse, null);
 
   return (
@@ -33,20 +33,6 @@ export function FormularioRegistro({ codigo, siguiente }: { codigo?: string; sig
           className="mt-1"
         />
         <p className="mt-1 text-xs text-texto-tenue">Al menos 8 caracteres.</p>
-      </div>
-      <div>
-        <label htmlFor="codigo">Código de invitación</label>
-        <input
-          id="codigo"
-          name="codigo"
-          type="text"
-          autoComplete="off"
-          autoCapitalize="none"
-          spellCheck={false}
-          defaultValue={estado?.codigo ?? codigo}
-          required
-          className="mt-1"
-        />
       </div>
       {estado ? <p className="aviso-error">{estado.error}</p> : null}
       <button type="submit" disabled={pendiente} className="boton-primario w-full">

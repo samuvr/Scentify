@@ -15,7 +15,7 @@
  */
 import 'server-only';
 import { createHash, randomBytes } from 'node:crypto';
-import { and, eq, isNull, gt, lt, ne } from 'drizzle-orm';
+import { and, eq, isNull, gt, lt, ne, sql } from 'drizzle-orm';
 import { crearDb, enUnaTransaccion, schema } from '@/db';
 import { esquemaPassword, MENSAJES_RESTABLECER } from '@/dominio/esquemas';
 import { hashearPassword } from './auth';
@@ -221,7 +221,12 @@ export async function restablecerClave(
       await enUnaTransaccion((tx) => [
         tx
           .update(schema.usuario)
-          .set({ passwordHash, sesionesDesde })
+          .set({
+            passwordHash,
+            sesionesDesde,
+            // El enlace solo estaba en su correo: es suyo.
+            correoVerificadoEn: sql`coalesce(${schema.usuario.correoVerificadoEn}, now())`,
+          })
           .where(eq(schema.usuario.id, userId)),
         tx
           .delete(schema.enlaceRestablecer)

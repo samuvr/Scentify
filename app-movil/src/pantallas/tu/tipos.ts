@@ -254,4 +254,6 @@ export interface RespuestaAjustes {
 export interface Yo {
   id: string;
   email: string;
+  tieneContrasena: boolean;
+  conGoogle: boolean;
 }

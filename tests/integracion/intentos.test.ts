@@ -66,7 +66,6 @@ cuando('Freno de intentos', () => {
   let sesion: typeof import('@/app/api/v1/sesion/route');
   let registro: typeof import('@/app/api/v1/registro/route');
   let yo: typeof import('@/app/api/v1/yo/route');
-  const codigoAntes = process.env.SCENTIFY_CODIGO_INVITACION;
 
   beforeAll(async () => {
     const { crearDb, schema } = await import('@/db');
@@ -78,7 +77,6 @@ cuando('Freno de intentos', () => {
       .where(eq(schema.usuario.id, userId))
       .returning({ email: schema.usuario.email });
     email = fila!.email;
-    process.env.SCENTIFY_CODIGO_INVITACION = `codigo-${R}`;
     sesion = await import('@/app/api/v1/sesion/route');
     registro = await import('@/app/api/v1/registro/route');
     yo = await import('@/app/api/v1/yo/route');
@@ -86,7 +84,6 @@ cuando('Freno de intentos', () => {
 
   afterAll(async () => {
     const { crearDb, schema } = await import('@/db');
-    process.env.SCENTIFY_CODIGO_INVITACION = codigoAntes;
     await crearDb().delete(schema.intentoFallido).where(like(schema.intentoFallido.clave, `%${R}%`));
     await crearDb()
       .delete(schema.intentoFallido)
@@ -155,22 +152,20 @@ cuando('Freno de intentos', () => {
     expect((await pedir(sesion.POST, { email, password: CLAVE }, { 'x-real-ip': ip(4) })).estado).toBe(201);
   });
 
-  it('el registro frena tras 10 codigos malos desde la misma IP', async () => {
-    for (let i = 0; i < 10; i++) {
-      const r = await pedir(
-        registro.POST,
-        { email: `nuevo-${i}-${R}@ejemplo.com`, password: 'una clave larga', codigo: `malo-${i}` },
-        { 'x-real-ip': ip(5) },
-      );
-      expect(r.estado).toBe(403);
-    }
-    const r = await pedir(
-      registro.POST,
-      { email: `nuevo-bien-${R}@ejemplo.com`, password: 'una clave larga', codigo: `codigo-${R}` },
-      { 'x-real-ip': ip(5) },
-    );
+  it('el registro frena tras 10 intentos desde la misma IP, salgan bien o mal', async () => {
+    const pedirRegistro = (correo: string) =>
+      pedir(registro.POST, { email: correo, password: 'una clave larga' }, { 'x-real-ip': ip(5) });
+    expect((await pedirRegistro(`nuevo-${R}@ejemplo.com`)).estado).toBe(201);
+    for (let i = 0; i < 9; i++) expect((await pedirRegistro(email)).estado).toBe(409);
+    const r = await pedirRegistro(`otro-nuevo-${R}@ejemplo.com`);
     expect(r.estado).toBe(429);
     expect(r.reintentar).not.toBeNull();
+    const { crearDb, schema } = await import('@/db');
+    const [creada] = await crearDb()
+      .select({ id: schema.usuario.id })
+      .from(schema.usuario)
+      .where(eq(schema.usuario.email, `nuevo-${R}@ejemplo.com`));
+    await borrarUsuarioDePruebas(creada?.id);
   });
 
   it('borrar la cuenta frena tras 5 contraseñas malas', async () => {

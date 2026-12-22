@@ -1,5 +1,5 @@
 /**
- * Registro con codigo de invitacion y aislamiento entre cuentas, contra
+ * Registro y aislamiento entre cuentas, contra
  * PostgreSQL. Se salta solo si no hay `DATABASE_URL`.
  *
  * Mientras la app era de un solo usuario, que una consulta no filtrara por
@@ -21,7 +21,6 @@ vi.mock('next/headers', () => ({
 }));
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
-const CODIGO = 'perfumes-para-todos';
 // Las fichas son comunes y sobreviven a las cuentas: sin esto, una corrida
 // anterior dejaria hechas las fichas de esta.
 const RONDA = crypto.randomUUID().slice(0, 8);
@@ -34,14 +33,13 @@ cuando('registro de cuentas nuevas', () => {
   const creados: string[] = [];
   const correo = (quien: string) => `${quien}-${crypto.randomUUID()}@ejemplo.com`;
 
-  async function registrar(email: string, clave = 'una clave larga', codigo = CODIGO) {
-    const resultado = await auth.registrarUsuario(email, clave, codigo);
+  async function registrar(email: string, clave = 'una clave larga') {
+    const resultado = await auth.registrarUsuario(email, clave);
     if (resultado.ok) creados.push(resultado.userId);
     return resultado;
   }
 
   beforeAll(async () => {
-    process.env.SCENTIFY_CODIGO_INVITACION = CODIGO;
     // Firmar la cookie de sesion lo necesita; el `.env` de pruebas puede no tenerlo.
     process.env.AUTH_SECRET ??= 'secreto-de-pruebas';
     auth = await import('@/servicios/auth');
@@ -51,7 +49,6 @@ cuando('registro de cuentas nuevas', () => {
   });
 
   afterAll(async () => {
-    delete process.env.SCENTIFY_CODIGO_INVITACION;
     if (creados.length === 0) return;
     // `uso` y `perfume_contexto` apuntan con RESTRICT: se borra de fuera
     // hacia dentro antes de soltar la cuenta.
@@ -100,19 +97,6 @@ cuando('registro de cuentas nuevas', () => {
     expect(await auth.usuarioActual()).not.toBeNull();
   });
 
-  it('sin el código correcto no se crea nada', async () => {
-    const email = correo('carlos');
-    expect(await registrar(email, 'una clave larga', 'adivinado')).toEqual({
-      ok: false,
-      motivo: 'CODIGO',
-    });
-    const filas = await db
-      .select()
-      .from(esquema.usuario)
-      .where(orm.eq(esquema.usuario.email, email));
-    expect(filas).toHaveLength(0);
-  });
-
   it('un correo que ya tiene cuenta no se pisa', async () => {
     const email = correo('dani');
     await registrar(email, 'primera clave');
@@ -121,19 +105,16 @@ cuando('registro de cuentas nuevas', () => {
     expect((await auth.iniciarSesion(email, 'primera clave', 'ip-pruebas')).ok).toBe(true);
   });
 
-  it('sin SCENTIFY_CODIGO_INVITACION el registro está cerrado', async () => {
-    const anterior = process.env.SCENTIFY_CODIGO_INVITACION;
-    process.env.SCENTIFY_CODIGO_INVITACION = '  ';
-    try {
-      expect(auth.registroAbierto()).toBe(false);
-      // Ni siquiera con un codigo vacio que "coincidiria" con el configurado.
-      expect(await registrar(correo('eva'), 'una clave larga', '')).toEqual({
-        ok: false,
-        motivo: 'CERRADO',
-      });
-    } finally {
-      process.env.SCENTIFY_CODIGO_INVITACION = anterior;
-    }
+  it('la primera vez se va al tutorial; visto, a donde se iba', async () => {
+    const r = await registrar(correo('eva'));
+    if (!r.ok) throw new Error('No se pudo crear la cuenta.');
+    expect(await auth.destinoTrasEntrar(r.userId, null)).toBe('/bienvenida');
+    expect(await auth.destinoTrasEntrar(r.userId, '/evaluar?a=1')).toBe(
+      '/bienvenida?siguiente=%2Fevaluar%3Fa%3D1',
+    );
+    expect(await auth.destinoTrasEntrar(r.userId, 'https://malo.example')).toBe('/bienvenida');
+    await auth.marcarTutorialVisto(r.userId);
+    expect(await auth.destinoTrasEntrar(r.userId, '/evaluar')).toBe('/evaluar');
   });
 
   describe('aislamiento entre cuentas', () => {

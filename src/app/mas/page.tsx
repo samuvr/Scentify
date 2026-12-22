@@ -22,6 +22,7 @@ const SECCIONES = [
   { href: '/mas/viaje', titulo: 'Modo viaje', descripcion: 'El set mínimo de frascos para lo que viene' },
   { href: '/mas/configuracion', titulo: 'Configuración', descripcion: 'Ubicación y umbrales de temperatura' },
   { href: '/mas/datos', titulo: 'Datos', descripcion: 'Exportar la colección y los usos, y el JSON para IA' },
+  { href: '/bienvenida', titulo: 'Cómo funciona', descripcion: 'El tutorial del primer día' },
   { href: '/mas/cuenta', titulo: 'Tu cuenta', descripcion: 'Privacidad, cerrar sesión y borrar la cuenta' },
 ];
 
@@ -46,7 +47,7 @@ export default async function PaginaMas() {
           <li>
             <Link href="/admin" className="tarjeta block">
               <p className="font-semibold">Administración</p>
-              <p className="text-sm text-texto-tenue">Revisar fichas nuevas y ponerles foto</p>
+              <p className="text-sm text-texto-tenue">Usuarios, actividad, fichas por revisar y fotos</p>
             </Link>
           </li>
         ) : null}

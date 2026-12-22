@@ -371,7 +371,7 @@ export default function Varios() {
           <>
             <Parrafo tenue>
               Revisa lo que ha encontrado el agente. Elige dónde va cada uno y corrige lo que haga falta; luego podrás
-              editar cada ficha.
+              cambiar lo tuyo en cada uno.
             </Parrafo>
             {tarjetas.map((t, i) => (
               <TarjetaDelLote

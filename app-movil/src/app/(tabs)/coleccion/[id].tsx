@@ -357,11 +357,13 @@ export default function Ficha() {
           <Linea titulo="Estaciones" valor={ficha.estaciones.map((e) => NOMBRE_ESTACION[e]).join(', ')} />
           <Linea titulo="Momento" valor={ficha.momentos.map((m) => NOMBRE_MOMENTO[m]).join(', ')} />
           <Linea titulo="Contextos" valor={ficha.contextos.map(nombreContexto).join(', ')} />
-          <Boton
-            titulo="Rehacer la ficha con IA"
-            variante="secundario"
-            alPulsar={() => router.push({ pathname: '/coleccion/editar/[id]', params: { id: perfume.id, ia: '1' } })}
-          />
+          {ficha.fichaEditable ? (
+            <Boton
+              titulo="Rehacer la ficha con IA"
+              variante="secundario"
+              alPulsar={() => router.push({ pathname: '/coleccion/editar/[id]', params: { id: perfume.id, ia: '1' } })}
+            />
+          ) : null}
         </Bloque>
 
         {perfume.notasPersonales ? (

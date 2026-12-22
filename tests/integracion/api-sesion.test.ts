@@ -14,13 +14,14 @@ cuando('API v1: sesión', () => {
   let sesion: typeof import('@/app/api/v1/sesion/route');
   let registro: typeof import('@/app/api/v1/registro/route');
   let yo: typeof import('@/app/api/v1/yo/route');
+  let tutorial: typeof import('@/app/api/v1/yo/tutorial/route');
   let userId: string;
 
   beforeAll(async () => {
-    process.env.SCENTIFY_CODIGO_INVITACION = 'codigo-de-prueba';
     sesion = await import('@/app/api/v1/sesion/route');
     registro = await import('@/app/api/v1/registro/route');
     yo = await import('@/app/api/v1/yo/route');
+    tutorial = await import('@/app/api/v1/yo/tutorial/route');
   });
 
   afterAll(async () => {
@@ -31,26 +32,36 @@ cuando('API v1: sesión', () => {
   it('registrarse devuelve un token que abre la sesión', async () => {
     const r = await llamar(registro.POST, {
       metodo: 'POST',
-      cuerpo: { email: EMAIL, password: CLAVE, codigo: 'codigo-de-prueba', dispositivo: 'Test' },
+      cuerpo: { email: EMAIL, password: CLAVE, dispositivo: 'Test' },
     });
     expect(r.estado).toBe(201);
     expect(r.datos.token).toMatch(/^sct_/);
     expect(r.datos.usuario.email).toBe(EMAIL);
     userId = r.datos.usuario.id;
     const quien = await llamar(yo.GET, { token: r.datos.token });
-    expect(quien).toEqual({ estado: 200, datos: { id: userId, email: EMAIL } });
+    expect(quien).toEqual({ estado: 200, datos: {
+        id: userId,
+        email: EMAIL,
+        tieneContrasena: true,
+        conGoogle: false,
+        tutorialVisto: false,
+      },
+    });
+    expect((await llamar(tutorial.POST, { metodo: 'POST', token: r.datos.token })).estado).toBe(204);
+    expect((await llamar(yo.GET, { token: r.datos.token })).datos.tutorialVisto).toBe(true);
   });
 
-  it('el registro rechaza el código malo y el correo repetido', async () => {
-    const malo = await llamar(registro.POST, {
+  it('el registro no pide código (y uno de una app vieja se ignora), y rechaza el correo repetido', async () => {
+    const { borrarUsuarioDePruebas } = await import('./usuario');
+    const vieja = await llamar(registro.POST, {
       metodo: 'POST',
-      cuerpo: { email: `otro-${EMAIL}`, password: CLAVE, codigo: 'no' },
+      cuerpo: { email: `otro-${EMAIL}`, password: CLAVE, codigo: 'cualquiera' },
     });
-    expect(malo.estado).toBe(403);
-    expect(malo.datos.error.codigo).toBe('CODIGO_INVITACION');
+    expect(vieja.estado).toBe(201);
+    await borrarUsuarioDePruebas(vieja.datos.usuario.id);
     const repetido = await llamar(registro.POST, {
       metodo: 'POST',
-      cuerpo: { email: EMAIL, password: CLAVE, codigo: 'codigo-de-prueba' },
+      cuerpo: { email: EMAIL, password: CLAVE },
     });
     expect(repetido.estado).toBe(409);
   });

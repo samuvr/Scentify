@@ -4,7 +4,8 @@
  * Un perfume de la coleccion son dos cosas:
  *  - su ficha, comun a todas las cuentas: nombre, marca, concentracion, anio,
  *    URL de Fragrantica, piramide y familias. Se da de alta una vez y el resto
- *    la encuentra hecha.
+ *    la encuentra hecha. A partir de ahi solo la edita quien administra: los
+ *    demas crean fichas nuevas, que pasan por su revision.
  *  - el frasco de cada uno (`perfume`): estado, valoracion, volumen, compra,
  *    notas personales, y sus contextos, estaciones y momentos, que son juicio
  *    propio y son lo que mueve la recomendacion.
@@ -20,6 +21,7 @@ import { decodificarFoto } from '@/dominio/foto';
 import type { ParecidosLeidos } from '@/dominio/parecidos';
 import { claveBusqueda, normalizar } from '@/dominio/texto';
 import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
+import { esAdmin } from './admin';
 
 export interface NotaDeEntrada {
   nombre: string;
@@ -31,9 +33,8 @@ type Concentracion = 'EDC' | 'EDT' | 'EDP' | 'EXTRAIT' | 'PARFUM' | 'ACEITE' | '
 
 export interface DatosPerfume {
   /**
-   * La ficha del catalogo que se ha elegido al dar de alta. Con ella, lo que
-   * venga en los campos de ficha la actualiza: es lo que el usuario tenia
-   * delante en el formulario.
+   * La ficha del catalogo que se ha elegido al dar de alta. Lo que venga en
+   * los campos de ficha solo la actualiza si quien guarda administra.
    */
   fichaId?: string | null;
   nombre: string;
@@ -243,10 +244,19 @@ async function sincronizarFicha(fichaId: string, datos: DatosFicha): Promise<voi
  *
  * Es lo que pasa al dar de alta a mano, o importar un CSV, algo que ya estaba
  * en el catalogo sin haberlo elegido de la lista: quien lo escribe no ha visto
- * la ficha, y pisarla podria dejar sin notas a los demas.
+ * la ficha, y pisarla podria dejar sin notas a los demas. Y solo mientras la
+ * ficha este por revisar: una ya revisada, o del catalogo precargado, no la
+ * toca nadie mas que quien administra.
  */
-async function completarFicha(fichaId: string, datos: DatosFicha): Promise<void> {
+async function completarFicha(userId: string, fichaId: string, datos: DatosFicha): Promise<void> {
   const db = crearDb();
+  if (!(await esAdmin(userId))) {
+    const [ficha] = await db
+      .select({ revisadaEn: schema.ficha.revisadaEn, deCatalogo: schema.ficha.deCatalogo })
+      .from(schema.ficha)
+      .where(eq(schema.ficha.id, fichaId));
+    if (!ficha || ficha.revisadaEn || ficha.deCatalogo) return;
+  }
   const { anioLanzamiento, fragranticaUrl, parecidos } = camposFicha(datos);
   await db
     .update(schema.ficha)
@@ -352,7 +362,7 @@ async function sobrescribirFicha(fichaId: string, datos: DatosFicha): Promise<st
 export async function resolverFicha(userId: string, datos: DatosFicha): Promise<string> {
   const existente = await fichaConLaMismaClave(datos);
   if (existente) {
-    await completarFicha(existente, datos);
+    await completarFicha(userId, existente, datos);
     return existente;
   }
 
@@ -366,11 +376,29 @@ export async function resolverFicha(userId: string, datos: DatosFicha): Promise<
   if (!creada) {
     const ganadora = await fichaConLaMismaClave(datos);
     if (!ganadora) throw new Error('No se pudo crear la ficha.');
-    await completarFicha(ganadora, datos);
+    await completarFicha(userId, ganadora, datos);
     return ganadora;
   }
   await sincronizarFicha(creada.id, datos);
   return creada.id;
+}
+
+/**
+ * Corrige una ficha desde el portal, la tenga o no quien administra. Quien
+ * llama comprueba el permiso. Lo que el portal no enseña («me recuerda a», la
+ * URL de Fragrantica) se queda como estaba.
+ */
+export async function editarFicha(
+  fichaId: string,
+  datos: Omit<DatosFicha, 'fragranticaUrl' | 'parecidos'>,
+): Promise<'guardada' | 'ya-existe' | 'no-existe'> {
+  const [actual] = await crearDb()
+    .select({ fragranticaUrl: schema.ficha.fragranticaUrl })
+    .from(schema.ficha)
+    .where(eq(schema.ficha.id, fichaId));
+  if (!actual) return 'no-existe';
+  const final = await sobrescribirFicha(fichaId, { ...datos, fragranticaUrl: actual.fragranticaUrl });
+  return final === fichaId ? 'guardada' : 'ya-existe';
 }
 
 /** Una ficha sin ningun frasco que ha dejado de hacer falta tras moverlo. */
@@ -446,9 +474,32 @@ async function frascoPropioIgual(
   return fila ?? null;
 }
 
-export async function crearPerfume(userId: string, datos: DatosPerfume): Promise<string> {
-  validar(datos);
-  await comprobarContextos(userId, datos.contextoIds);
+/** Si lo que se da de alta sigue siendo la ficha que se eligio del catalogo. */
+async function esLaFichaElegida(datos: DatosPerfume): Promise<boolean> {
+  if (!datos.fichaId) return false;
+  const [elegida] = await crearDb()
+    .select({
+      busquedaNormalizada: schema.ficha.busquedaNormalizada,
+      concentracion: schema.ficha.concentracion,
+    })
+    .from(schema.ficha)
+    .where(eq(schema.ficha.id, datos.fichaId))
+    .limit(1);
+  if (!elegida) throw new ErrorValidacion('Esa ficha ya no existe.');
+  const clave = camposFicha(datos);
+  return (
+    clave.busquedaNormalizada === elegida.busquedaNormalizada &&
+    clave.concentracion === elegida.concentracion
+  );
+}
+
+export async function crearPerfume(userId: string, entrada: DatosPerfume): Promise<string> {
+  validar(entrada);
+  await comprobarContextos(userId, entrada.contextoIds);
+  // Si el nombre, la marca o la concentracion ya no son los de la ficha
+  // elegida, es otro perfume: se busca o se crea el suyo por su clave, como en
+  // el alta a mano. Un alta no renombra nunca la ficha de los demas.
+  const datos = (await esLaFichaElegida(entrada)) ? entrada : { ...entrada, fichaId: null };
   // Compartir desde Fragrantica algo que ya tienes creaba un segundo frasco
   // sin avisar: el aviso de «Ya lo tienes» solo existia en el paso 1.
   const existente = await frascoPropioIgual(userId, datos);
@@ -473,30 +524,11 @@ export async function crearPerfume(userId: string, datos: DatosPerfume): Promise
     if (!datos.confirmarDuplicado) throw new ErrorDuplicado(existente.id);
   }
 
-  let fichaId: string;
-  if (datos.fichaId) {
-    const db = crearDb();
-    const [elegida] = await db
-      .select({
-        id: schema.ficha.id,
-        busquedaNormalizada: schema.ficha.busquedaNormalizada,
-        concentracion: schema.ficha.concentracion,
-      })
-      .from(schema.ficha)
-      .where(eq(schema.ficha.id, datos.fichaId))
-      .limit(1);
-    if (!elegida) throw new ErrorValidacion('Esa ficha ya no existe.');
-    const clave = camposFicha(datos);
-    const mismaFicha =
-      clave.busquedaNormalizada === elegida.busquedaNormalizada &&
-      (clave.concentracion ?? null) === (elegida.concentracion ?? null);
-    // Un alta no renombra nunca la ficha de los demas. Si el nombre, la marca
-    // o la concentracion ya no son los de la ficha elegida, es otro perfume:
-    // se busca o se crea el suyo por su clave, como en el alta a mano.
-    fichaId = mismaFicha ? await sobrescribirFicha(elegida.id, datos) : await resolverFicha(userId, datos);
-  } else {
-    fichaId = await resolverFicha(userId, datos);
-  }
+  const fichaId = !datos.fichaId
+    ? await resolverFicha(userId, datos)
+    : (await esAdmin(userId))
+      ? await sobrescribirFicha(datos.fichaId, datos)
+      : datos.fichaId;
 
   const db = crearDb();
   const [creado] = await db
@@ -510,9 +542,9 @@ export async function crearPerfume(userId: string, datos: DatosPerfume): Promise
 }
 
 /**
- * Edita el frasco y su ficha. La ficha es de todos: corregir una nota aqui la
- * corrige para cualquiera que tenga el perfume, y es lo que se quiere en un
- * grupo que se fia de lo que da de alta.
+ * Edita el frasco. La ficha es de todos, asi que solo la cambia quien
+ * administra: a los demas, lo que manden de ella se les ignora (el formulario
+ * lo manda siempre) y lo suyo se guarda igual.
  */
 export async function actualizarPerfume(
   userId: string,
@@ -532,7 +564,9 @@ export async function actualizarPerfume(
   const frasco = actualizadas[0];
   if (!frasco) throw new ErrorValidacion('Perfume no encontrado.');
 
-  const fichaFinal = await sobrescribirFicha(frasco.fichaId, datos);
+  const fichaFinal = (await esAdmin(userId))
+    ? await sobrescribirFicha(frasco.fichaId, datos)
+    : frasco.fichaId;
   if (fichaFinal !== frasco.fichaId) {
     await db
       .update(schema.perfume)
@@ -605,46 +639,4 @@ export async function marcarDecantGastado(
     )
     .returning({ id: schema.perfume.id });
   return filas.length > 0;
-}
-
-/**
- * Cambia solo la concentracion de un frasco, como lo haria el formulario de
- * edicion con el resto de campos intactos: si ya hay una ficha con esa
- * concentracion, el frasco pasa a ella; si no, se corrige la suya.
- */
-export async function cambiarConcentracion(
-  userId: string,
-  perfumeId: string,
-  concentracion: Concentracion | null,
-): Promise<void> {
-  const db = crearDb();
-  const [frasco] = await db
-    .select({
-      fichaId: schema.perfume.fichaId,
-      nombre: schema.ficha.nombre,
-      marca: schema.ficha.marca,
-      concentracion: schema.ficha.concentracion,
-      anioLanzamiento: schema.ficha.anioLanzamiento,
-      fragranticaUrl: schema.ficha.fragranticaUrl,
-    })
-    .from(schema.perfume)
-    .innerJoin(schema.ficha, eq(schema.ficha.id, schema.perfume.fichaId))
-    .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)))
-    .limit(1);
-  if (!frasco) throw new ErrorValidacion('Perfume no encontrado.');
-  if (frasco.concentracion === concentracion) return;
-
-  const { fichaId, ...ficha } = frasco;
-  const fichaFinal = await sobrescribirFicha(fichaId, {
-    ...ficha,
-    ...(await leerPiramideYFamilias(fichaId)),
-    concentracion,
-  });
-  if (fichaFinal !== fichaId) {
-    await db
-      .update(schema.perfume)
-      .set({ fichaId: fichaFinal, actualizadoEn: new Date() })
-      .where(eq(schema.perfume.id, perfumeId));
-    await borrarFichaSiHuerfana(fichaId);
-  }
 }

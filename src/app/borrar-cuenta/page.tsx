@@ -59,7 +59,7 @@ export default async function PaginaBorrarCuenta({
             En la web: inicia sesión y ve a <strong>Más → Tu cuenta → Borrar la cuenta</strong>.
           </li>
         </ol>
-        <p>Te pedirá la contraseña para confirmar.</p>
+        <p>Te pedirá la contraseña para confirmar (o tu correo, si entras con Google).</p>
         <Link href="/mas/cuenta" className="boton-primario w-full">
           Iniciar sesión y borrar
         </Link>

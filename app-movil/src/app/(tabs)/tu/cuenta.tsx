@@ -70,6 +70,7 @@ export default function Cuenta() {
     <Lienzo>
       <Grupo>
         <Fila icono="mail-outline" titulo="Entras con" valor={yo.data?.email ?? (yo.isError ? '—' : '…')} />
+        {yo.data?.conGoogle ? <Fila icono="logo-google" titulo="Google" valor="Vinculado" /> : null}
       </Grupo>
 
       <Grupo titulo="Privacidad" pie="Qué datos guarda Scentify, para qué y con quién se comparten.">

@@ -89,7 +89,13 @@ export default function Tu() {
         />
       </Grupo>
 
-      <Grupo titulo="Datos y privacidad">
+      <Grupo titulo="Ayuda, datos y privacidad">
+        <Fila
+          icono="help-circle-outline"
+          titulo="Cómo funciona"
+          subtitulo="El tutorial del primer día"
+          alPulsar={() => router.push('/bienvenida')}
+        />
         <Fila
           icono="download-outline"
           titulo="Tus datos"

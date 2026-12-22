@@ -13,19 +13,38 @@ export const metadata: Metadata = { title: 'Tu cuenta' };
 
 export const dynamic = 'force-dynamic';
 
-export default async function PaginaCuenta() {
+export default async function PaginaCuenta({
+  searchParams,
+}: {
+  searchParams: Promise<{ google?: string }>;
+}) {
   const userId = await usuarioActual();
   if (!userId) redirect('/login?siguiente=/mas/cuenta');
   const usuario = await datosDeUsuario(userId);
   if (!usuario) redirect('/login');
+  const { google } = await searchParams;
 
   return (
     <div className="space-y-5">
       <h1 className="titulo">Tu cuenta</h1>
 
+      {google === 'vinculada' ? (
+        <p className="aviso-hecho" role="status">
+          Ya entras con Google en la cuenta que tenías con este correo. Como nunca se había
+          comprobado que fuera tuyo, por seguridad hemos quitado la contraseña anterior y cerrado
+          las demás sesiones. Si quieres volver a tener una, cierra la sesión y pulsa «¿Has
+          olvidado la contraseña?».
+        </p>
+      ) : null}
+
       <section className="tarjeta space-y-1">
         <p className="text-sm text-texto-tenue">Entras con</p>
         <p className="break-all font-semibold">{usuario.email}</p>
+        <p className="text-sm text-texto-tenue">
+          {[usuario.conGoogle ? 'Google' : null, usuario.tieneContrasena ? 'Contraseña' : null]
+            .filter(Boolean)
+            .join(' y ')}
+        </p>
       </section>
 
       <section className="tarjeta space-y-2">
@@ -51,7 +70,7 @@ export default async function PaginaCuenta() {
           tiene alguien más se quedan, sin tu nombre. Si quieres guardar una copia, descárgala
           antes.
         </p>
-        <FormularioBorrarCuenta />
+        <FormularioBorrarCuenta conContrasena={usuario.tieneContrasena} />
       </section>
     </div>
   );

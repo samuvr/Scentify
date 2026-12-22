@@ -44,8 +44,10 @@
  * v16: /recuperar y /restablecer van siempre a la red y no se guardan: la
  *     segunda lleva en la pagina el token del enlace del correo.
  * v17: logo nuevo. Cambian icono.svg y los PNG.
+ * v18: entrar con Google, el tutorial y la administracion (que enseña correos
+ *     de otras personas) van siempre a la red y no se guardan.
  */
-const VERSION = 'v17';
+const VERSION = 'v18';
 const CACHE_ARMAZON = `scentify-armazon-${VERSION}`;
 const CACHE_DATOS = `scentify-datos-${VERSION}`;
 const ETIQUETA_SYNC = 'sincronizar-usos';
@@ -186,16 +188,24 @@ self.addEventListener('fetch', (evento) => {
     return;
   }
 
+  // La ida y la vuelta de Google son redirecciones de un solo uso.
+  if (url.pathname.startsWith('/api/auth/')) return;
+
   if (url.pathname.startsWith('/api/')) {
     evento.respondWith(redPrimero(request, CACHE_DATOS));
     return;
   }
 
   // Cambiar la contraseña: el enlace lleva un token que no debe quedarse en
-  // ninguna cache, y sin red no hay nada que hacer con el.
+  // ninguna cache, y sin red no hay nada que hacer con el. Tampoco se guardan
+  // el tutorial ni la administracion.
   if (
     request.mode === 'navigate' &&
-    (url.pathname === '/recuperar' || url.pathname === '/restablecer')
+    (url.pathname === '/recuperar' ||
+      url.pathname === '/restablecer' ||
+      url.pathname === '/bienvenida' ||
+      url.pathname === '/admin' ||
+      url.pathname.startsWith('/admin/'))
   ) {
     evento.respondWith(fetch(request).catch(() => paginaSinConexion()));
     return;

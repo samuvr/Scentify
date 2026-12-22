@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: 'Privacidad' };
 // compilar y cambiarlo en Vercel no haria nada hasta otro despliegue.
 export const dynamic = 'force-dynamic';
 
-const ACTUALIZADA = '18 de diciembre de 2026';
+const ACTUALIZADA = '22 de diciembre de 2026';
 
 function Responsable() {
   const nombre = process.env.SCENTIFY_RESPONSABLE?.trim();
@@ -63,7 +63,9 @@ export default function PaginaPrivacidad() {
         <ul className="list-disc space-y-1 pl-5">
           <li>
             <strong>Tu cuenta</strong>: el correo y la contraseña, que se guarda cifrada con un
-            algoritmo de un solo sentido (nadie puede leerla, tampoco quien administra la app).
+            algoritmo de un solo sentido (nadie puede leerla, tampoco quien administra la app). Si entras con Google, en vez de
+            la contraseña, el identificador de tu cuenta de Google y su correo: ni tu nombre, ni
+            tu foto, ni nada más de Google.
           </li>
           <li>
             <strong>Tu colección</strong>: los perfumes que tienes o tuviste, sus valoraciones,
@@ -94,11 +96,16 @@ export default function PaginaPrivacidad() {
             En la web, si activas los avisos, la suscripción que da el navegador para mandarlos.
           </li>
           <li>
+            <strong>Tu actividad</strong>: cuándo creaste la cuenta, cuándo abriste la app por
+            última vez (solo la fecha y la hora más reciente, no un historial) y si ya has visto
+            el tutorial.
+          </li>
+          <li>
             <strong>Intentos de entrar</strong>: si te equivocas de contraseña, el correo que
-            escribiste y la dirección IP desde la que se intentó; si te equivocas de código de
-            invitación, la IP; y, al entrar bien, el correo y la IP, para no bloquearte a ti si
+            escribiste y la dirección IP desde la que se intentó; al crear una
+            cuenta con correo, la IP; y, al entrar bien, el correo y la IP, para no bloquearte a ti si
             alguien prueba tu contraseña desde otro sitio. Sirve para frenar a quien prueba
-            contraseñas a ciegas. Se borra solo en un día como mucho; al entrar bien se olvidan los
+            contraseñas a ciegas o crea cuentas en masa. Se borra solo en un día como mucho; al entrar bien se olvidan los
             fallos desde ese sitio, y al borrar la cuenta, todo lo de tu correo.
           </li>
           <li>
@@ -111,7 +118,13 @@ export default function PaginaPrivacidad() {
         <p>
           Las <strong>fichas del catálogo</strong> (nombre, marca, concentración, notas y familias
           de cada perfume) son comunes a todos los usuarios. Si das de alta un perfume nuevo, su
-          ficha queda en el catálogo para los demás, sin tu nombre a la vista.
+          ficha queda en el catálogo para los demás, sin tu nombre a la vista, y a partir de ahí
+          solo la corrige quien administra la app.
+        </p>
+        <p>
+          <strong>Quien administra la app</strong> ve un panel con cuántas cuentas hay y, de cada
+          una, el correo, si entra con Google, cuándo se creó, cuándo se usó por última vez y
+          cuántos perfumes y usos tiene. El panel no enseña qué perfumes son ni tus notas.
         </p>
       </section>
 
@@ -120,8 +133,8 @@ export default function PaginaPrivacidad() {
         <p>
           Para enseñarte tu colección, sugerirte qué ponerte según el día, el tiempo y lo que sueles
           usar, sacar tus estadísticas, mandarte el recordatorio diario si lo activas, mandarte el
-          enlace para cambiar la contraseña si lo pides (el único correo que se envía) y proteger
-          tu cuenta de quien prueba contraseñas. Nada más. No se usa para publicidad ni para perfiles
+          enlace para cambiar la contraseña si lo pides (el único correo que se envía) proteger
+          tu cuenta de quien prueba contraseñas y saber cuánta gente usa la app. Nada más. No se usa para publicidad ni para perfiles
           de ningún tipo.
         </p>
       </section>
@@ -133,6 +146,10 @@ export default function PaginaPrivacidad() {
           <li>
             <strong>Vercel</strong> (alojamiento de la web y del servidor, que corre en Fráncfort)
             y <strong>Neon</strong> (base de datos).
+          </li>
+          <li>
+            <strong>Google</strong>, si eliges «Continuar con Google»: sabe que entras en Scentify
+            y nos confirma tu correo. No recibe nada de tu colección ni de lo que haces aquí.
           </li>
           <li>
             <strong>Open-Meteo</strong>, para el tiempo: recibe solo la posición redondeada, nunca
@@ -171,8 +188,9 @@ export default function PaginaPrivacidad() {
           aproximada que se deduce de tu conexión, que hace falta para saber qué tiempo hace (la
           puedes sustituir por una ciudad fija en los ajustes). La ubicación del móvil y los avisos,
           solo con tu consentimiento: los activas tú y los puedes quitar cuando quieras desde los
-          ajustes del móvil o de la app. Los intentos de entrar se guardan por interés
-          legítimo (art. 6.1.f): proteger tu cuenta.
+          ajustes del móvil o de la app. Los intentos de entrar y la
+          fecha de tu última actividad se guardan por interés legítimo (art. 6.1.f): proteger tu
+          cuenta y saber si la app se usa.
         </p>
       </section>
 

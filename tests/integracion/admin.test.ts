@@ -192,6 +192,7 @@ cuando('Portal de administración', () => {
     });
     await ponerFotoDeFicha(fichaId, JPEG);
     await marcarRevisada(fichaId);
+    process.env.SCENTIFY_ADMINS = userId;
 
     // Guardar sin cambiar la clave no toca nada.
     await actualizarPerfume(userId, perfumeId, datos(`Revisable ${RONDA}`, 'EDP'));
@@ -214,6 +215,7 @@ cuando('Portal de administración', () => {
     expect(ficha?.revisadaEn).toBeNull();
     const { fotoDeFichaGuardada } = await import('@/servicios/admin');
     expect(await fotoDeFichaGuardada(fichaId)).toBeNull();
+    delete process.env.SCENTIFY_ADMINS;
   });
 
   it('solo se borran fichas sin frascos', async () => {
