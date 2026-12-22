@@ -15,7 +15,7 @@ import {
   fichaPorClave,
   type DatosPerfume,
 } from './perfumes';
-import { crearDeseo } from './wishlist';
+import { crearDeseo, ErrorDeseoRepetido } from './wishlist';
 
 export const esquemaConsultaLote = z
   .array(
@@ -61,8 +61,13 @@ export async function guardarLote(userId: string, entrada: unknown): Promise<Res
       continue;
     }
     if (item.data.destino === 'WISHLIST') {
-      const id = await crearDeseo(userId, { ...item.data.deseo, prioridad: 'EN_EL_RADAR' });
-      resultados.push({ ok: true, destino: 'WISHLIST', id });
+      try {
+        const id = await crearDeseo(userId, { ...item.data.deseo, prioridad: 'EN_EL_RADAR' });
+        resultados.push({ ok: true, destino: 'WISHLIST', id });
+      } catch (error) {
+        if (!(error instanceof ErrorDeseoRepetido)) throw error;
+        resultados.push({ ok: false, error: error.message });
+      }
       continue;
     }
     const perfume = esquemaPerfume.omit({ deseoId: true, foto: true }).safeParse(item.data.perfume);

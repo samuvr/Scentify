@@ -72,7 +72,7 @@ export default async function PaginaReparto() {
       ...(c.estacion ? { estacion: c.estacion } : {}),
     }).toString()}`;
   const enlaceWishlist = (c: CasillaDescrita) =>
-    `/mas/wishlist?hueco=${encodeURIComponent(c.textoWishlist)}`;
+    `/mas/wishlist/nuevo?hueco=${encodeURIComponent(c.textoWishlist)}`;
 
   const Casilla = ({ c }: { c: CasillaDescrita }) => {
     const apagada = c.nivel === 'sin-uso' || c.nivel === 'sin-frecuencia';

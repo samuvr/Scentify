@@ -58,6 +58,13 @@ export default async function PaginaAdmin() {
         </Link>
       </section>
 
+      <section className="space-y-2">
+        <h2 className="subtitulo">Ajustes de la app</h2>
+        <Link href="/admin/umbrales" className="boton-secundario w-full text-sm">
+          Umbrales de temperatura
+        </Link>
+      </section>
+
       <ColumnasPorSemana
         titulo="Altas por semana"
         unidad={['cuenta nueva', 'cuentas nuevas']}

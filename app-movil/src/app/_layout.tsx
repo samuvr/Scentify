@@ -11,6 +11,7 @@ import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useAvisos } from '~/avisos/avisos';
+import { usePermisosAlEntrar } from '~/avisos/PermisosAlEntrar';
 import { vigilarCola } from '~/datos/cola';
 import { clienteConsultas, OPCIONES_PERSISTENCIA, vigilarPrimerPlano } from '~/datos/consultas';
 import { ProveedorSesion, useSesion } from '~/sesion/sesion';
@@ -31,6 +32,7 @@ function Navegacion() {
   useEffect(() => {
     if (tutorial) router.push('/bienvenida');
   }, [tutorial]);
+  usePermisosAlEntrar(dentro, Boolean(tutorial));
   if (estado.fase === 'cargando') return null;
 
   return (

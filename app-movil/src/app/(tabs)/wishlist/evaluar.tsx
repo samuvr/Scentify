@@ -19,6 +19,7 @@ import { Aviso, Boton, Campo, Cargando, ErrorConReintento, FotoPerfume } from '~
 import { avisarConAlerta } from '~/pantallas/wishlist/acciones';
 import {
   evaluar,
+  fichaDeMarcas,
   guardarBorrador,
   guardarDeseo,
   marcasDeLlegada,
@@ -140,12 +141,11 @@ export default function Evaluar() {
     setError(null);
     try {
       const r = await guardarDeseo(null, {
-        nombre: marcas.nombre.trim(),
-        marca: marcas.marca.trim(),
+        fichaId: marcas.fichaId,
+        ficha: fichaDeMarcas(marcas),
+        contextoIds: marcas.contextoIds,
         // Lo que merece la pena entra más arriba en la lista.
         prioridad: resultado.evaluacion.veredicto === 'merece' ? 'LO_QUIERO' : 'EN_EL_RADAR',
-        fragranticaUrl: marcas.fragranticaUrl.trim() || null,
-        notasFondo: marcas.notas.filter((n) => n.nivel === 'FONDO').map((n) => n.nombre).slice(0, 30),
       });
       haptico.exito();
       setEnWishlist('si');
@@ -275,11 +275,11 @@ export default function Evaluar() {
                 {llegada.data?.sinFrecuencia ? (
                   <Aviso>
                     Ninguno de tus contextos tiene dicho cuántas veces lo usas a la semana, y sin eso no se puede valorar.
-                    Ponlo en Tú › Ajustes.
+                    Ponlo en Tú › Contextos.
                   </Aviso>
                 ) : null}
                 {llegada.data?.sinFrecuencia ? (
-                  <Boton titulo="Ir a Ajustes" variante="secundario" alPulsar={() => router.navigate('/tu/ajustes', { withAnchor: true })} />
+                  <Boton titulo="Ir a Contextos" variante="secundario" alPulsar={() => router.navigate('/tu/ajustes', { withAnchor: true })} />
                 ) : null}
 
                 {nombreFijo ? null : (

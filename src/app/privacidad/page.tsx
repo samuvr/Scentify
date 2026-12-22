@@ -77,8 +77,8 @@ export default function PaginaPrivacidad() {
             duración, la valoración y el comentario que añadas.
           </li>
           <li>
-            <strong>Tu wishlist</strong> y tus ajustes (umbrales de temperatura, contextos, el
-            recordatorio diario y su hora).
+            <strong>Tu wishlist</strong> y tus ajustes (contextos, el recordatorio diario y su
+            hora).
           </li>
           <li>
             <strong>Ubicación aproximada</strong>: solo para saber qué tiempo hace y sugerirte un

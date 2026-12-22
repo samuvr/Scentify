@@ -5,10 +5,12 @@
  */
 import { router } from 'expo-router';
 import { haptico } from '~/componentes/hapticos';
+import { useSiguiente } from '~/avisos/siguiente';
 import { useSesion } from '~/sesion/sesion';
 import { abrirMenu, avisarConAlerta } from '~/pantallas/tu/acciones';
 import { useAjustes, useYo } from '~/pantallas/tu/datos';
 import { abrirPrivacidad, resumenUbicacion, useUbicacionLocal } from '~/pantallas/tu/local';
+import { horaYMinuto } from '~/pantallas/tu/FilaHora';
 import { Fila, Grupo, Lienzo } from '~/pantallas/tu/piezas';
 import { horaLegible } from '~/pantallas/tu/textos';
 
@@ -18,6 +20,11 @@ export default function Tu() {
   const { estado: ubicacion } = useUbicacionLocal();
   const { salir } = useSesion();
   const recordatorio = ajustes.data?.recordatorio;
+  const { ajuste: siguiente } = useSiguiente();
+  const horas = [
+    siguiente?.activo ? horaYMinuto(siguiente.hora, siguiente.minuto) : null,
+    recordatorio?.activo ? horaLegible(recordatorio.hora) : null,
+  ].filter(Boolean);
 
   function cerrarSesion() {
     abrirMenu({
@@ -70,15 +77,15 @@ export default function Tu() {
 
       <Grupo titulo="Ajustes">
         <Fila
-          icono="options-outline"
-          titulo="Umbrales y contextos"
-          subtitulo="Cuándo es verano y cuánto usas cada contexto"
+          icono="briefcase-outline"
+          titulo="Contextos"
+          subtitulo="Tus ocasiones y cuánto usas cada una"
           alPulsar={() => router.push('/tu/ajustes')}
         />
         <Fila
           icono="notifications-outline"
-          titulo="Recordatorio"
-          valor={recordatorio ? (recordatorio.activo ? horaLegible(recordatorio.hora) : 'Desactivado') : null}
+          titulo="Recordatorios"
+          valor={recordatorio && siguiente ? horas.join(' · ') || 'Desactivados' : null}
           alPulsar={() => router.push('/tu/recordatorio')}
         />
         <Fila

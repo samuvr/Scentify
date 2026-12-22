@@ -2,6 +2,7 @@
  * Indicadores, calendario de registros y propuestas de marcas: lo que pintan
  * Estadísticas y Análisis, con Views (sin librerias de graficos).
  */
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type ScrollViewInstance } from 'react-native';
@@ -21,11 +22,14 @@ export function Indicador({
   comparacion,
   formato = 'entero',
   destacado = false,
+  explicacion,
 }: {
   titulo: string;
   comparacion: Comparacion;
   formato?: 'entero' | 'pct' | 'ratio';
   destacado?: boolean;
+  /** Lo que abre el «?»: qué es y cómo se calcula. */
+  explicacion: { titulo: string; parrafos: string[] };
 }) {
   const mostrar = (v: number) =>
     formato === 'pct' ? `${v} %` : formato === 'ratio' ? v.toFixed(2).replace('.', ',') : String(v);
@@ -36,32 +40,49 @@ export function Indicador({
     comparacion.variacionPct !== null ? ` (${comparacion.variacionPct} %)` : ''
   }`;
   return (
-    <View
-      style={[estilos.indicador, destacado && estilos.destacado]}
-      accessible
-      accessibilityLabel={`${titulo}: ${mostrar(comparacion.actual)}. ${
-        sube ? 'Sube' : baja ? 'Baja' : 'Igual'
-      } ${mostrar(Math.abs(comparacion.diferencia))} respecto al periodo anterior.`}
-    >
-      <Text style={[texto.tenue, { fontSize: 13 }]} numberOfLines={2}>
-        {titulo}
-      </Text>
-      <Text
-        style={{
-          fontFamily: fuente.display,
-          fontSize: destacado ? 48 : 26,
-          lineHeight: destacado ? 54 : 32,
-          color: destacado ? color.acento : color.texto,
+    <View style={[estilos.indicador, destacado && estilos.destacado]}>
+      {/* Fuera del bloque accesible: dentro, el lector de pantalla no lo encontraría. */}
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={`Qué es ${titulo.toLowerCase()} y cómo se calcula`}
+        onPress={() => {
+          haptico.seleccion();
+          avisarConAlerta(explicacion.titulo, explicacion.parrafos.join('\n\n'));
         }}
-        adjustsFontSizeToFit
-        numberOfLines={1}
+        style={({ pressed }) => [estilos.ayuda, pressed && { opacity: 0.6 }]}
       >
-        {mostrar(comparacion.actual)}
-      </Text>
-      <Text style={{ fontSize: 12, lineHeight: 16, color: tono }} numberOfLines={2}>
-        {cambio}
-        <Text style={{ color: color.textoTenue }}> vs. anterior</Text>
-      </Text>
+        <Ionicons name="help-circle-outline" size={20} color={color.textoTenue} />
+      </Pressable>
+      <View
+        style={{ gap: espacio.xs }}
+        accessible
+        accessibilityLabel={`${titulo}: ${mostrar(comparacion.actual)}. ${
+          sube ? 'Sube' : baja ? 'Baja' : 'Igual'
+        } ${mostrar(Math.abs(comparacion.diferencia))} respecto al periodo anterior.`}
+      >
+        <Text
+          style={[texto.tenue, { fontSize: 13, marginRight: 26, minHeight: destacado ? undefined : 36 }]}
+          numberOfLines={2}
+        >
+          {titulo}
+        </Text>
+        <Text
+          style={{
+            fontFamily: fuente.display,
+            fontSize: destacado ? 48 : 26,
+            lineHeight: destacado ? 54 : 32,
+            color: destacado ? color.acento : color.texto,
+          }}
+          adjustsFontSizeToFit
+          numberOfLines={1}
+        >
+          {mostrar(comparacion.actual)}
+        </Text>
+        <Text style={{ fontSize: 12, lineHeight: 16, color: tono }} numberOfLines={2}>
+          {cambio}
+          <Text style={{ color: color.textoTenue }}> vs. anterior</Text>
+        </Text>
+      </View>
     </View>
   );
 }
@@ -240,7 +261,17 @@ const estilos = StyleSheet.create({
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: color.borde,
     padding: espacio.m,
-    gap: espacio.xs,
+  },
+  // 44 de zona táctil con el icono en la esquina de la tarjeta.
+  ayuda: {
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    zIndex: 1,
+    width: 44,
+    height: 44,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   destacado: { borderColor: color.acento, padding: espacio.l },
   cifra: { flex: 1, backgroundColor: color.superficieAlta, paddingHorizontal: espacio.m, paddingVertical: espacio.s, gap: 2 },

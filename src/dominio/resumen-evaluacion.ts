@@ -4,6 +4,7 @@
  * que la web.
  */
 import { recuentoPorNivel, type EvaluacionCompra, type Veredicto } from './evaluacion-compra';
+import type { Estacion, Momento } from './tipos';
 
 export const TITULO_VEREDICTO: Record<Veredicto, string> = {
   merece: 'Merece la pena',
@@ -15,9 +16,42 @@ export const TITULO_VEREDICTO: Record<Veredicto, string> = {
 const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`;
 
 /** «A, B y C» */
-function enumerar(lista: string[]): string {
+export function enumerar(lista: string[]): string {
   if (lista.length <= 1) return lista.join('');
   return `${lista.slice(0, -1).join(', ')} y ${lista.at(-1)}`;
+}
+
+const ESTACION = { PRIMAVERA: 'primavera', VERANO: 'verano', OTONO: 'otoño', INVIERNO: 'invierno' } as const;
+
+/**
+ * Con que se ha valorado un deseo sin preguntar nada (ver
+ * `servicios/valorar-ficha`): para que contextos, momentos y estaciones, y de
+ * donde salen los contextos si no los ha dicho nadie.
+ */
+export function explicarSupuesto(
+  supuesto: {
+    contextoIds: readonly string[];
+    estaciones: readonly Estacion[];
+    momentos: readonly Momento[];
+    segun: readonly string[];
+  },
+  nombres: Record<string, string>,
+): string | null {
+  const contextos = supuesto.contextoIds.map((id) => nombres[id]).filter((n): n is string => !!n);
+  if (contextos.length === 0) return null;
+  const momento =
+    supuesto.momentos.length === 1
+      ? supuesto.momentos[0] === 'DIA'
+        ? ', de día'
+        : ', de noche'
+      : ', de día y de noche';
+  const estaciones =
+    supuesto.estaciones.length >= 4
+      ? ' y todo el año'
+      : ` y en ${enumerar(supuesto.estaciones.map((e) => ESTACION[e]))}`;
+  const base = `Lo he valorado para ${enumerar(contextos)}${momento}${estaciones}.`;
+  if (supuesto.segun.length === 0) return base;
+  return `${base} Los contextos los he sacado de los tuyos que más se le parecen: ${enumerar(supuesto.segun.slice(0, 3))}.`;
 }
 
 /** El porque del veredicto en una frase. */
@@ -50,4 +84,14 @@ export function resumenEvaluacion(ev: EvaluacionCompra): string {
     );
   }
   return partes.join(' ');
+}
+
+const NIVEL_NOTA = { SALIDA: 'salida', CORAZON: 'corazón', FONDO: 'fondo' } as const;
+
+/** «: comparten salida (bergamota) y fondo (ámbar, almizcle)», o nada si solo lo dice la ficha. */
+export function explicarParecido(comunes: EvaluacionCompra['parecidos'][number]['comunes']): string {
+  const partes = (['SALIDA', 'CORAZON', 'FONDO'] as const)
+    .filter((n) => comunes[n].length > 0)
+    .map((n) => `${NIVEL_NOTA[n]} (${comunes[n].join(', ')})`);
+  return partes.length > 0 ? `: comparten ${enumerar(partes)}` : '';
 }

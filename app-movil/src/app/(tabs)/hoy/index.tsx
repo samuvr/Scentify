@@ -193,7 +193,7 @@ export default function Hoy() {
       {datos.contextos.length === 0 ? (
         <Vacio
           titulo="No hay contextos"
-          texto="Sin contextos (oficina, casa, una cita…) no se puede registrar. Créalos en Tú › Ajustes."
+          texto="Sin contextos (oficina, casa, una cita…) no se puede registrar. Créalos en Tú › Contextos."
         />
       ) : coleccionVacia ? (
         <Vacio

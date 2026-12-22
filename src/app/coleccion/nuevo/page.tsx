@@ -33,6 +33,9 @@ export default async function PaginaNuevoPerfume({
     compartido?: string;
     respuesta?: string;
     deseo?: string;
+    /** La ficha del catalogo, si ya se sabe (desde un deseo). */
+    ficha?: string;
+    contextos?: string;
     tipo?: string;
   }>;
 }) {
@@ -46,7 +49,7 @@ export default async function PaginaNuevoPerfume({
     listarNotas(),
     // Desde un deseo con la URL de una ficha antigua: si esa ficha ya esta
     // en el catalogo, se usa tal cual.
-    previos.url ? fichaPorUrl(previos.url) : null,
+    esUuid(previos.ficha) ? previos.ficha : previos.url ? fichaPorUrl(previos.url) : null,
   ]);
   const [miFrasco, fichaCatalogo] = fichaDeLaUrl
     ? await Promise.all([miFrascoDeFicha(userId, fichaDeLaUrl), fichaParaAlta(fichaDeLaUrl)])
@@ -103,6 +106,9 @@ export default async function PaginaNuevoPerfume({
           nombre: previos.nombre || '',
           marca: previos.marca || '',
           fragranticaUrl: previos.url ?? '',
+          contextoIds: (previos.contextos ?? '')
+            .split(',')
+            .filter((id) => contextos.some((c) => c.id === id)),
         }}
         contextos={contextos.map((c) => ({ id: c.id, nombre: c.nombre }))}
         familias={familias.map((f) => ({ id: f.id, slug: f.slug, nombre: f.nombre }))}

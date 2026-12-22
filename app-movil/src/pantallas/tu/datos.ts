@@ -16,7 +16,6 @@ import type {
   RespuestaAnalisis,
   RespuestaEstadisticas,
   RespuestaViaje,
-  UmbralesEstacion,
   Yo,
 } from './tipos';
 import type { EjeMarca } from '@/dominio/recategorizacion';
@@ -92,13 +91,6 @@ const invalidar = (...prefijos: string[]) => {
 export async function ajustarMarca(perfumeId: string, eje: EjeMarca, valor: string, accion: 'añadir' | 'quitar' | 'rechazar') {
   await api('POST', `/perfumes/${perfumeId}/marcas`, { eje, valor, accion });
   invalidar('estadisticas', 'analisis', 'perfume', 'perfumes', 'recomendacion', 'hoy', 'viaje');
-}
-
-export async function guardarUmbrales(umbrales: UmbralesEstacion) {
-  await api('PUT', '/ajustes/umbrales', umbrales);
-  clienteConsultas.setQueryData<RespuestaAjustes>(claves.ajustes, (a) => (a ? { ...a, umbrales } : a));
-  // La estacion efectiva cambia: lo que la usa se pide de nuevo.
-  invalidar('ajustes', 'hoy', 'recomendacion', 'viaje');
 }
 
 export interface AjusteContextoEnvio {

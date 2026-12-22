@@ -24,7 +24,7 @@ export default async function PaginaHuecos() {
   const datos = await datosDeHuecos(userId, await zonaDelUsuario());
   const { contextos, cubresSinSaberlo, porcentaje } = datos;
   const enlaceWishlist = (hueco: CombinacionDescrita) =>
-    `/mas/wishlist?hueco=${encodeURIComponent(hueco.textoWishlist)}`;
+    `/mas/wishlist/nuevo?hueco=${encodeURIComponent(hueco.textoWishlist)}`;
 
   return (
     <div className="space-y-5">

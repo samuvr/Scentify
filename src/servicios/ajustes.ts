@@ -1,12 +1,13 @@
 /**
  * Lectura y escritura de la tabla `ajuste` (clave-valor).
  *
- * Los umbrales de la seccion 7.1 se editan desde la pantalla de configuracion,
- * asi que nunca se leen de una constante: siempre de aqui, con los valores por
- * defecto del dominio como red de seguridad si falta alguna clave.
+ * Los umbrales de la seccion 7.1 son comunes a todas las cuentas y se editan
+ * desde `/admin` (tabla `ajuste_global`), asi que nunca se leen de una
+ * constante: siempre de aqui, con los valores por defecto del dominio como red
+ * de seguridad si falta alguna clave.
  */
 import 'server-only';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import { headers } from 'next/headers';
 import { UMBRALES_POR_DEFECTO, type UmbralesEstacion } from '@/dominio/estacion';
@@ -53,15 +54,9 @@ const CLAVES_UMBRAL: Record<keyof UmbralesEstacion, string> = {
   bochornoIncremento: 'bochorno_incremento',
 };
 
-export async function leerConfiguracion(userId: string): Promise<Configuracion> {
-  const db = crearDb();
-  const filas = await db
-    .select({ clave: schema.ajuste.clave, valor: schema.ajuste.valor })
-    .from(schema.ajuste)
-    .where(eq(schema.ajuste.userId, userId));
-
+/** Los umbrales que haya en unas filas clave-valor; lo que falte, por defecto. */
+function umbralesDe(filas: { clave: string; valor: unknown }[]): UmbralesEstacion {
   const mapa = new Map(filas.map((f) => [f.clave, f.valor]));
-
   const umbrales = { ...UMBRALES_POR_DEFECTO };
   for (const [campo, clave] of Object.entries(CLAVES_UMBRAL) as [
     keyof UmbralesEstacion,
@@ -70,10 +65,55 @@ export async function leerConfiguracion(userId: string): Promise<Configuracion> 
     const valor = mapa.get(clave);
     if (typeof valor === 'number' && Number.isFinite(valor)) umbrales[campo] = valor;
   }
+  return umbrales;
+}
+
+const claves = Object.values(CLAVES_UMBRAL);
+
+/** Los umbrales de temperatura, los mismos para todas las cuentas. */
+export async function leerUmbrales(): Promise<UmbralesEstacion> {
+  const g = schema.ajusteGlobal;
+  return umbralesDe(
+    await crearDb().select({ clave: g.clave, valor: g.valor }).from(g).where(inArray(g.clave, claves)),
+  );
+}
+
+/**
+ * Para el portal: los umbrales en vigor y, mientras no se hayan guardado
+ * nunca, los que tenia en su cuenta quien administra (de cuando eran de cada
+ * uno), para que pueda aplicarlos a todos sin volver a escribirlos.
+ */
+export async function umbralesParaAdministrar(
+  userId: string,
+): Promise<{ umbrales: UmbralesEstacion; propuestos: UmbralesEstacion | null }> {
+  const db = crearDb();
+  const [globales, propios] = await Promise.all([
+    db
+      .select({ clave: schema.ajusteGlobal.clave, valor: schema.ajusteGlobal.valor })
+      .from(schema.ajusteGlobal)
+      .where(inArray(schema.ajusteGlobal.clave, claves)),
+    db
+      .select({ clave: schema.ajuste.clave, valor: schema.ajuste.valor })
+      .from(schema.ajuste)
+      .where(and(eq(schema.ajuste.userId, userId), inArray(schema.ajuste.clave, claves))),
+  ]);
+  const umbrales = umbralesDe(globales);
+  const suyos = umbralesDe(propios);
+  const distintos = (Object.keys(umbrales) as (keyof UmbralesEstacion)[]).some(
+    (k) => umbrales[k] !== suyos[k],
+  );
+  return {
+    umbrales,
+    propuestos: globales.length === 0 && propios.length > 0 && distintos ? suyos : null,
+  };
+}
+
+export async function leerConfiguracion(userId: string): Promise<Configuracion> {
+  const [crudo, umbrales] = await Promise.all([leerAjuste(userId, 'ubicacion'), leerUmbrales()]);
 
   // Sin ajuste guardado, automatica: la ubicacion por defecto solo tiene
   // sentido para quien vive alli.
-  const ajuste = interpretarAjusteUbicacion(mapa.get('ubicacion')) ?? { modo: 'auto' as const };
+  const ajuste = interpretarAjusteUbicacion(crudo) ?? { modo: 'auto' as const };
   if (ajuste.modo === 'fija') {
     const { lat, lon, etiqueta } = ajuste;
     return { ubicacion: { lat, lon, etiqueta }, modoUbicacion: 'fija', ubicacionDetectada: true, umbrales };
@@ -114,16 +154,20 @@ export async function guardarAjuste(
     });
 }
 
-export async function guardarUmbrales(
-  userId: string,
-  umbrales: UmbralesEstacion,
-): Promise<void> {
-  for (const [campo, clave] of Object.entries(CLAVES_UMBRAL) as [
-    keyof UmbralesEstacion,
-    string,
-  ][]) {
-    await guardarAjuste(userId, clave, umbrales[campo]);
-  }
+/** Guarda los umbrales de todas las cuentas. Quien llama comprueba el permiso. */
+export async function guardarUmbrales(umbrales: UmbralesEstacion): Promise<void> {
+  const g = schema.ajusteGlobal;
+  await crearDb()
+    .insert(g)
+    .values(
+      (Object.entries(CLAVES_UMBRAL) as [keyof UmbralesEstacion, string][]).map(
+        ([campo, clave]) => ({ clave, valor: umbrales[campo] }),
+      ),
+    )
+    .onConflictDoUpdate({
+      target: g.clave,
+      set: { valor: sql`excluded.valor`, actualizadoEn: new Date() },
+    });
 }
 
 /**

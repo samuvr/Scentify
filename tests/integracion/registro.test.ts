@@ -58,7 +58,7 @@ cuando('registro de cuentas nuevas', () => {
     await db.delete(esquema.usuario).where(orm.inArray(esquema.usuario.id, creados));
   });
 
-  it('crea la cuenta con sus contextos y umbrales, y deja la sesión abierta', async () => {
+  it('crea la cuenta con sus contextos y ajustes, y deja la sesión abierta', async () => {
     galletas.clear();
     const email = correo('Ana').toUpperCase();
     const resultado = await registrar(`  ${email}  `);
@@ -82,7 +82,8 @@ cuando('registro de cuentas nuevas', () => {
       .from(esquema.ajuste)
       .where(orm.eq(esquema.ajuste.userId, resultado.userId));
     expect(contextos).toHaveLength(6);
-    expect(ajustes.length).toBeGreaterThanOrEqual(8);
+    // Los umbrales no se siembran: son comunes a todas las cuentas.
+    expect(ajustes.map((a) => a.clave).filter((c) => /umbral|bochorno/.test(c))).toEqual([]);
 
     expect(await auth.usuarioActual()).toBe(resultado.userId);
   });

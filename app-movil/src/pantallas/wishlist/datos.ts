@@ -9,6 +9,8 @@ import { claves, clienteConsultas, invalidarTrasUso } from '~/datos/consultas';
 import type {
   DatosDeseo,
   Deseo,
+  FichaLlegada,
+  FichaNueva,
   LlegadaEvaluar,
   Marcas,
   OrdenWishlist,
@@ -16,6 +18,7 @@ import type {
   RespuestaEvaluar,
   RespuestaGuardarDeseo,
   RespuestaWishlist,
+  ValoracionDeFicha,
   Vocabulario,
 } from './tipos';
 
@@ -58,6 +61,48 @@ export function useLlegada(entrada: EntradaLlegada, activa = true) {
       ),
     enabled: activa,
   });
+}
+
+/**
+ * Si el perfume elegido se parece a algo mío y si aporta, sin marcar nada. Al
+ * cambiar de contexto se sigue viendo lo anterior mientras llega lo nuevo.
+ */
+export function useValoracionDeFicha(fichaId: string | null, contextoIds: string[]) {
+  const contextos = [...contextoIds].sort().join(',');
+  return useQuery({
+    queryKey: ['evaluar', 'ficha', fichaId ?? '', contextos],
+    queryFn: () =>
+      get<ValoracionDeFicha>(`/evaluar/ficha${consulta({ id: fichaId!, contextos: contextos || undefined })}`),
+    enabled: Boolean(fichaId),
+    placeholderData: (previa, consultaPrevia) =>
+      consultaPrevia?.queryKey[2] === fichaId ? previa : undefined,
+  });
+}
+
+/** Crea la ficha en el catálogo, sin añadir el perfume a la colección. */
+export async function crearFicha(ficha: FichaNueva): Promise<FichaLlegada> {
+  const r = await api<{ ficha: FichaLlegada }>('POST', '/catalogo', ficha);
+  void clienteConsultas.invalidateQueries({ queryKey: ['catalogo'] });
+  void clienteConsultas.invalidateQueries({ queryKey: claves.vocabulario });
+  return r.ficha;
+}
+
+/**
+ * De la pantalla que crea la ficha a la hoja del deseo, que espera debajo: se
+ * deja aquí al volver y la hoja la recoge.
+ */
+export interface FichaElegida {
+  ficha: Pick<FichaLlegada, 'id' | 'nombre' | 'marca' | 'concentracion' | 'anioLanzamiento' | 'fotoUrl'>;
+  contextoIds: string[];
+}
+let fichaCreada: FichaElegida | null = null;
+export function dejarFicha(f: FichaElegida) {
+  fichaCreada = f;
+}
+export function recogerFicha(): FichaElegida | null {
+  const f = fichaCreada;
+  fichaCreada = null;
+  return f;
 }
 
 /** El deseo tal cual esta en la cache de la lista (para editar sin esperar). */
@@ -108,6 +153,22 @@ export function evaluar(m: Marcas): Promise<RespuestaEvaluar> {
     notas: m.notas.slice(0, 90),
     recuerdaA: m.parecidos,
   });
+}
+
+/** Lo marcado, como ficha para el catálogo (la usa «Guardar en la wishlist»). */
+export function fichaDeMarcas(m: Marcas): FichaNueva {
+  return {
+    nombre: m.nombre.trim(),
+    marca: m.marca.trim(),
+    concentracion: m.concentracion,
+    anioLanzamiento: m.anioLanzamiento,
+    fragranticaUrl: m.fragranticaUrl.trim() || null,
+    parecidos: m.parecidos.length > 0 ? m.parecidos : undefined,
+    notas: m.notas.map((n, orden) => ({ ...n, nombre: n.nombre.slice(0, 80), orden })),
+    familiaIds: m.familiaIds,
+    estaciones: m.estaciones,
+    momentos: m.momentos,
+  };
 }
 
 export interface DatosAlta {
@@ -192,7 +253,7 @@ export function marcasDeLlegada(l: LlegadaEvaluar): Marcas {
     familiaIds: f?.familiaIds ?? [],
     estaciones: f?.estaciones ?? [],
     momentos: f?.momentos ?? [],
-    contextoIds: [],
+    contextoIds: l.contextoIds ?? [],
     parecidos: [],
   };
 }

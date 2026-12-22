@@ -82,13 +82,13 @@ const PASOS: Paso[] = [
     texto: 'En «Más → Wishlist» llevas la lista de los perfumes que quieres comprar.',
     puntos: [
       'Ordénalos por prioridad y ponle a cada uno un precio objetivo: lo máximo que pagarías por él.',
-      'Antes de comprarlo, pulsa «¿Merece la pena?». Scentify lo compara con tu colección y te dice si te aporta algo o si ya tienes uno parecido.',
+      'En cuanto añades uno, Scentify lo compara con tu colección y te dice si te aporta algo o si ya tienes uno parecido.',
       'Si estás en la tienda y te tienta uno que no tenías en la lista, compáralo en «Evaluar».',
     ],
     captura: {
       src: '/tutorial/wishlist.webp',
-      alto: 760,
-      alt: 'La wishlist: cada perfume con su prioridad, su precio objetivo y el botón «¿Merece la pena?».',
+      alto: 676,
+      alt: 'La wishlist: cada perfume con su prioridad, su precio objetivo y si se parece a algo que ya tienes.',
       destino: '/mas',
     },
   },

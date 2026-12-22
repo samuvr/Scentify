@@ -4,10 +4,11 @@
  * El vocabulario global —notas y familias— se siembra en la migracion
  * `0001_semillas.sql`. Aqui solo se hace lo que necesita saber quien es el
  * usuario: crearlo si no existe e invocar `sembrar_usuario()`, que inserta los
- * seis contextos y los umbrales de temperatura por defecto.
+ * seis contextos y los ajustes por defecto. (Los umbrales son comunes a todas las
+ * cuentas: `/admin/umbrales`.)
  *
  * Idempotente: se puede ejecutar tantas veces como se quiera y nunca pisa un
- * umbral que ya se haya cambiado desde la pantalla de configuracion.
+ * ajuste que ya se haya cambiado desde la pantalla de configuracion.
  */
 import './entorno';
 import { randomUUID, scryptSync, randomBytes } from 'node:crypto';

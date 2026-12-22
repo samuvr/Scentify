@@ -136,15 +136,13 @@ cuando('API v1: lecturas y ajustes', () => {
     expect(a.datos.umbrales.umbralVerano).toBeTypeOf('number');
     expect(a.datos.recordatorio.horaMaxima).toBeTypeOf('number');
 
-    const desordenados = { ...a.datos.umbrales, umbralVerano: -50 };
-    const malo = await llamar(rutas.umbrales.PUT, { metodo: 'PUT', token: yo.token, cuerpo: desordenados });
-    expect(malo.estado).toBe(422);
-    const bueno = await llamar(rutas.umbrales.PUT, {
+    // Son de todos: los cambia quien administra (ver `wishlist-ficha.test.ts`).
+    const sinPermiso = await llamar(rutas.umbrales.PUT, {
       metodo: 'PUT',
       token: yo.token,
-      cuerpo: { ...a.datos.umbrales, umbralVerano: a.datos.umbrales.umbralVerano + 1 },
+      cuerpo: a.datos.umbrales,
     });
-    expect(bueno.estado).toBe(204);
+    expect(sinPermiso.estado).toBe(403);
 
     const contexto = a.datos.contextos.find((c: { id: string }) => c.id === yo.contexto);
     const ctx = await llamar(rutas.contextos.PUT, {
@@ -171,7 +169,7 @@ cuando('API v1: lecturas y ajustes', () => {
     ).toBe(400);
 
     const despues = await llamar(rutas.ajustes.GET, { token: yo.token });
-    expect(despues.datos.umbrales.umbralVerano).toBe(a.datos.umbrales.umbralVerano + 1);
+    expect(despues.datos.umbrales.umbralVerano).toBe(a.datos.umbrales.umbralVerano);
     expect(despues.datos.contextos.find((c: { id: string }) => c.id === yo.contexto)).toMatchObject({
       usosSemana: 3.3,
       pctNoche: 40,

@@ -8,7 +8,7 @@ import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { admiteMomento } from '@/dominio/contextos';
-import { explicarTasaAcierto, type Periodo } from '@/dominio/estadisticas';
+import { explicarIndicador, explicarTasaAcierto, type ClaveIndicador, type Periodo } from '@/dominio/estadisticas';
 import { esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Cargando, Chip, ErrorConReintento, Parrafo, Subtitulo, Vacio } from '~/componentes/ui';
@@ -102,6 +102,13 @@ export default function Estadisticas() {
 
   const datos = consulta.data;
   const e = datos?.estadisticas;
+  const ayuda = (clave: ClaveIndicador) =>
+    explicarIndicador(clave, {
+      usos: e!.indicadores.usos,
+      perfumesDistintos: e!.indicadores.perfumesDistintos,
+      totalColeccion: e!.totalColeccion,
+      desglose: e!.desgloseAcierto,
+    });
   const filtroLegible = [
     filtro.momento ? (filtro.momento === 'DIA' ? 'de día' : 'de noche') : null,
     contextoElegido ? `para ${contextoElegido.nombre}` : null,
@@ -145,11 +152,11 @@ export default function Estadisticas() {
 
             {/* Indicadores */}
             <View style={{ gap: espacio.s }}>
-              <Indicador titulo="Tasa de acierto" comparacion={e!.comparativa.tasaAcierto} formato="pct" destacado />
+              <Indicador titulo="Tasa de acierto" comparacion={e!.comparativa.tasaAcierto} formato="pct" destacado explicacion={ayuda('tasaAcierto')} />
               <View style={{ flexDirection: 'row', gap: espacio.s }}>
-                <Indicador titulo="Usos" comparacion={e!.comparativa.usos} />
-                <Indicador titulo="Perfumes distintos" comparacion={e!.comparativa.perfumesDistintos} />
-                <Indicador titulo="Rotación" comparacion={e!.comparativa.rotacion} formato="ratio" />
+                <Indicador titulo="Usos" comparacion={e!.comparativa.usos} explicacion={ayuda('usos')} />
+                <Indicador titulo="Perfumes distintos" comparacion={e!.comparativa.perfumesDistintos} explicacion={ayuda('perfumesDistintos')} />
+                <Indicador titulo="Rotación" comparacion={e!.comparativa.rotacion} formato="ratio" explicacion={ayuda('rotacion')} />
               </View>
               <Parrafo tenue style={{ fontSize: 13, lineHeight: 18 }}>
                 Del {fechaConDia(datos.rango.desde)} al {fechaConDia(datos.rango.hasta)}. Rotación:{' '}

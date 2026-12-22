@@ -9,10 +9,13 @@ import { memo, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
 import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { normalizar } from '@/dominio/texto';
+import { enumerar } from '@/dominio/resumen-evaluacion';
 import { haptico } from '~/componentes/hapticos';
+import { FotoPerfume } from '~/componentes/ui';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import {
   COLOR_PRIORIDAD,
+  COLOR_VEREDICTO,
   formatearFecha,
   formatearPrecio,
   mesesDesde,
@@ -411,6 +414,7 @@ export const FilaDeseo = memo(function FilaDeseo({
       style={({ pressed }) => [estilos.fila, pressed && Platform.OS === 'ios' && { backgroundColor: color.superficieAlta }]}
     >
       <View style={estilos.filaCabecera}>
+        <FotoPerfume url={deseo.fotoUrl} nombre={deseo.nombre} tamano={52} />
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={estilos.nombre} numberOfLines={2}>
             {deseo.nombre}
@@ -427,11 +431,20 @@ export const FilaDeseo = memo(function FilaDeseo({
           {deseo.notas}
         </Text>
       ) : null}
-      {deseo.notasFondo.length > 0 ? (
-        <Text style={[texto.tenue, { fontSize: 13 }]} numberOfLines={2}>
-          Fondo: {deseo.notasFondo.join(', ')}
+      {deseo.valoracion ? (
+        <View style={[estilos.valoracion, { borderLeftColor: COLOR_VEREDICTO[deseo.valoracion.veredicto] }]}>
+          <Text style={[texto.cuerpo, { fontWeight: '600' }]}>{deseo.valoracion.titulo}</Text>
+          <Text style={[texto.tenue, { fontSize: 14 }]} numberOfLines={3}>
+            {deseo.valoracion.parecidos.length > 0
+              ? `Se parece a ${enumerar(deseo.valoracion.parecidos.map((p) => p.nombre))}, que ya tienes.`
+              : deseo.valoracion.resumen}
+          </Text>
+        </View>
+      ) : deseo.fichaId ? null : (
+        <Text style={[texto.tenue, { fontSize: 14 }]}>
+          Edítalo y elígelo del catálogo para saber si merece la pena.
         </Text>
-      ) : null}
+      )}
       <Pressable
         accessibilityRole="button"
         onPress={() => {
@@ -521,6 +534,7 @@ const estilos = StyleSheet.create({
     paddingVertical: espacio.m,
     fontSize: 16,
   },
+  valoracion: { borderLeftWidth: 3, paddingLeft: espacio.m, paddingVertical: 2, gap: 2 },
   fila: {
     backgroundColor: color.superficie,
     paddingHorizontal: espacio.l,

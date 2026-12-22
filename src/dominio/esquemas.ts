@@ -161,15 +161,52 @@ export const esquemaPropuesta = z.object({
   accion: z.enum(['añadir', 'quitar']).optional(),
 });
 
-export const esquemaDeseo = z.object({
-  nombre: z.string().min(1).max(200),
-  marca: z.string().min(1).max(200),
-  prioridad: z.enum(['EN_EL_RADAR', 'LO_QUIERO', 'LO_NECESITO']),
-  precioObjetivo: z.coerce.number().min(0).nullable().optional(),
-  notas: z.string().max(2000).nullable().optional(),
-  fragranticaUrl: z.string().url().max(500).nullable().optional(),
-  notasFondo: z.array(z.string().min(1).max(80)).max(30).optional(),
-});
+/**
+ * Una ficha nueva para el catalogo, sin frasco: lo que se rellena (con IA o a
+ * mano) cuando el perfume que se quiere en la wishlist no esta en Scentify.
+ * Las mismas exigencias que el alta en la coleccion, menos los contextos, que
+ * son de cada cuenta y van en el deseo.
+ */
+export const esquemaFichaNueva = esquemaPerfume
+  .pick({
+    nombre: true,
+    marca: true,
+    concentracion: true,
+    anioLanzamiento: true,
+    fragranticaUrl: true,
+    parecidos: true,
+    notas: true,
+    familiaIds: true,
+    estaciones: true,
+    momentos: true,
+  })
+  .extend({ nombre: z.string().trim().min(1).max(200), marca: z.string().trim().min(1).max(200) });
+
+/**
+ * Un deseo. Lo normal es `fichaId`: el perfume se elige del catalogo y de su
+ * ficha sale todo menos la prioridad, el precio y las notas personales. Con
+ * `ficha` se crea de paso (o se usa la que ya hubiera igual). `nombre`,
+ * `marca` y `notasFondo` son la forma de antes, que siguen mandando las
+ * versiones de la app ya instaladas: se busca la ficha por el nombre.
+ */
+export const esquemaDeseo = z
+  .object({
+    fichaId: z.string().uuid().nullable().optional(),
+    ficha: esquemaFichaNueva.optional(),
+    /** Para que contextos lo querria, si se sabe. Sin el, lo guardado no cambia. */
+    contextoIds: z.array(z.string().uuid()).max(50).nullable().optional(),
+    nombre: z.string().trim().min(1).max(200).optional(),
+    marca: z.string().trim().min(1).max(200).optional(),
+    prioridad: z.enum(['EN_EL_RADAR', 'LO_QUIERO', 'LO_NECESITO']),
+    precioObjetivo: z.coerce.number().min(0).nullable().optional(),
+    notas: z.string().max(2000).nullable().optional(),
+    fragranticaUrl: z.string().url().max(500).nullable().optional(),
+    notasFondo: z.array(z.string().min(1).max(80)).max(30).optional(),
+  })
+  .refine((d) => d.fichaId || d.ficha || (d.nombre && d.marca), {
+    message: 'Elige el perfume del catálogo.',
+    path: ['fichaId'],
+  });
 
 export const esquemaEvaluacion = z.object({
   nombre: z.string().max(200),
@@ -190,7 +227,15 @@ export const esquemaDelLote = z.discriminatedUnion('destino', [
   z.object({ destino: z.literal('COLECCION'), perfume: z.unknown() }),
   z.object({
     destino: z.literal('WISHLIST'),
-    deseo: esquemaDeseo.pick({ nombre: true, marca: true, notas: true, notasFondo: true }),
+    deseo: z.object({
+      nombre: z.string().trim().min(1).max(200),
+      marca: z.string().trim().min(1).max(200),
+      notas: z.string().max(2000).nullable().optional(),
+      notasFondo: z.array(z.string().min(1).max(80)).max(30).optional(),
+      /** La ficha que ha dado la IA, para el catalogo. Si no vale, el deseo entra igual. */
+      ficha: esquemaFichaNueva.optional().catch(undefined),
+      contextoIds: z.array(z.string().uuid()).max(50).nullable().optional(),
+    }),
   }),
 ]);
 

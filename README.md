@@ -291,12 +291,14 @@ tests/              Tests de dominio; tests/integracion/ contra PostgreSQL
 
 ### Cuentas
 
-Cada cuenta tiene su propia colección, sus usos, su wishlist, sus contextos y sus
-umbrales, y nadie ve los de nadie. Lo que sí es común son las **fichas** de los
-perfumes (ver «Fichas compartidas») y el vocabulario de notas y familias.
+Cada cuenta tiene su propia colección, sus usos, su wishlist y sus contextos,
+y nadie ve los de nadie. Lo que sí es común son las **fichas** de los perfumes (ver
+«Fichas compartidas»), el vocabulario de notas y familias y los umbrales de temperatura,
+que solo cambia quien administra en `/admin/umbrales` (tabla `ajuste_global`; mientras
+no se guarden, valen los del código).
 
 El registro está en `/registro` y es **libre**: con correo y contraseña o con Google.
-Al crear la cuenta se siembran los seis contextos y los umbrales por defecto —lo mismo
+Al crear la cuenta se siembran los seis contextos —lo mismo
 que hace `db:seed` contigo— y se entra directamente. Lo único que lo frena es el límite
 por IP (ver «Límite de intentos»).
 
@@ -478,6 +480,10 @@ avisos de Expo (`src/servicios/push-app.ts`, ver «Avisos» en `docs/api-v1.md`)
 la app no hace falta nada en el servidor: las credenciales de FCM y APNs se suben a
 Expo. Solo si en Expo se activa el envío con autenticación hay que poner
 `EXPO_ACCESS_TOKEN`.
+
+La app tiene además «Qué me pongo a continuación»: lo programa el propio móvil a la hora
+que se elija (`app-movil/src/avisos/siguiente.ts`), sin servidor, y abre Sugerir para hoy
+o para mañana.
 
 La sección 10.4 necesita tres cosas en producción, todas gratuitas:
 

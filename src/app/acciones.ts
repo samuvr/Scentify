@@ -14,6 +14,7 @@ import {
   DURACIONES,
   ESTACIONES,
   esquemaDeseo,
+  esquemaFichaNueva,
   esquemaEvaluacion,
   esquemaPerfume,
   esquemaPropuesta,
@@ -58,17 +59,20 @@ import {
   crearDeseo,
   actualizarDeseo,
   borrarDeseo,
+  crearFichaDeCatalogo,
+  ErrorDeseoRepetido,
+  ErrorFichaDesconocida,
+  loQueSeDiceDelDeseo,
   marcarConvertido,
-  avisoDeSolapamiento,
-  solapamientoConLaColeccion,
 } from '@/servicios/wishlist';
+import { miFrascoDeFicha } from '@/servicios/consultas';
+import { valorarFicha } from '@/servicios/valorar-ficha';
 import type { EvaluacionCompra } from '@/dominio/evaluacion-compra';
 import { evaluarCompraDe } from '@/servicios/pantalla-evaluar';
 import { guardarSuscripcion, borrarSuscripcion, leerRecordatorio } from '@/servicios/recordatorio';
-import { guardarAjuste, guardarContextos, guardarUmbrales } from '@/servicios/ajustes';
+import { guardarAjuste, guardarContextos } from '@/servicios/ajustes';
 import { leerAjusteContexto, type AjusteContexto } from '@/dominio/contextos';
 import { ajustarMarca, rechazarPropuesta } from '@/servicios/recategorizacion';
-import { validarUmbrales } from '@/dominio/estacion';
 import { HORA_MAXIMA_RECORDATORIO } from '@/servicios/recordatorio';
 import { zonaDelUsuario } from '@/servicios/zona';
 import { buscarLugares } from '@/servicios/clima';
@@ -390,25 +394,15 @@ export async function accionGuardarConfiguracion(datos: FormData) {
     });
   }
 
-  const umbrales = validarUmbrales(Object.fromEntries(datos.entries()));
-  if (umbrales.ok) await guardarUmbrales(userId, umbrales.umbrales);
-
   revalidatePath('/');
   revalidatePath('/mas/configuracion');
   revalidatePath('/recomendacion');
-  // Lo que no se guarda se dice: antes un umbral mal puesto se ignoraba sin
-  // aviso y la pantalla volvia con los valores viejos.
-  redirect(
-    umbrales.ok
-      ? '/mas/configuracion?guardado=1'
-      : `/mas/configuracion?error=${umbrales.error}`,
-  );
+  redirect('/mas/configuracion?guardado=1');
 }
 
 /**
  * Contextos: si son atemporales, en que momentos existen y cuanto se usan. Va
- * en un formulario aparte para que guardarlos no dependa de que los umbrales
- * validen. Si un contexto no valida no se guarda ninguno, y se dice cual.
+ * en un formulario aparte del de la ubicacion. Si un contexto no valida no se guarda ninguno, y se dice cual.
  */
 export async function accionGuardarContextos(datos: FormData) {
   const userId = await exigirUsuario();
@@ -551,12 +545,13 @@ export async function accionRechazarPropuesta(datos: FormData) {
 /* --------------------------------------------------------------- wishlist */
 
 
-export interface RespuestaDeseo {
-  ok: boolean;
-  error?: string;
-  /** Aviso de la seccion 10.2. No bloquea: el deseo ya esta guardado. */
-  aviso?: string;
-}
+export type RespuestaDeseo =
+  | {
+      ok: true;
+      /** Aviso de la seccion 10.2. No bloquea: el deseo ya esta guardado. */
+      aviso: string | null;
+    }
+  | { ok: false; error: string };
 
 export async function accionGuardarDeseo(
   id: string | null,
@@ -568,18 +563,46 @@ export async function accionGuardarDeseo(
     return { ok: false, error: analisis.error.issues[0]?.message ?? 'Datos no válidos.' };
   }
 
-  if (id) await actualizarDeseo(userId, id, analisis.data);
-  else await crearDeseo(userId, analisis.data);
+  let deseoId = id;
+  try {
+    if (!id) deseoId = await crearDeseo(userId, analisis.data);
+    else if (!(await actualizarDeseo(userId, id, analisis.data))) {
+      return { ok: false, error: 'Ese deseo ya no está en la wishlist.' };
+    }
+  } catch (error) {
+    if (error instanceof ErrorDeseoRepetido || error instanceof ErrorFichaDesconocida) {
+      return { ok: false, error: error.message };
+    }
+    throw error;
+  }
   revalidatePath('/mas/wishlist');
-
-  const aviso = await avisoDeSolapamiento(userId, analisis.data.notasFondo ?? []);
-  return aviso ? { ok: true, aviso } : { ok: true };
+  return { ok: true, aviso: (await loQueSeDiceDelDeseo(userId, deseoId!)).aviso };
 }
 
-/** Comprueba el solapamiento antes de guardar, mientras se escribe el deseo. */
-export async function accionComprobarSolapamiento(notasFondo: string[]) {
+/**
+ * Crea la ficha de un perfume que no esta en el catalogo, sin añadirlo a la
+ * coleccion: para elegirlo despues en la wishlist.
+ */
+export async function accionCrearFicha(
+  entrada: unknown,
+): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   const userId = await exigirUsuario();
-  return solapamientoConLaColeccion(userId, notasFondo);
+  const analisis = esquemaFichaNueva.safeParse(entrada);
+  if (!analisis.success) {
+    return { ok: false, error: analisis.error.issues[0]?.message ?? 'Datos no válidos.' };
+  }
+  return { ok: true, id: await crearFichaDeCatalogo(userId, analisis.data) };
+}
+
+/** La valoracion automatica de un perfume del catalogo, antes de guardar el deseo. */
+export async function accionValorarFicha(fichaId: string, contextoIds: string[]) {
+  const userId = await exigirUsuario();
+  if (!esUuid(fichaId)) return null;
+  const [valoracion, miFrascoId] = await Promise.all([
+    valorarFicha(userId, { fichaId, contextoIds: contextoIds.filter(esUuid) }),
+    miFrascoDeFicha(userId, fichaId),
+  ]);
+  return valoracion ? { valoracion, miFrascoId } : null;
 }
 
 export async function accionBorrarDeseo(datos: FormData) {
