@@ -7,7 +7,8 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-const DESTINOS = [
+/** Tambien los pinta el tutorial (`bienvenida/Tutorial.tsx`), bajo cada captura. */
+export const DESTINOS = [
   { href: '/', etiqueta: 'Hoy', icono: 'M12 3v18M3 12h18' },
   { href: '/recomendacion', etiqueta: 'Sugerir', icono: 'M12 2l2.4 7.4H22l-6 4.4 2.3 7.2-6.3-4.6L5.7 21 8 13.8 2 9.4h7.6z' },
   { href: '/coleccion', etiqueta: 'Colección', icono: 'M4 6h16M4 12h16M4 18h16' },

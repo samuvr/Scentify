@@ -1,16 +1,19 @@
 /**
- * El recordatorio de la noche: un interruptor nativo, la hora y si pregunta
- * qué tal fue el día. El permiso de avisos se pide al activarlo (no antes),
- * que es cuando se entiende para qué; si se deniega, se explica cómo darlo.
+ * Los dos recordatorios: elegir qué me pongo a continuación (lo programa este
+ * móvil, `avisos/siguiente`) y apuntar por la noche qué me he puesto (lo manda
+ * el servidor). El permiso ya se ha pedido al abrir la app; si no se dio, se
+ * vuelve a pedir al activar uno, y si está denegado se explica cómo darlo.
  */
 import { Platform, View } from 'react-native';
 import { useEffect, useState } from 'react';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Cargando, ErrorConReintento } from '~/componentes/ui';
 import { activarAvisos, avisosPermitidos } from '~/avisos/avisos';
+import { guardarSiguiente, HORA_PROPUESTA, useSiguiente, type AvisoSiguiente } from '~/avisos/siguiente';
 import { abrirMenu, avisarConAlerta, mensajeDeEscritura } from '~/pantallas/tu/acciones';
 import { guardarRecordatorio, useAjustes } from '~/pantallas/tu/datos';
 import { abrirAjustesDelSistema, useAvisosPermitidos } from '~/pantallas/tu/local';
+import { FilaHora, horaYMinuto } from '~/pantallas/tu/FilaHora';
 import { Fila, FilaSwitch, Grupo, Lienzo } from '~/pantallas/tu/piezas';
 import { horaLegible } from '~/pantallas/tu/textos';
 import type { Recordatorio as TipoRecordatorio } from '~/pantallas/tu/tipos';
@@ -18,9 +21,12 @@ import { espacio } from '~/tema';
 
 const enWeb = Platform.OS === 'web';
 
+const PARA_QUE_DIA = { hoy: 'Ese mismo día', manana: 'El día siguiente' } as const;
+
 export default function Recordatorio() {
   const ajustes = useAjustes();
   const { permitidos, releer } = useAvisosPermitidos();
+  const { ajuste: siguiente, setAjuste: setSiguiente } = useSiguiente();
   const servidor = ajustes.data?.recordatorio;
   const [local, setLocal] = useState<TipoRecordatorio | null>(null);
   const [ocupado, setOcupado] = useState(false);
@@ -58,32 +64,61 @@ export default function Recordatorio() {
     }
   }
 
+  /** Pide el permiso (si hace falta) y registra el movil. Devuelve si se puede avisar. */
+  async function conPermiso(): Promise<boolean> {
+    if (enWeb) return true;
+    setOcupado(true);
+    await activarAvisos().catch(() => false);
+    const concedido = await avisosPermitidos().catch(() => false);
+    setOcupado(false);
+    releer();
+    setDenegado(!concedido);
+    if (!concedido) haptico.error();
+    return concedido;
+  }
+
   async function alternar(activo: boolean) {
     if (!activo) {
       setDenegado(false);
       await cambiar({ activo: false });
       return;
     }
-    if (!enWeb) {
-      setOcupado(true);
-      // Pide el permiso (si hace falta) y registra el movil en el servidor.
-      await activarAvisos().catch(() => false);
-      const concedido = await avisosPermitidos().catch(() => false);
-      setOcupado(false);
-      releer();
-      if (!concedido) {
-        haptico.error();
-        setDenegado(true);
-        return;
-      }
-    }
+    if (!(await conPermiso())) return;
     setDenegado(false);
     await cambiar({ activo: true });
   }
 
+  async function cambiarSiguiente(cambios: Partial<AvisoSiguiente>) {
+    const antes = siguiente!;
+    const nuevo = { ...antes, ...cambios };
+    if (cambios.activo && !(await conPermiso())) return;
+    setSiguiente(nuevo);
+    try {
+      await guardarSiguiente(nuevo);
+      haptico.exito();
+    } catch {
+      setSiguiente(antes);
+      haptico.error();
+      avisarConAlerta('No se ha podido programar el aviso', 'Inténtalo de nuevo.');
+    }
+  }
+
+  function elegirDia() {
+    const opcion = (para: AvisoSiguiente['para']) => ({
+      texto: PARA_QUE_DIA[para],
+      elegida: siguiente!.para === para,
+      accion: () => {
+        // Sin tocar la hora propuesta para un día, se pasa a la del otro.
+        const deFabrica = siguiente!.minuto === 0 && siguiente!.hora === HORA_PROPUESTA[siguiente!.para];
+        void cambiarSiguiente({ para, ...(deFabrica ? { hora: HORA_PROPUESTA[para] } : {}) });
+      },
+    });
+    abrirMenu({ titulo: '¿Para cuándo eliges el perfume?', opciones: [opcion('hoy'), opcion('manana')] });
+  }
+
   function elegirHora() {
     abrirMenu({
-      titulo: 'Hora del aviso',
+      titulo: '¿A qué hora lo apuntas?',
       mensaje: `Como tarde, a las ${horaLegible(servidor!.horaMaxima)}.`,
       opciones: Array.from({ length: servidor!.horaMaxima + 1 }, (_, h) => servidor!.horaMaxima - h).map((h) => ({
         texto: horaLegible(h),
@@ -93,22 +128,10 @@ export default function Recordatorio() {
     });
   }
 
-  const sinPermisoAqui = !enWeb && local.activo && permitidos === false;
+  const sinPermisoAqui = !enWeb && (local.activo || siguiente?.activo) && permitidos === false && !denegado;
 
   return (
     <Lienzo>
-      <Grupo
-        pie="Un aviso cada noche para apuntar qué te has puesto. Desde el propio aviso puedes repetir el de ayer o lo de siempre sin abrir la app."
-      >
-        <FilaSwitch
-          icono="notifications-outline"
-          titulo="Recordarme por la noche"
-          valor={local.activo}
-          desactivado={ocupado}
-          alCambiar={(v) => void alternar(v)}
-        />
-      </Grupo>
-
       {denegado ? (
         <View style={{ gap: espacio.m }}>
           <Aviso tipo="error">
@@ -131,7 +154,44 @@ export default function Recordatorio() {
 
       {enWeb ? <Aviso>En la vista web los avisos no llegan: se guardan los ajustes y llegarán al móvil.</Aviso> : null}
 
-      <Grupo titulo="Cómo" pie="La hora es la de la zona horaria del móvil.">
+      {siguiente && !enWeb ? (
+        <Grupo
+          titulo="Qué me pongo a continuación"
+          pie={
+            siguiente.para === 'manana'
+              ? `Cada día a las ${horaYMinuto(siguiente.hora, siguiente.minuto)} te aviso para que elijas el perfume de mañana. Al tocarlo se abre Sugerir.`
+              : `Cada día a las ${horaYMinuto(siguiente.hora, siguiente.minuto)} te aviso para que elijas el perfume de ese día. Al tocarlo se abre Sugerir.`
+          }
+        >
+          <FilaSwitch
+            icono="sparkles-outline"
+            titulo="Recordarme elegir perfume"
+            valor={siguiente.activo}
+            desactivado={ocupado}
+            alCambiar={(activo) => void cambiarSiguiente({ activo })}
+          />
+          <Fila titulo="Elijo para" valor={PARA_QUE_DIA[siguiente.para]} desactivada={ocupado} alPulsar={elegirDia} />
+          <FilaHora
+            titulo="Hora del aviso"
+            hora={siguiente.hora}
+            minuto={siguiente.minuto}
+            desactivada={ocupado}
+            alCambiar={(hora, minuto) => void cambiarSiguiente({ hora, minuto })}
+          />
+        </Grupo>
+      ) : null}
+
+      <Grupo
+        titulo="Qué me he puesto"
+        pie="Un aviso por la noche para apuntar lo del día. Desde el propio aviso puedes repetir el de ayer o lo de siempre. Cuanto más apuntes, mejor te conozco y mejor te sugiero."
+      >
+        <FilaSwitch
+          icono="notifications-outline"
+          titulo="Recordarme apuntarlo"
+          valor={local.activo}
+          desactivado={ocupado}
+          alCambiar={(v) => void alternar(v)}
+        />
         <Fila titulo="Hora del aviso" valor={horaLegible(local.hora)} desactivada={ocupado} alPulsar={elegirHora} />
         <FilaSwitch
           titulo="Preguntar qué tal"

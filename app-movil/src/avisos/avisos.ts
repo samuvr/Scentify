@@ -6,8 +6,11 @@
  * - uno con `completar` pone la duracion (PATCH /usos/:id);
  * - tocar el aviso abre Hoy en el estado que diga `url`.
  *
- * El permiso NO se pide al abrir la app: se pide al activar el recordatorio
- * (`activarAvisos`), que es cuando se entiende para que.
+ * Aparte esta «Qué me pongo a continuación», que programa el propio movil
+ * (`siguiente.ts`) y abre Sugerir.
+ *
+ * El permiso se pide al abrir la app (`PermisosAlEntrar.ts`) y, si entonces no
+ * se dio, al activar un recordatorio (`activarAvisos`).
  */
 import Constants from 'expo-constants';
 import * as Crypto from 'expo-crypto';
@@ -20,6 +23,7 @@ import { api } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { enviarOEncolar } from '~/datos/cola';
 import { color } from '~/tema';
+import { reprogramarSiguiente } from './siguiente';
 
 const CANAL = 'recordatorio';
 
@@ -41,7 +45,9 @@ interface AccionAviso {
 }
 
 interface DatosAviso {
-  tipo?: 'registrar' | 'cerrar';
+  tipo?: 'registrar' | 'cerrar' | 'siguiente';
+  /** En «siguiente»: para que dia se elige. */
+  dia?: 'hoy' | 'manana';
   url?: string;
   urlSinAcciones?: string;
   acciones?: AccionAviso[];
@@ -115,6 +121,21 @@ export async function activarAvisos(): Promise<boolean> {
   return registrarToken().catch(() => false);
 }
 
+/**
+ * Al abrir la app: pide el permiso si aun se puede preguntar. Devuelve true
+ * solo si se acaba de conceder.
+ */
+export async function pedirAvisosAlAbrir(): Promise<boolean> {
+  if (Platform.OS === 'web') return false;
+  const actual = await Notifications.getPermissionsAsync();
+  if (actual.granted || !actual.canAskAgain) return false;
+  // En Android 13 o posterior, sin un canal creado el sistema no pregunta.
+  await prepararCanal();
+  const { granted } = await Notifications.requestPermissionsAsync();
+  if (granted) void registrarToken().catch(() => undefined);
+  return granted;
+}
+
 export async function avisosPermitidos(): Promise<boolean> {
   if (Platform.OS === 'web') return false;
   return (await Notifications.getPermissionsAsync()).granted;
@@ -154,6 +175,12 @@ function confirmarAccion(envio: Promise<{ encolado: boolean }>): Promise<void> {
 /** Lo que pasa al tocar un boton del aviso o el aviso mismo. */
 async function responder(respuesta: Notifications.NotificationResponse) {
   const datos = (respuesta.notification.request.content.data ?? {}) as DatosAviso;
+  if (datos.tipo === 'siguiente') {
+    // `en`: el mismo aviso dos dias seguidos son los mismos parametros, y
+    // Sugerir no se enteraria de que tiene que volver a ese dia.
+    router.navigate({ pathname: '/sugerir', params: { dia: datos.dia ?? 'hoy', en: String(Date.now()) } });
+    return;
+  }
   const accion = datos.acciones?.find((a) => a.id === respuesta.actionIdentifier);
 
   if (accion?.registrar) {
@@ -216,6 +243,7 @@ export function useAvisos(dentro: boolean) {
     void prepararCanal();
     void declararCategorias().catch(() => undefined);
     void registrarToken().catch(() => undefined);
+    void reprogramarSiguiente().catch(() => undefined);
 
     // Un aviso tocado con la app cerrada llega como «ultima respuesta».
     const ultima = Notifications.getLastNotificationResponse();

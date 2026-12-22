@@ -15,6 +15,8 @@ import {
   marcarRevisada,
   ponerFotoDeFicha,
 } from '@/servicios/admin';
+import { guardarUmbrales } from '@/servicios/ajustes';
+import { validarUmbrales } from '@/dominio/estacion';
 import { editarFicha } from '@/servicios/perfumes';
 
 type Resultado = { ok: true } | { ok: false; error: string };
@@ -109,4 +111,14 @@ export async function accionBorrarFicha(formData: FormData): Promise<void> {
   revalidatePath('/admin');
   revalidatePath('/admin/fichas');
   redirect('/admin/fichas?borrada=1');
+}
+
+/** Guarda los umbrales de temperatura, que valen para todas las cuentas. */
+export async function accionGuardarUmbrales(datos: FormData): Promise<void> {
+  await exigirAdmin();
+  const umbrales = validarUmbrales(Object.fromEntries(datos.entries()));
+  if (!umbrales.ok) redirect(`/admin/umbrales?error=${umbrales.error}`);
+  await guardarUmbrales(umbrales.umbrales);
+  revalidatePath('/', 'layout');
+  redirect('/admin/umbrales?guardado=1');
 }

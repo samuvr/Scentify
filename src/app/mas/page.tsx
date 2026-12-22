@@ -20,7 +20,7 @@ const SECCIONES = [
     descripcion: 'Cuántos perfumes tienes por contexto, momento y estación',
   },
   { href: '/mas/viaje', titulo: 'Modo viaje', descripcion: 'El set mínimo de frascos para lo que viene' },
-  { href: '/mas/configuracion', titulo: 'Configuración', descripcion: 'Ubicación y umbrales de temperatura' },
+  { href: '/mas/configuracion', titulo: 'Configuración', descripcion: 'Ubicación, contextos y el aviso de la noche' },
   { href: '/mas/datos', titulo: 'Datos', descripcion: 'Exportar la colección y los usos, y el JSON para IA' },
   { href: '/bienvenida', titulo: 'Cómo funciona', descripcion: 'El tutorial del primer día' },
   { href: '/mas/cuenta', titulo: 'Tu cuenta', descripcion: 'Privacidad, cerrar sesión y borrar la cuenta' },

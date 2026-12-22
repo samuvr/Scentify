@@ -479,8 +479,22 @@ export const wishlist = pgTable(
     userId: uuid('user_id')
       .notNull()
       .references(() => usuario.id, { onDelete: 'cascade' }),
+    /**
+     * La ficha del catalogo que se desea: de ella salen el nombre, la marca y
+     * las notas. Null en los deseos de antes de elegirla del catalogo que no
+     * han encajado con ninguna, o si un administrador borra la ficha: ahi
+     * valen `nombre` y `marca`, que se guardan siempre.
+     */
+    fichaId: uuid('ficha_id').references(() => ficha.id, { onDelete: 'set null' }),
     nombre: text('nombre').notNull(),
     marca: text('marca').notNull(),
+    /**
+     * Para que contextos lo querria, si se sabe (lo dijo la IA al dar de alta
+     * la ficha, o se marco al valorarlo). Null: se deducen de lo que ya tengo
+     * parecido (`dominio/marcas-deducidas`). Sin clave ajena: un contexto que
+     * ya no existe se ignora al leer.
+     */
+    contextoIds: uuid('contexto_ids').array(),
     prioridad: prioridadWishlistEnum('prioridad').notNull().default('EN_EL_RADAR'),
     /** Precio maximo que estoy dispuesto a pagar, no una estimacion de mercado. */
     precioObjetivo: decimal('precio_objetivo', { precision: 10, scale: 2 }),
@@ -497,11 +511,13 @@ export const wishlist = pgTable(
       sql`${t.precioObjetivo} is null or ${t.precioObjetivo} >= 0`,
     ),
     index('idx_wishlist_usuario_prioridad').on(t.userId, t.prioridad),
+    index('idx_wishlist_ficha').on(t.fichaId),
   ],
 );
 
 /**
- * Notas de fondo de un deseo (seccion 10.2).
+ * Notas de fondo de un deseo sin ficha (seccion 10.2). Con ficha salen de su
+ * piramide y aqui no se escribe nada.
  *
  * Se guardan normalizadas contra el mismo vocabulario que los perfumes, y no
  * como texto suelto en `wishlist.notas`, por lo mismo que en la seccion 3: si
@@ -528,8 +544,9 @@ export const wishlistNota = pgTable(
 /* -------------------------------------------------------------- ajustes */
 
 /**
- * Clave-valor de configuracion: ubicacion por defecto y los umbrales de la
- * seccion 7.1, editables desde la pantalla de configuracion sin desplegar.
+ * Clave-valor de configuracion de cada cuenta: ubicacion y recordatorio. Las
+ * claves `umbral_*` y `bochorno_*` que queden son de cuando cada cuenta tenia
+ * los suyos: ya no se leen (ver `ajuste_global`).
  */
 export const ajuste = pgTable(
   'ajuste',
@@ -544,6 +561,17 @@ export const ajuste = pgTable(
   },
   (t) => [primaryKey({ name: 'pk_ajuste', columns: [t.userId, t.clave] })],
 );
+
+/**
+ * Clave-valor comun a todas las cuentas: los umbrales de temperatura de la
+ * seccion 7.1, que solo se cambian desde `/admin`. Lo que falte vale lo del
+ * dominio (`UMBRALES_POR_DEFECTO`).
+ */
+export const ajusteGlobal = pgTable('ajuste_global', {
+  clave: text('clave').primaryKey(),
+  valor: jsonb('valor').notNull(),
+  actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull().defaultNow(),
+});
 
 /* ------------------------------------------------- soporte de recomendacion */
 
@@ -806,6 +834,7 @@ export const usoRelations = relations(uso, ({ one }) => ({
 
 export const wishlistRelations = relations(wishlist, ({ one, many }) => ({
   usuario: one(usuario, { fields: [wishlist.userId], references: [usuario.id] }),
+  ficha: one(ficha, { fields: [wishlist.fichaId], references: [ficha.id] }),
   perfumeConvertido: one(perfume, {
     fields: [wishlist.convertidoAPerfumeId],
     references: [perfume.id],

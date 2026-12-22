@@ -89,6 +89,10 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
   }
 
   const conNoche = !atemporal && momentos.length === 2;
+  // Lo real, redondeado al paso de cada fila, para copiarlo de un toque.
+  const usosReales = real && real.usosSemana > 0 ? Math.min(MAXIMO_USOS_SEMANA, Math.max(0.5, Math.round(2 * real.usosSemana) / 2)) : null;
+  const nocheReal = conNoche && real?.pctNoche != null ? 5 * Math.round(real.pctNoche / 5) : null;
+  const yaEsLoReal = usosReales === usosSemana && (nocheReal === null || nocheReal === pctNoche);
 
   return (
     <>
@@ -116,8 +120,8 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
           titulo="Cuándo existe"
           pie={
             atemporal
-              ? 'Atemporal: vale a cualquier hora y estación; solo cuenta que el perfume esté marcado para él.'
-              : 'Si solo existe de día o de noche, esa otra combinación desaparece del registro, la recomendación, los huecos, el reparto, el viaje y los filtros.'
+              ? 'Da igual la hora y la estación: solo miro si el perfume está marcado para este contexto.'
+              : 'Si solo te pasa de día (como la oficina) o solo de noche, desmarca el otro: dejo de sugerirlo y de contarlo como un hueco.'
           }
         >
           <FilaSwitch
@@ -142,7 +146,7 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
 
         <Grupo
           titulo="Cuánto lo usas"
-          pie="Es lo que pesa cada contexto en el reparto. Al lado de cada número, lo real de tus registros de los últimos 90 días."
+          pie="Piensa en una semana normal: de lunes a viernes son 5, una vez cada dos semanas es 0,5. Cuanto más lo uses, más perfumes espero que tengas para él en el Reparto y en «¿Merece la pena?». «Real» es lo que dicen tus registros de los últimos 90 días."
         >
           <FilaPasos
             titulo="Veces por semana"
@@ -170,6 +174,18 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
             alCambiar={(v) => setPctNoche(v ?? 0)}
           />
         </Grupo>
+
+        {usosReales !== null && !yaEsLoReal ? (
+          <Boton
+            titulo={`Usar lo real: ${formatearFrecuencia(usosReales)}/semana${nocheReal !== null ? `, ${nocheReal} % de noche` : ''}`}
+            variante="secundario"
+            alPulsar={() => {
+              haptico.seleccion();
+              setUsosSemana(usosReales);
+              if (nocheReal !== null) setPctNoche(nocheReal);
+            }}
+          />
+        ) : null}
 
         <Boton titulo="Guardar" cargando={guardando} desactivado={!cambiado} alPulsar={() => void guardar()} />
       </Lienzo>

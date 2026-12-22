@@ -33,6 +33,7 @@ import { abrirMenu, confirmar } from './acciones';
 import { actualizarPerfume, crearPerfume, fichaDelCatalogo, useCatalogo } from './datos';
 import { elegirFoto, type Origen } from './foto';
 import { FotoFrasco, Segmentado, TextoCabecera } from './piezas';
+import { crearFicha } from '~/pantallas/wishlist/datos';
 import {
   CONCENTRACIONES,
   esDecant,
@@ -133,6 +134,7 @@ export function FormularioPerfume({
   deseoId,
   fotoActual = null,
   fotoPropia = false,
+  paraWishlist,
 }: {
   vocabulario: Vocabulario;
   /** Al editar. */
@@ -154,6 +156,12 @@ export function FormularioPerfume({
   fotoActual?: string | null;
   /** Al editar: si la que se ve es una foto propia (se puede quitar). */
   fotoPropia?: boolean;
+  /**
+   * Para la wishlist: lo que se quiere no está en el catálogo. Lo mismo que el
+   * alta, pero solo se crea la ficha (sin frasco, foto ni inventario) y se
+   * entrega para seguir con el deseo.
+   */
+  paraWishlist?: (ficha: FichaParaAlta, contextoIds: string[]) => void;
 }) {
   const { contextos, familias } = vocabulario;
   const editando = Boolean(perfumeId);
@@ -241,6 +249,11 @@ export function FormularioPerfume({
     setError(null);
     try {
       const ficha = await fichaDelCatalogo(id);
+      if (paraWishlist) {
+        haptico.exito();
+        salirCon(() => paraWishlist(ficha, []));
+        return;
+      }
       setV((p) => conFicha(p, ficha));
       setFichaId(id);
       setFotoDeFicha(ficha.fotoUrl);
@@ -370,6 +383,34 @@ export function FormularioPerfume({
     setGuardando(true);
     setError(null);
     const notas = notasFinales();
+    if (paraWishlist) {
+      try {
+        const ficha = await crearFicha({
+          nombre: v.nombre.trim(),
+          marca: v.marca.trim(),
+          concentracion: v.concentracion || null,
+          anioLanzamiento: anio,
+          ...(fichaPrompt && fichaPrompt.parecidos.length > 0 ? { parecidos: fichaPrompt.parecidos } : {}),
+          notas: notas.map((n, orden) => ({ nombre: n.nombre.slice(0, 80), nivel: n.nivel, orden })),
+          familiaIds: v.familiaIds,
+          estaciones: v.estaciones,
+          momentos: v.momentos,
+        });
+        haptico.exito();
+        salirCon(() => paraWishlist(ficha as FichaParaAlta, v.contextoIds));
+      } catch (e) {
+        fallarAlGuardar(
+          esSinConexion(e)
+            ? 'Sin conexión: no se ha guardado. Tus datos siguen aquí; vuelve a pulsar cuando tengas cobertura.'
+            : e instanceof Error
+              ? e.message
+              : 'No se ha podido guardar. Inténtalo otra vez.',
+        );
+      } finally {
+        setGuardando(false);
+      }
+      return;
+    }
     const cuerpo: CuerpoPerfume = {
       fichaId,
       nombre: v.nombre.trim(),
@@ -436,9 +477,38 @@ export function FormularioPerfume({
 
   const decant = esDecant(v.estado);
   const estadosPosibles: EstadoPerfume[] = decant ? ['DECANT', 'DECANT_GASTADO'] : ['LO_TENGO', 'LO_TUVE'];
-  const textoGuardar = editando ? 'Guardar' : 'Añadir';
-  const textoFinal = editando ? 'Guardar cambios' : decant ? 'Añadir a mis decants' : 'Añadir a la colección';
+  const textoGuardar = editando ? 'Guardar' : paraWishlist ? 'Seguir' : 'Añadir';
+  const textoFinal = editando
+    ? 'Guardar cambios'
+    : paraWishlist
+      ? 'Guardar y seguir con el deseo'
+      : decant ? 'Añadir a mis decants' : 'Añadir a la colección';
   const verFoto = foto === null ? (fotoDeFicha ?? null) : (foto ?? fotoActual ?? fotoDeFicha);
+  const campoConcentracion = (
+    <>
+      <Text style={texto.tenue}>Concentración</Text>
+      <FilaChips>
+        {CONCENTRACIONES.map((c) => (
+          <Chip
+            key={c}
+            titulo={c}
+            activo={v.concentracion === c}
+            alPulsar={() => cambiar({ concentracion: v.concentracion === c ? '' : c })}
+          />
+        ))}
+      </FilaChips>
+    </>
+  );
+  const campoAnio = (
+    <Campo
+      etiqueta="Año"
+      accessibilityLabel="Año"
+      value={v.anioLanzamiento}
+      onChangeText={(t) => cambiar({ anioLanzamiento: t.replace(/\D/g, '').slice(0, 4) })}
+      keyboardType="number-pad"
+      inputMode="numeric"
+    />
+  );
   const seccionIa = fichaCerrada ? null : (
     <Seccion titulo="Rellenar con IA" detalle="Opcional">
       <Parrafo tenue style={{ fontSize: 14 }}>
@@ -511,15 +581,22 @@ export function FormularioPerfume({
           <Aviso tipo="hecho">Enhorabuena. Revisa lo marcado, añade el volumen o la valoración si quieres, y guárdalo.</Aviso>
         ) : null}
 
-        <Segmentado
-          opciones={[
-            { valor: 'frasco', titulo: 'Frasco' },
-            { valor: 'decant', titulo: 'Decant' },
-          ]}
-          valor={decant ? 'decant' : 'frasco'}
-          alCambiar={(t) => cambiar({ estado: t === 'decant' ? 'DECANT' : 'LO_TENGO' })}
-          etiquetaAccesible="Frasco o decant"
-        />
+        {paraWishlist ? (
+          <Parrafo tenue>
+            Rellena su ficha como si fuera uno tuyo. No se añade a tu colección: al terminar sigues con el deseo, ya con
+            su valoración.
+          </Parrafo>
+        ) : (
+          <Segmentado
+            opciones={[
+              { valor: 'frasco', titulo: 'Frasco' },
+              { valor: 'decant', titulo: 'Decant' },
+            ]}
+            valor={decant ? 'decant' : 'frasco'}
+            alCambiar={(t) => cambiar({ estado: t === 'decant' ? 'DECANT' : 'LO_TENGO' })}
+            etiquetaAccesible="Frasco o decant"
+          />
+        )}
 
         {editando && fichaEditable && compartidaCon > 0 ? (
           <Aviso>
@@ -587,7 +664,7 @@ export function FormularioPerfume({
             opciones={vocabulario.marcas}
             alElegir={(marca) => cambiar({ marca })}
           />
-          {yaLoTengo?.miPerfumeId ? (
+          {yaLoTengo?.miPerfumeId && !paraWishlist ? (
             <Aviso>
               Ya tienes {yaLoTengo.nombre} ({[yaLoTengo.marca, yaLoTengo.concentracion].filter(Boolean).join(' · ')}).
             </Aviso>
@@ -602,7 +679,7 @@ export function FormularioPerfume({
                   disabled={cargandoFicha}
                   onPress={() => {
                     haptico.seleccion();
-                    if (c.miPerfumeId) router.push({ pathname: '/coleccion/[id]', params: { id: c.miPerfumeId, desde: 'modal' } });
+                    if (c.miPerfumeId && !paraWishlist) router.push({ pathname: '/coleccion/[id]', params: { id: c.miPerfumeId, desde: 'modal' } });
                     else void usarFicha(c.id);
                   }}
                   style={({ pressed }) => [estilos.filaCatalogo, pressed && { backgroundColor: color.superficieAlta }]}
@@ -720,122 +797,106 @@ export function FormularioPerfume({
           />
         </Seccion>
 
-        <Seccion titulo="Foto">
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel="Cambiar la foto del frasco"
-            onPress={() => {
-              haptico.toque();
-              menuFoto();
-            }}
-            style={({ pressed }) => [estilos.filaFoto, pressed && { opacity: 0.7 }]}
-          >
-            {foto ? (
-              <Image source={{ uri: foto }} style={{ width: 72, height: 96 }} contentFit="cover" />
-            ) : (
-              <FotoFrasco url={verFoto} nombre={v.nombre || '?'} ancho={72} alto={96} />
-            )}
-            <View style={{ flex: 1, gap: 2 }}>
-              <Text style={texto.cuerpo}>{foto ? 'Foto nueva' : foto === null ? 'Sin foto propia' : 'Tu foto del frasco'}</Text>
-              <Text style={texto.tenue}>
-                {foto === undefined && !fotoActual && !fotoDeFicha
-                  ? 'Hazle una foto o elige una de la galería.'
-                  : 'Toca para cambiarla.'}
-              </Text>
-            </View>
-            <Ionicons name="camera-outline" size={22} color={color.acento} />
-          </Pressable>
-        </Seccion>
+        {paraWishlist ? (
+          <Seccion titulo="Concentración y año" detalle="Opcional">
+            {campoConcentracion}
+            {campoAnio}
+          </Seccion>
+        ) : (
+          <>
+            <Seccion titulo="Foto">
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel="Cambiar la foto del frasco"
+                onPress={() => {
+                  haptico.toque();
+                  menuFoto();
+                }}
+                style={({ pressed }) => [estilos.filaFoto, pressed && { opacity: 0.7 }]}
+              >
+                {foto ? (
+                  <Image source={{ uri: foto }} style={{ width: 72, height: 96 }} contentFit="cover" />
+                ) : (
+                  <FotoFrasco url={verFoto} nombre={v.nombre || '?'} ancho={72} alto={96} />
+                )}
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={texto.cuerpo}>{foto ? 'Foto nueva' : foto === null ? 'Sin foto propia' : 'Tu foto del frasco'}</Text>
+                  <Text style={texto.tenue}>
+                    {foto === undefined && !fotoActual && !fotoDeFicha
+                      ? 'Hazle una foto o elige una de la galería.'
+                      : 'Toca para cambiarla.'}
+                  </Text>
+                </View>
+                <Ionicons name="camera-outline" size={22} color={color.acento} />
+              </Pressable>
+            </Seccion>
 
-        <Seccion titulo="Inventario y valoración" detalle="Opcional">
-          <Text style={texto.tenue}>Estado</Text>
-          <Segmentado
-            opciones={estadosPosibles.map((e) => ({ valor: e, titulo: TEXTO_ESTADO[e] }))}
-            valor={v.estado}
-            alCambiar={(estado) => cambiar({ estado })}
-            etiquetaAccesible="Estado"
-          />
-          {fichaCerrada ? null : (
-            <>
-              <Text style={texto.tenue}>Concentración</Text>
-              <FilaChips>
-                {CONCENTRACIONES.map((c) => (
-                  <Chip
-                    key={c}
-                    titulo={c}
-                    activo={v.concentracion === c}
-                    alPulsar={() => cambiar({ concentracion: v.concentracion === c ? '' : c })}
+            <Seccion titulo="Inventario y valoración" detalle="Opcional">
+              <Text style={texto.tenue}>Estado</Text>
+              <Segmentado
+                opciones={estadosPosibles.map((e) => ({ valor: e, titulo: TEXTO_ESTADO[e] }))}
+                valor={v.estado}
+                alCambiar={(estado) => cambiar({ estado })}
+                etiquetaAccesible="Estado"
+              />
+              {fichaCerrada ? null : campoConcentracion}
+              <View style={{ flexDirection: 'row', gap: espacio.m }}>
+                <View style={{ flex: 1 }}>
+                  <Campo
+                    etiqueta="Volumen (ml)"
+                    accessibilityLabel="Volumen (ml)"
+                    value={v.volumenMl}
+                    onChangeText={(t) => cambiar({ volumenMl: t.replace(/\D/g, '') })}
+                    keyboardType="number-pad"
+                    inputMode="numeric"
                   />
-                ))}
-              </FilaChips>
-            </>
-          )}
-          <View style={{ flexDirection: 'row', gap: espacio.m }}>
-            <View style={{ flex: 1 }}>
-              <Campo
-                etiqueta="Volumen (ml)"
-                accessibilityLabel="Volumen (ml)"
-                value={v.volumenMl}
-                onChangeText={(t) => cambiar({ volumenMl: t.replace(/\D/g, '') })}
-                keyboardType="number-pad"
-                inputMode="numeric"
-              />
-            </View>
-            {fichaCerrada ? null : (
-              <View style={{ flex: 1 }}>
-                <Campo
-                  etiqueta="Año"
-                  accessibilityLabel="Año"
-                  value={v.anioLanzamiento}
-                  onChangeText={(t) => cambiar({ anioLanzamiento: t.replace(/\D/g, '').slice(0, 4) })}
-                  keyboardType="number-pad"
-                  inputMode="numeric"
-                />
+                </View>
+                {fichaCerrada ? null : <View style={{ flex: 1 }}>{campoAnio}</View>}
               </View>
-            )}
-          </View>
-          <View style={{ flexDirection: 'row', gap: espacio.m, alignItems: 'flex-end' }}>
-            <View style={{ flex: 1 }}>
-              <CampoFecha
-                etiqueta="Fecha de compra"
-                valor={v.fechaCompra || null}
-                alCambiar={(f) => cambiar({ fechaCompra: f ?? '' })}
-                maximo={hoyIso()}
-                borrable
+              <View style={{ flexDirection: 'row', gap: espacio.m, alignItems: 'flex-end' }}>
+                <View style={{ flex: 1 }}>
+                  <CampoFecha
+                    etiqueta="Fecha de compra"
+                    valor={v.fechaCompra || null}
+                    alCambiar={(f) => cambiar({ fechaCompra: f ?? '' })}
+                    maximo={hoyIso()}
+                    borrable
+                  />
+                </View>
+                <Chip titulo="Hoy" activo={v.fechaCompra === hoyIso()} alPulsar={() => cambiar({ fechaCompra: hoyIso() })} />
+              </View>
+              <Text style={texto.tenue}>Valoración</Text>
+              <View style={{ flexDirection: 'row', gap: espacio.s }}>
+                {[1, 2, 3, 4, 5].map((n) => {
+                  const activo = (v.valoracion ?? 0) >= n;
+                  return (
+                    <Pressable
+                      key={n}
+                      accessibilityRole="button"
+                      accessibilityLabel={`${n} de 5`}
+                      accessibilityState={{ selected: v.valoracion === n }}
+                      onPress={() => {
+                        haptico.seleccion();
+                        cambiar({ valoracion: v.valoracion === n ? null : n });
+                      }}
+                      style={({ pressed }) => [estilos.estrella, activo && estilos.estrellaActiva, pressed && { opacity: 0.7 }]}
+                    >
+                      <Ionicons name={activo ? 'star' : 'star-outline'} size={20} color={activo ? color.sobreAcento : color.textoTenue} />
+                    </Pressable>
+                  );
+                })}
+              </View>
+              <Campo
+                etiqueta="Notas personales"
+                accessibilityLabel="Notas personales"
+                value={v.notasPersonales}
+                onChangeText={(notasPersonales) => cambiar({ notasPersonales })}
+                multiline
+                style={estilos.areaTexto}
               />
-            </View>
-            <Chip titulo="Hoy" activo={v.fechaCompra === hoyIso()} alPulsar={() => cambiar({ fechaCompra: hoyIso() })} />
-          </View>
-          <Text style={texto.tenue}>Valoración</Text>
-          <View style={{ flexDirection: 'row', gap: espacio.s }}>
-            {[1, 2, 3, 4, 5].map((n) => {
-              const activo = (v.valoracion ?? 0) >= n;
-              return (
-                <Pressable
-                  key={n}
-                  accessibilityRole="button"
-                  accessibilityLabel={`${n} de 5`}
-                  accessibilityState={{ selected: v.valoracion === n }}
-                  onPress={() => {
-                    haptico.seleccion();
-                    cambiar({ valoracion: v.valoracion === n ? null : n });
-                  }}
-                  style={({ pressed }) => [estilos.estrella, activo && estilos.estrellaActiva, pressed && { opacity: 0.7 }]}
-                >
-                  <Ionicons name={activo ? 'star' : 'star-outline'} size={20} color={activo ? color.sobreAcento : color.textoTenue} />
-                </Pressable>
-              );
-            })}
-          </View>
-          <Campo
-            etiqueta="Notas personales"
-            accessibilityLabel="Notas personales"
-            value={v.notasPersonales}
-            onChangeText={(notasPersonales) => cambiar({ notasPersonales })}
-            multiline
-            style={estilos.areaTexto}
-          />
-        </Seccion>
+            </Seccion>
+          </>
+        )}
 
         {error ? <Aviso tipo="error">{error}</Aviso> : null}
         <View style={{ gap: espacio.s }}>

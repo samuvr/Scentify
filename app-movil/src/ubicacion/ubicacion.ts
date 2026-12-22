@@ -1,7 +1,7 @@
 /**
  * Ubicacion aproximada para el tiempo (#28 del plan):
- * - El permiso se pide la primera vez que hace falta (Sugerir o registrar),
- *   tras explicar para que (`PedirUbicacion`), nunca al abrir la app.
+ * - El permiso se pide al abrir la app (`avisos/PermisosAlEntrar`); si no se
+ *   dio, se puede dar en Tú › Ubicación.
  * - Concedido: se toma sola, «mientras se usa» y aproximada; se reutiliza unas
  *   horas y se guarda redondeada a ~1 km. No hay historial: solo la ultima.
  * - Denegado: se pregunta la ciudad una vez y se usa esa.
@@ -70,6 +70,20 @@ export async function pedirPermiso(): Promise<EstadoPermiso> {
   if (!p.granted) return 'denegado';
   await refrescar(true);
   return 'concedido';
+}
+
+/**
+ * Al abrir la app: solo espera a la respuesta del usuario; la ubicacion se
+ * toma detras y `alTenerla` avisa. Concedido, se usa la del movil: la ciudad
+ * que se hubiera elegido por no tener permiso deja de mandar.
+ */
+export async function pedirAlAbrir(alTenerla: () => void): Promise<void> {
+  const p = await Location.requestForegroundPermissionsAsync();
+  if (!p.granted) return;
+  if ((await ubicacionGuardada())?.origen === 'ciudad') await olvidarUbicacion();
+  void refrescar(true)
+    .then(alTenerla)
+    .catch(() => undefined);
 }
 
 async function refrescar(forzar = false): Promise<void> {

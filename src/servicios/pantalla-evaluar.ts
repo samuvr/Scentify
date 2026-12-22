@@ -17,7 +17,7 @@
  */
 import { resumenEvaluacion, TITULO_VEREDICTO } from '@/dominio/resumen-evaluacion';
 import 'server-only';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import type { z } from 'zod';
 import { crearDb, schema } from '@/db';
 import type { esquemaEvaluacion } from '@/dominio/esquemas';
@@ -38,6 +38,7 @@ import {
   miFrascoDeFicha,
   piramidesDeLaColeccion,
 } from './consultas';
+import { valorarFicha } from './valorar-ficha';
 import { notasFondoDeDeseo } from './wishlist';
 
 export type DatosEvaluacion = z.infer<typeof esquemaEvaluacion>;
@@ -108,6 +109,8 @@ export async function pantallaEvaluacion(
 export interface EntradaEvaluar {
   /** Un deseo de la wishlist: de el salen el nombre, la marca y la URL. */
   deseoId?: string;
+  /** Una ficha del catalogo. */
+  fichaId?: string;
   url?: string;
   nombre?: string;
   marca?: string;
@@ -125,18 +128,25 @@ export async function llegadaAEvaluar(userId: string, entrada: EntradaEvaluar) {
     marca: string;
     prioridad: string;
     fragranticaUrl: string | null;
+    fichaId: string | null;
+    contextoIds: string[] | null;
     notasFondo: string[];
   } | null = null;
   if (entrada.deseoId) {
     const [fila] = await db
       .select({
         id: schema.wishlist.id,
-        nombre: schema.wishlist.nombre,
-        marca: schema.wishlist.marca,
+        fichaId: schema.wishlist.fichaId,
+        contextoIds: schema.wishlist.contextoIds,
+        nombre: sql<string>`coalesce(${schema.ficha.nombre}, ${schema.wishlist.nombre})`,
+        marca: sql<string>`coalesce(${schema.ficha.marca}, ${schema.wishlist.marca})`,
         prioridad: schema.wishlist.prioridad,
-        fragranticaUrl: schema.wishlist.fragranticaUrl,
+        fragranticaUrl: sql<
+          string | null
+        >`coalesce(${schema.ficha.fragranticaUrl}, ${schema.wishlist.fragranticaUrl})`,
       })
       .from(schema.wishlist)
+      .leftJoin(schema.ficha, eq(schema.ficha.id, schema.wishlist.fichaId))
       .where(and(eq(schema.wishlist.userId, userId), eq(schema.wishlist.id, entrada.deseoId)))
       .limit(1);
     if (!fila) return null;
@@ -150,14 +160,22 @@ export async function llegadaAEvaluar(userId: string, entrada: EntradaEvaluar) {
 
   const [contextos, fichaId] = await Promise.all([
     listarContextos(userId),
-    url ? fichaPorUrl(url) : null,
+    deseo?.fichaId ?? entrada.fichaId ?? (url ? fichaPorUrl(url) : null),
   ]);
-  const [miFrascoId, ficha] = fichaId
-    ? await Promise.all([miFrascoDeFicha(userId, fichaId), fichaParaAlta(fichaId)])
-    : [null, null];
+  const [miFrascoId, ficha, valoracion] = fichaId
+    ? await Promise.all([
+        miFrascoDeFicha(userId, fichaId),
+        fichaParaAlta(fichaId),
+        valorarFicha(userId, { fichaId, contextoIds: deseo?.contextoIds }),
+      ])
+    : [null, null, null];
 
   return {
-    iniciales: { nombre, marca, fragranticaUrl: url },
+    iniciales: {
+      nombre: nombre || (ficha?.nombre ?? ''),
+      marca: marca || (ficha?.marca ?? ''),
+      fragranticaUrl: url,
+    },
     deseo,
     /** El frasco que ya tengo de este perfume, si lo hay. */
     miFrascoId,
@@ -170,6 +188,11 @@ export async function llegadaAEvaluar(userId: string, entrada: EntradaEvaluar) {
             fotoUrl: fotoDeFicha(ficha, 'grande'),
           }
         : null,
+    /**
+     * Los contextos con los que se ha valorado solo (los del deseo o los de
+     * mis perfumes parecidos): se proponen marcados, para no empezar de cero.
+     */
+    contextoIds: valoracion?.supuesto.contextoIds ?? [],
     /** Ningun contexto tiene frecuencia: no se puede valorar nada. */
     sinFrecuencia: contextos.every((c) => c.usosSemana === null),
   };

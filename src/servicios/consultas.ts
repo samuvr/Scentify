@@ -95,7 +95,7 @@ function agregadosDeUso(userId: string) {
 }
 
 /** Las tres listas N:M de un perfume, en un solo viaje por tabla. */
-async function marcasDePerfume(perfumeIds: string[]) {
+export async function marcasDePerfume(perfumeIds: string[]) {
   const vacio = {
     contextos: new Map<string, string[]>(),
     estaciones: new Map<string, Estacion[]>(),
@@ -837,19 +837,6 @@ export async function listarFamilias() {
   // acaba detras de «Verde», y una intercalacion ICU no esta en todas partes.
   const orden = new Intl.Collator('es', { sensitivity: 'base' });
   return familias.sort((a, b) => orden.compare(a.nombre, b.nombre));
-}
-
-export async function listarWishlist(userId: string, orden: 'prioridad' | 'antiguedad' = 'prioridad') {
-  const db = crearDb();
-  const w = schema.wishlist;
-  // El enum esta declarado de menos a mas urgente, asi que para ordenar por
-  // prioridad hay que ir al reves.
-  const criterio =
-    orden === 'prioridad'
-      ? sql`case ${w.prioridad}
-              when 'LO_NECESITO' then 0 when 'LO_QUIERO' then 1 else 2 end, ${w.creadoEn} asc`
-      : asc(w.creadoEn);
-  return db.select().from(w).where(eq(w.userId, userId)).orderBy(criterio);
 }
 
 /* --------------------------------------------------------------- catalogo */

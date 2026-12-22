@@ -12,7 +12,7 @@ const HOJA = {
 
 /**
  * Pila propia de la pestaña, como los Ajustes del sistema: el indice con
- * titulo grande y cada apartado apilado. Editar los umbrales o un contexto y
+ * titulo grande y cada apartado apilado. Editar un contexto y
  * borrar la cuenta suben como hoja: son tareas que se terminan o se cancelan.
  */
 /** Al llegar desde otra pestaña, la portada queda debajo (botón atrás). */
@@ -26,10 +26,9 @@ export default function Pila() {
         <Stack.Screen name="estadisticas" options={{ title: 'Estadísticas', headerLargeTitle: true }} />
         <Stack.Screen name="analisis" options={{ title: 'Análisis', headerLargeTitle: true }} />
         <Stack.Screen name="viaje" options={{ title: 'Modo viaje', headerLargeTitle: true }} />
-        <Stack.Screen name="ajustes" options={{ title: 'Ajustes', headerLargeTitle: true }} />
-        <Stack.Screen name="umbrales" options={{ ...HOJA, title: 'Umbrales de temperatura' }} />
+        <Stack.Screen name="ajustes" options={{ title: 'Contextos', headerLargeTitle: true }} />
         <Stack.Screen name="contexto" options={{ ...HOJA, title: 'Contexto' }} />
-        <Stack.Screen name="recordatorio" options={{ title: 'Recordatorio', headerLargeTitle: true }} />
+        <Stack.Screen name="recordatorio" options={{ title: 'Recordatorios', headerLargeTitle: true }} />
         <Stack.Screen name="ubicacion" options={{ title: 'Ubicación', headerLargeTitle: true }} />
         <Stack.Screen name="datos" options={{ title: 'Tus datos', headerLargeTitle: true }} />
         <Stack.Screen name="cuenta" options={{ title: 'Tu cuenta', headerLargeTitle: true }} />

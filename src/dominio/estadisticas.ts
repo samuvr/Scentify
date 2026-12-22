@@ -115,6 +115,62 @@ export function explicarTasaAcierto(d: DesgloseAcierto): string[] {
   return frases;
 }
 
+export type ClaveIndicador = 'tasaAcierto' | 'usos' | 'perfumesDistintos' | 'rotacion';
+
+const CON_EL_ANTERIOR =
+  'La flecha compara con el periodo anterior de la misma duración: si miras 30 días, con los 30 de antes.';
+
+/**
+ * Que es cada indicador y como se calcula, con los numeros del periodo: lo que
+ * abre el «?» de cada uno, igual en la web y en la app.
+ */
+export function explicarIndicador(
+  clave: ClaveIndicador,
+  datos: { usos: number; perfumesDistintos: number; totalColeccion: number; desglose: DesgloseAcierto },
+): { titulo: string; parrafos: string[] } {
+  switch (clave) {
+    case 'tasaAcierto':
+      return {
+        titulo: 'Tasa de acierto',
+        parrafos: [
+          'De todas las veces que te pusiste un perfume, en cuántas encajaba con la ocasión según lo que tú has marcado en él.',
+          'Un uso acierta si el perfume está marcado para ese contexto, para ese momento (día o noche) y para la estación que hacía ese día, las tres cosas a la vez. En los contextos atemporales, como el gimnasio, solo cuenta el contexto. La tasa son los usos que aciertan entre todos los usos.',
+          ...explicarTasaAcierto(datos.desglose),
+          CON_EL_ANTERIOR,
+        ],
+      };
+    case 'usos':
+      return {
+        titulo: 'Usos',
+        parrafos: [
+          'Las veces que has registrado un perfume en el periodo. Si un día te pones uno por la mañana y otro por la noche, son dos.',
+          CON_EL_ANTERIOR,
+        ],
+      };
+    case 'perfumesDistintos':
+      return {
+        titulo: 'Perfumes distintos',
+        parrafos: [
+          'Cuántos perfumes diferentes te has puesto en el periodo. Aunque repitas uno diez veces, cuenta como uno.',
+          CON_EL_ANTERIOR,
+        ],
+      };
+    case 'rotacion': {
+      const { perfumesDistintos: n, totalColeccion: total } = datos;
+      return {
+        titulo: 'Rotación',
+        parrafos: [
+          'Qué parte de tu colección estás usando de verdad. Con 1 te has puesto todo lo que tienes; con 0,25, solo uno de cada cuatro.',
+          total > 0
+            ? `Se dividen los perfumes distintos que te has puesto entre los que tienes ahora: ${n} entre ${total}.`
+            : 'Se dividen los perfumes distintos que te has puesto entre los que tienes ahora. Todavía no tienes ninguno en la colección.',
+          CON_EL_ANTERIOR,
+        ],
+      };
+    }
+  }
+}
+
 export interface Indicadores {
   usos: number;
   perfumesDistintos: number;

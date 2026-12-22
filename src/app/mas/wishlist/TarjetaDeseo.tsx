@@ -1,57 +1,35 @@
 'use client';
 
-/**
- * Un deseo de la wishlist: se edita en el sitio y «Quitar» pregunta antes.
- * Antes no se podia corregir nada (habia que borrarlo y volver a escribirlo)
- * y «Quitar» borraba al primer toque.
- */
+/** Un deseo de la wishlist y lo que se puede hacer con el. «Quitar» pregunta antes. */
 import Link from 'next/link';
-import { useState } from 'react';
 import { accionBorrarDeseo } from '@/app/acciones';
-import { FormularioDeseo, type DeseoEditable } from './FormularioDeseo';
 
 export function TarjetaDeseo({
   deseo,
-  notasConocidas,
   hrefConvertir,
   hrefEvaluar,
   children,
 }: {
-  deseo: DeseoEditable;
-  notasConocidas: string[];
+  deseo: { id: string; nombre: string };
   hrefConvertir: string;
   /** «¿Merece la pena?» con lo que ya se sabe del deseo. */
   hrefEvaluar: string;
   /** La parte de solo lectura, pintada en el servidor. */
   children: React.ReactNode;
 }) {
-  const [editando, setEditando] = useState(false);
-
-  if (editando) {
-    return (
-      <li>
-        <FormularioDeseo
-          notasConocidas={notasConocidas}
-          deseo={deseo}
-          alCerrar={() => setEditando(false)}
-        />
-      </li>
-    );
-  }
-
   return (
-    <li className="tarjeta space-y-2">
+    <li className="tarjeta space-y-3">
       {children}
-      <Link href={hrefEvaluar} className="boton-secundario block w-full text-center text-sm">
+      <Link href={hrefEvaluar} className="boton-secundario w-full text-sm">
         ¿Merece la pena?
       </Link>
       <div className="flex gap-2">
         <Link href={hrefConvertir} className="boton-primario flex-1 text-sm">
           Convertir en colección
         </Link>
-        <button type="button" onClick={() => setEditando(true)} className="boton-secundario px-4 text-sm">
+        <Link href={`/mas/wishlist/nuevo?deseo=${deseo.id}`} className="boton-secundario px-4 text-sm">
           Editar
-        </button>
+        </Link>
         <form
           action={accionBorrarDeseo}
           onSubmit={(e) => {

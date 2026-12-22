@@ -78,7 +78,15 @@ export type DatosFicha = Pick<
   | 'parecidos'
   | 'notas'
   | 'familiaIds'
->;
+> & {
+  /**
+   * Estaciones y momentos que se proponen a quien la elija del catalogo. Solo
+   * los trae una ficha creada sin frasco (desde la wishlist): con frasco, se
+   * proponen los de ese frasco.
+   */
+  estacionesSugeridas?: Estacion[];
+  momentosSugeridos?: Momento[];
+};
 
 export class ErrorValidacion extends Error {}
 
@@ -161,6 +169,8 @@ function camposFicha(datos: DatosFicha) {
     fragranticaUrl: datos.fragranticaUrl ?? null,
     // undefined y no null: drizzle no incluye la columna y lo que hubiera sigue.
     parecidos: datos.parecidos ?? undefined,
+    estacionesSugeridas: datos.estacionesSugeridas?.length ? datos.estacionesSugeridas : undefined,
+    momentosSugeridos: datos.momentosSugeridos?.length ? datos.momentosSugeridos : undefined,
   };
 }
 
@@ -257,7 +267,8 @@ async function completarFicha(userId: string, fichaId: string, datos: DatosFicha
       .where(eq(schema.ficha.id, fichaId));
     if (!ficha || ficha.revisadaEn || ficha.deCatalogo) return;
   }
-  const { anioLanzamiento, fragranticaUrl, parecidos } = camposFicha(datos);
+  const { anioLanzamiento, fragranticaUrl, parecidos, estacionesSugeridas, momentosSugeridos } =
+    camposFicha(datos);
   await db
     .update(schema.ficha)
     .set({
@@ -270,6 +281,18 @@ async function completarFicha(userId: string, fichaId: string, datos: DatosFicha
       .update(schema.ficha)
       .set({ parecidos })
       .where(and(eq(schema.ficha.id, fichaId), isNull(schema.ficha.parecidos)));
+  }
+  if (estacionesSugeridas) {
+    await db
+      .update(schema.ficha)
+      .set({ estacionesSugeridas })
+      .where(and(eq(schema.ficha.id, fichaId), isNull(schema.ficha.estacionesSugeridas)));
+  }
+  if (momentosSugeridos) {
+    await db
+      .update(schema.ficha)
+      .set({ momentosSugeridos })
+      .where(and(eq(schema.ficha.id, fichaId), isNull(schema.ficha.momentosSugeridos)));
   }
 
   const [tiene] = await db
@@ -401,7 +424,7 @@ export async function editarFicha(
   return final === fichaId ? 'guardada' : 'ya-existe';
 }
 
-/** Una ficha sin ningun frasco que ha dejado de hacer falta tras moverlo. */
+/** Una ficha sin ningun frasco ni deseo que ha dejado de hacer falta tras moverlo. */
 async function borrarFichaSiHuerfana(fichaId: string): Promise<void> {
   const db = crearDb();
   await db
@@ -410,6 +433,7 @@ async function borrarFichaSiHuerfana(fichaId: string): Promise<void> {
       and(
         eq(schema.ficha.id, fichaId),
         sql`not exists (select 1 from ${schema.perfume} where ${schema.perfume.fichaId} = ${fichaId})`,
+        sql`not exists (select 1 from ${schema.wishlist} where ${schema.wishlist.fichaId} = ${fichaId})`,
       ),
     );
 }
@@ -475,7 +499,9 @@ async function frascoPropioIgual(
 }
 
 /** Si lo que se da de alta sigue siendo la ficha que se eligio del catalogo. */
-async function esLaFichaElegida(datos: DatosPerfume): Promise<boolean> {
+export async function esLaFichaElegida(
+  datos: DatosFicha & { fichaId?: string | null },
+): Promise<boolean> {
   if (!datos.fichaId) return false;
   const [elegida] = await crearDb()
     .select({

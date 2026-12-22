@@ -189,7 +189,7 @@ export function ResultadoEvaluacion({
       {evaluacion.contextosSinJuzgar.length > 0 ? (
         <Text style={texto.tenue}>
           Sin valorar: {evaluacion.contextosSinJuzgar.map((id) => nombres[id] ?? '—').join(', ')}. No tienen
-          frecuencia de uso, o no existen en los momentos marcados. Se ajusta en Tú › Ajustes.
+          frecuencia de uso, o no existen en los momentos marcados. Se ajusta en Tú › Contextos.
         </Text>
       ) : null}
 

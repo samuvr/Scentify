@@ -31,6 +31,8 @@ export default function Pila() {
             contentStyle: { backgroundColor: color.fondo },
           }}
         />
+        {/* El que se busca no está: se crea su ficha y se vuelve al deseo. */}
+        <Stack.Screen name="ficha" options={{ presentation: 'modal', title: 'Perfume nuevo' }} />
         <Stack.Screen name="comprado" options={{ presentation: 'modal', title: 'Lo he comprado' }} />
       </Stack>
       <HojaAcciones />

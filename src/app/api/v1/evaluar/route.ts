@@ -1,8 +1,8 @@
 /**
  * «¿Merece la pena?» (feature #18). Ver `servicios/pantalla-evaluar.ts`.
  *
- * GET ?deseoId | ?url&nombre&marca
- *   → { iniciales, deseo, miFrascoId, ficha, sinFrecuencia }
+ * GET ?deseoId | ?fichaId | ?url&nombre&marca
+ *   → { iniciales, deseo, miFrascoId, ficha, contextoIds, sinFrecuencia }
  *   Lo que la pantalla sabe al abrirse, como `/evaluar` en la web. Con
  *   `deseoId`, el nombre, la marca y la URL salen del deseo (404 si no es de
  *   esta cuenta).
@@ -25,6 +25,7 @@ const opcional = <T extends z.ZodTypeAny>(e: T) =>
 
 const esquema = z.object({
   deseoId: opcional(z.string().uuid('Identificador no válido.')),
+  fichaId: opcional(z.string().uuid('Identificador no válido.')),
   url: opcional(z.string().url('La URL no es válida.').max(500)),
   nombre: opcional(z.string().max(200)),
   marca: opcional(z.string().max(200)),

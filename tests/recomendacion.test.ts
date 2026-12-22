@@ -346,6 +346,13 @@ describe('explicacion de cada recomendacion', () => {
     expect(r?.motivo.endsWith('.')).toBe(true);
   });
 
+  it('escribe «Día e invierno», no «Día y invierno»', () => {
+    const resultado = recomendar(
+      peticion([usadoHace('Khamrah', 47)], { nombreContexto: 'Oficina', estacionesCompatibles: ['INVIERNO'] }),
+    );
+    expect(resultado.recomendaciones[0]?.explicacion).toContain('encaja con Oficina, Día e invierno');
+  });
+
   it('junta tiempo sin usar, encaje y promedios (ejemplo de la especificacion)', () => {
     const resultado = recomendar(
       peticion(

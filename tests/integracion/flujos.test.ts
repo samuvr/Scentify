@@ -63,7 +63,7 @@ cuando('flujos cerrados y recategorizacion', () => {
     });
     const perfumeId = await perfumes.crearPerfume(USUARIO, alta(`Deseo ${sufijo}`));
     await wishlist.marcarConvertido(USUARIO, deseoId, perfumeId);
-    const deseo = (await consultas.listarWishlist(USUARIO)).find((d) => d.id === deseoId);
+    const deseo = (await wishlist.listarWishlist(USUARIO)).find((d) => d.id === deseoId);
     expect(deseo?.convertidoAPerfumeId).toBe(perfumeId);
   });
 

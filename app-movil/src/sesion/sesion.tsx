@@ -10,6 +10,7 @@ import { Alert, AppState } from 'react-native';
 import { api, cuandoSePierdaLaSesion } from '~/api/cliente';
 import { olvidarCache } from '~/datos/consultas';
 import { asignarCola, olvidarCola, vaciarCola } from '~/datos/cola';
+import { olvidarSiguiente } from '~/avisos/siguiente';
 import { olvidarUbicacion } from '~/ubicacion/ubicacion';
 import { pedirCodigoDeGoogle } from './google';
 import { borrarToken, guardarToken, leerToken } from './token';
@@ -57,6 +58,7 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     await olvidarCache().catch(() => undefined);
     await olvidarCola().catch(() => undefined);
     await olvidarUbicacion().catch(() => undefined);
+    await olvidarSiguiente().catch(() => undefined);
     reiniciarFiltros();
     olvidarRecordados();
     setEstado({ fase: 'fuera' });

@@ -2,6 +2,7 @@
  * Graficos de las estadisticas, en SVG y CSS puros: a 390 px una libreria de
  * charts pesa mas que todo lo que dibuja.
  */
+import { AyudaIndicador } from './AyudaIndicador';
 import type { CeldaHeatmap } from '@/dominio/estadisticas';
 import type { Comparacion } from '@/dominio/estadisticas';
 import { formatearFecha } from '@/componentes/BloquePromedios';
@@ -11,12 +12,15 @@ export function Comparativa({
   comparacion,
   formato = 'entero',
   destacada = false,
+  explicacion,
 }: {
   titulo: string;
   comparacion: Comparacion;
   formato?: 'entero' | 'pct' | 'ratio';
   /** El indicador que mas dice del periodo: a todo el ancho y mas grande. */
   destacada?: boolean;
+  /** Lo que abre el «?»: que es y como se calcula. */
+  explicacion: { titulo: string; parrafos: string[] };
 }) {
   const mostrar = (valor: number) =>
     formato === 'pct' ? `${valor}%` : formato === 'ratio' ? valor.toFixed(2) : String(valor);
@@ -26,7 +30,10 @@ export function Comparativa({
 
   return (
     <div className={`tarjeta space-y-1 ${destacada ? 'col-span-3 border-acento/50 p-4' : 'p-3'}`}>
-      <p className="subtitulo">{titulo}</p>
+      <div className="flex items-start justify-between gap-1">
+        <p className="subtitulo min-w-0 hyphens-auto">{titulo}</p>
+        <AyudaIndicador {...explicacion} />
+      </div>
       <p className={`font-display font-semibold ${destacada ? 'text-5xl text-acento' : 'text-2xl'}`}>
         {mostrar(comparacion.actual)}
       </p>

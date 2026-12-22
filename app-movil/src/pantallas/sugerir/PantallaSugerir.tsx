@@ -6,7 +6,7 @@
  * Abre al instante con la ultima respuesta guardada (cache persistida) y
  * refresca detras; sin red sigue enseñando lo de la ultima vez y lo dice.
  */
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
 import { ActivityIndicator, FlatList, RefreshControl, StyleSheet, Text, View } from 'react-native';
 import { ErrorApi, esSinConexion } from '~/api/cliente';
@@ -32,7 +32,14 @@ function explicacionEstacion(d: RespuestaRecomendacion): string {
 }
 
 export function PantallaSugerir() {
-  const [peticion, setPeticion] = useState<PeticionSugerir>(INICIAL);
+  // Desde el aviso «Qué me pongo a continuación»: para hoy o para mañana.
+  const { dia, en } = useLocalSearchParams<{ dia?: string; en?: string }>();
+  const [peticion, setPeticion] = useState<PeticionSugerir>(() => ({ ...INICIAL, manana: dia === 'manana' }));
+  const [atendido, setAtendido] = useState(en);
+  if (en !== atendido) {
+    setAtendido(en);
+    if (dia) setPeticion({ ...INICIAL, manana: dia === 'manana' });
+  }
   const consulta = useRecomendacion(peticion);
   const datos = consulta.data;
   const acciones = useAccionesSugerir(peticion, datos);

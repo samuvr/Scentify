@@ -2,10 +2,11 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { usuarioActual } from '@/servicios/auth';
-import { listarNotas, listarWishlist } from '@/servicios/consultas';
 import { formatearFecha } from '@/componentes/BloquePromedios';
-import { notasFondoDeDeseo } from '@/servicios/wishlist';
-import { FormularioDeseo } from './FormularioDeseo';
+import { CLASE_VEREDICTO } from '@/componentes/ResultadoEvaluacion';
+import { FotoFrasco } from '@/componentes/FotoFrasco';
+import { enumerar } from '@/dominio/resumen-evaluacion';
+import { pantallaWishlist } from '@/servicios/wishlist';
 import { TarjetaDeseo } from './TarjetaDeseo';
 import type { Metadata } from 'next';
 
@@ -18,6 +19,11 @@ const PRIORIDAD: Record<string, { texto: string; clase: string }> = {
   LO_QUIERO: { texto: 'Lo quiero', clase: 'bg-id-parcial/15 text-id-parcial' },
   EN_EL_RADAR: { texto: 'En el radar', clase: '' },
 };
+
+/** «150 €» o «89,90 €»: la base lo guarda como «150.00». */
+function formatearPrecio(precio: string): string {
+  return `${precio.replace(/\.00$/, '').replace('.', ',')} €`;
+}
 
 /** Cuanto lleva un deseo esperando: la pregunta de "¿por qué no lo he comprado?". */
 function mesesDesde(iso: string): number {
@@ -33,15 +39,11 @@ export default async function PaginaWishlist({
   if (!userId) redirect('/login');
 
   const { orden } = await searchParams;
-  const [todos, notas] = await Promise.all([
-    listarWishlist(userId, orden === 'antiguedad' ? 'antiguedad' : 'prioridad'),
-    listarNotas(),
-  ]);
   // Lo ya comprado sale de la lista y queda abajo, en «Conseguidos».
-  const deseos = todos.filter((d) => !d.convertidoAPerfumeId);
-  const conseguidos = todos.filter((d) => d.convertidoAPerfumeId);
-  const fondos = await Promise.all(deseos.map((d) => notasFondoDeDeseo(d.id)));
-  const notasConocidas = notas.map((n) => n.nombre);
+  const { deseos, conseguidos } = await pantallaWishlist(
+    userId,
+    orden === 'antiguedad' ? 'antiguedad' : 'prioridad',
+  );
 
   return (
     <div className="space-y-5">
@@ -65,53 +67,66 @@ export default async function PaginaWishlist({
         </div>
       </header>
 
-      <FormularioDeseo notasConocidas={notasConocidas} />
+      <Link href="/mas/wishlist/nuevo" className="boton-primario w-full">
+        + Añadir deseo
+      </Link>
 
       <ul className="space-y-2">
-        {deseos.map((d, i) => {
+        {deseos.map((d) => {
           const meses = mesesDesde(d.creadoEn.toISOString());
-          const delDeseo = `nombre=${encodeURIComponent(d.nombre)}&marca=${encodeURIComponent(d.marca)}&deseo=${d.id}${d.fragranticaUrl ? `&url=${encodeURIComponent(d.fragranticaUrl)}` : ''}`;
+          const delDeseo = `nombre=${encodeURIComponent(d.nombre)}&marca=${encodeURIComponent(d.marca)}&deseo=${d.id}${d.fragranticaUrl ? `&url=${encodeURIComponent(d.fragranticaUrl)}` : ''}${d.fichaId ? `&ficha=${d.fichaId}` : ''}${d.contextoIds ? `&contextos=${d.contextoIds.join(',')}` : ''}`;
           const hrefConvertir = `/coleccion/nuevo?${delDeseo}`;
           const hrefEvaluar = `/evaluar?${delDeseo}`;
           return (
             <TarjetaDeseo
               key={d.id}
-              deseo={{
-                id: d.id,
-                nombre: d.nombre,
-                marca: d.marca,
-                prioridad: d.prioridad,
-                precioObjetivo: d.precioObjetivo,
-                notas: d.notas,
-                fragranticaUrl: d.fragranticaUrl,
-                notasFondo: fondos[i] ?? [],
-              }}
-              notasConocidas={notasConocidas}
+              deseo={{ id: d.id, nombre: d.nombre }}
               hrefConvertir={hrefConvertir}
               hrefEvaluar={hrefEvaluar}
             >
               <div className="flex items-start justify-between gap-3">
-                <div>
-                  <p className="nombre-perfume text-lg">{d.nombre}</p>
-                  <p className="text-sm text-texto-tenue">{d.marca}</p>
+                <div className="flex min-w-0 items-center gap-3">
+                  <FotoFrasco src={d.fotoUrl} className="h-16 w-12" />
+                  <div className="min-w-0">
+                    <p className="nombre-perfume text-lg">{d.nombre}</p>
+                    <p className="text-sm text-texto-tenue">{d.marca}</p>
+                  </div>
                 </div>
                 <span className={`etiqueta text-xs ${PRIORIDAD[d.prioridad]?.clase ?? ''}`}>
                   {PRIORIDAD[d.prioridad]?.texto ?? d.prioridad}
                 </span>
               </div>
               <p className="text-sm text-texto-tenue">
-                {d.precioObjetivo ? `Hasta ${d.precioObjetivo} € · ` : ''}
+                {d.precioObjetivo ? `Hasta ${formatearPrecio(d.precioObjetivo)} · ` : ''}
                 desde {formatearFecha(d.creadoEn.toISOString().slice(0, 10))}
                 {meses >= 3 ? ` · lleva ${meses} meses ahí` : ''}
               </p>
               {d.notas ? <p className="text-sm">{d.notas}</p> : null}
+              {d.valoracion ? (
+                <div className={`border-l-4 px-3 py-2 text-sm ${CLASE_VEREDICTO[d.valoracion.veredicto]}`}>
+                  <p className="font-semibold">{d.valoracion.titulo}</p>
+                  <p className="text-texto-tenue">
+                    {d.valoracion.parecidos.length > 0
+                      ? `Se parece a ${enumerar(d.valoracion.parecidos.map((p) => p.nombre))}, que ya tienes.`
+                      : d.valoracion.resumen}
+                  </p>
+                </div>
+              ) : d.fichaId ? null : (
+                <p className="text-sm text-texto-tenue">
+                  <Link href={`/mas/wishlist/nuevo?deseo=${d.id}`} className="underline">
+                    Elígelo del catálogo
+                  </Link>{' '}
+                  para saber si se parece a algo que ya tienes y si merece la pena.
+                </p>
+              )}
             </TarjetaDeseo>
           );
         })}
       </ul>
 
       {deseos.length === 0 ? (
-        <p className="tarjeta text-sm text-texto-tenue">La lista está vacía.</p>
+        <p className="tarjeta text-sm text-texto-tenue">La lista está vacía. Busca un perfume que te guste y te digo si se parece a algo que ya
+          tienes y si aporta algo a tu colección.</p>
       ) : null}
 
       {conseguidos.length > 0 ? (

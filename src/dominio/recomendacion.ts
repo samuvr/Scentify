@@ -159,7 +159,9 @@ function motivoDeRecomendacion(
           ]
     ).filter((x): x is string => Boolean(x));
     const [ultima, ...primeras] = [...encaje].reverse();
-    const listado = primeras.length ? `${primeras.reverse().join(', ')} y ${ultima}` : ultima;
+    // «Día e invierno»: la «y» pasa a «e» delante de «i».
+    const union = ultima?.startsWith('i') ? 'e' : 'y';
+    const listado = primeras.length ? `${primeras.reverse().join(', ')} ${union} ${ultima}` : ultima;
     if (listado) partes.push(`encaja con ${listado}`);
   } else {
     // En las parciales lo util es decir que eje falla, no repetir lo que encaja.

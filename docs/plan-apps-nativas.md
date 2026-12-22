@@ -57,7 +57,7 @@ Arquitectura de la app:
 | 25 | Modo viaje | Se queda |
 | 26 | Botón de Fragrantica, `/importar`, Atajo de iOS | **Fuera** |
 | 27 | Compartir → Scentify | Se queda, **nativo**: sirve sobre todo para compartir la respuesta de la IA hacia la app |
-| 28 | Configuración | Umbrales y contextos se quedan. **La ubicación pasa a ser automática** (ver abajo) |
+| 28 | Configuración | Los contextos se quedan; los umbrales son comunes y se cambian en `/admin/umbrales`. **La ubicación pasa a ser automática** (ver abajo) |
 | 29 | Recordatorio diario | Se queda, con push nativo |
 | 30a | Exportar CSV de colección y usos | Se queda |
 | 30b | Copia JSON y restaurar | Fuera |
@@ -68,8 +68,8 @@ Arquitectura de la app:
 
 ### Ubicación automática (#28)
 
-- El permiso se pide la primera vez que hace falta (Sugerir o registrar), con una
-  frase que explique para qué, nunca al abrir la app.
+- El permiso se pide al abrir la app, ya con la sesión iniciada y el tutorial
+  cerrado; después, el de avisos. (Al principio se pedía al llegar a Sugerir.)
 - Concedido: se toma sola al abrir, solo «mientras se usa» y aproximada. Se
   reutiliza unas horas y se guarda redondeada (~1 km), sin historial.
 - Denegado: se pregunta la ciudad una vez y se usa esa.

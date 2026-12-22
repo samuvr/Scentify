@@ -1,25 +1,33 @@
 /**
  * Alta o edicion de un deseo (4.5), en hoja. `?id=` edita uno; sin el, crea.
  *
- * Las notas de fondo son opcionales, pero son las que permiten el aviso de
- * solapamiento (10.2): al guardar, si se parece a algo que ya tienes, se
- * enseña el aviso que devuelve la API. Nunca impide guardar.
+ * Primero se elige el perfume del catálogo; si no está, se crea su ficha en
+ * `/wishlist/ficha`. Elegido, se ve si se parece a algo que ya tengo y si
+ * aporta algo, y solo queda la prioridad, el precio y las notas personales.
  */
-import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View, type TextInputInstance } from 'react-native';
+import { router, Stack, useFocusEffect, useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { useCallback, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { haptico } from '~/componentes/hapticos';
-import { Aviso, Boton, Campo, Cargando, Etiqueta } from '~/componentes/ui';
-import { avisarConAlerta, confirmar } from '~/pantallas/wishlist/acciones';
-import { borrarDeseo, deseoEnCache, guardarDeseo, useVocabulario, useWishlist } from '~/pantallas/wishlist/datos';
-import { EditorListaNotas, Segmentado, TextoCabecera } from '~/pantallas/wishlist/piezas';
+import { Aviso, Boton, Campo, Cargando, Etiqueta, FotoPerfume } from '~/componentes/ui';
+import { confirmar } from '~/pantallas/wishlist/acciones';
+import { BuscadorDeDeseo } from '~/pantallas/wishlist/BuscadorDeDeseo';
+import {
+  borrarDeseo,
+  deseoEnCache,
+  guardarDeseo,
+  recogerFicha,
+  useValoracionDeFicha,
+  useWishlist,
+  type FichaElegida,
+} from '~/pantallas/wishlist/datos';
+import { ValoracionDeFicha } from '~/pantallas/wishlist/ValoracionDeFicha';
+import { Segmentado, TextoCabecera } from '~/pantallas/wishlist/piezas';
 import { leerPrecio, precioParaCampo, PRIORIDADES, TEXTO_PRIORIDAD } from '~/pantallas/wishlist/textos';
 import type { Deseo, Prioridad } from '~/pantallas/wishlist/tipos';
-import { color, espacio, texto } from '~/tema';
+import { color, espacio, fuente, texto } from '~/tema';
 
-const OPCIONES_PRIORIDAD = [...PRIORIDADES]
-  .reverse()
-  .map((p) => ({ valor: p, titulo: TEXTO_PRIORIDAD[p] }));
+const OPCIONES_PRIORIDAD = [...PRIORIDADES].reverse().map((p) => ({ valor: p, titulo: TEXTO_PRIORIDAD[p] }));
 
 export default function HojaDeseo() {
   // `hueco` llega desde Tú › Análisis (p. ej. «Cita + Otoño + Día»).
@@ -53,37 +61,46 @@ export default function HojaDeseo() {
 }
 
 function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
-  const vocabulario = useVocabulario();
-  const conocidas = useMemo(() => vocabulario.data?.notas.map((n) => n.nombre) ?? [], [vocabulario.data]);
-
-  const [nombre, setNombre] = useState(deseo?.nombre ?? '');
-  const [marca, setMarca] = useState(deseo?.marca ?? '');
-  const [prioridad, setPrioridad] = useState<Prioridad>(deseo?.prioridad ?? 'EN_EL_RADAR');
+  const inicial: FichaElegida | null = deseo?.fichaId
+    ? {
+        ficha: {
+          id: deseo.fichaId,
+          nombre: deseo.nombre,
+          marca: deseo.marca,
+          concentracion: deseo.concentracion,
+          anioLanzamiento: null,
+          fotoUrl: deseo.fotoUrl,
+        },
+        contextoIds: deseo.contextoIds ?? [],
+      }
+    : null;
+  const [elegida, setElegida] = useState<FichaElegida | null>(inicial);
+  const [prioridad, setPrioridad] = useState<Prioridad>(deseo?.prioridad ?? 'LO_QUIERO');
   const [precio, setPrecio] = useState(precioParaCampo(deseo?.precioObjetivo ?? null));
-  const [notasFondo, setNotasFondo] = useState<string[]>(deseo?.notasFondo ?? []);
-  const pendiente = useRef('');
-  const campoMarca = useRef<TextInputInstance>(null);
   const notasIniciales = deseo?.notas ?? (hueco ? `Para el hueco ${hueco}.` : '');
   const [notas, setNotas] = useState(notasIniciales);
   const [guardando, setGuardando] = useState(false);
-  const [intentado, setIntentado] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  // Al volver de crear la ficha.
+  useFocusEffect(
+    useCallback(() => {
+      const creada = recogerFicha();
+      if (creada) setElegida(creada);
+    }, []),
+  );
+  const fichaId = elegida?.ficha.id ?? null;
+  const miFrascoId = useValoracionDeFicha(fichaId, elegida?.contextoIds ?? []).data?.miFrascoId;
+
   const precioLeido = leerPrecio(precio);
-  const errores = {
-    nombre: !nombre.trim() ? 'Falta el nombre.' : null,
-    marca: !marca.trim() ? 'Falta la marca.' : null,
-    precio: precioLeido === 'mal' ? 'Escribe un número, p. ej. 89,90.' : null,
-  };
-  const valido = !errores.nombre && !errores.marca && !errores.precio;
+  const errorPrecio = precioLeido === 'mal' ? 'Escribe un número, p. ej. 89,90.' : null;
 
   const cambiado =
-    nombre !== (deseo?.nombre ?? '') ||
-    marca !== (deseo?.marca ?? '') ||
-    prioridad !== (deseo?.prioridad ?? 'EN_EL_RADAR') ||
+    fichaId !== (deseo?.fichaId ?? null) ||
+    (elegida?.contextoIds ?? []).join() !== (deseo?.contextoIds ?? []).join() ||
+    prioridad !== (deseo?.prioridad ?? 'LO_QUIERO') ||
     precio !== precioParaCampo(deseo?.precioObjetivo ?? null) ||
-    notas !== (deseo?.notas ?? '') ||
-    notasFondo.join('|') !== (deseo?.notasFondo ?? []).join('|');
+    notas !== notasIniciales;
 
   // Con cambios se pregunta antes de cerrar, venga el cierre de «Cancelar»,
   // del deslizamiento o del botón atrás de Android.
@@ -107,34 +124,22 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
   }
 
   async function guardar() {
-    setIntentado(true);
-    if (!valido || guardando) {
+    if (!elegida || errorPrecio || guardando) {
       haptico.error();
       return;
     }
     setGuardando(true);
     setError(null);
-    // Lo escrito en notas de fondo sin pulsar Intro tambien cuenta.
-    const suelta = pendiente.current.trim();
-    const fondo = suelta && !notasFondo.includes(suelta) ? [...notasFondo, suelta] : notasFondo;
     try {
-      const respuesta = await guardarDeseo(deseo?.id ?? null, {
-        nombre: nombre.trim(),
-        marca: marca.trim(),
+      await guardarDeseo(deseo?.id ?? null, {
+        fichaId: elegida.ficha.id,
+        // Lo que ha supuesto el servidor no se guarda: cambia con la colección.
+        contextoIds: elegida.contextoIds,
         prioridad,
         precioObjetivo: precioLeido === 'mal' ? null : precioLeido,
         notas: notas.trim() || null,
-        // El PUT reescribe el deseo entero: la URL que tuviera se conserva.
-        fragranticaUrl: deseo?.fragranticaUrl ?? null,
-        notasFondo: fondo.slice(0, 30),
       });
       haptico.exito();
-      if (respuesta.aviso) {
-        await avisarConAlerta(
-          deseo ? 'Guardado, pero se parece a algo que ya tienes' : 'Añadido, pero se parece a algo que ya tienes',
-          `${respuesta.aviso}\n\nEs solo un aviso: ya está en la wishlist.`,
-        );
-      }
       salir();
     } catch (e) {
       haptico.error();
@@ -170,7 +175,7 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
             <TextoCabecera
               titulo={guardando ? 'Guardando…' : 'Guardar'}
               principal
-              desactivado={guardando}
+              desactivado={guardando || !elegida}
               alPulsar={() => void guardar()}
             />
           ),
@@ -182,118 +187,90 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
         keyboardDismissMode="interactive"
         automaticallyAdjustKeyboardInsets
       >
-        <Campo
-          etiqueta="Nombre"
-          value={nombre}
-          onChangeText={setNombre}
-          autoFocus={!deseo}
-          autoCapitalize="words"
-          // Nombres de perfume y de casa: el corrector los cambiaría por palabras del diccionario.
-          autoCorrect={false}
-          spellCheck={false}
-          autoComplete="off"
-          returnKeyType="next"
-          submitBehavior="submit"
-          onSubmitEditing={() => campoMarca.current?.focus()}
-          error={intentado ? errores.nombre : null}
-          accessibilityLabel="Nombre"
-        />
-        <Campo
-          etiqueta="Marca"
-          value={marca}
-          onChangeText={setMarca}
-          ref={campoMarca}
-          autoCapitalize="words"
-          autoCorrect={false}
-          spellCheck={false}
-          autoComplete="off"
-          returnKeyType="done"
-          error={intentado ? errores.marca : null}
-          accessibilityLabel="Marca"
-        />
-        <MarcasSugeridas escrito={marca} marcas={vocabulario.data?.marcas ?? []} alElegir={setMarca} />
+        {elegida ? (
+          <>
+            <View style={estilos.perfume}>
+              <FotoPerfume url={elegida.ficha.fotoUrl} nombre={elegida.ficha.nombre} tamano={60} alto={80} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={estilos.nombre} numberOfLines={2}>
+                  {elegida.ficha.nombre}
+                </Text>
+                <Text style={texto.tenue}>
+                  {[elegida.ficha.marca, elegida.ficha.concentracion, elegida.ficha.anioLanzamiento]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </Text>
+              </View>
+              <TextoCabecera titulo="Cambiar" alPulsar={() => setElegida(null)} />
+            </View>
+            {miFrascoId ? <Aviso>Este perfume ya está en tu colección.</Aviso> : null}
+            <ValoracionDeFicha
+              fichaId={elegida.ficha.id}
+              contextoIds={elegida.contextoIds}
+              alCambiar={(contextoIds) => setElegida({ ...elegida, contextoIds })}
+            />
+          </>
+        ) : (
+          <>
+            {deseo && !deseo.fichaId ? (
+              <Aviso>Elige «{deseo.nombre}» del catálogo para que pueda valorarlo por ti.</Aviso>
+            ) : null}
+            <BuscadorDeDeseo
+              inicial={deseo && !deseo.fichaId ? deseo.nombre : ''}
+              marca={deseo && !deseo.fichaId ? deseo.marca : undefined}
+              alElegir={(ficha) => setElegida({ ficha, contextoIds: [] })}
+            />
+          </>
+        )}
 
-        <View style={{ gap: espacio.s }}>
-          <Etiqueta>Prioridad</Etiqueta>
-          <Segmentado etiqueta="Prioridad" opciones={OPCIONES_PRIORIDAD} valor={prioridad} alCambiar={setPrioridad} />
-        </View>
+        {elegida ? (
+          <>
+            <View style={{ gap: espacio.s }}>
+              <Etiqueta>Prioridad</Etiqueta>
+              <Segmentado
+                etiqueta="Prioridad"
+                opciones={OPCIONES_PRIORIDAD}
+                valor={prioridad}
+                alCambiar={setPrioridad}
+              />
+            </View>
 
-        <View style={{ gap: espacio.xs }}>
-          <Campo
-            etiqueta="Precio objetivo (€)"
-            value={precio}
-            onChangeText={setPrecio}
-            keyboardType="decimal-pad"
-            placeholder="Opcional"
-            error={errores.precio}
-            accessibilityLabel="Precio objetivo en euros"
-          />
-          <Text style={[texto.tenue, { fontSize: 13 }]}>Lo máximo que pagarías, no lo que cuesta.</Text>
-        </View>
+            <View style={{ gap: espacio.xs }}>
+              <Campo
+                etiqueta="Precio objetivo (€)"
+                value={precio}
+                onChangeText={setPrecio}
+                keyboardType="decimal-pad"
+                placeholder="Opcional"
+                error={errorPrecio}
+                accessibilityLabel="Precio objetivo en euros"
+              />
+              <Text style={[texto.tenue, { fontSize: 13 }]}>Lo máximo que pagarías, no lo que cuesta.</Text>
+            </View>
 
-        <View style={{ gap: espacio.s }}>
-          <Etiqueta>Notas de fondo</Etiqueta>
-          <Text style={[texto.tenue, { fontSize: 13 }]}>
-            Opcional, pero es lo que permite avisarte si se parece a algo que ya tienes.
-          </Text>
-          <EditorListaNotas
-            notas={notasFondo}
-            alCambiar={setNotasFondo}
-            conocidas={conocidas}
-            marcador="Añadir nota y pulsar Intro…"
-            etiqueta="Notas de fondo"
-            alPendiente={(t) => {
-              pendiente.current = t;
-            }}
-          />
-        </View>
-
-        <Campo
-          etiqueta="Notas personales"
-          value={notas}
-          onChangeText={setNotas}
-          multiline
-          placeholder="Dónde lo probaste, tallas, ofertas…"
-          style={{ minHeight: 96, textAlignVertical: 'top' }}
-          accessibilityLabel="Notas personales"
-        />
+            <Campo
+              etiqueta="Notas personales"
+              value={notas}
+              onChangeText={setNotas}
+              multiline
+              placeholder="Dónde lo probaste, tallas, ofertas…"
+              style={{ minHeight: 96, textAlignVertical: 'top' }}
+              accessibilityLabel="Notas personales"
+            />
+          </>
+        ) : null}
 
         {error ? <Aviso tipo="error">{error}</Aviso> : null}
 
-        {deseo ? (
-          <Boton titulo="Quitar de la wishlist" variante="peligro" alPulsar={() => void quitar()} />
-        ) : null}
+        {deseo ? <Boton titulo="Quitar de la wishlist" variante="peligro" alPulsar={() => void quitar()} /> : null}
       </ScrollView>
-    </View>
-  );
-}
-
-/** Las marcas de tu colección que encajan con lo escrito, para no escribirlas entera. */
-function MarcasSugeridas({
-  escrito,
-  marcas,
-  alElegir,
-}: {
-  escrito: string;
-  marcas: string[];
-  alElegir: (m: string) => void;
-}) {
-  const q = escrito.trim().toLowerCase();
-  if (q.length < 2) return null;
-  const propuestas = marcas
-    .filter((m) => m.toLowerCase().startsWith(q) && m.toLowerCase() !== q)
-    .slice(0, 4);
-  if (propuestas.length === 0) return null;
-  return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: espacio.s, marginTop: -espacio.s }}>
-      {propuestas.map((m) => (
-        <Boton key={m} titulo={m} variante="secundario" alPulsar={() => alElegir(m)} />
-      ))}
     </View>
   );
 }
 
 const estilos = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: color.fondo },
+  perfume: { flexDirection: 'row', alignItems: 'center', gap: espacio.m },
+  nombre: { fontFamily: fuente.display, fontSize: 20, lineHeight: 26, color: color.texto },
   contenido: { padding: espacio.l, gap: espacio.l, paddingBottom: espacio.xxl * 2 },
 });

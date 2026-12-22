@@ -122,7 +122,7 @@ export default function NuevoUso() {
     return (
       <View style={[estilos.raiz, { padding: espacio.l }]}>
         {cabecera}
-        <Vacio titulo="No hay contextos" texto="Sin contextos no se puede registrar. Créalos en Tú › Ajustes." />
+        <Vacio titulo="No hay contextos" texto="Sin contextos no se puede registrar. Créalos en Tú › Contextos." />
       </View>
     );
   }

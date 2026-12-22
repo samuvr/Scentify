@@ -159,7 +159,7 @@ export default function Wishlist() {
             {vacia ? (
               <Vacio
                 titulo="La lista está vacía"
-                texto="Apunta lo que te gustaría tener. Con las notas de fondo te aviso si se parece a algo de tu colección, y antes de comprar puedes ver si merece la pena."
+                texto="Busca un perfume que te guste y te digo si se parece a algo que ya tienes y si aporta algo a tu colección."
                 accion={<Boton titulo="Añadir deseo" alPulsar={abrirAlta} style={{ alignSelf: 'stretch' }} />}
               />
             ) : (

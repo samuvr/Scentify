@@ -7,7 +7,9 @@ import { calcularEstadisticas } from '@/servicios/estadisticas';
 import { hoyIso } from '@/servicios/usos';
 import { zonaDelUsuario } from '@/servicios/zona';
 import {
+  explicarIndicador,
   explicarTasaAcierto,
+  type ClaveIndicador,
   rangoDePeriodo,
   rejillaHeatmap,
   type Periodo,
@@ -68,6 +70,13 @@ export default async function PaginaEstadisticas({
     .join(' ');
 
   const { indicadores, comparativa } = datos;
+  const ayuda = (clave: ClaveIndicador) =>
+    explicarIndicador(clave, {
+      usos: indicadores.usos,
+      perfumesDistintos: indicadores.perfumesDistintos,
+      totalColeccion: datos.totalColeccion,
+      desglose: datos.desgloseAcierto,
+    });
 
   return (
     <div className="space-y-6">
@@ -90,10 +99,11 @@ export default async function PaginaEstadisticas({
           comparacion={comparativa.tasaAcierto}
           formato="pct"
           destacada
+          explicacion={ayuda('tasaAcierto')}
         />
-        <Comparativa titulo="Usos" comparacion={comparativa.usos} />
-        <Comparativa titulo="Perfumes distintos" comparacion={comparativa.perfumesDistintos} />
-        <Comparativa titulo="Rotación" comparacion={comparativa.rotacion} formato="ratio" />
+        <Comparativa titulo="Usos" comparacion={comparativa.usos} explicacion={ayuda('usos')} />
+        <Comparativa titulo="Perfumes distintos" comparacion={comparativa.perfumesDistintos} explicacion={ayuda('perfumesDistintos')} />
+        <Comparativa titulo="Rotación" comparacion={comparativa.rotacion} formato="ratio" explicacion={ayuda('rotacion')} />
       </section>
       <p className="text-xs text-texto-tenue">
         Rotación: {indicadores.perfumesDistintos} perfumes distintos sobre {datos.totalColeccion} en

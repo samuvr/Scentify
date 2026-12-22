@@ -17,6 +17,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
+  accionCrearFicha,
   accionEvaluarCompra,
   accionGuardarDeseo,
   accionGuardarPerfume,
@@ -116,6 +117,7 @@ export function FormularioPerfume({
   deseoId,
   evaluar = false,
   paraRegistrar = false,
+  paraWishlist,
   fechaUso,
   recienComprado = false,
   fotoActual = null,
@@ -132,6 +134,12 @@ export function FormularioPerfume({
    * uso. Un decant se queda sin el paso de inventario: es de usar y tirar.
    */
   paraRegistrar?: boolean;
+  /**
+   * El perfume que se quiere en la wishlist no esta en el catalogo: los mismos
+   * pasos que el alta, pero solo se crea su ficha. Al terminar (o si resulta
+   * que si estaba) se vuelve a la pantalla del deseo con el elegido.
+   */
+  paraWishlist?: { alElegir: string };
   /** El uso es de un dia concreto del calendario, no de hoy. */
   fechaUso?: string;
   /** Al editar desde «Lo he comprado» de un decant: abre el inventario. */
@@ -315,7 +323,35 @@ export function FormularioPerfume({
     };
   }, [v.nombre, perfumeId, fichaId]);
 
+  /** De vuelta al deseo, con el perfume elegido y para que se querria. */
+  function volverAlDeseo(id: string, contextoIds: string[]) {
+    sinCambios.current = true;
+    const separador = paraWishlist?.alElegir.includes('?') ? '&' : '?';
+    const elegido = new URLSearchParams({ ficha: id });
+    if (contextoIds.length > 0) elegido.set('contextos', contextoIds.join(','));
+    router.replace(`${paraWishlist?.alElegir}${separador}${elegido}`);
+  }
+
+  async function crearFicha() {
+    setGuardando(true);
+    setError(null);
+    const notas = conNotasPendientes();
+    try {
+      const respuesta = await accionCrearFicha(comoFicha(notas));
+      if (respuesta.ok) volverAlDeseo(respuesta.id, v.contextoIds);
+      else setError(respuesta.error);
+    } catch {
+      setError('No se ha podido guardar. Tus datos siguen aquí: inténtalo otra vez.');
+    } finally {
+      setGuardando(false);
+    }
+  }
+
   async function usarFicha(id: string) {
+    if (paraWishlist) {
+      volverAlDeseo(id, []);
+      return;
+    }
     setCargandoFicha(true);
     setError(null);
     try {
@@ -396,6 +432,20 @@ export function FormularioPerfume({
         aplicar={aplicarFichaDePrompt}
       />
     );
+
+  /** Lo comun del perfume, para el catalogo. */
+  const comoFicha = (notas: ValoresPerfume['notas']) => ({
+    nombre: v.nombre,
+    marca: v.marca,
+    concentracion: v.concentracion || null,
+    anioLanzamiento: v.anioLanzamiento || null,
+    fragranticaUrl: v.fragranticaUrl || null,
+    parecidos: fichaPrompt && fichaPrompt.parecidos.length > 0 ? fichaPrompt.parecidos : undefined,
+    notas: notas.map((n, orden) => ({ ...n, orden })),
+    familiaIds: v.familiaIds,
+    estaciones: v.estaciones,
+    momentos: v.momentos,
+  });
 
   async function guardar(confirmarDuplicado = false) {
     setGuardando(true);
@@ -510,12 +560,11 @@ export function FormularioPerfume({
     setError(null);
     try {
       const respuesta = await accionGuardarDeseo(null, {
-        nombre: v.nombre,
-        marca: v.marca,
+        fichaId,
+        ficha: comoFicha(v.notas),
+        contextoIds: v.contextoIds,
         // Lo que merece la pena entra mas arriba en la lista.
         prioridad: evaluacion.evaluacion.veredicto === 'merece' ? 'LO_QUIERO' : 'EN_EL_RADAR',
-        fragranticaUrl: v.fragranticaUrl || null,
-        notasFondo: v.notas.filter((n) => n.nivel === 'FONDO').map((n) => n.nombre).slice(0, 30),
       });
       if (respuesta.ok) setEnWishlist('si');
       else {
@@ -539,7 +588,8 @@ export function FormularioPerfume({
   }
 
   /** Evaluando o con un decant para registrar, el inventario sobra: se acaba en los contextos. */
-  const sinInventario = soloEvaluar || (paraRegistrar && !perfumeId && esDecant(v.estado));
+  const sinInventario =
+    soloEvaluar || Boolean(paraWishlist) || (paraRegistrar && !perfumeId && esDecant(v.estado));
   const ultimoPaso = sinInventario ? PASOS.length - 2 : PASOS.length - 1;
 
   const puedeAvanzar = [
@@ -552,6 +602,39 @@ export function FormularioPerfume({
     v.contextoIds.length > 0,
     true,
   ][paso];
+
+  const campoConcentracion = () => (
+    <div>
+      <label htmlFor="concentracion">Concentración</label>
+      <select
+        id="concentracion"
+        value={v.concentracion}
+        onChange={(e) => cambiar({ concentracion: e.target.value })}
+        className="mt-1"
+      >
+        <option value="">Sin indicar</option>
+        {['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'].map((c) => (
+          <option key={c} value={c}>
+            {c}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+
+  const campoAnio = () => (
+    <div>
+      <label htmlFor="anio">Año</label>
+      <input
+        id="anio"
+        type="number"
+        inputMode="numeric"
+        value={v.anioLanzamiento}
+        onChange={(e) => cambiar({ anioLanzamiento: e.target.value })}
+        className="mt-1"
+      />
+    </div>
+  );
 
   const seccionNombre = () => (
       <section className="space-y-4">
@@ -574,6 +657,13 @@ export function FormularioPerfume({
             className="mt-1"
           />
         </div>
+        {/* Sin paso de inventario, que es donde se dicen normalmente. */}
+        {paraWishlist ? (
+          <div className="grid grid-cols-2 gap-3">
+            {campoConcentracion()}
+            {campoAnio()}
+          </div>
+        ) : null}
         {catalogo.length > 0 ? (
           <div className="tarjeta space-y-3">
             <p className="font-medium">Ya está en Scentify</p>
@@ -778,7 +868,7 @@ export function FormularioPerfume({
    * era un decant, o un «Lo he comprado» pulsado por error), y en «Nueva
    * fragancia». No al evaluar.
    */
-  const elegirTipo = !soloEvaluar;
+  const elegirTipo = !soloEvaluar && !paraWishlist;
   const selectorTipo = () => (
     <div role="group" aria-label="Frasco o decant" className="grid grid-cols-2 gap-2">
       {[
@@ -840,24 +930,7 @@ export function FormularioPerfume({
             ))}
           </div>
         </div>
-        {fichaCerrada ? null : (
-          <div>
-            <label htmlFor="concentracion">Concentración</label>
-            <select
-              id="concentracion"
-              value={v.concentracion}
-              onChange={(e) => cambiar({ concentracion: e.target.value })}
-              className="mt-1"
-            >
-              <option value="">Sin indicar</option>
-              {['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'].map((c) => (
-                <option key={c} value={c}>
-                  {c}
-                </option>
-              ))}
-            </select>
-          </div>
-        )}
+        {fichaCerrada ? null : campoConcentracion()}
         <div className="grid grid-cols-2 gap-3">
           <div>
             <label htmlFor="volumen">Volumen (ml)</label>
@@ -871,19 +944,7 @@ export function FormularioPerfume({
               className="mt-1"
             />
           </div>
-          {fichaCerrada ? null : (
-            <div>
-              <label htmlFor="anio">Año</label>
-              <input
-                id="anio"
-                type="number"
-                inputMode="numeric"
-                value={v.anioLanzamiento}
-                onChange={(e) => cambiar({ anioLanzamiento: e.target.value })}
-                className="mt-1"
-              />
-            </div>
-          )}
+          {fichaCerrada ? null : campoAnio()}
         </div>
         <div>
           <label htmlFor="compra">Fecha de compra</label>
@@ -1098,6 +1159,8 @@ export function FormularioPerfume({
       : '¿Merece la pena?'
     : guardando
       ? 'Guardando…'
+      : paraWishlist
+        ? 'Guardar y seguir con el deseo'
       : perfumeId
         ? 'Guardar cambios'
         : paraRegistrar
@@ -1105,7 +1168,8 @@ export function FormularioPerfume({
           : esDecant(v.estado)
             ? 'Añadir a mis decants'
             : 'Añadir a la colección';
-  const accionFinal = () => void (soloEvaluar ? evaluarCompra() : guardar());
+  const accionFinal = () =>
+    void (soloEvaluar ? evaluarCompra() : paraWishlist ? crearFicha() : guardar());
   const ocupado = soloEvaluar ? evaluando : guardando;
 
   return (

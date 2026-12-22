@@ -14,7 +14,7 @@ import { resumenEvaluacion, TITULO_VEREDICTO } from '@/dominio/resumen-evaluacio
 import type { NivelReparto } from '@/dominio/reparto';
 import type { Estacion, Momento } from '@/dominio/tipos';
 
-const CLASE_VEREDICTO: Record<Veredicto, string> = {
+export const CLASE_VEREDICTO: Record<Veredicto, string> = {
   merece: 'border-id-total bg-id-total/10',
   aporta: 'border-id-parcial bg-id-parcial/10',
   prescindible: 'border-id-nula bg-id-nula/10',

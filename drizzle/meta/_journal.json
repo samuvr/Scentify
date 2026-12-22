@@ -288,6 +288,13 @@
       "when": 1797951005742,
       "tag": "0040_registro_libre_y_google",
       "breakpoints": true
+    },
+    {
+      "idx": 41,
+      "version": "7",
+      "when": 1797957950294,
+      "tag": "0041_wishlist_con_ficha_y_ajuste_global",
+      "breakpoints": true
     }
   ]
 }

@@ -94,6 +94,19 @@ function envioDe(t: Tarjeta, ficha: FichaDePrompt) {
           .filter((n) => n.nivel === 'FONDO')
           .map((n) => n.nombre.slice(0, 80))
           .slice(0, 30),
+        // La ficha entera, para el catalogo: de ella sale la valoracion.
+        ficha: {
+          nombre,
+          marca,
+          concentracion: ficha.concentracion,
+          anioLanzamiento: ficha.anio,
+          notas: ficha.notas.map((n, orden) => ({ ...n, nombre: n.nombre.slice(0, 80), orden })),
+          familiaIds: ficha.familiaIds,
+          parecidos: ficha.parecidos,
+          estaciones: t.estaciones,
+          momentos: t.momentos,
+        },
+        contextoIds: t.contextoIds,
       },
     };
   }

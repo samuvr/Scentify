@@ -24,6 +24,12 @@ export interface NotaConNivel {
 /** Una fila de la tabla `wishlist`, tal cual la serializa la API. */
 interface FilaWishlist {
   id: string;
+  /** Su ficha del catálogo. Null: un deseo de antes que no encaja con ninguna. */
+  fichaId: string | null;
+  concentracion: string | null;
+  fotoUrl: string | null;
+  /** Para qué contextos lo querría, si se sabe. */
+  contextoIds: string[] | null;
   nombre: string;
   marca: string;
   prioridad: Prioridad;
@@ -36,8 +42,18 @@ interface FilaWishlist {
   creadoEn: string;
 }
 
+/** Lo que el servidor valora solo: si se parece a algo tuyo y si aporta. */
+export interface ResumenValoracion {
+  veredicto: EvaluacionCompra['veredicto'];
+  titulo: string;
+  resumen: string;
+  parecidos: { perfumeId: string; nombre: string }[];
+}
+
 export interface Deseo extends FilaWishlist {
   notasFondo: string[];
+  /** Null si no tiene ficha. */
+  valoracion: ResumenValoracion | null;
 }
 
 export interface Conseguido extends FilaWishlist {
@@ -53,16 +69,31 @@ export interface RespuestaWishlist {
 export interface RespuestaGuardarDeseo {
   id: string;
   aviso?: string | null;
+  valoracion?: ResumenValoracion | null;
 }
 
-export interface DatosDeseo {
+/** La ficha de un perfume que no está en el catálogo, para crearla. */
+export interface FichaNueva {
   nombre: string;
   marca: string;
+  concentracion: string | null;
+  anioLanzamiento: number | null;
+  fragranticaUrl?: string | null;
+  parecidos?: ParecidoIa[];
+  notas: (NotaConNivel & { orden: number })[];
+  familiaIds: string[];
+  estaciones: Estacion[];
+  momentos: Momento[];
+}
+
+/** El perfume va por su ficha; con `ficha`, se crea de paso si hace falta. */
+export interface DatosDeseo {
+  fichaId?: string | null;
+  ficha?: FichaNueva;
+  contextoIds?: string[] | null;
   prioridad: Prioridad;
   precioObjetivo?: number | null;
   notas?: string | null;
-  fragranticaUrl?: string | null;
-  notasFondo?: string[];
 }
 
 /* ----------------------------------------------------------- vocabulario */
@@ -113,6 +144,8 @@ export interface LlegadaEvaluar {
   } | null;
   miFrascoId: string | null;
   ficha: FichaLlegada | null;
+  /** Los del deseo o, si no los tiene, los de tus perfumes más parecidos. */
+  contextoIds?: string[];
   sinFrecuencia: boolean;
 }
 
@@ -123,6 +156,21 @@ export interface RespuestaEvaluar {
   recuento: Record<NivelReparto, number>;
   titulo: string;
   resumen: string;
+}
+
+/** GET /evaluar/ficha: la valoración automática, con lo que se ha supuesto. */
+export interface ValoracionDeFicha {
+  valoracion: RespuestaEvaluar & {
+    supuesto: {
+      contextoIds: string[];
+      estaciones: Estacion[];
+      momentos: Momento[];
+      contextosSegun: 'dicho' | 'parecidos' | 'nada';
+      segun: string[];
+      texto: string | null;
+    };
+  };
+  miFrascoId: string | null;
 }
 
 export type { EvaluacionCompra, NivelReparto };

@@ -1,5 +1,5 @@
 /**
- * Seccion 7.1 — Ubicacion y umbrales, editables sin desplegar. Y los
+ * Seccion 7.1 — La ubicacion y los
  * contextos: cuales son atemporales, en que momentos existen y cuanto se usan,
  * con la frecuencia real de los ultimos 90 dias al lado.
  */
@@ -11,8 +11,8 @@ import { frecuenciaRealDeContextos, listarContextos } from '@/servicios/consulta
 import { hoyIso } from '@/servicios/usos';
 import { zonaDelUsuario } from '@/servicios/zona';
 import { formatearFrecuencia, MAXIMO_USOS_SEMANA } from '@/dominio/contextos';
+import { COMO_SE_CALCULAN_CONTEXTOS, PARA_QUE_CONTEXTOS } from '@/dominio/explicar-contextos';
 import { CamposUbicacion } from './CamposUbicacion';
-import { MENSAJE_UMBRALES, type ErrorUmbrales } from '@/dominio/estacion';
 import { AvisosDiarios } from '@/componentes/AvisosDiarios';
 import { HORA_MAXIMA_RECORDATORIO, leerRecordatorio } from '@/servicios/recordatorio';
 import type { Metadata } from 'next';
@@ -21,26 +21,16 @@ export const metadata: Metadata = { title: 'Configuración' };
 
 export const dynamic = 'force-dynamic';
 
-const UMBRALES: { clave: string; etiqueta: string; ayuda: string }[] = [
-  { clave: 'umbralVerano', etiqueta: 'Solo verano a partir de', ayuda: 'grados' },
-  { clave: 'umbralVeranoEntretiempo', etiqueta: 'Verano + entretiempo desde', ayuda: 'grados' },
-  { clave: 'umbralEntretiempo', etiqueta: 'Solo entretiempo desde', ayuda: 'grados' },
-  { clave: 'umbralEntretiempoInvierno', etiqueta: 'Entretiempo + invierno desde', ayuda: 'grados' },
-  { clave: 'bochornoHumedadPct', etiqueta: 'Bochorno: humedad por encima de', ayuda: '%' },
-  { clave: 'bochornoTemperaturaMin', etiqueta: 'Bochorno: solo a partir de', ayuda: 'grados' },
-  { clave: 'bochornoIncremento', etiqueta: 'Bochorno: suma', ayuda: 'grados' },
-];
-
 export default async function PaginaConfiguracion({
   searchParams,
 }: {
-  searchParams: Promise<{ guardado?: string; error?: string; errorContextos?: string }>;
+  searchParams: Promise<{ guardado?: string; errorContextos?: string }>;
 }) {
   const userId = await usuarioActual();
   if (!userId) redirect('/login');
-  const { guardado, error, errorContextos } = await searchParams;
+  const { guardado, errorContextos } = await searchParams;
 
-  const { ubicacion, modoUbicacion, umbrales } = await leerConfiguracion(userId);
+  const { ubicacion, modoUbicacion } = await leerConfiguracion(userId);
 
   const hoy = hoyIso(await zonaDelUsuario());
   const [recordatorio, contextos, real] = await Promise.all([
@@ -56,10 +46,6 @@ export default async function PaginaConfiguracion({
         <p className="aviso-error" role="alert">
           No se han guardado los contextos. {errorContextos}
         </p>
-      ) : error && Object.hasOwn(MENSAJE_UMBRALES, error) ? (
-        <p className="aviso-error" role="alert">
-          No se han guardado los umbrales. {MENSAJE_UMBRALES[error as ErrorUmbrales]}
-        </p>
       ) : guardado ? (
         <p className="aviso-hecho" role="status">
           Configuración guardada.
@@ -70,38 +56,14 @@ export default async function PaginaConfiguracion({
         <section className="tarjeta space-y-3">
           <h2 className="font-semibold">Ubicación</h2>
           <p className="text-sm text-texto-tenue">
-            De aquí sale el tiempo con el que se deduce la estación. No se pide permiso de
-            geolocalización al abrir la app: en automática se usa la de tu conexión.
+            De aquí sale el tiempo con el que se deduce la estación. En automática se usa la de tu
+            conexión.
           </p>
           <CamposUbicacion modoInicial={modoUbicacion} ubicacion={ubicacion} />
         </section>
 
-        <section className="tarjeta space-y-3">
-          <h2 className="font-semibold">Umbrales de temperatura</h2>
-          <p className="text-sm text-texto-tenue">
-            Los valores de partida son una propuesta, no una verdad. Muévelos cuando lleves un par
-            de meses usando la app.
-          </p>
-          {UMBRALES.map(({ clave, etiqueta, ayuda }) => (
-            <div key={clave}>
-              <label htmlFor={clave}>
-                {etiqueta} ({ayuda})
-              </label>
-              <input
-                id={clave}
-                name={clave}
-                type="number"
-                step="0.5"
-                required
-                defaultValue={umbrales[clave as keyof typeof umbrales]}
-                className="mt-1"
-              />
-            </div>
-          ))}
-        </section>
-
         <button type="submit" className="boton-primario w-full">
-          Guardar configuración
+          Guardar ubicación
         </button>
       </form>
 
@@ -109,17 +71,23 @@ export default async function PaginaConfiguracion({
         <form id="contextos" action={accionGuardarContextos} className="tarjeta space-y-4">
           <div className="space-y-1">
             <h2 className="font-semibold">Contextos</h2>
-            <p className="text-sm text-texto-tenue">
-              Cuántas veces a la semana usas cada uno y qué parte es de noche: es lo que pesa cada
-              contexto en el reparto. Al lado, lo real de tus registros de los últimos 90 días, para
-              que veas si te desvías.
-            </p>
-            <p className="text-sm text-texto-tenue">
-              Si un contexto solo existe de día o de noche (a la oficina se va de día), desmarca el
-              otro momento y esa combinación desaparece del registro, la recomendación, los huecos,
-              el reparto, el viaje y los filtros. Los atemporales, como el gimnasio, valen a
-              cualquier hora y estación: ahí solo cuenta que el perfume esté marcado para ellos.
-            </p>
+            {PARA_QUE_CONTEXTOS.map((b) => (
+              <div key={b.titulo} className="pt-2">
+                <h3 className="text-sm font-medium">{b.titulo}</h3>
+                <p className="text-sm text-texto-tenue">{b.texto}</p>
+              </div>
+            ))}
+            <details className="pt-2 text-sm">
+              <summary className="cursor-pointer font-medium">Qué es cada cosa y cómo se calcula</summary>
+              <dl className="mt-2 space-y-2">
+                {COMO_SE_CALCULAN_CONTEXTOS.map((b) => (
+                  <div key={b.titulo}>
+                    <dt className="font-medium">{b.titulo}</dt>
+                    <dd className="text-texto-tenue">{b.texto}</dd>
+                  </div>
+                ))}
+              </dl>
+            </details>
           </div>
           {contextos.map((c) => {
             const deVerdad = real.get(c.id);
