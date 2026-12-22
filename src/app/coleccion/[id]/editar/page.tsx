@@ -1,11 +1,13 @@
 /**
  * Edicion de la ficha: abre en la revision de una pantalla, con los pasos a
  * mano para corregir. Con ?ia=1 abre en el paso de rehacer la ficha con IA.
+ * Lo comun de la ficha solo lo cambia quien administra.
  */
 import { urlDeFotoPropia } from '@/dominio/foto';
 import { notFound, redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import type { ValoresPerfume } from '@/componentes/valores-perfume';
+import { esAdmin } from '@/servicios/admin';
 import { usuarioActual } from '@/servicios/auth';
 import {
   fichaDePerfume,
@@ -46,11 +48,12 @@ export default async function PaginaEditar({
   const { id } = await params;
   const { ia, comprado } = await searchParams;
   if (!esUuid(id)) notFound();
-  const [ficha, contextos, familias, notas] = await Promise.all([
+  const [ficha, contextos, familias, notas, fichaEditable] = await Promise.all([
     fichaDePerfume(userId, id),
     listarContextos(userId),
     listarFamilias(),
     listarNotas(),
+    esAdmin(userId),
   ]);
   if (!ficha) notFound();
   // «Lo he comprado» desde un decant: pasa a frascos al guardar, con la compra
@@ -83,10 +86,11 @@ export default async function PaginaEditar({
         perfumeId={ficha.perfume.id}
         iniciales={iniciales}
         compartidaCon={ficha.compartidaCon}
+        fichaEditable={fichaEditable}
         contextos={contextos.map((c) => ({ id: c.id, nombre: c.nombre }))}
         familias={familias.map((f) => ({ id: f.id, slug: f.slug, nombre: f.nombre }))}
         notasConocidas={notas.map((n) => n.nombre)}
-        abrirConIa={ia === '1'}
+        abrirConIa={fichaEditable && ia === '1'}
         recienComprado={recienComprado}
         fotoActual={
           ficha.perfume.tieneFoto

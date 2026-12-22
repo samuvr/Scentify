@@ -8,21 +8,22 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
 import { esUuid } from '@/dominio/navegacion';
-import { esquemaFoto } from '@/dominio/esquemas';
+import { esquemaFoto, esquemaPerfume } from '@/dominio/esquemas';
 import {
   borrarFichaSinFrascos,
   exigirAdmin,
   marcarRevisada,
   ponerFotoDeFicha,
 } from '@/servicios/admin';
+import { editarFicha } from '@/servicios/perfumes';
 
-type ResultadoFoto = { ok: true } | { ok: false; error: string };
+type Resultado = { ok: true } | { ok: false; error: string };
 
 /** Pone (data URL) o quita (null) la foto de una ficha. */
 export async function accionFotoDeFicha(
   fichaId: string,
   foto: string | null,
-): Promise<ResultadoFoto> {
+): Promise<Resultado> {
   await exigirAdmin();
   if (!esUuid(fichaId)) return { ok: false, error: 'Esa ficha no existe.' };
   const analisis = esquemaFoto.nullable().safeParse(foto);
@@ -41,6 +42,41 @@ export async function accionFotoDeFicha(
   revalidatePath(`/admin/fichas/${fichaId}`);
   // La foto se ve en las colecciones de quien tenga el perfume.
   revalidatePath('/coleccion', 'layout');
+  return { ok: true };
+}
+
+const esquemaFicha = esquemaPerfume.pick({
+  nombre: true,
+  marca: true,
+  concentracion: true,
+  anioLanzamiento: true,
+  notas: true,
+  familiaIds: true,
+});
+
+/** Corrige lo comun de una ficha. Lo ve todo el que tenga el perfume. */
+export async function accionEditarFicha(fichaId: string, entrada: unknown): Promise<Resultado> {
+  await exigirAdmin();
+  if (!esUuid(fichaId)) return { ok: false, error: 'Esa ficha no existe.' };
+  const analisis = esquemaFicha.safeParse(entrada);
+  if (!analisis.success) {
+    const campo = analisis.error.issues[0]?.path[0];
+    return {
+      ok: false,
+      error:
+        campo === 'anioLanzamiento'
+          ? 'El año va entre 1700 y 2200.'
+          : campo === 'notas'
+            ? 'Hay alguna nota demasiado larga, o demasiadas.'
+            : 'Escribe el nombre y la marca.',
+    };
+  }
+  const resultado = await editarFicha(fichaId, analisis.data);
+  if (resultado === 'no-existe') return { ok: false, error: 'Esa ficha no existe.' };
+  if (resultado === 'ya-existe') {
+    return { ok: false, error: 'Ya hay otra ficha con ese nombre, marca y concentración.' };
+  }
+  revalidatePath('/', 'layout');
   return { ok: true };
 }
 

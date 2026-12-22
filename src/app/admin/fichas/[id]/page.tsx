@@ -1,5 +1,5 @@
 /**
- * Revisar una ficha: ver lo que se dio de alta, ponerle o quitarle la foto,
+ * Revisar una ficha: ver y corregir lo que se dio de alta, ponerle o quitarle la foto,
  * marcarla como revisada (y pasar a la siguiente) o, si nadie la tiene,
  * borrarla.
  */
@@ -15,6 +15,8 @@ import {
   fichasSinFoto,
 } from '@/servicios/admin';
 import { accionBorrarFicha, accionMarcarRevisada } from '../../acciones';
+import { listarFamilias } from '@/servicios/consultas';
+import { FormularioFicha } from './FormularioFicha';
 import { FotoDeFicha } from './FotoDeFicha';
 import type { Metadata } from 'next';
 
@@ -37,8 +39,9 @@ export default async function PaginaFichaAdmin({
   if (!esUuid(id)) notFound();
   const lista = p.lista === 'sin-foto' ? 'sin-foto' : 'nuevas';
 
-  const [ficha, enLista] = await Promise.all([
+  const [ficha, familias, enLista] = await Promise.all([
     fichaParaRevisar(id),
+    listarFamilias(),
     lista === 'nuevas' ? fichasNuevas() : fichasSinFoto(),
   ]);
   if (!ficha) notFound();
@@ -115,6 +118,21 @@ export default async function PaginaFichaAdmin({
         <p className="text-xs text-texto-tenue">
           Alta: {ficha.creadoEn.toLocaleDateString('es-ES', { dateStyle: 'medium' })}
         </p>
+        <details>
+          <summary className="cursor-pointer py-2 font-medium">Editar la ficha</summary>
+          <FormularioFicha
+            ficha={{
+              id: ficha.id,
+              nombre: ficha.nombre,
+              marca: ficha.marca,
+              concentracion: ficha.concentracion,
+              anioLanzamiento: ficha.anioLanzamiento,
+              notas: ficha.notas,
+              familiaIds: ficha.familiaIds,
+            }}
+            familias={familias.map((x) => ({ id: x.id, nombre: x.nombre }))}
+          />
+        </details>
       </section>
 
       <form action={accionMarcarRevisada} className="space-y-2">

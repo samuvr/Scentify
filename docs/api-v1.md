@@ -151,7 +151,7 @@ Todos los errores tienen la misma forma:
 | `GET /hoy` | La pantalla Hoy: `hoy`, `momento`, `estacion`, `contextos`, `coleccion`, `recientes`, `ayer`, `registrados`, `yaHoy`, `contextoPorMomento`, `sugerencias`, `habitual` («lo de siempre», o `null`: `{ perfumeId, nombre, momento, contextoId, contexto, sprays }`). |
 | `GET /recomendacion?momento&contextoId&estaciones=OTONO,INVIERNO&manana=1` | Sugerir: `recomendaciones` (cada `perfume` con su `fotoUrl`), `sinRecomendacion` (el motivo cuando no hay ninguna), el contexto elegido o habitual y las estaciones. |
 | `GET /perfumes?tipo=frascos\|decants&q&estado&marca&familia&nota&contexto&estacion&momento&valoracion&archivados=1&orden=nombre\|marca\|ultimo-uso\|mas-usado&dir` | Colección: `perfumes` (con `fotoUrl`), y `archivadosQueCoinciden` cuando no sale nada. |
-| `GET /perfumes/:id` | La ficha completa con `fotoUrl` y las `propuestas` (de archivar, etc.). |
+| `GET /perfumes/:id` | La ficha completa con `fotoUrl` las `propuestas` (de archivar, etc.) y `fichaEditable`: si la cuenta administra y puede cambiar lo común (nombre, marca, concentración, año, notas, familias). |
 | `GET /perfumes/:id/foto?v=` | La foto propia (imagen; se cachea un año, y la `v` cambia al subir otra). |
 | `GET /api/fichas/:id/foto?v=` | La foto de la ficha del catálogo. **Pública**, sin token, y fuera de `/api/v1`: es la misma para la web y la app. |
 | `GET /vocabulario` | `contextos`, `familias`, `notas`, `marcas`: los desplegables y autocompletados del alta. |
@@ -178,7 +178,7 @@ son relativas al servidor.
 | Ruta | Cuerpo | Respuesta |
 | --- | --- | --- |
 | `POST /perfumes` | El mismo que el alta de la web, con `deseoId?` opcional. | 201 `{ id, deseoConvertido }`; 409 `DUPLICADO` (repetir con `confirmarDuplicado: true`). |
-| `PUT /perfumes/:id` | La ficha entera (edición). | `{ id }` |
+| `PUT /perfumes/:id` | La ficha entera (edición). Si `fichaEditable` es `false`, lo común se ignora y se guarda solo lo del frasco. | `{ id }` |
 | `PATCH /perfumes/:id` | `{ estado?: LO_TENGO\|LO_TUVE, archivado?, decantGastado? }` | `{ id }`; 422 si `decantGastado` se aplica a algo que no es un decant. |
 | `POST /perfumes/:id/marcas` | `{ eje, valor, accion: añadir\|quitar\|rechazar }` | 204 |
 | `POST /perfumes/lote` | De 1 a 12 fichas (la respuesta del prompt de varios). | `{ resultados }`, uno por ficha. |

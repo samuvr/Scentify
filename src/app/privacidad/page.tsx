@@ -118,7 +118,8 @@ export default function PaginaPrivacidad() {
         <p>
           Las <strong>fichas del catálogo</strong> (nombre, marca, concentración, notas y familias
           de cada perfume) son comunes a todos los usuarios. Si das de alta un perfume nuevo, su
-          ficha queda en el catálogo para los demás, sin tu nombre a la vista.
+          ficha queda en el catálogo para los demás, sin tu nombre a la vista, y a partir de ahí
+          solo la corrige quien administra la app.
         </p>
         <p>
           <strong>Quien administra la app</strong> ve un panel con cuántas cuentas hay y, de cada

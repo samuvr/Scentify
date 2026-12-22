@@ -100,14 +100,19 @@ cuando('«Esta fragancia me recuerda a» en la ficha', () => {
     expect((await parecidosDe(ana.id, deAna))?.perfumes).toEqual([CDNIM, EROS, HAWAS]);
   });
 
-  it('quien tiene el mismo perfume los ve, y una lectura nueva los cambia para todos', async () => {
+  it('quien tiene el mismo perfume los ve, y una lectura nueva de quien administra los cambia para todos', async () => {
     deBea = await perfumes.crearPerfume(bea.id, alta(bea.contexto, { fichaId: await fichaDe(deAna) }));
     expect(await fichaDe(deBea)).toBe(await fichaDe(deAna));
     expect((await parecidosDe(bea.id, deBea))?.perfumes).toEqual([CDNIM, EROS, HAWAS]);
 
     // Bea vuelve a consultar Fragrantica y los votos se han movido.
     const movidos = [EROS, { ...CDNIM, positivos: 1300 }, HAWAS];
-    await perfumes.actualizarPerfume(bea.id, deBea, alta(bea.contexto, { parecidos: leidos(movidos) }));
+    const cambio = alta(bea.contexto, { parecidos: leidos(movidos) });
+    await perfumes.actualizarPerfume(bea.id, deBea, cambio);
+    expect((await parecidosDe(ana.id, deAna))?.perfumes).toEqual([CDNIM, EROS, HAWAS]);
+    process.env.SCENTIFY_ADMINS = bea.id;
+    await perfumes.actualizarPerfume(bea.id, deBea, cambio);
+    delete process.env.SCENTIFY_ADMINS;
     expect((await parecidosDe(ana.id, deAna))?.perfumes).toEqual(movidos);
   });
 

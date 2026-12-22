@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { FotoFrasco } from '@/componentes/FotoFrasco';
 import { fotoDeFicha } from '@/dominio/foto';
 import {
+  buscarFichas,
   exigirAdmin,
   fichasNuevas,
   fichasSinFoto,
@@ -29,9 +30,10 @@ export default async function PaginaFichasAdmin({
   await exigirAdmin();
   const p = await searchParams;
   const lista: Lista = p.lista === 'sin-foto' ? 'sin-foto' : 'nuevas';
+  const q = (p.q ?? '').trim().slice(0, 100);
   const [resumen, fichas] = await Promise.all([
     resumenDelPortal(),
-    lista === 'nuevas' ? fichasNuevas() : fichasSinFoto(),
+    q ? buscarFichas(q) : lista === 'nuevas' ? fichasNuevas() : fichasSinFoto(),
   ]);
 
   return (
@@ -42,7 +44,7 @@ export default async function PaginaFichasAdmin({
         </Link>
         <h1 className="titulo">Fichas</h1>
         <p className="text-sm text-texto-tenue">
-          Las fichas son comunes: la foto que pongas aquí la ve todo el que tenga ese perfume.
+          Las fichas son comunes: lo que cambies aquí lo ve todo el que tenga ese perfume.
         </p>
       </header>
 
@@ -52,19 +54,26 @@ export default async function PaginaFichasAdmin({
         </p>
       ) : null}
 
+      <form action="/admin/fichas" role="search" className="flex gap-2">
+        <input type="search" name="q" defaultValue={q} aria-label="Buscar una ficha" placeholder="Buscar una ficha…" />
+        <button type="submit" className="boton-secundario shrink-0 px-4">
+          Buscar
+        </button>
+      </form>
+
       <nav className="flex gap-2" aria-label="Listas">
         <Link
           href="/admin/fichas"
           className="opcion flex-1 text-center"
-          data-activo={lista === 'nuevas' ? 'true' : undefined}
-          aria-current={lista === 'nuevas' ? 'page' : undefined}
+          data-activo={!q && lista === 'nuevas' ? 'true' : undefined}
+          aria-current={!q && lista === 'nuevas' ? 'page' : undefined}
         >
           Nuevas ({resumen.nuevas})
         </Link>
         <Link
           href="/admin/fichas?lista=sin-foto"
           className="opcion flex-1 text-center"
-          data-activo={lista === 'sin-foto' ? 'true' : undefined}
+          data-activo={!q && lista === 'sin-foto' ? 'true' : undefined}
           aria-current={lista === 'sin-foto' ? 'page' : undefined}
         >
           Sin foto ({resumen.sinFoto})
@@ -72,14 +81,16 @@ export default async function PaginaFichasAdmin({
       </nav>
 
       <p className="text-sm text-texto-tenue">
-        {lista === 'nuevas'
-          ? 'Dadas de alta a mano y sin revisar, de la más reciente a la más antigua.'
-          : 'Sin foto de catálogo, primero las que más gente tiene. Las que solo tienen la de Fragrantica también cuentan: esa se quita antes de publicar.'}
+        {q
+          ? `Fichas que coinciden con «${q}», revisadas o no.`
+          : lista === 'nuevas'
+            ? 'Dadas de alta a mano y sin revisar, de la más reciente a la más antigua.'
+            : 'Sin foto de catálogo, primero las que más gente tiene. Las que solo tienen la de Fragrantica también cuentan: esa se quita antes de publicar.'}
       </p>
 
       {fichas.length === 0 ? (
         <p className="tarjeta text-sm text-texto-tenue">
-          {lista === 'nuevas' ? 'No hay fichas por revisar.' : 'Todas las fichas tienen foto.'}
+          {q ? 'Ninguna ficha coincide.' : lista === 'nuevas' ? 'No hay fichas por revisar.' : 'Todas las fichas tienen foto.'}
         </p>
       ) : (
         <ul className="space-y-2">
@@ -90,7 +101,7 @@ export default async function PaginaFichasAdmin({
           ))}
         </ul>
       )}
-      {fichas.length === 100 ? (
+      {fichas.length === 100 && !q ? (
         <p className="text-xs text-texto-tenue">
           Se enseñan las 100 primeras; al despachar estas aparecen las siguientes.
         </p>

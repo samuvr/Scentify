@@ -147,24 +147,89 @@ cuando('fichas compartidas', () => {
     expect(await fichaDe(edp)).not.toBe(await fichaDe(deAna));
   });
 
-  it('corregir la ficha la corrige para todos', async () => {
-    await perfumes.actualizarPerfume(
-      bea.id,
-      deBea,
-      alta(bea.contexto, {
-        estaciones: ['INVIERNO'],
-        momentos: ['NOCHE'],
-        notas: [
-          { nombre: 'Bergamota', nivel: 'SALIDA' },
-          { nombre: 'Pimienta', nivel: 'CORAZON' },
-          { nombre: 'Ambroxan', nivel: 'FONDO' },
-        ],
-      }),
-    );
+  /** Ejecuta algo con esa cuenta administrando. */
+  async function administrando<T>(userId: string, hacer: () => Promise<T>): Promise<T> {
+    process.env.SCENTIFY_ADMINS = userId;
+    try {
+      return await hacer();
+    } finally {
+      delete process.env.SCENTIFY_ADMINS;
+    }
+  }
+
+  const conPimienta = () =>
+    alta(bea.contexto, {
+      estaciones: ['INVIERNO'],
+      momentos: ['NOCHE'],
+      valoracion: 5,
+      notas: [
+        { nombre: 'Bergamota', nivel: 'SALIDA' },
+        { nombre: 'Pimienta', nivel: 'CORAZON' },
+        { nombre: 'Ambroxan', nivel: 'FONDO' },
+      ],
+    });
+
+  it('quien no administra edita lo suyo, pero no la ficha', async () => {
+    const fichaId = await fichaDe(deBea);
+    await perfumes.actualizarPerfume(bea.id, deBea, {
+      ...conPimienta(),
+      nombre: `Otro nombre ${RONDA}`,
+      concentracion: 'EDP',
+    });
+    expect(await fichaDe(deBea)).toBe(fichaId);
+    const deBeaFicha = await consultas.fichaDePerfume(bea.id, deBea);
+    expect(deBeaFicha?.perfume).toMatchObject({
+      nombre: `Sauvage ${RONDA}`,
+      concentracion: 'EDT',
+      valoracion: 5,
+    });
+    expect(deBeaFicha?.notas.map((n) => n.nombre)).toEqual(['Bergamota', 'Ambroxán']);
+  });
+
+  it('dar de alta con una ficha elegida tampoco la cambia', async () => {
+    const gala = await cuenta('gala');
+    const suyo = await perfumes.crearPerfume(gala.id, {
+      ...conPimienta(),
+      contextoIds: [gala.contexto],
+      fichaId: await fichaDe(deAna),
+    });
+    expect((await consultas.fichaDePerfume(gala.id, suyo))?.notas).toHaveLength(2);
+  });
+
+  it('en una ficha ya revisada, un alta a mano ni siquiera rellena lo que falta', async () => {
+    const { marcarRevisada } = await import('@/servicios/admin');
+    const hugo = await cuenta('hugo');
+    const sinNotas = { nombre: `Revisada ${RONDA}`, notas: [] };
+    const suyo = await perfumes.crearPerfume(hugo.id, alta(hugo.contexto, sinNotas));
+    await marcarRevisada(await fichaDe(suyo));
+    await perfumes.crearPerfume(ana.id, alta(ana.contexto, { nombre: sinNotas.nombre, anioLanzamiento: 1999 }));
+    const ficha = await consultas.fichaDePerfume(hugo.id, suyo);
+    expect(ficha?.notas).toHaveLength(0);
+    expect(ficha?.perfume.anioLanzamiento).toBeNull();
+  });
+
+  it('quien administra corrige la ficha para todos', async () => {
+    await administrando(bea.id, () => perfumes.actualizarPerfume(bea.id, deBea, conPimienta()));
     const deAnaFicha = await consultas.fichaDePerfume(ana.id, deAna);
     expect(deAnaFicha?.notas.map((n) => n.nombre)).toEqual(['Bergamota', 'Pimienta', 'Ambroxán']);
     // Sus estaciones siguen siendo las suyas.
     expect(deAnaFicha?.estaciones).toEqual(['VERANO']);
+  });
+
+  it('desde el portal se corrige cualquier ficha, sin duplicar otra', async () => {
+    const { buscarFichas } = await import('@/servicios/admin');
+    const fichaId = await fichaDe(deAna);
+    expect((await buscarFichas(`Dior sauvage ${RONDA}`)).map((f) => f.id)).toContain(fichaId);
+
+    const datos = { nombre: `Sauvage ${RONDA}`, marca: 'Dior', familiaIds: [], notas: [] };
+    expect(await perfumes.editarFicha(fichaId, { ...datos, concentracion: 'EDP' })).toBe('ya-existe');
+    expect(await perfumes.editarFicha(crypto.randomUUID(), { ...datos, marca: 'Nadie' })).toBe('no-existe');
+    expect(
+      await perfumes.editarFicha(fichaId, { ...datos, concentracion: 'EDT', anioLanzamiento: 2016 }),
+    ).toBe('guardada');
+    const ficha = await consultas.fichaDePerfume(ana.id, deAna);
+    expect(ficha?.perfume.anioLanzamiento).toBe(2016);
+    expect(ficha?.notas).toHaveLength(0);
   });
 
   it('cambiar la concentración a una que ya existe mueve el frasco a esa ficha', async () => {
@@ -175,7 +240,9 @@ cuando('fichas compartidas', () => {
     );
     const suFicha = await fichaDe(suyo);
     // Era EDP y lo metio como PARFUM: al corregirlo va a la ficha del EDP...
-    await perfumes.actualizarPerfume(dani.id, suyo, alta(dani.contexto, { concentracion: 'EDP' }));
+    await administrando(dani.id, () =>
+      perfumes.actualizarPerfume(dani.id, suyo, alta(dani.contexto, { concentracion: 'EDP' })),
+    );
     const [edp] = (await consultas.buscarEnCatalogo(dani.id, `sauvage ${RONDA}`)).filter(
       (f) => f.concentracion === 'EDP',
     );

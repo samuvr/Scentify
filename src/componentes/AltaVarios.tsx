@@ -450,7 +450,7 @@ export function AltaVarios({
     <div className="space-y-4 pb-4">
       <p className="text-sm text-texto-tenue">
         Revisa lo que ha encontrado el agente. Elige dónde va cada uno y corrige lo que haga falta;
-        luego podrás editar cada ficha.
+        luego podrás cambiar lo tuyo en cada uno.
       </p>
       <ul className="space-y-3">
         {tarjetas.map((t, i) => (

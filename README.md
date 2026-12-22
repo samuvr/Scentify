@@ -384,12 +384,12 @@ le parezca de invierno no te lo tiene que quitar a ti del verano.
   las fichas que coinciden. «Usar esta ficha» rellena de golpe lo común y te lleva a
   lo tuyo, con las estaciones y los momentos de quien la dio de alta ya marcados
   como punto de partida. Si ya lo tienes, te lleva a tu frasco.
-- **Editar la ficha la edita para todos.** La pantalla de edición avisa cuando
-  alguien más tiene el perfume. Si al corregir la concentración resulta que esa
-  ficha ya existe (lo metiste como EDT y era EDP), tu frasco pasa a la ficha que
-  ya existía, en vez de dar error.
-- **Dar de alta a mano algo que ya existe**, sin elegirlo de la lista, lo engancha a la ficha que ya hay y solo rellena lo que le falte. Quien
-  lo escribe no ha visto la ficha, y así no puede dejar sin notas a los demás.
+- **La ficha solo la edita quien administra** (`SCENTIFY_ADMINS`), desde su propio
+  perfume o, la tenga o no, desde `/admin/fichas`. El cambio lo ven todos. Los demás
+  editan solo su frasco: el servidor ignora lo que manden de la ficha.
+- **Dar de alta a mano algo que ya existe**, sin elegirlo de la lista, lo engancha a la
+  ficha que ya hay. Solo rellena lo que le falte, y solo si está por revisar: una ficha
+  revisada o del catálogo precargado no la toca nadie más que quien administra.
 
 La clave de una ficha es nombre + marca + concentración, sin distinguir tildes ni
 mayúsculas. El EDT y el EDP de un mismo perfume son dos fichas, porque huelen
@@ -421,7 +421,8 @@ como mucho una vez por hora; no hay analítica de terceros.
   reciente. «Revisada, a la siguiente» las va despachando.
 - **Sin foto**: las que no tienen foto de catálogo, primero las que más gente tiene.
 
-En cada ficha se le pone, cambia o quita la **foto del catálogo**, que ven todos los
+Un buscador encuentra cualquier otra ficha, revisada o no. En cada una se corrigen el
+nombre, la marca, la concentración, el año, las notas y las familias, y se le pone, cambia o quita la **foto del catálogo**, que ven todos los
 que tengan ese perfume. Se reduce en el navegador igual que la foto propia (JPEG de
 600 px) y se guarda en `ficha.foto`; se sirve pública en `/api/fichas/:id/foto`. Una
 ficha que nadie tiene (una prueba, un duplicado mal escrito) se puede borrar.

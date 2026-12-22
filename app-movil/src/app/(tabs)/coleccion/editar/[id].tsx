@@ -72,6 +72,7 @@ export default function EditarPerfume() {
         perfumeId={perfume.id}
         iniciales={iniciales}
         compartidaCon={ficha.data.compartidaCon}
+        fichaEditable={ficha.data.fichaEditable}
         abrirConIa={ia === '1'}
         recienComprado={recienComprado}
         fotoActual={ficha.data.fotoUrl}

@@ -127,6 +127,7 @@ export function FormularioPerfume({
   iniciales,
   fichaInicial,
   compartidaCon = 0,
+  fichaEditable = false,
   abrirConIa = false,
   recienComprado = false,
   deseoId,
@@ -141,6 +142,8 @@ export function FormularioPerfume({
   fichaInicial?: FichaParaAlta | null;
   /** Al editar: cuantas personas mas tienen este perfume y veran la ficha. */
   compartidaCon?: number;
+  /** Si quien edita administra: la ficha es de todos y solo la cambia esa persona. */
+  fichaEditable?: boolean;
   /** «Rehacer la ficha con IA»: abre con esa seccion delante. */
   abrirConIa?: boolean;
   /** «Lo he comprado» desde un decant: pasa a frasco con la compra de hoy. */
@@ -156,6 +159,8 @@ export function FormularioPerfume({
   const editando = Boolean(perfumeId);
   const [v, setV] = useState<Valores>(() => (fichaInicial ? conFicha(iniciales, fichaInicial) : iniciales));
   const [fichaId, setFichaId] = useState<string | null>(fichaInicial?.id ?? null);
+  /** La ficha ya esta en el catalogo y no la puede cambiar: se edita solo lo suyo. */
+  const fichaCerrada = !fichaEditable && (editando || fichaId !== null);
   const [fotoDeFicha, setFotoDeFicha] = useState<string | null>(fichaInicial?.fotoUrl ?? null);
   /** Foto propia: undefined si no se ha tocado, null para quitarla. */
   const [foto, setFoto] = useState<string | null | undefined>(undefined);
@@ -434,7 +439,7 @@ export function FormularioPerfume({
   const textoGuardar = editando ? 'Guardar' : 'Añadir';
   const textoFinal = editando ? 'Guardar cambios' : decant ? 'Añadir a mis decants' : 'Añadir a la colección';
   const verFoto = foto === null ? (fotoDeFicha ?? null) : (foto ?? fotoActual ?? fotoDeFicha);
-  const seccionIa = fichaId && !editando ? null : (
+  const seccionIa = fichaCerrada ? null : (
     <Seccion titulo="Rellenar con IA" detalle="Opcional">
       <Parrafo tenue style={{ fontSize: 14 }}>
         Envía el prompt a tu agente de IA (ChatGPT, Claude, Gemini…) con la búsqueda en internet activada, copia
@@ -516,12 +521,18 @@ export function FormularioPerfume({
           etiquetaAccesible="Frasco o decant"
         />
 
-        {editando && compartidaCon > 0 ? (
+        {editando && fichaEditable && compartidaCon > 0 ? (
           <Aviso>
             {compartidaCon === 1 ? 'Otra persona tiene' : `Otras ${compartidaCon} personas tienen`} este perfume. Lo
             que cambies en nombre, marca, notas, familias, concentración o año lo verán también; tus estaciones,
             momentos, contextos e inventario son solo tuyos.
           </Aviso>
+        ) : null}
+
+        {editando && fichaCerrada ? (
+          <Parrafo tenue style={{ fontSize: 14 }}>
+            El nombre, la marca, las notas y las familias son comunes a todos y los revisa quien administra Scentify.
+          </Parrafo>
         ) : null}
 
         {!editando && fichaId ? (
@@ -549,7 +560,7 @@ export function FormularioPerfume({
             accessibilityLabel="Nombre"
             value={v.nombre}
             onChangeText={(nombre) => cambiar({ nombre })}
-            editable={!fichaId || editando}
+            editable={!fichaCerrada}
             autoCapitalize="words"
             autoCorrect={false}
             spellCheck={false}
@@ -564,7 +575,7 @@ export function FormularioPerfume({
             accessibilityLabel="Marca"
             value={v.marca}
             onChangeText={(marca) => cambiar({ marca })}
-            editable={!fichaId || editando}
+            editable={!fichaCerrada}
             autoCapitalize="words"
             autoCorrect={false}
             spellCheck={false}
@@ -617,33 +628,38 @@ export function FormularioPerfume({
 
         {abrirConIa ? null : seccionIa}
 
-        <Seccion titulo="Notas" detalle="Varias a la vez separadas por comas">
-          {NIVELES.map(({ clave, titulo }) => (
-            <EditorNotas
-              key={clave}
-              titulo={titulo}
-              notas={v.notas.map((n, i) => ({ ...n, i })).filter((n) => n.nivel === clave)}
-              pendiente={pendientes[clave]}
-              conocidas={vocabulario.notas}
-              alEscribir={(t) => setPendientes((p) => ({ ...p, [clave]: t }))}
-              alAñadir={(t) => añadirNotas(clave, t)}
-              alQuitar={(i) => cambiar({ notas: v.notas.filter((_, j) => j !== i) })}
-            />
-          ))}
-        </Seccion>
+        {fichaCerrada ? null : (
+          <>
+            <Seccion titulo="Notas" detalle="Varias a la vez separadas por comas">
+              {NIVELES.map(({ clave, titulo }) => (
+                <EditorNotas
+                  key={clave}
+                  titulo={titulo}
+                  notas={v.notas.map((n, i) => ({ ...n, i })).filter((n) => n.nivel === clave)}
+                  pendiente={pendientes[clave]}
+                  conocidas={vocabulario.notas}
+                  alEscribir={(t) => setPendientes((p) => ({ ...p, [clave]: t }))}
+                  alAñadir={(t) => añadirNotas(clave, t)}
+                  alQuitar={(i) => cambiar({ notas: v.notas.filter((_, j) => j !== i) })}
+                />
+              ))}
+            </Seccion>
 
-        <Seccion titulo="Familias">
-          <FilaChips>
-            {familias.map((f) => (
-              <Chip
-                key={f.id}
-                titulo={f.nombre}
-                activo={v.familiaIds.includes(f.id)}
-                alPulsar={() => cambiar({ familiaIds: alternar(v.familiaIds, f.id) })}
-              />
-            ))}
-          </FilaChips>
-        </Seccion>
+            <Seccion titulo="Familias">
+              <FilaChips>
+                {familias.map((f) => (
+                  <Chip
+                    key={f.id}
+                    titulo={f.nombre}
+                    activo={v.familiaIds.includes(f.id)}
+                    alPulsar={() => cambiar({ familiaIds: alternar(v.familiaIds, f.id) })}
+                  />
+                ))}
+              </FilaChips>
+            </Seccion>
+
+          </>
+        )}
 
         <Seccion titulo="Estaciones" detalle="Mínimo una">
           <FilaChips>
@@ -739,17 +755,21 @@ export function FormularioPerfume({
             alCambiar={(estado) => cambiar({ estado })}
             etiquetaAccesible="Estado"
           />
-          <Text style={texto.tenue}>Concentración</Text>
-          <FilaChips>
-            {CONCENTRACIONES.map((c) => (
-              <Chip
-                key={c}
-                titulo={c}
-                activo={v.concentracion === c}
-                alPulsar={() => cambiar({ concentracion: v.concentracion === c ? '' : c })}
-              />
-            ))}
-          </FilaChips>
+          {fichaCerrada ? null : (
+            <>
+              <Text style={texto.tenue}>Concentración</Text>
+              <FilaChips>
+                {CONCENTRACIONES.map((c) => (
+                  <Chip
+                    key={c}
+                    titulo={c}
+                    activo={v.concentracion === c}
+                    alPulsar={() => cambiar({ concentracion: v.concentracion === c ? '' : c })}
+                  />
+                ))}
+              </FilaChips>
+            </>
+          )}
           <View style={{ flexDirection: 'row', gap: espacio.m }}>
             <View style={{ flex: 1 }}>
               <Campo
@@ -761,17 +781,18 @@ export function FormularioPerfume({
                 inputMode="numeric"
               />
             </View>
-            <View style={{ flex: 1 }}>
-              <Campo
-                etiqueta="Año"
-                accessibilityLabel="Año"
-                value={v.anioLanzamiento}
-                onChangeText={(t) => cambiar({ anioLanzamiento: t.replace(/\D/g, '').slice(0, 4) })}
-                keyboardType="number-pad"
-                inputMode="numeric"
-                editable={!fichaId || editando}
-              />
-            </View>
+            {fichaCerrada ? null : (
+              <View style={{ flex: 1 }}>
+                <Campo
+                  etiqueta="Año"
+                  accessibilityLabel="Año"
+                  value={v.anioLanzamiento}
+                  onChangeText={(t) => cambiar({ anioLanzamiento: t.replace(/\D/g, '').slice(0, 4) })}
+                  keyboardType="number-pad"
+                  inputMode="numeric"
+                />
+              </View>
+            )}
           </View>
           <View style={{ flexDirection: 'row', gap: espacio.m, alignItems: 'flex-end' }}>
             <View style={{ flex: 1 }}>

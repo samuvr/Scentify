@@ -1,6 +1,7 @@
 /** Seccion 4.3 — Ficha de perfume. */
 import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import { esAdmin } from '@/servicios/admin';
 import { usuarioActual } from '@/servicios/auth';
 import { fichaDePerfume, listarContextos, nombreDePerfume } from '@/servicios/consultas';
 import { BloquePromedios, DURACION_LEGIBLE, formatearFecha } from '@/componentes/BloquePromedios';
@@ -223,9 +224,11 @@ export default async function PaginaFicha({
             {ficha.contextos.map(nombreContexto).join(', ') || '—'}
           </p>
         </div>
-        <Link href={`/coleccion/${perfume.id}/editar?ia=1`} className="boton-secundario w-full text-sm">
-          Rehacer la ficha con IA
-        </Link>
+        {(await esAdmin(userId)) ? (
+          <Link href={`/coleccion/${perfume.id}/editar?ia=1`} className="boton-secundario w-full text-sm">
+            Rehacer la ficha con IA
+          </Link>
+        ) : null}
       </section>
 
       {perfume.notasPersonales ? (

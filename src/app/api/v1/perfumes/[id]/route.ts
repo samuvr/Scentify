@@ -2,8 +2,10 @@
  * Un perfume de la coleccion.
  *
  * GET → 200 { perfume, notas, familias, parecidos, contextos, estaciones,
- *             momentos, promedios, historial, compartidaCon, fotoUrl, propuestas }
- * PUT   { ...perfume }                         → 200 { id }   edicion completa, como el formulario
+ *             momentos, promedios, historial, compartidaCon, fotoUrl, propuestas,
+ *             fichaEditable }  (solo quien administra cambia lo comun)
+ * PUT   { ...perfume }                         → 200 { id }   edicion completa, como el formulario;
+ *       lo comun de la ficha se ignora si no se administra
  * PATCH { estado?, archivado?, decantGastado? } → 200 { id }   los cambios de un toque de la ficha
  *   estado: LO_TENGO | LO_TUVE (solo entre frascos); decantGastado: «¿Se ha acabado?».
  */
@@ -11,6 +13,7 @@ import { z } from 'zod';
 import { esquemaPerfume } from '@/dominio/esquemas';
 import { conSesion, cuerpo, ErrorApi, esquemaId, json, noEncontrado, validar } from '@/servicios/api-v1';
 import { fotoDePerfume } from '@/dominio/foto';
+import { esAdmin } from '@/servicios/admin';
 import { fichaDePerfume, nombreDePerfume } from '@/servicios/consultas';
 import { propuestasDeLaColeccion } from '@/servicios/recategorizacion';
 import { hoyIso } from '@/servicios/usos';
@@ -33,12 +36,13 @@ async function exigirPerfume(userId: string, id: string): Promise<string> {
 
 export const GET = conSesion<{ id: string }>(async ({ params, userId, zona }) => {
   const perfumeId = validar(esquemaId, params.id);
-  const [ficha, propuestas] = await Promise.all([
+  const [ficha, propuestas, fichaEditable] = await Promise.all([
     fichaDePerfume(userId, perfumeId),
     propuestasDeLaColeccion(userId, hoyIso(zona), perfumeId),
+    esAdmin(userId),
   ]);
   if (!ficha) noEncontrado('Ese perfume no está en tu colección.');
-  return json({ ...ficha, fotoUrl: fotoDePerfume(ficha.perfume, 'grande', 'app'), propuestas });
+  return json({ ...ficha, fotoUrl: fotoDePerfume(ficha.perfume, 'grande', 'app'), propuestas, fichaEditable });
 });
 
 export const PUT = conSesion<{ id: string }>(async ({ peticion, params, userId }) => {
