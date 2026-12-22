@@ -1,7 +1,13 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { Concentracion } from '@/dominio/ficha-por-prompt';
-import { buscarParecidos, puntuar, type FichaBuscable } from '@/dominio/parecido-catalogo';
+import {
+  buscarParecidos,
+  completarNombre,
+  conVersionPorColor,
+  puntuar,
+  type FichaBuscable,
+} from '@/dominio/parecido-catalogo';
 
 const DIR = new URL('../datos/catalogo/', import.meta.url);
 const CATALOGO: FichaBuscable[] = readdirSync(DIR)
@@ -82,5 +88,40 @@ describe('puntuar', () => {
     expect(
       puntuar({ nombre: 'Y', marca: 'YSL', concentracion: null }, ficha('Y', 'Yves Saint Laurent')).igual,
     ).toBe(true);
+  });
+});
+
+describe('versiones de una misma línea', () => {
+  const completar = (nombre: string, marca: string, etiqueta: string | null) =>
+    completarNombre({ nombre, marca, concentracion: null }, etiqueta, CATALOGO);
+
+  it('completa el nombre con la versión que dice la etiqueta', () => {
+    // Lo que devolvió de verdad un frasco de Yara Moi: nombre «Yara» y «Moi» en el texto.
+    const etiqueta = 'يارا YARA Lattafa Moi EAU DE PERFUME NATURAL SPRAY 2.0 FL.OZ 100 ML';
+    expect(completar('Yara', 'Lattafa', etiqueta)).toBe('Yara Moi');
+    expect(primero(completar('Yara', 'Lattafa', etiqueta), 'Lattafa', 'EDP')).toBe('Yara Moi|Lattafa|EDP');
+    expect(completar('Sauvage', 'Dior', 'SAUVAGE ELIXIR DIOR')).toBe('Sauvage Elixir');
+  });
+  it('sin una versión clara, lo deja como estaba', () => {
+    expect(completar('Yara', 'Lattafa', 'YARA Lattafa EAU DE PERFUME')).toBe('Yara');
+    expect(completar('Yara', 'Lattafa', null)).toBe('Yara');
+    expect(completar('Yara', 'Lattafa', 'YARA Moi Tous')).toBe('Yara');
+    expect(completar('Yara', 'Zara', 'YARA Moi')).toBe('Yara');
+    expect(completar('Yara Moi', 'Lattafa', 'YARA Moi Lattafa')).toBe('Yara Moi');
+  });
+  it('un nombre entero del catálogo, con su propia etiqueta, no cambia', () => {
+    const cambian = CATALOGO.filter(
+      (f) => completar(f.nombre, f.marca, `${f.nombre} ${f.marca} EAU DE PARFUM NATURAL SPRAY`) !== f.nombre,
+    );
+    expect(cambian.map((f) => f.nombre)).toEqual([]);
+  });
+  it('la versión que sugiere el color entra entre los tres primeros, y marcada', () => {
+    const c = (id: string) => ({ id, nombre: id, marca: 'X', concentracion: null, puntos: 1, igual: false });
+    const lista = ['a', 'b', 'c', 'd', 'e'].map(c);
+    const con = conVersionPorColor(lista, c('e'));
+    expect(con.map((x) => x.id)).toEqual(['a', 'b', 'e', 'c', 'd']);
+    expect(con.filter((x) => x.porColor).map((x) => x.id)).toEqual(['e']);
+    expect(conVersionPorColor(lista, c('b')).map((x) => x.id)).toEqual(['a', 'b', 'c', 'd', 'e']);
+    expect(conVersionPorColor(lista, undefined).some((x) => x.porColor)).toBe(false);
   });
 });

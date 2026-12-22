@@ -443,7 +443,9 @@ Con `SCENTIFY_IA=1` y las claves puestas, quien administra ve en «Añadir perfu
 «Nueva fragancia» dos cosas más; el resto sigue con el prompt para copiar y pegar.
 
 - **Hacer una foto** (o elegirla de la galería): Claude Haiku lee marca, nombre y concentración, y se enseñan hasta
-  tres fichas parecidas del catálogo. La foto (1.200 px) no se guarda.
+  tres fichas parecidas del catálogo, con su foto si la hay, y más versiones de la línea si
+  se piden. La versión («Moi» en un «Yara») se busca también en el texto pequeño y, si la
+  etiqueta no la dice, por el color del frasco, avisando. La foto (1.568 px) no se guarda.
 - **Buscar información con IA**: mira primero el catálogo y, si no está, Haiku busca en
   Google a través de Serper (6 búsquedas), abre hasta 3 páginas y rellena el formulario.
   Nada se guarda hasta confirmarlo; la ficha nueva entra en «Fichas por revisar» con su

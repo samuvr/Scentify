@@ -4,7 +4,11 @@ import { candidatosDelCatalogo } from '@/servicios/ia/catalogo';
 import { atender } from '../atender';
 
 export function POST(peticion: Request) {
-  return atender(peticion, esquemaBuscadoIa, async (userId, d) => ({
-    candidatos: await candidatosDelCatalogo(userId, { ...d, concentracion: d.concentracion ?? null }),
-  }));
+  return atender(peticion, esquemaBuscadoIa, async (userId, d) => {
+    const { candidatos } = await candidatosDelCatalogo(userId, {
+      ...d,
+      concentracion: d.concentracion ?? null,
+    });
+    return { candidatos };
+  });
 }

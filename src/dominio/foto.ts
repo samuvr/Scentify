@@ -20,8 +20,10 @@ export const MAXIMO_FOTO = 400_000;
 /**
  * La foto que lee la IA para reconocer el frasco. Aparte de la que se guarda:
  * hace falta mas detalle para leer la etiqueta, y esta no se guarda nunca.
+ * 1568 es lo maximo que mira Haiku: con 1200, una foto vertical del movil se
+ * queda en unos 550 px de ancho y la letra pequeña no se lee.
  */
-export const LADO_FOTO_IA = 1200;
+export const LADO_FOTO_IA = 1568;
 export const MAXIMO_FOTO_IA = 1_500_000;
 
 const DATA_URL = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+=*)$/;

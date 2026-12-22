@@ -21,7 +21,7 @@ const tokens = (entrada: number, salida: number, cacheLectura = 0, cacheEscritur
 });
 
 describe('lectura de la foto', () => {
-  const buena = { marca: 'Dior', nombre: ' Sauvage ', concentracion: 'EDT', texto: '', confianza: 'ALTA' };
+  const buena = { marca: 'Dior', nombre: ' Sauvage ', concentracion: 'EDT', texto: '', color: 'azul', versionPorColor: null, confianza: 'ALTA' };
   it('acepta la forma pedida y limpia los textos', () => {
     expect(leerLecturaFoto(JSON.stringify(buena))).toEqual({ ...buena, nombre: 'Sauvage', texto: null });
   });
