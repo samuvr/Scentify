@@ -10,6 +10,7 @@ import { INICIO } from '@/dominio/navegacion';
 import { registroAbierto, usuarioConCuenta } from '@/servicios/auth';
 import { FormularioRegistro } from './FormularioRegistro';
 import type { Metadata } from 'next';
+import { Logo } from '@/componentes/Logo';
 
 export const metadata: Metadata = { title: 'Crear cuenta' };
 
@@ -27,7 +28,9 @@ export default async function PaginaRegistro({
   return (
     <div className="space-y-6 pt-10">
       <header className="space-y-1 text-center">
-        <h1 className="font-display text-5xl font-semibold tracking-tight text-acento">Scentify</h1>
+        <h1>
+          <Logo className="mx-auto h-16 w-auto" />
+        </h1>
         <p className="text-sm text-texto-tenue">Crea tu cuenta</p>
       </header>
       {abierto ? (

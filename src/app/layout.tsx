@@ -21,6 +21,7 @@ export const metadata: Metadata = {
   title: { default: 'Scentify', template: '%s · Scentify' },
   description: 'Mi colección de perfumes',
   manifest: '/manifest.webmanifest',
+  icons: { icon: { url: '/favicon.svg', type: 'image/svg+xml' }, apple: '/icono-192.png' },
   appleWebApp: { capable: true, statusBarStyle: 'black-translucent', title: 'Scentify' },
 };
 
