@@ -48,9 +48,9 @@ describe('leerLote', () => {
     expect(r.errores.join('\n')).toMatch(/sin fuentes/);
   });
 
-  it('no admite Fragrantica como fuente', () => {
+  it('admite Fragrantica como fuente', () => {
     const r = leerLote(lote({ ...BASE, fuentes: ['https://www.fragrantica.es/perfume/x.html'] }));
-    expect(r.ok).toBe(false);
+    expect(r.ok).toBe(true);
   });
 
   it('detecta la misma ficha dos veces, pero no dos concentraciones', () => {

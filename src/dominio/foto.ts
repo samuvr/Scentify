@@ -17,6 +17,13 @@ export const LADO_FOTO = 600;
 /** Tope del data URL que se acepta. Un JPEG de 600 px ronda los 40-80 kB. */
 export const MAXIMO_FOTO = 400_000;
 
+/**
+ * La foto que lee la IA para reconocer el frasco. Aparte de la que se guarda:
+ * hace falta mas detalle para leer la etiqueta, y esta no se guarda nunca.
+ */
+export const LADO_FOTO_IA = 1200;
+export const MAXIMO_FOTO_IA = 1_500_000;
+
 const DATA_URL = /^data:(image\/(?:jpeg|png|webp));base64,([A-Za-z0-9+/]+=*)$/;
 
 /** El tipo y los bytes de un data URL de imagen, o null si no lo es. */

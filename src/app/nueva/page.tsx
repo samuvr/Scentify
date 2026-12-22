@@ -24,6 +24,7 @@ import {
   listarNotas,
   loQueTengoDeFicha,
 } from '@/servicios/consultas';
+import { opcionesIa } from '@/servicios/ia/config';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Nueva fragancia' };
@@ -41,7 +42,8 @@ export default async function PaginaNuevaFragancia({
   const previos = await searchParams;
   const fecha = previos.fecha && esFechaIso(previos.fecha) ? previos.fecha : undefined;
   const frasco = previos.tipo === 'frasco';
-  const [contextos, familias, notas, fichaDeLaUrl] = await Promise.all([
+  const [ia, contextos, familias, notas, fichaDeLaUrl] = await Promise.all([
+    opcionesIa(userId),
     listarContextos(userId),
     listarFamilias(),
     listarNotas(),
@@ -96,6 +98,7 @@ export default async function PaginaNuevaFragancia({
           contextos={contextos.map((c) => ({ id: c.id, nombre: c.nombre }))}
           familias={familias.map((f) => ({ id: f.id, slug: f.slug, nombre: f.nombre }))}
           notasConocidas={notas.map((n) => n.nombre)}
+          ia={ia}
           fichaCatalogo={fichaCatalogo}
         />
       )}

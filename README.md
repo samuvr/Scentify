@@ -437,6 +437,29 @@ ficha que nadie tiene (una prueba, un duplicado mal escrito) se puede borrar.
 La foto que se enseña de un frasco va por este orden: **la propia → la de la ficha →
 la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el hueco.
 
+### Alta con IA (en pruebas)
+
+Con `SCENTIFY_IA=1` y las claves puestas, quien administra ve en «Añadir perfume» y en
+«Nueva fragancia» dos cosas más; el resto sigue con el prompt para copiar y pegar.
+
+- **Hacer una foto**: Claude Haiku lee marca, nombre y concentración, y se enseñan hasta
+  tres fichas parecidas del catálogo. La foto (1.200 px) no se guarda.
+- **Buscar información con IA**: mira primero el catálogo y, si no está, Haiku busca en
+  Google a través de Serper (6 búsquedas), abre hasta 3 páginas y rellena el formulario.
+  Nada se guarda hasta confirmarlo; la ficha nueva entra en «Fichas por revisar» con su
+  resumen y sus fuentes.
+
+`/admin/prueba-ia` enseña el acierto, el coste y el tiempo de cada llamada, la proyección
+a 1.000 y 10.000 altas, el CSV y un comparador que genera la ficha de un perfume del
+catálogo sin guardarla. Cada llamada queda en la tabla `llamada_ia`, que también lleva el
+tope diario por persona (600 fotos y 300 fichas; el día cambia a medianoche de Madrid).
+
+El permiso está solo en `puedeUsarIa` (`src/servicios/ia/config.ts`) y los precios, en
+`src/dominio/coste-ia.ts`. Para llevarlo a otra pantalla basta con pasar
+`ia={await opcionesIa(userId)}` a `FormularioPerfume`. Antes de abrirlo a todos hay que
+contarlo en `/privacidad`: la foto y los nombres de los contextos van a Anthropic, y las
+búsquedas, a Serper.
+
 ### Nueva fragancia
 
 En Hoy (y en el calendario), «Nueva fragancia» abre `/nueva`: lo que te pones y aún

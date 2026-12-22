@@ -6,7 +6,7 @@
  * para validar antes de mandar.
  */
 import { z } from 'zod';
-import { MAXIMO_FOTO } from './foto';
+import { MAXIMO_FOTO_IA, MAXIMO_FOTO } from './foto';
 import { esquemaParecido, MAXIMO_PARECIDOS } from './parecidos';
 
 const esquemaEmail = z.string().trim().email('Ese correo no es válido.').max(200);
@@ -97,15 +97,46 @@ export const esquemaFoto = z
   .max(MAXIMO_FOTO, 'La foto es demasiado grande.')
   .regex(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/, 'La foto no es válida.');
 
+/** Una foto para que la IA lea la etiqueta (ver `reducirFotoParaIa`). */
+export const esquemaFotoIa = z.object({
+  foto: z
+    .string()
+    .max(MAXIMO_FOTO_IA, 'La foto es demasiado grande.')
+    .regex(/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/, 'La foto no es válida.'),
+});
+
+export const esquemaConcentracion = z.enum(['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO']);
+
+/** El perfume que se busca con IA, en el catalogo o en internet. */
+export const esquemaBuscadoIa = z.object({
+  nombre: z.string().trim().min(1, 'Escribe el nombre.').max(200),
+  marca: z.string().trim().min(1, 'Escribe la marca.').max(200),
+  concentracion: esquemaConcentracion.nullable().optional(),
+});
+
+export const esquemaFichaIa = esquemaBuscadoIa.extend({
+  origen: z.enum(['FOTO', 'FORMULARIO']),
+});
+
+/** Lo que marca quien prueba. Solo se guarda lo que venga. */
+export const esquemaMarcaIa = z
+  .object({
+    id: z.string().uuid(),
+    aciertoMarca: z.boolean().nullable().optional(),
+    aciertoNombre: z.boolean().nullable().optional(),
+    aciertoConcentracion: z.boolean().nullable().optional(),
+    enCandidatos: z.boolean().nullable().optional(),
+    valoracion: z.enum(['BUENA', 'CON_FALLOS', 'MALA']).nullable().optional(),
+    nota: z.string().trim().max(1000).nullable().optional(),
+  })
+  .strict();
+
 export const esquemaPerfume = z.object({
   /** Ficha del catalogo elegida al dar de alta, si se ha elegido una. */
   fichaId: z.string().uuid().nullable().optional(),
   nombre: z.string().min(1).max(200),
   marca: z.string().min(1).max(200),
-  concentracion: z
-    .enum(['EDC', 'EDT', 'EDP', 'EXTRAIT', 'PARFUM', 'ACEITE', 'OTRO'])
-    .nullable()
-    .optional(),
+  concentracion: esquemaConcentracion.nullable().optional(),
   anioLanzamiento: z.coerce.number().int().min(1700).max(2200).nullable().optional(),
   volumenMl: z.coerce.number().int().positive().nullable().optional(),
   fechaCompra: z
@@ -138,6 +169,17 @@ export const esquemaPerfume = z.object({
         ? { leidosEn: new Date().toISOString(), perfumes: analisis.data }
         : undefined;
     }),
+  /**
+   * Lo que trae la busqueda con IA. Solo se guardan si quien da de alta
+   * administra, y tampoco bloquean nunca un alta.
+   */
+  resumen: z.string().trim().min(1).max(1000).optional().catch(undefined),
+  fuentes: z
+    .array(z.string().url().regex(/^https?:/).max(500))
+    .min(1)
+    .max(10)
+    .optional()
+    .catch(undefined),
   notas: z.array(
     z.object({
       nombre: z.string().min(1).max(80),
@@ -175,6 +217,8 @@ export const esquemaFichaNueva = esquemaPerfume
     anioLanzamiento: true,
     fragranticaUrl: true,
     parecidos: true,
+    resumen: true,
+    fuentes: true,
     notas: true,
     familiaIds: true,
     estaciones: true,

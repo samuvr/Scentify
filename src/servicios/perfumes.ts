@@ -58,6 +58,9 @@ export interface DatosPerfume {
    * trae) no borra el de una lectura anterior.
    */
   parecidos?: ParecidosLeidos | null;
+  /** De la busqueda con IA. Solo se guardan si quien da de alta administra. */
+  resumen?: string;
+  fuentes?: string[];
   notas: NotaDeEntrada[];
   familiaIds: string[];
   contextoIds: string[];
@@ -76,6 +79,8 @@ export type DatosFicha = Pick<
   | 'anioLanzamiento'
   | 'fragranticaUrl'
   | 'parecidos'
+  | 'resumen'
+  | 'fuentes'
   | 'notas'
   | 'familiaIds'
 > & {
@@ -169,6 +174,8 @@ function camposFicha(datos: DatosFicha) {
     fragranticaUrl: datos.fragranticaUrl ?? null,
     // undefined y no null: drizzle no incluye la columna y lo que hubiera sigue.
     parecidos: datos.parecidos ?? undefined,
+    resumen: datos.resumen || undefined,
+    fuentes: datos.fuentes?.length ? datos.fuentes : undefined,
     estacionesSugeridas: datos.estacionesSugeridas?.length ? datos.estacionesSugeridas : undefined,
     momentosSugeridos: datos.momentosSugeridos?.length ? datos.momentosSugeridos : undefined,
   };
@@ -267,8 +274,15 @@ async function completarFicha(userId: string, fichaId: string, datos: DatosFicha
       .where(eq(schema.ficha.id, fichaId));
     if (!ficha || ficha.revisadaEn || ficha.deCatalogo) return;
   }
-  const { anioLanzamiento, fragranticaUrl, parecidos, estacionesSugeridas, momentosSugeridos } =
-    camposFicha(datos);
+  const {
+    anioLanzamiento,
+    fragranticaUrl,
+    parecidos,
+    resumen,
+    fuentes,
+    estacionesSugeridas,
+    momentosSugeridos,
+  } = camposFicha(datos);
   await db
     .update(schema.ficha)
     .set({
@@ -281,6 +295,18 @@ async function completarFicha(userId: string, fichaId: string, datos: DatosFicha
       .update(schema.ficha)
       .set({ parecidos })
       .where(and(eq(schema.ficha.id, fichaId), isNull(schema.ficha.parecidos)));
+  }
+  if (resumen) {
+    await db
+      .update(schema.ficha)
+      .set({ resumen })
+      .where(and(eq(schema.ficha.id, fichaId), isNull(schema.ficha.resumen)));
+  }
+  if (fuentes) {
+    await db
+      .update(schema.ficha)
+      .set({ fuentes })
+      .where(and(eq(schema.ficha.id, fichaId), isNull(schema.ficha.fuentes)));
   }
   if (estacionesSugeridas) {
     await db
@@ -382,7 +408,12 @@ async function sobrescribirFicha(fichaId: string, datos: DatosFicha): Promise<st
  * Busca la ficha por su clave y, si no existe, la crea. Si existe solo rellena
  * lo que le falte. Es la via del alta.
  */
-export async function resolverFicha(userId: string, datos: DatosFicha): Promise<string> {
+export async function resolverFicha(userId: string, entrada: DatosFicha): Promise<string> {
+  // El resumen y las fuentes los ven todos: de momento solo los pone quien
+  // administra, que es quien tiene la busqueda con IA.
+  const datos = (await esAdmin(userId))
+    ? entrada
+    : { ...entrada, resumen: undefined, fuentes: undefined };
   const existente = await fichaConLaMismaClave(datos);
   if (existente) {
     await completarFicha(userId, existente, datos);
@@ -413,7 +444,7 @@ export async function resolverFicha(userId: string, datos: DatosFicha): Promise<
  */
 export async function editarFicha(
   fichaId: string,
-  datos: Omit<DatosFicha, 'fragranticaUrl' | 'parecidos'>,
+  datos: Omit<DatosFicha, 'fragranticaUrl' | 'parecidos' | 'resumen' | 'fuentes'>,
 ): Promise<'guardada' | 'ya-existe' | 'no-existe'> {
   const [actual] = await crearDb()
     .select({ fragranticaUrl: schema.ficha.fragranticaUrl })

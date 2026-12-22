@@ -295,6 +295,13 @@
       "when": 1797957950294,
       "tag": "0041_wishlist_con_ficha_y_ajuste_global",
       "breakpoints": true
+    },
+    {
+      "idx": 42,
+      "version": "7",
+      "when": 1797960568243,
+      "tag": "0042_llamada_ia",
+      "breakpoints": true
     }
   ]
 }

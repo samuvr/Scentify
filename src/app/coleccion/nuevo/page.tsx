@@ -17,6 +17,7 @@ import {
   listarNotas,
   miFrascoDeFicha,
 } from '@/servicios/consultas';
+import { opcionesIa } from '@/servicios/ia/config';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Añadir perfume' };
@@ -43,7 +44,8 @@ export default async function PaginaNuevoPerfume({
   if (!userId) redirect('/login');
 
   const previos = await searchParams;
-  const [contextos, familias, notas, fichaDeLaUrl] = await Promise.all([
+  const [ia, contextos, familias, notas, fichaDeLaUrl] = await Promise.all([
+    opcionesIa(userId),
     listarContextos(userId),
     listarFamilias(),
     listarNotas(),
@@ -115,6 +117,7 @@ export default async function PaginaNuevoPerfume({
         notasConocidas={notas.map((n) => n.nombre)}
         respuestaInicial={previos.respuesta}
         fichaCatalogo={miFrasco ? null : fichaCatalogo}
+        ia={ia}
         deseoId={esUuid(previos.deseo) ? previos.deseo : undefined}
       />
     </div>

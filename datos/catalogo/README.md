@@ -19,13 +19,14 @@ nunca se tocan: solo se les rellenan las sugerencias que les falten.
 ## De dónde salen los datos
 
 - **Notas, año y concentración**: lo que publican la marca y las tiendas
-  (web oficial, Sephora, Douglas, Notino, El Corte Inglés, Nordstrom…). Son
-  datos objetivos y se repiten en todas partes.
+  (web oficial, Sephora, Douglas, Notino, El Corte Inglés, Nordstrom…), y
+  también Fragrantica. Son datos objetivos y se repiten en todas partes; si se
+  contradicen, manda la marca.
 - **Familias, estaciones y momento**: deducidos de las notas y del carácter
   del perfume, con criterio propio.
 - **Resumen**: dos o tres frases escritas aquí, nunca copiadas de otra web.
-- **Nunca de Fragrantica**: ni como fuente ni sus votos, acordes, textos o
-  fotos. El validador rechaza una ficha que la cite.
+- **De Fragrantica, solo los datos** (notas, año y concentración), citándola en
+  `fuentes`. Sus votos, textos y fotos no se copian.
 
 ## Formato de cada ficha
 
@@ -61,7 +62,7 @@ Reglas (las comprueba el validador):
   floral, gourmand, fougere, chipre, almizclado, atalcado, afrutado, verde,
   resinoso, tabaco, dulce, mineral, fresco, fresco-especiado, calido-especiado.
 - `estaciones`: PRIMAVERA, VERANO, OTONO, INVIERNO. `momentos`: DIA, NOCHE.
-- `fuentes`: al menos una URL, y ninguna de Fragrantica.
+- `fuentes`: al menos una URL.
 
 ### Vocabulario de notas
 
