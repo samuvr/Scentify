@@ -6,6 +6,7 @@ import { and, desc, eq, sql } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
 import type { Consumo } from '@/dominio/coste-ia';
 import type { LlamadaIa, ValoracionFicha } from '@/dominio/estadisticas-ia';
+import type { FichaDePrompt } from '@/dominio/ficha-por-prompt';
 import { configIa, ErrorIa } from './config';
 
 const t = schema.llamadaIa;
@@ -95,6 +96,21 @@ export async function marcarLlamada(
     .where(eq(t.id, id))
     .returning({ id: t.id });
   return filas.length > 0;
+}
+
+/** La ficha que genero una comparacion terminada, o null. */
+export async function fichaDeComparacion(id: string) {
+  const [fila] = await crearDb()
+    .select({
+      nombre: t.nombre,
+      marca: t.marca,
+      concentracion: t.concentracion,
+      resultado: t.resultado,
+    })
+    .from(t)
+    .where(and(eq(t.id, id), eq(t.origen, 'COMPARACION'), eq(t.estado, 'OK')));
+  if (!fila?.resultado) return null;
+  return { ...fila, ficha: fila.resultado as Omit<FichaDePrompt, 'contextoIds'> };
 }
 
 /** Todas las llamadas de la prueba, de la mas reciente, sin el resultado entero. */

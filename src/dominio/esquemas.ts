@@ -131,6 +131,16 @@ export const esquemaMarcaIa = z
   })
   .strict();
 
+/** Lo que se puede pasar a una ficha del catalogo desde una comparacion. */
+export const CAMPOS_DE_IA = ['notas', 'anio', 'familias', 'resumen'] as const;
+export type CampoDeIa = (typeof CAMPOS_DE_IA)[number];
+
+export const esquemaUsarIa = z.object({
+  fichaId: z.string().uuid(),
+  llamadaId: z.string().uuid(),
+  campos: z.array(z.enum(CAMPOS_DE_IA)).min(1),
+});
+
 export const esquemaPerfume = z.object({
   /** Ficha del catalogo elegida al dar de alta, si se ha elegido una. */
   fichaId: z.string().uuid().nullable().optional(),

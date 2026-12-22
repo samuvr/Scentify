@@ -21,13 +21,15 @@ import {
   type Concentracion,
   type FichaDePrompt,
 } from '@/dominio/ficha-por-prompt';
+import type { CampoDeIa } from '@/dominio/esquemas';
 import { normalizar } from '@/dominio/texto';
 import { fichaParaRevisar } from '../admin';
 import { listarContextos, listarFamilias } from '../consultas';
+import { editarFicha } from '../perfumes';
 import { buscarEnInternet, BusquedaFallida } from './buscador-web';
 import { clienteClaude, comoErrorIa, errorDeParada, textoDe, tokensDe } from './claude';
 import { configIa, ErrorIa, exigirIa } from './config';
-import { cerrarLlamada, reservarLlamada } from './registro';
+import { cerrarLlamada, fichaDeComparacion, reservarLlamada } from './registro';
 
 /** Por debajo de los 300 s de la ruta, para que de tiempo a apuntar el fallo. */
 const PLAZO_MS = 240_000;
@@ -124,6 +126,7 @@ export async function compararConCatalogo(userId: string, fichaId: string) {
   const nombreDe = new Map(familias.map((f) => [f.id, f.nombre]));
   return {
     llamadaId,
+    fichaId,
     existente: {
       nombre: existente.nombre,
       marca: existente.marca,
@@ -148,6 +151,55 @@ export async function compararConCatalogo(userId: string, fichaId: string) {
 }
 
 export type Comparacion = Awaited<ReturnType<typeof compararConCatalogo>>;
+
+/**
+ * Pasa a la ficha del catalogo lo elegido de una comparacion. Sale de lo que
+ * quedo registrado, no de lo que mande el navegador, y lo que la IA no
+ * encontro no borra lo que hubiera. Quien llama comprueba el permiso.
+ */
+export async function usarComparacion(
+  fichaId: string,
+  llamadaId: string,
+  campos: CampoDeIa[],
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const [actual, generada] = await Promise.all([
+    fichaParaRevisar(fichaId),
+    fichaDeComparacion(llamadaId),
+  ]);
+  if (!actual) return { ok: false, error: 'Esa ficha ya no existe.' };
+  if (
+    !generada ||
+    generada.nombre !== actual.nombre ||
+    generada.marca !== actual.marca ||
+    generada.concentracion !== actual.concentracion
+  ) {
+    return { ok: false, error: 'Esta comparación no es de esa ficha. Vuelve a generarla.' };
+  }
+  const { ficha } = generada;
+  const usa = (campo: CampoDeIa) => campos.includes(campo);
+  const resultado = await editarFicha(fichaId, {
+    nombre: actual.nombre,
+    marca: actual.marca,
+    concentracion: actual.concentracion,
+    anioLanzamiento: (usa('anio') ? ficha.anio : null) ?? actual.anioLanzamiento,
+    notas: (usa('notas') && ficha.notas.length > 0 ? ficha.notas : actual.notas).map(
+      (n, orden) => ({ ...n, orden }),
+    ),
+    familiaIds: usa('familias') && ficha.familiaIds.length > 0 ? ficha.familiaIds : actual.familiaIds,
+    // Van juntos: unas fuentes que no son las del resumen confundirian.
+    ...(usa('resumen') && ficha.resumen
+      ? { resumen: ficha.resumen, fuentes: ficha.fuentes }
+      : {}),
+  });
+  if (resultado === 'guardada') return { ok: true };
+  return {
+    ok: false,
+    error:
+      resultado === 'no-existe'
+        ? 'Esa ficha ya no existe.'
+        : 'Ya hay otra ficha con ese nombre, marca y concentración.',
+  };
+}
 
 /** Las variantes de origen, como la nota base; y sin repetir dentro de un nivel. */
 function notasBase(notas: FichaDePrompt['notas']): FichaDePrompt['notas'] {

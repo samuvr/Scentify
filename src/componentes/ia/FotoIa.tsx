@@ -27,13 +27,15 @@ export function FotoIa({
   /** No esta en el catalogo: lo leido va al formulario. */
   ninguno: (lectura: LecturaFoto) => void;
 }) {
-  const entrada = useRef<HTMLInputElement>(null);
+  const camara = useRef<HTMLInputElement>(null);
+  const galeria = useRef<HTMLInputElement>(null);
   const [estado, setEstado] = useState<'nada' | 'preparando' | 'leyendo'>('nada');
   const [error, setError] = useState<string | null>(null);
   const [leida, setLeida] = useState<FotoLeida | null>(null);
   const [descartados, setDescartados] = useState(false);
 
-  async function elegida(archivo: File | undefined) {
+  async function elegida(entrada: HTMLInputElement) {
+    const archivo = entrada.files?.[0];
     if (!archivo) return;
     setError(null);
     setLeida(null);
@@ -53,34 +55,45 @@ export function FotoIa({
       setError((e as Error).message);
     } finally {
       setEstado('nada');
-      if (entrada.current) entrada.current.value = '';
+      // Para poder repetir con la misma foto.
+      entrada.value = '';
     }
   }
 
   const l = leida?.lectura;
   return (
     <div className="tarjeta space-y-3">
-      <button
-        type="button"
-        disabled={estado !== 'nada'}
-        onClick={() => entrada.current?.click()}
-        className="boton-secundario w-full"
-      >
-        {estado === 'preparando'
-          ? 'Preparando la foto…'
-          : estado === 'leyendo'
-            ? 'Leyendo la etiqueta…'
-            : leida
-              ? 'Hacer otra foto'
-              : 'Hacer una foto'}
-      </button>
+      {estado === 'nada' ? (
+        <div className="grid grid-cols-2 gap-2">
+          <button type="button" onClick={() => camara.current?.click()} className="boton-secundario">
+            {leida ? 'Hacer otra foto' : 'Hacer una foto'}
+          </button>
+          <button type="button" onClick={() => galeria.current?.click()} className="boton-secundario">
+            Elegir de la galería
+          </button>
+        </div>
+      ) : (
+        <button type="button" disabled className="boton-secundario w-full">
+          {estado === 'preparando' ? 'Preparando la foto…' : 'Leyendo la etiqueta…'}
+        </button>
+      )}
+      {/* Dos entradas: sin `capture`, muchos moviles van directos a la galeria. */}
       <input
-        ref={entrada}
+        ref={camara}
+        type="file"
+        accept="image/*"
+        capture="environment"
+        aria-label="Hacer una foto del frasco"
+        className="hidden"
+        onChange={(e) => void elegida(e.target)}
+      />
+      <input
+        ref={galeria}
         type="file"
         accept="image/*"
         aria-label="Foto del frasco"
         className="hidden"
-        onChange={(e) => void elegida(e.target.files?.[0])}
+        onChange={(e) => void elegida(e.target)}
       />
       {!leida && !error ? (
         <p className="text-sm text-texto-tenue">
