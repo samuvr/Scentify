@@ -143,7 +143,7 @@ export function AvisosDiarios({
     return (
       <p className="text-sm text-texto-tenue">
         Este navegador no admite avisos. En iPhone hay que instalar la app en la pantalla de inicio
-        primero (Compartir → Añadir a pantalla de inicio) y abrirla desde ahí.
+        primero (Compartir → Añadir a pantalla de inicio) y abrirla desde ahí. En «Tú» tienes los pasos.
       </p>
     );
   }
@@ -173,12 +173,15 @@ export function AvisosDiarios({
         aria-checked={enEste}
         disabled={ocupado}
         onClick={enEste ? desactivar : activar}
-        className="opcion w-full justify-between"
+        className="fila-toque justify-between rounded-xl bg-superficie"
       >
-        Recordarme por la noche
-        <span className={enEste ? 'text-id-total' : 'text-texto-tenue'}>
-          {ocupado ? '…' : enEste ? 'Activo en este móvil' : 'Desactivado'}
+        <span>
+          Recordarme por la noche
+          <span className="block text-sm text-texto-tenue">
+            {ocupado ? 'Un momento…' : enEste ? 'Activo en este móvil' : 'Desactivado'}
+          </span>
         </span>
+        <span className="interruptor" data-activo={enEste} aria-hidden="true" />
       </button>
       {activo && !suscrito ? (
         <p className="aviso-atencion">
@@ -187,7 +190,8 @@ export function AvisosDiarios({
         </p>
       ) : null}
 
-      <label className="flex items-center gap-3 text-sm">
+      <label className="fila-interruptor rounded-xl bg-superficie px-4 py-3">
+        Pregúntame qué tal (duración y valoración) si ya he registrado algo
         <input
           type="checkbox"
           checked={cierre}
@@ -196,9 +200,7 @@ export function AvisosDiarios({
             setCierre(e.target.checked);
             cambiar({ cierre: e.target.checked });
           }}
-          className="h-5 w-5"
         />
-        Pregúntame qué tal (duración y valoración) si ya he registrado algo
       </label>
 
       <details className="text-sm">

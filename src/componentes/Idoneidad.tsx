@@ -21,7 +21,7 @@ export function InsigniaIdoneidad({ pct }: { pct: number }) {
   const { etiqueta, clase } = ESTILO[(pct as PorcentajeIdoneidad) ?? 0] ?? ESTILO[0];
   return (
     // Informativa: tinte de fondo y sin borde, para que no parezca un boton.
-    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap px-2.5 py-1 text-sm font-semibold ${clase}`}>
+    <span className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-sm font-semibold ${clase}`}>
       {pct}% · {etiqueta}
     </span>
   );

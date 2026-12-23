@@ -46,8 +46,10 @@
  * v17: logo nuevo. Cambian icono.svg y los PNG.
  * v18: entrar con Google, el tutorial y la administracion (que enseña correos
  *     de otras personas) van siempre a la red y no se guardan.
+ * v19: la web estrena navegacion (cinco pestañas): fuera las pantallas guardadas
+ *     con la barra de antes. Wishlist y Tú tambien abren sin conexion.
  */
-const VERSION = 'v18';
+const VERSION = 'v19';
 const CACHE_ARMAZON = `scentify-armazon-${VERSION}`;
 const CACHE_DATOS = `scentify-datos-${VERSION}`;
 const ETIQUETA_SYNC = 'sincronizar-usos';
@@ -56,7 +58,7 @@ const BD = 'scentify';
 const ALMACEN = 'usos-pendientes';
 
 /** Lo minimo para que la app arranque estando sin conexion. */
-const ARMAZON = ['/', '/coleccion', '/recomendacion', '/sin-conexion', '/manifest.webmanifest', '/icono.svg'];
+const ARMAZON = ['/', '/coleccion', '/recomendacion', '/mas/wishlist', '/mas', '/sin-conexion', '/manifest.webmanifest', '/icono.svg'];
 
 /** Lo que no lleva datos de nadie y se conserva al cerrar sesion. */
 const SIN_DATOS = ['/sin-conexion', '/manifest.webmanifest'];

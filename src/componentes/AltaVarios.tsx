@@ -477,7 +477,7 @@ export function AltaVarios({
           </li>
         ))}
       </ul>
-      <div className="sticky bottom-[calc(4.5rem+env(safe-area-inset-bottom))] space-y-2">
+      <div className="barra-accion space-y-2">
         {incompletas > 0 ? (
           <p className="aviso-atencion">
             {incompletas === 1

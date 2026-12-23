@@ -1,6 +1,7 @@
 /** Seccion 8 — Estadisticas. */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import { listarContextos } from '@/servicios/consultas';
 import { calcularEstadisticas } from '@/servicios/estadisticas';
@@ -80,7 +81,7 @@ export default async function PaginaEstadisticas({
 
   return (
     <div className="space-y-6">
-      <h1 className="titulo">Estadísticas</h1>
+      <Cabecera titulo="Estadísticas" volver="/mas" />
 
       <SelectorPeriodo
         periodo={periodo}
@@ -124,7 +125,7 @@ export default async function PaginaEstadisticas({
           {datos.masFallados.length > 0 ? (
             <>
               <h3 className="subtitulo pt-1">Los que más la bajan</h3>
-              <ul className="space-y-1">
+              <ul className="grupo">
                 {datos.masFallados.map((fila) => (
                   <li key={fila.id}>
                     <Link href={`/coleccion/${fila.id}`} className="fila-toque justify-between">
@@ -164,7 +165,7 @@ export default async function PaginaEstadisticas({
         {datos.ranking.length === 0 ? (
           <p className="text-sm text-texto-tenue">Sin registros en el periodo.</p>
         ) : (
-          <ul className="space-y-1">
+          <ul className="grupo">
             {datos.ranking.slice(0, 15).map((fila, i) => (
               <li key={fila.id}>
                 <Link href={`/coleccion/${fila.id}`} className="fila-toque justify-between">
@@ -185,7 +186,7 @@ export default async function PaginaEstadisticas({
         <h2 className="subtitulo">
           Sin usar {filtroLegible ? `${filtroLegible} ` : ''}en el periodo ({datos.sinUsar.length})
         </h2>
-        <ul className="space-y-1">
+        <ul className="grupo">
           {datos.sinUsar.slice(0, 20).map((fila) => (
             <li key={fila.id}>
               <Link href={`/coleccion/${fila.id}`} className="fila-toque justify-between">
@@ -220,20 +221,20 @@ export default async function PaginaEstadisticas({
       <section className="space-y-3">
         <h2 className="subtitulo">Promedios de aplicación</h2>
         <dl className="grid grid-cols-3 gap-2 text-sm">
-          <div className="bg-superficie-alta px-3 py-2">
-            <dt className="text-xs uppercase text-texto-tenue">Sprays</dt>
+          <div className="rounded-lg bg-superficie px-3 py-2">
+            <dt className="text-xs text-texto-tenue">Sprays</dt>
             <dd className="font-semibold">{datos.promedios.spraysMedios ?? '—'}</dd>
           </div>
-          <div className="bg-superficie-alta px-3 py-2">
-            <dt className="text-xs uppercase text-texto-tenue">Duración</dt>
+          <div className="rounded-lg bg-superficie px-3 py-2">
+            <dt className="text-xs text-texto-tenue">Duración</dt>
             <dd className="font-semibold">
               {datos.promedios.duracionMasFrecuente
                 ? DURACION_LEGIBLE[datos.promedios.duracionMasFrecuente]
                 : '—'}
             </dd>
           </div>
-          <div className="bg-superficie-alta px-3 py-2">
-            <dt className="text-xs uppercase text-texto-tenue">Valoración</dt>
+          <div className="rounded-lg bg-superficie px-3 py-2">
+            <dt className="text-xs text-texto-tenue">Valoración</dt>
             <dd className="font-semibold">{datos.promedios.valoracionMedia ?? '—'}</dd>
           </div>
         </dl>

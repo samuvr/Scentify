@@ -1,5 +1,6 @@
 /** Seccion 9 — Datos: exportar la coleccion y los usos, y el JSON para IA. */
 import { redirect } from 'next/navigation';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import type { Metadata } from 'next';
 
@@ -13,7 +14,7 @@ export default async function PaginaDatos() {
 
   return (
     <div className="space-y-5">
-      <h1 className="titulo">Datos</h1>
+      <Cabecera titulo="Tus datos" volver="/mas" />
 
       <section className="tarjeta space-y-2">
         <h2 className="font-semibold">Exportar</h2>

@@ -9,6 +9,7 @@
  * Si no hay red o el navegador no tiene push, se cierra la sesion igual.
  */
 import { useTransition } from 'react';
+import { confirmar } from './Menu';
 import { accionCerrarSesion } from '@/app/acciones';
 
 async function darDeBajaAvisos(): Promise<void> {
@@ -26,18 +27,23 @@ async function darDeBajaAvisos(): Promise<void> {
 
 export function BotonCerrarSesion() {
   const [saliendo, iniciar] = useTransition();
+
+  async function salir() {
+    if (!(await confirmar({ titulo: '¿Cerrar la sesión en este dispositivo?', boton: 'Cerrar sesión' }))) return;
+    iniciar(async () => {
+      await darDeBajaAvisos().catch(() => undefined);
+      await accionCerrarSesion();
+    });
+  }
+
   return (
-    <form
-      action={() =>
-        iniciar(async () => {
-          await darDeBajaAvisos().catch(() => undefined);
-          await accionCerrarSesion();
-        })
-      }
+    <button
+      type="button"
+      className="fila-toque justify-center rounded-xl bg-superficie text-id-nula"
+      disabled={saliendo}
+      onClick={() => void salir()}
     >
-      <button type="submit" className="boton-secundario w-full" disabled={saliendo}>
-        {saliendo ? 'Cerrando sesión…' : 'Cerrar sesión'}
-      </button>
-    </form>
+      {saliendo ? 'Cerrando sesión…' : 'Cerrar sesión'}
+    </button>
   );
 }

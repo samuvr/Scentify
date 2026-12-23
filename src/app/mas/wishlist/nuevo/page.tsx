@@ -13,6 +13,7 @@ import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { fotoDeFicha } from '@/dominio/foto';
 import { esUuid } from '@/dominio/navegacion';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import { fichaParaAlta, listarContextos, miFrascoDeFicha } from '@/servicios/consultas';
 import { valorarFicha } from '@/servicios/valorar-ficha';
@@ -71,7 +72,7 @@ export default async function PaginaDeseo({
 
   return (
     <div className="space-y-5">
-      <h1 className="titulo">{deseo ? 'Editar deseo' : 'Añadir a la wishlist'}</h1>
+      <Cabecera titulo={deseo ? 'Editar deseo' : 'Añadir deseo'} tarea volver="/mas/wishlist" />
 
       {ficha ? (
         <>
@@ -127,9 +128,6 @@ export default async function PaginaDeseo({
           />
         </>
       )}
-      <Link href="/mas/wishlist" className="block text-center text-sm underline">
-        Volver a la wishlist
-      </Link>
     </div>
   );
 }

@@ -13,6 +13,7 @@ import { redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import { VALORES_VACIOS } from '@/componentes/valores-perfume';
 import { esUuid } from '@/dominio/navegacion';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import {
   fichaParaAlta,
@@ -61,13 +62,14 @@ export default async function PaginaEvaluar({
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="titulo">¿Merece la pena?</h1>
-        <p className="text-sm text-texto-tenue">
-          Rellena la ficha con IA y marca para qué lo usarías. Te digo si llena huecos de tu
-          colección o cae donde ya vas servido. No se guarda nada hasta que lo compres.
-        </p>
-      </header>
+      <Cabecera
+        titulo="¿Merece la pena?"
+        volver="/mas/wishlist"
+        descripcion={
+          <>Rellena la ficha con IA y marca para qué lo usarías. Te digo si llena huecos de tu
+          colección o cae donde ya vas servido. No se guarda nada hasta que lo compres.</>
+        }
+      />
       {miFrasco ? (
         <p className="aviso-atencion">
           Este perfume ya está en tu colección.{' '}
@@ -80,8 +82,8 @@ export default async function PaginaEvaluar({
         <p className="aviso-atencion">
           Ninguno de tus contextos tiene dicho cuántas veces lo usas a la semana, y sin eso no se
           puede valorar.{' '}
-          <Link href="/mas/configuracion" className="underline">
-            Ponlo en Configuración
+          <Link href="/mas/contextos" className="underline">
+            Ponlo en Contextos
           </Link>
         </p>
       ) : null}

@@ -10,7 +10,8 @@ import { accionArchivar, accionCambiarEstado, accionMarcarDecant } from '@/app/a
 import { CompletarUso } from '@/componentes/CompletarUso';
 import { Parecidos } from '@/componentes/Parecidos';
 import { PropuestasMarcas } from '@/componentes/PropuestasMarcas';
-import { VolverAColeccion } from '@/componentes/VolverAColeccion';
+import { Cabecera } from '@/componentes/Cabecera';
+import { AccionCabecera } from '@/componentes/AccionCabecera';
 import { FotoFrasco } from '@/componentes/FotoFrasco';
 import { fotoDePerfume } from '@/dominio/foto';
 import { propuestasDeLaColeccion } from '@/servicios/recategorizacion';
@@ -79,8 +80,12 @@ export default async function PaginaFicha({
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <VolverAColeccion />
+      <Cabecera
+        titulo={perfume.nombre}
+        volver="/coleccion"
+        acciones={<AccionCabecera href={`/coleccion/${perfume.id}/editar`} icono="editar" etiqueta="Editar" />}
+      />
+      <div className="!mt-3 space-y-4">
         {guardado ? (
           <p className="aviso-hecho" role="status">
             {guardado === 'deseo'
@@ -88,31 +93,22 @@ export default async function PaginaFicha({
               : 'Cambios guardados.'}
           </p>
         ) : null}
-        <div className="flex items-start gap-4">
+        <div className="flex items-center gap-4">
           {/* Sin ninguna foto, un hueco vacio tan grande sobra. */}
           {foto ? <FotoFrasco src={foto} className="h-32 w-24" /> : null}
-          <div className="min-w-0 flex-1">
-            <h1 className="titulo">{perfume.nombre}</h1>
+          <div className="min-w-0 flex-1 space-y-2">
             <p className="text-texto-tenue">
               {perfume.marca}
               {perfume.concentracion ? ` · ${perfume.concentracion}` : ''}
               {perfume.anioLanzamiento ? ` · ${perfume.anioLanzamiento}` : ''}
             </p>
+            <div className="flex flex-wrap gap-2">
+              <span className="etiqueta">{ESTADO_LEGIBLE[perfume.estado]}</span>
+              {perfume.volumenMl ? <span className="etiqueta">{perfume.volumenMl} ml</span> : null}
+              {perfume.valoracion ? <span className="etiqueta">★ {perfume.valoracion}/5</span> : null}
+              {perfume.archivado ? <span className="etiqueta">Archivado</span> : null}
+            </div>
           </div>
-          <Link
-            href={`/coleccion/${perfume.id}/editar`}
-            className="boton-secundario shrink-0 px-4 text-sm"
-          >
-            Editar
-          </Link>
-        </div>
-        <div className="flex flex-wrap gap-2 text-sm">
-          <span className="etiqueta">
-            {ESTADO_LEGIBLE[perfume.estado]}
-          </span>
-          {perfume.volumenMl ? <span className="etiqueta">{perfume.volumenMl} ml</span> : null}
-          {perfume.valoracion ? <span className="etiqueta">{perfume.valoracion}/5</span> : null}
-          {perfume.archivado ? <span className="etiqueta text-texto-tenue">Archivado</span> : null}
         </div>
         {/* Registrar desde la ficha: el mismo toque de Hoy, con su Deshacer. */}
         {gastado ? (
@@ -129,7 +125,7 @@ export default async function PaginaFicha({
             Me lo pongo hoy
           </Link>
         ) : null}
-      </header>
+      </div>
 
       <section className="space-y-2">
         <h2 className="subtitulo">Promedios</h2>
@@ -166,7 +162,7 @@ export default async function PaginaFicha({
                   <Link
                     key={`${nivel}-${n.id}`}
                     href={`/coleccion?nota=${n.id}`}
-                    className="etiqueta text-sm underline-offset-2 hover:underline"
+                    className="rounded-full bg-superficie-alta px-3 py-1.5 text-sm transition active:opacity-60"
                   >
                     {n.nombre}
                   </Link>
@@ -197,7 +193,7 @@ export default async function PaginaFicha({
 
       <section className="space-y-3">
         <h2 className="subtitulo">Cómo lo tengo marcado</h2>
-        <div className="space-y-2 text-sm">
+        <div className="tarjeta space-y-2 text-sm">
           <p>
             <span className="text-texto-tenue">Familias: </span>
             {familias.length > 0
@@ -245,11 +241,11 @@ export default async function PaginaFicha({
         ) : (
           <>
             {/* Una linea por uso; el desglose y «Completar» al desplegarlo. */}
-            <ul className="divide-y divide-borde/70 border-y border-borde/70">
+            <ul className="grupo">
               {usosVisibles.map((uso) => (
                 <li key={uso.id}>
                   <details className="group">
-                    <summary className="flex min-h-tactil cursor-pointer list-none items-center justify-between gap-3 py-2">
+                    <summary className="flex items-center justify-between gap-3 pl-4 !pr-9 [&::after]:!right-4">
                       <span className="min-w-0 text-sm">
                         <span className="font-medium">{formatearFecha(uso.fecha)}</span>
                         <span className="text-texto-tenue">
@@ -260,7 +256,7 @@ export default async function PaginaFicha({
                       </span>
                       <InsigniaIdoneidad pct={uso.idoneidadPct} />
                     </summary>
-                    <div className="space-y-2 pb-3">
+                    <div className="space-y-2 px-4 pb-4">
                       <p className="text-sm text-texto-tenue">
                         {NOMBRE_ESTACION[uso.estacionEfectiva]}
                         {uso.sprays !== null ? ` · ${uso.sprays} sprays` : ''}
@@ -293,22 +289,22 @@ export default async function PaginaFicha({
         )}
       </section>
 
-      <section className="space-y-2 border-t border-borde pt-4">
-        <h2 className="subtitulo">Acciones</h2>
-        <div className="flex flex-wrap gap-2">
+      <section className="space-y-2">
+        <h2 className="subtitulo px-4">Estado</h2>
+        <div className="divide-y divide-borde/60 overflow-hidden rounded-xl bg-superficie">
           {decant ? (
             <>
               <form action={accionMarcarDecant}>
                 <input type="hidden" name="perfumeId" value={perfume.id} />
                 <input type="hidden" name="gastado" value={gastado ? '0' : '1'} />
-                <button type="submit" className="boton-secundario text-sm">
+                <button type="submit" className="fila-toque text-acento">
                   {gastado ? 'Reactivar: vuelvo a tenerlo' : 'Se ha acabado'}
                 </button>
               </form>
               {/* Pasa a frascos con sus usos; el volumen y la compra, al editar. */}
               <Link
                 href={`/coleccion/${perfume.id}/editar?comprado=1`}
-                className="boton-secundario text-sm"
+                className="fila-toque text-acento"
               >
                 Lo he comprado
               </Link>
@@ -321,7 +317,7 @@ export default async function PaginaFicha({
                 name="estado"
                 value={perfume.estado === 'LO_TENGO' ? 'LO_TUVE' : 'LO_TENGO'}
               />
-              <button type="submit" className="boton-secundario text-sm">
+              <button type="submit" className="fila-toque text-acento">
                 Marcar como {perfume.estado === 'LO_TENGO' ? '«lo tuve»' : '«lo tengo»'}
               </button>
             </form>
@@ -329,13 +325,13 @@ export default async function PaginaFicha({
           <form action={accionArchivar}>
             <input type="hidden" name="perfumeId" value={perfume.id} />
             <input type="hidden" name="archivar" value={perfume.archivado ? '0' : '1'} />
-            <button type="submit" className="boton-secundario text-sm">
+            <button type="submit" className="fila-toque text-acento">
               {perfume.archivado ? 'Desarchivar' : 'Archivar'}
             </button>
           </form>
         </div>
         {/* Un perfume nunca se borra: hay usos que dependen de el. */}
-        <p className="text-xs text-texto-tenue">
+        <p className="px-4 text-xs text-texto-tenue">
           Los perfumes no se borran, se archivan: el historial de usos depende de ellos.
         </p>
       </section>

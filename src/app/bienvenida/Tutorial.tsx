@@ -1,10 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { DESTINOS } from '@/componentes/NavegacionInferior';
+import { DibujoPestana } from '@/componentes/NavegacionInferior';
+import { PESTANAS, type Pestana } from '@/dominio/pestanas';
 import { accionTutorialVisto } from '../acciones';
-
-type Destino = (typeof DESTINOS)[number]['href'];
 
 interface Captura {
   /** En `public/tutorial`: 780 px de ancho (390 a 2x), con una coleccion de ejemplo. */
@@ -12,7 +11,7 @@ interface Captura {
   alto: number;
   alt: string;
   /** La pestaña de la barra inferior donde esta la seccion. */
-  destino: Destino;
+  destino: Pestana;
 }
 
 interface Paso {
@@ -28,7 +27,7 @@ const PASOS: Paso[] = [
     texto: 'Scentify guarda los perfumes que tienes y te ayuda a decidir cuál ponerte cada día.',
     puntos: [
       'Ahora te enseñamos las cuatro secciones que más vas a usar y dónde está cada una.',
-      'Si prefieres descubrirlo por tu cuenta, pulsa «Saltar». Puedes volver a verlo en «Más → Cómo funciona».',
+      'Si prefieres descubrirlo por tu cuenta, pulsa «Saltar». Puedes volver a verlo en «Tú → Cómo funciona».',
     ],
   },
   {
@@ -36,14 +35,14 @@ const PASOS: Paso[] = [
     texto: 'En «Colección» están los frascos y los decants que tienes.',
     puntos: [
       'Busca el perfume por su nombre. Si no está en el catálogo, lo añades en un minuto con ayuda de tu IA preferida: ChatGPT, Claude, Gemini…',
-      'Si tienes muchos, pulsa «Varios» y añádelos todos a la vez.',
+      'Si tienes muchos, pulsa «+» y elige «Varios a la vez».',
       'En cada uno marcas en qué estación, momento del día y ocasión te gusta llevarlo. Scentify se basa en eso para recomendarte.',
     ],
     captura: {
       src: '/tutorial/coleccion.webp',
-      alto: 830,
-      alt: 'La colección: la lista de perfumes, con los botones «Varios» y «Añadir» arriba.',
-      destino: '/coleccion',
+      alto: 860,
+      alt: 'La colección: la lista de perfumes, con los filtros y el botón «+» arriba.',
+      destino: 'coleccion',
     },
   },
   {
@@ -56,9 +55,9 @@ const PASOS: Paso[] = [
     ],
     captura: {
       src: '/tutorial/hoy.webp',
-      alto: 950,
+      alto: 960,
       alt: 'La pantalla de hoy: el buscador y los perfumes que se apuntan con un toque.',
-      destino: '/',
+      destino: 'hoy',
     },
   },
   {
@@ -72,24 +71,24 @@ const PASOS: Paso[] = [
     ],
     captura: {
       src: '/tutorial/sugerir.webp',
-      alto: 1216,
+      alto: 1248,
       alt: 'La recomendación: se elige la ocasión y sale un perfume de la colección con el motivo.',
-      destino: '/recomendacion',
+      destino: 'sugerir',
     },
   },
   {
     titulo: '¿Merece la pena o es un capricho?',
-    texto: 'En «Más → Wishlist» llevas la lista de los perfumes que quieres comprar.',
+    texto: 'En «Wishlist» llevas la lista de los perfumes que quieres comprar.',
     puntos: [
       'Ordénalos por prioridad y ponle a cada uno un precio objetivo: lo máximo que pagarías por él.',
       'En cuanto añades uno, Scentify lo compara con tu colección y te dice si te aporta algo o si ya tienes uno parecido.',
-      'Si estás en la tienda y te tienta uno que no tenías en la lista, compáralo en «Evaluar».',
+      'Si estás en la tienda y te tienta uno que no tenías en la lista, pulsa «¿Merece la pena?» en la misma pantalla.',
     ],
     captura: {
       src: '/tutorial/wishlist.webp',
-      alto: 676,
+      alto: 920,
       alt: 'La wishlist: cada perfume con su prioridad, su precio objetivo y si se parece a algo que ya tienes.',
-      destino: '/mas',
+      destino: 'wishlist',
     },
   },
 ];
@@ -101,34 +100,20 @@ const PASOS: Paso[] = [
  */
 function CapturaDeSeccion({ captura }: { captura: Captura }) {
   return (
-    <figure className="mx-auto w-full max-w-[16.5rem] border border-borde">
+    <figure className="mx-auto w-full max-w-[16.5rem] overflow-hidden rounded-3xl border border-borde">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={captura.src} alt={captura.alt} width={780} height={captura.alto} className="block h-auto w-full" />
-      <div className="flex border-t border-borde bg-superficie" aria-hidden="true">
-        {DESTINOS.map(({ href, etiqueta, icono }) => {
-          const activo = href === captura.destino;
-          return (
-            <span
-              key={href}
-              className={`-mt-px flex flex-1 flex-col items-center gap-0.5 border-t-2 py-1.5 text-[0.625rem] ${
-                activo ? 'border-acento bg-superficie-alta font-semibold text-acento' : 'border-transparent text-texto-tenue'
-              }`}
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-5 w-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth={activo ? 2.4 : 1.8}
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d={icono} />
-              </svg>
-              {etiqueta}
-            </span>
-          );
-        })}
+      <div className="m-2 flex rounded-full bg-superficie-alta p-0.5" aria-hidden="true">
+        {PESTANAS.map(({ clave, etiqueta }) => (
+          <span
+            key={clave}
+            className={`flex flex-1 origin-center flex-col items-center gap-0.5 rounded-full py-1 [&_span]:text-[0.5625rem] [&_svg]:h-5 [&_svg]:w-5 ${
+              clave === captura.destino ? 'bg-texto/10 text-acento' : 'text-texto/80'
+            }`}
+          >
+            <DibujoPestana clave={clave} etiqueta={etiqueta} activa={clave === captura.destino} />
+          </span>
+        ))}
       </div>
     </figure>
   );
@@ -152,7 +137,7 @@ export function Tutorial({ siguiente }: { siguiente?: string }) {
   }, [indice]);
 
   return (
-    <form action={accionTutorialVisto} className="flex min-h-[calc(100dvh-9rem)] flex-col gap-6">
+    <form action={accionTutorialVisto} className="flex min-h-[calc(100dvh-4rem)] flex-col gap-6">
       {siguiente ? <input type="hidden" name="siguiente" value={siguiente} /> : null}
       <div className="flex items-center justify-between">
         <p className="text-sm text-texto-tenue">
@@ -173,7 +158,7 @@ export function Tutorial({ siguiente }: { siguiente?: string }) {
         {paso.captura ? <CapturaDeSeccion key={paso.captura.src} captura={paso.captura} /> : null}
         <ul className="space-y-3 text-sm text-texto-tenue">
           {paso.puntos.map((punto) => (
-            <li key={punto} className="border-l-2 border-acento/60 pl-3">
+            <li key={punto} className="rounded-lg bg-superficie px-4 py-3">
               {punto}
             </li>
           ))}
@@ -181,10 +166,10 @@ export function Tutorial({ siguiente }: { siguiente?: string }) {
       </div>
 
       {/* Fijos sobre la barra inferior: con la captura, el paso no cabe entero. */}
-      <div className="sticky bottom-[calc(3.5rem+env(safe-area-inset-bottom))] -mx-4 space-y-3 bg-fondo px-4 py-3">
+      <div className="barra-accion space-y-3">
         <div className="flex gap-1" aria-hidden="true">
           {PASOS.map((p, i) => (
-            <span key={p.titulo} className={`h-1 flex-1 ${i <= indice ? 'bg-acento' : 'bg-borde'}`} />
+            <span key={p.titulo} className={`h-1 flex-1 rounded-full ${i <= indice ? 'bg-acento' : 'bg-borde'}`} />
           ))}
         </div>
         {ultimo && !siguiente ? (

@@ -15,10 +15,10 @@ import type { NivelReparto } from '@/dominio/reparto';
 import type { Estacion, Momento } from '@/dominio/tipos';
 
 export const CLASE_VEREDICTO: Record<Veredicto, string> = {
-  merece: 'border-id-total bg-id-total/10',
-  aporta: 'border-id-parcial bg-id-parcial/10',
-  prescindible: 'border-id-nula bg-id-nula/10',
-  'sin-datos': 'border-borde bg-superficie-alta',
+  merece: 'bg-id-total/15',
+  aporta: 'bg-id-parcial/15',
+  prescindible: 'bg-id-nula/15',
+  'sin-datos': 'bg-superficie-alta',
 };
 
 const VEREDICTO = Object.fromEntries(
@@ -126,7 +126,7 @@ function FilaGrupo({
         {grupo.casillas.map((c) => (
           <li
             key={`${c.estacion ?? 'todas'}`}
-            className={`border-l-4 bg-superficie-alta px-2 py-1 text-xs ${BORDE_NIVEL[c.antes.nivel]}`}
+            className={`rounded border-l-4 bg-superficie-alta px-2 py-1 text-xs ${BORDE_NIVEL[c.antes.nivel]}`}
           >
             <span className="font-semibold">{c.estacion ? ESTACION[c.estacion] : 'Siempre'}</span>{' '}
             <span className="text-texto-tenue">
@@ -158,7 +158,7 @@ export function ResultadoEvaluacion({
 
   return (
     <div className="space-y-5">
-      <section className={`space-y-2 border-l-4 p-4 ${clase}`} aria-live="polite">
+      <section className={`space-y-2 rounded-xl p-4 ${clase}`} aria-live="polite">
         <p className="font-display text-2xl">{titulo}</p>
         <p className="text-sm">{resumenEvaluacion(evaluacion)}</p>
       </section>
@@ -215,8 +215,8 @@ export function ResultadoEvaluacion({
           Sin valorar:{' '}
           {evaluacion.contextosSinJuzgar.map((id) => nombres[id] ?? '—').join(', ')}. No tienen
           frecuencia de uso, o no existen en los momentos marcados.{' '}
-          <Link href="/mas/configuracion" className="underline">
-            Configuración
+          <Link href="/mas/contextos" className="underline">
+            Contextos
           </Link>
         </p>
       ) : null}

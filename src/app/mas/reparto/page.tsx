@@ -10,6 +10,8 @@
  */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Cabecera } from '@/componentes/Cabecera';
+import { PestanasAnalisis } from '@/componentes/PestanasAnalisis';
 import { usuarioActual } from '@/servicios/auth';
 import { datosDeReparto, type CasillaDescrita } from '@/servicios/pantalla-analisis';
 import { zonaDelUsuario } from '@/servicios/zona';
@@ -79,7 +81,7 @@ export default async function PaginaReparto() {
     return (
       <Link
         href={enlaceColeccion(c)}
-        className={`flex min-h-tactil flex-col justify-center border-l-4 bg-superficie-alta px-3 py-1 ${BORDE_NIVEL[c.nivel]} ${apagada ? 'opacity-60' : ''}`}
+        className={`flex min-h-tactil flex-col justify-center rounded border-l-4 bg-superficie-alta px-3 py-1 ${BORDE_NIVEL[c.nivel]} ${apagada ? 'opacity-60' : ''}`}
         aria-label={`${c.partes.join(', ')}: ${c.cuantos} perfumes, ${
           c.nivel === 'sin-frecuencia' ? 'sin frecuencia' : TEXTO_NIVEL[c.nivel].toLowerCase()
         }${c.detalle ? `, ${c.detalle}` : ''}`}
@@ -97,23 +99,29 @@ export default async function PaginaReparto() {
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="titulo">Reparto</h1>
-        <p className="text-sm text-texto-tenue">
+      <Cabecera
+        titulo="Análisis"
+        volver="/mas"
+      />
+      <PestanasAnalisis actual="reparto" />
+      <div className="space-y-2 text-sm text-texto-tenue">
+        <p>
           Dónde vas más cojo respecto al resto de tu colección. No mide si tienes muchos o pocos
           perfumes: compara cada contexto, momento y estación con los demás, teniendo en cuenta
-          cuánto los usas (donde más lo usas, más frascos pide). «3, de ~6» son 3 perfumes donde, al
-          ritmo del resto de tu colección, tendrías unos 6. Uno marcado para varios cuenta en todos.
-          Toca una casilla para ver cuáles son.
+          cuánto los usas (donde más lo usas, más frascos pide).
         </p>
-        <p className="text-sm text-texto-tenue">
+        <p>
+          «3, de ~6» son 3 perfumes donde, al ritmo del resto de tu colección, tendrías unos 6. Uno
+          marcado para varios cuenta en todos. Toca una casilla para ver cuáles son.
+        </p>
+        <p>
           Las frecuencias se cambian en{' '}
-          <Link href="/mas/configuracion#contextos" className="underline underline-offset-2">
-            Configuración
+          <Link href="/mas/contextos" className="underline underline-offset-2">
+            Contextos
           </Link>
           . Al lado, la real de los últimos 90 días.
         </p>
-      </header>
+      </div>
 
       {porReforzar.length > 0 ? (
         <section className="space-y-2">
@@ -122,7 +130,7 @@ export default async function PaginaReparto() {
             Vacías, o bastante por detrás del resto de tu colección para lo que las usas. Primero
             las que más se quedan atrás. Toca para apuntar en la wishlist.
           </p>
-          <ul className="space-y-1">
+          <ul className="grupo">
             {porReforzar.map((c) => (
               <li key={claveDe(c)}>
                 <Link href={enlaceWishlist(c)} className="fila-toque justify-between">
@@ -155,7 +163,7 @@ export default async function PaginaReparto() {
             Bastante por delante del resto para lo que las usas: aquí otro frasco suma menos que en
             las de arriba.
           </p>
-          <ul className="space-y-1">
+          <ul className="grupo">
             {holgadas.map((c) => (
               <li key={claveDe(c)}>
                 <Link href={enlaceColeccion(c)} className="fila-toque justify-between">
@@ -238,8 +246,8 @@ export default async function PaginaReparto() {
         <p className="text-sm text-texto-tenue">
           Sin frecuencia, y por eso sin juzgar: {sinFrecuencia.map((c) => c.nombre).join(', ')}.
           Dime cuántas veces a la semana los usas en{' '}
-          <Link href="/mas/configuracion#contextos" className="underline underline-offset-2">
-            Configuración
+          <Link href="/mas/contextos" className="underline underline-offset-2">
+            Contextos
           </Link>
           .
         </p>

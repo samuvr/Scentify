@@ -6,6 +6,8 @@
  */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Cabecera } from '@/componentes/Cabecera';
+import { PestanasAnalisis } from '@/componentes/PestanasAnalisis';
 import { usuarioActual } from '@/servicios/auth';
 import { PropuestasMarcas } from '@/componentes/PropuestasMarcas';
 import { datosDeHuecos, type CombinacionDescrita } from '@/servicios/pantalla-analisis';
@@ -28,12 +30,14 @@ export default async function PaginaHuecos() {
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="titulo">Huecos</h1>
-        <p className="text-sm text-texto-tenue">
-          Contextos × momentos × estaciones que no cubre ningún perfume que tengas.
-        </p>
-      </header>
+      <Cabecera
+        titulo="Análisis"
+        volver="/mas"
+      />
+      <PestanasAnalisis actual="huecos" />
+      <p className="text-sm text-texto-tenue">
+        Contextos × momentos × estaciones que no cubre ningún perfume que tengas.
+      </p>
 
       <section className="tarjeta space-y-2">
         <div className="flex items-baseline justify-between">
@@ -42,7 +46,7 @@ export default async function PaginaHuecos() {
             {datos.cubiertas} de {datos.totalCombinaciones} cubiertas
           </span>
         </div>
-        <div className="h-2 overflow-hidden bg-superficie-alta">
+        <div className="h-2 overflow-hidden rounded-full bg-superficie-alta">
           <div className="h-full bg-acento" style={{ width: `${porcentaje}%` }} />
         </div>
         {datos.coberturaReal !== null ? (
@@ -84,7 +88,7 @@ export default async function PaginaHuecos() {
                   Situaciones en las que has estado este último año sin nada marcado para ellas, de
                   más a menos veces.
                 </p>
-                <ul className="space-y-1">
+                <ul className="grupo">
                   {datos.vividos.map((hueco) => (
                     <li key={`${hueco.contextoId}-${hueco.momento}-${hueco.estacion}`}>
                       <Link href={enlaceWishlist(hueco)} className="fila-toque justify-between">
@@ -108,7 +112,7 @@ export default async function PaginaHuecos() {
 
           {datos.totalTeoricos > 0 ? (
             <details className="space-y-4">
-              <summary className="subtitulo cursor-pointer">
+              <summary className="subtitulo">
                 Combinaciones que no has vivido ({datos.totalTeoricos})
               </summary>
               <p className="mt-2 text-sm text-texto-tenue">

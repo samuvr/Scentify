@@ -2,6 +2,9 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { usuarioActual } from '@/servicios/auth';
+import { Cabecera } from '@/componentes/Cabecera';
+import { Fila, Grupo } from '@/componentes/Lista';
+import { MenuCabecera } from '@/componentes/Menu';
 import { formatearFecha } from '@/componentes/BloquePromedios';
 import { CLASE_VEREDICTO } from '@/componentes/ResultadoEvaluacion';
 import { FotoFrasco } from '@/componentes/FotoFrasco';
@@ -47,29 +50,49 @@ export default async function PaginaWishlist({
 
   return (
     <div className="space-y-5">
-      <header className="flex items-center justify-between">
-        <h1 className="titulo">Wishlist</h1>
-        <div className="flex gap-2 text-sm">
-          <Link
-            href="/mas/wishlist"
-            data-activo={orden !== 'antiguedad'}
-            className="chip"
-          >
-            Prioridad
-          </Link>
-          <Link
-            href="/mas/wishlist?orden=antiguedad"
-            data-activo={orden === 'antiguedad'}
-            className="chip"
-          >
-            Antigüedad
-          </Link>
-        </div>
-      </header>
+      <Cabecera
+        titulo="Wishlist"
+        acciones={
+          <MenuCabecera
+            icono="mas"
+            etiqueta="Añadir"
+            opciones={[
+              { texto: 'Añadir deseo', href: '/mas/wishlist/nuevo' },
+              { texto: '¿Merece la pena? Uno que no está en la lista', href: '/evaluar' },
+            ]}
+          />
+        }
+      />
 
-      <Link href="/mas/wishlist/nuevo" className="boton-primario w-full">
-        + Añadir deseo
-      </Link>
+      {/* Lo que se busca con prisa, en la tienda: a la vista y no solo en el «+». */}
+      <Grupo>
+        <Fila
+          href="/evaluar"
+          icono="bolsa"
+          titulo="¿Merece la pena?"
+          subtitulo="Compara uno con tu colección antes de comprarlo"
+        />
+      </Grupo>
+
+      {deseos.length > 1 ? (
+        <nav aria-label="Orden" className="segmentado">
+          {[
+            { href: '/mas/wishlist', texto: 'Prioridad', activo: orden !== 'antiguedad' },
+            { href: '/mas/wishlist?orden=antiguedad', texto: 'Antigüedad', activo: orden === 'antiguedad' },
+          ].map((o) => (
+            <Link
+              key={o.texto}
+              href={o.href}
+              replace
+              scroll={false}
+              aria-current={o.activo ? 'page' : undefined}
+              className="segmento"
+            >
+              {o.texto}
+            </Link>
+          ))}
+        </nav>
+      ) : null}
 
       <ul className="space-y-2">
         {deseos.map((d) => {
@@ -80,21 +103,19 @@ export default async function PaginaWishlist({
           return (
             <TarjetaDeseo
               key={d.id}
-              deseo={{ id: d.id, nombre: d.nombre }}
+              deseo={{ id: d.id, nombre: d.nombre, marca: d.marca }}
               hrefConvertir={hrefConvertir}
               hrefEvaluar={hrefEvaluar}
             >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                  <FotoFrasco src={d.fotoUrl} className="h-16 w-12" />
-                  <div className="min-w-0">
-                    <p className="nombre-perfume text-lg">{d.nombre}</p>
-                    <p className="text-sm text-texto-tenue">{d.marca}</p>
-                  </div>
+              <div className="flex items-center gap-3 pr-8">
+                <FotoFrasco src={d.fotoUrl} className="h-16 w-12" />
+                <div className="min-w-0">
+                  <p className="nombre-perfume text-lg">{d.nombre}</p>
+                  <p className="text-sm text-texto-tenue">{d.marca}</p>
+                  <span className={`etiqueta mt-1 ${PRIORIDAD[d.prioridad]?.clase ?? ''}`}>
+                    {PRIORIDAD[d.prioridad]?.texto ?? d.prioridad}
+                  </span>
                 </div>
-                <span className={`etiqueta text-xs ${PRIORIDAD[d.prioridad]?.clase ?? ''}`}>
-                  {PRIORIDAD[d.prioridad]?.texto ?? d.prioridad}
-                </span>
               </div>
               <p className="text-sm text-texto-tenue">
                 {d.precioObjetivo ? `Hasta ${formatearPrecio(d.precioObjetivo)} · ` : ''}
@@ -103,7 +124,7 @@ export default async function PaginaWishlist({
               </p>
               {d.notas ? <p className="text-sm">{d.notas}</p> : null}
               {d.valoracion ? (
-                <div className={`border-l-4 px-3 py-2 text-sm ${CLASE_VEREDICTO[d.valoracion.veredicto]}`}>
+                <div className={`rounded-lg px-3 py-2 text-sm ${CLASE_VEREDICTO[d.valoracion.veredicto]}`}>
                   <p className="font-semibold">{d.valoracion.titulo}</p>
                   <p className="text-texto-tenue">
                     {d.valoracion.parecidos.length > 0
@@ -113,10 +134,7 @@ export default async function PaginaWishlist({
                 </div>
               ) : d.fichaId ? null : (
                 <p className="text-sm text-texto-tenue">
-                  <Link href={`/mas/wishlist/nuevo?deseo=${d.id}`} className="underline">
-                    Elígelo del catálogo
-                  </Link>{' '}
-                  para saber si se parece a algo que ya tienes y si merece la pena.
+                  Pulsa «Editar» y elígelo del catálogo para saber si se parece a algo que ya tienes y si merece la pena.
                 </p>
               )}
             </TarjetaDeseo>
@@ -125,22 +143,30 @@ export default async function PaginaWishlist({
       </ul>
 
       {deseos.length === 0 ? (
-        <p className="tarjeta text-sm text-texto-tenue">La lista está vacía. Busca un perfume que te guste y te digo si se parece a algo que ya
-          tienes y si aporta algo a tu colección.</p>
+        <div className="tarjeta space-y-4">
+          <p className="text-texto-tenue">
+            La lista está vacía. Busca un perfume que te guste y te digo si se parece a algo que ya
+            tienes y si aporta algo a tu colección.
+          </p>
+          <Link href="/mas/wishlist/nuevo" className="boton-primario w-full">
+            Añadir deseo
+          </Link>
+        </div>
       ) : null}
 
       {conseguidos.length > 0 ? (
-        <details className="tarjeta">
-          <summary className="cursor-pointer font-medium">
+        <details className="grupo">
+          <summary className="px-4 font-medium [&::after]:!right-5">
             Conseguidos <span className="text-texto-tenue">({conseguidos.length})</span>
           </summary>
-          <ul className="mt-3 space-y-1 text-sm">
+          <ul className="divide-y divide-borde/60 border-t border-borde/60">
             {conseguidos.map((d) => (
               <li key={d.id}>
-                <Link href={`/coleccion/${d.convertidoAPerfumeId}`} className="underline-offset-2 hover:underline">
-                  {d.nombre}
+                <Link href={`/coleccion/${d.convertidoAPerfumeId}`} className="fila-toque">
+                  <span className="min-w-0 truncate">
+                    {d.nombre} <span className="text-texto-tenue">· {d.marca}</span>
+                  </span>
                 </Link>
-                <span className="text-texto-tenue"> · {d.marca}</span>
               </li>
             ))}
           </ul>

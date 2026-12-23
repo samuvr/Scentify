@@ -6,6 +6,7 @@
  * noche refresca, y en un viaje largo el tiempo cambia.
  */
 import { redirect } from 'next/navigation';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import { nombrarEstaciones, planDeViaje } from '@/servicios/pantalla-viaje';
 import { zonaDelUsuario } from '@/servicios/zona';
@@ -86,12 +87,13 @@ export default async function PaginaViaje({
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="titulo">Modo viaje</h1>
-        <p className="text-sm text-texto-tenue">
-          Los frascos de tu colección que mejor encajan con este viaje, sin llevar de más.
-        </p>
-      </header>
+      <Cabecera
+        titulo="Modo viaje"
+        volver="/mas"
+        descripcion={
+          <>Los frascos de tu colección que mejor encajan con este viaje, sin llevar de más.</>
+        }
+      />
 
       <FormularioViaje
         contextos={contextos}

@@ -11,6 +11,7 @@
  */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import { datosDeRecomendacion } from '@/servicios/pantallas';
 import { zonaDelUsuario } from '@/servicios/zona';
@@ -89,10 +90,10 @@ export default async function PaginaRecomendacion({
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="titulo">{paraManana ? 'Recomiéndame para mañana' : 'Recomiéndame'}</h1>
-        <p className="text-sm text-texto-tenue">
-          {contextoElegido?.atemporal ? (
+      <Cabecera
+        titulo="Sugerir"
+        descripcion={
+          contextoElegido?.atemporal ? (
             `En ${contextoElegido.nombre} da igual la hora y la estación: solo cuenta que lo tengas marcado para ${contextoElegido.nombre}.`
           ) : (
             <>
@@ -101,9 +102,9 @@ export default async function PaginaRecomendacion({
                 ? ' Sin conexión con Open-Meteo.'
                 : ''}
             </>
-          )}
-        </p>
-      </header>
+          )
+        }
+      />
 
       <SelectorPeticion
         contextos={contextos}
@@ -121,7 +122,7 @@ export default async function PaginaRecomendacion({
           {resto.length > 0 ? (
             <section className="space-y-1">
               <h2 className="subtitulo">Si no, también encajan</h2>
-              <ul className="divide-y divide-borde/70">
+              <ul className="grupo">
                 {resto.map((r) => (
                   <FilaRecomendacion key={r.perfume.id} recomendacion={r} {...peticion} />
                 ))}

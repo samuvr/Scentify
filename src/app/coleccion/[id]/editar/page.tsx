@@ -8,6 +8,7 @@ import { notFound, redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import type { ValoresPerfume } from '@/componentes/valores-perfume';
 import { esAdmin } from '@/servicios/admin';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import {
   fichaDePerfume,
@@ -83,7 +84,7 @@ export default async function PaginaEditar({
 
   return (
     <div className="space-y-5">
-      <h1 className="titulo">Editar {ficha.perfume.nombre}</h1>
+      <Cabecera titulo={`Editar ${ficha.perfume.nombre}`} tarea volver={`/coleccion/${ficha.perfume.id}`} />
       <FormularioPerfume
         perfumeId={ficha.perfume.id}
         iniciales={iniciales}

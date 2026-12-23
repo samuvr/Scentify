@@ -4,6 +4,7 @@
  * se comparte, hay que cambiar esto y los cuestionarios de Apple y Google.
  */
 import Link from 'next/link';
+import { Cabecera } from '@/componentes/Cabecera';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Privacidad' };
@@ -39,10 +40,11 @@ function Contacto() {
 export default function PaginaPrivacidad() {
   return (
     <article className="space-y-5 text-sm leading-relaxed">
-      <header className="space-y-1">
-        <h1 className="titulo">Política de privacidad</h1>
-        <p className="text-texto-tenue">Última actualización: {ACTUALIZADA}</p>
-      </header>
+      <Cabecera
+        titulo="Política de privacidad"
+        volver="/mas"
+        descripcion={<>Última actualización: {ACTUALIZADA}</>}
+      />
 
       <p>
         Scentify es una app para llevar tu colección de perfumes y decidir qué ponerte. Esta

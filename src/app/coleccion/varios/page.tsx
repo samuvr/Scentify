@@ -5,6 +5,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { AltaVarios } from '@/componentes/AltaVarios';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import { listarContextos, listarFamilias } from '@/servicios/consultas';
 import type { Metadata } from 'next';
@@ -29,17 +30,18 @@ export default async function PaginaVarios({
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="titulo">Varios a la vez</h1>
-        <p className="text-sm text-texto-tenue">
-          Un solo prompt para tu agente de IA con toda la lista; revisas lo que encuentre y lo
+      <Cabecera
+        titulo="Varios a la vez"
+        tarea volver="/coleccion"
+        descripcion={
+          <>Un solo prompt para tu agente de IA con toda la lista; revisas lo que encuentre y lo
           guardas de golpe. ¿Solo uno?{' '}
           <Link href="/coleccion/nuevo" className="underline">
             Añádelo suelto
           </Link>
-          .
-        </p>
-      </header>
+          .</>
+        }
+      />
       <AltaVarios
         contextos={contextos.map((c) => ({ id: c.id, nombre: c.nombre }))}
         familias={familias.map((f) => ({ id: f.id, slug: f.slug, nombre: f.nombre }))}
