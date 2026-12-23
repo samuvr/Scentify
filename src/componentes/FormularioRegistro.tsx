@@ -18,6 +18,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { hoySegunElMovil, momentoSegunElMovil } from '@/cliente/fecha';
 import { useRouter } from 'next/navigation';
 import { PromediosEnLinea, formatearFecha } from './BloquePromedios';
+import { Hoja } from './Hoja';
+import { Icono } from './Icono';
+import { Fila, Grupo } from './Lista';
+import { confirmar as preguntarAntes } from './Menu';
 import { DesgloseIdoneidad, InsigniaIdoneidad } from './Idoneidad';
 import { descartarPendiente, encolarUso, motivoDelUltimoError } from '@/cliente/cola-offline';
 import {
@@ -71,13 +75,6 @@ interface Edicion {
   encolado: boolean;
 }
 
-/** Un toque sobre algo que ya esta registrado ese dia: se pregunta antes. */
-interface ToquePendiente {
-  perfume: PerfumeBreve;
-  momento: Momento;
-  contextoId: string;
-}
-
 const SEGUNDOS_AVISO = 8;
 
 interface Contexto {
@@ -111,6 +108,7 @@ export function FormularioRegistro({
   momentoInicial,
   contextoPorMomento,
   registrados = [],
+  habitual = null,
   sugerencias = [],
   toque,
   elegir: elegirInicial,
@@ -138,6 +136,14 @@ export function FormularioRegistro({
   contextoPorMomento: Record<Momento, string | null>;
   /** Perfumes ya registrados ese dia: se marcan y un toque pregunta antes de repetir. */
   registrados?: string[];
+  /** «Lo de siempre»: el mas usado del ultimo mes, con su momento y contexto. */
+  habitual?: {
+    perfumeId: string;
+    nombre: string;
+    momento: Momento;
+    contextoId: string;
+    sprays: number | null;
+  } | null;
   /** Lo que propone el motor para ahora, en orden. «↻» pasa al siguiente. */
   sugerencias?: SugerenciaDelDia[];
   /**
@@ -187,8 +193,9 @@ export function FormularioRegistro({
   const [aviso, setAviso] = useState<string | null>(null);
   const [reciente, setReciente] = useState<RegistroReciente | null>(null);
   const [editando, setEditando] = useState<Edicion | null>(null);
-  const [porConfirmar, setPorConfirmar] = useState<ToquePendiente | null>(null);
-  const [indiceSugerencia, setIndiceSugerencia] = useState(0);
+  // Por id y no por posicion: al repintar, el servidor ya no manda las
+  // descartadas y la lista se mueve.
+  const [descartadas, setDescartadas] = useState<string[]>([]);
   // Lo registrado desde esta pantalla y aun no repintado (o en la cola).
   const [registradosAqui, setRegistradosAqui] = useState<string[]>([]);
 
@@ -198,7 +205,7 @@ export function FormularioRegistro({
     () => new Set([...registrados, ...registradosAqui]),
     [registrados, registradosAqui],
   );
-  const sugerencia = sugerencias[indiceSugerencia] ?? null;
+  const sugerencia = sugerencias.find((s) => !descartadas.includes(s.perfume.id)) ?? null;
 
   // Al volver a la app se repinta si ha cambiado el dia o el momento: una PWA
   // abierta por la mañana y retomada por la tarde guardaria «Día».
@@ -309,7 +316,7 @@ export function FormularioRegistro({
     let perfume: PerfumeBreve | null = null;
     if (toque === 'ayer') {
       if (ayer) {
-        tocar(
+        void tocar(
           { id: ayer.perfumeId, nombre: ayer.nombre, marca: ayer.marca, spraysHabituales: ayer.sprays },
           ayer.momento,
           ayer.contextoId,
@@ -356,10 +363,14 @@ export function FormularioRegistro({
   }
 
   /** Un toque en un acceso rapido: si ya esta registrado ese dia, se pregunta. */
-  function tocar(perfume: PerfumeBreve, m: Momento, ctx: string) {
+  async function tocar(perfume: PerfumeBreve, m: Momento, ctx: string) {
     if (yaRegistrados.has(perfume.id)) {
-      setPorConfirmar({ perfume, momento: m, contextoId: ctx });
-      return;
+      const otraVez = await preguntarAntes({
+        titulo: `Ya tienes ${perfume.nombre} registrado ${fechaFija ? 'ese día' : 'hoy'}.`,
+        boton: 'Registrar otra vez',
+        destructiva: false,
+      });
+      if (!otraVez) return;
     }
     void registrarAlToque(perfume, m, ctx);
   }
@@ -372,7 +383,6 @@ export function FormularioRegistro({
     if (!ctx || guardando) return;
     setGuardando(true);
     setAviso(null);
-    setPorConfirmar(null);
     const usoId = crypto.randomUUID();
     const fechaUso = fechaFija ?? hoySegunElMovil();
     // El aviso sale ya, diciendo que se esta guardando.
@@ -433,7 +443,7 @@ export function FormularioRegistro({
 
   /**
    * "Ajustar": abre el formulario con lo mismo, SIN borrar nada. El registro
-   * de antes solo se sustituye al pulsar «Guardar cambios»; «Cancelar» lo
+   * de antes solo se sustituye al pulsar «Guardar cambios»; cerrar la hoja lo
    * deja como estaba.
    */
   function ajustar() {
@@ -455,7 +465,7 @@ export function FormularioRegistro({
 
   function repetirAyer() {
     if (!ayer) return;
-    tocar(
+    void tocar(
       { id: ayer.perfumeId, nombre: ayer.nombre, marca: ayer.marca, spraysHabituales: ayer.sprays },
       ayer.momento,
       ayer.contextoId,
@@ -465,7 +475,7 @@ export function FormularioRegistro({
   /** «↻»: descarta la sugerencia por hoy, como «Otro» en Sugerir, y trae la siguiente. */
   function otraSugerencia() {
     if (!sugerencia) return;
-    setIndiceSugerencia((i) => i + 1);
+    setDescartadas((d) => [...d, sugerencia.perfume.id]);
     const datos = new FormData();
     datos.set('perfumeId', sugerencia.perfume.id);
     datos.set('fecha', hoy);
@@ -615,16 +625,29 @@ export function FormularioRegistro({
 
   // Los accesos rapidos, en un orden estable para que la mano aprenda donde
   // esta cada uno, y sin repetir lo que ya sale arriba.
-  const idsDeArriba = new Set([ayer?.perfumeId, sugerencia?.perfume.id].filter(Boolean));
+  // «Lo de siempre» no se ofrece si es el de ayer, la sugerencia o ya esta puesto.
+  const deSiempre =
+    habitual &&
+    habitual.perfumeId !== ayer?.perfumeId &&
+    habitual.perfumeId !== sugerencia?.perfume.id &&
+    !yaRegistrados.has(habitual.perfumeId) &&
+    // Lo han podido cambiar en Contextos.
+    contextos.some((c) => c.id === habitual.contextoId && admiteMomento(c, habitual.momento))
+      ? habitual
+      : null;
+  const idsDeArriba = new Set(
+    [ayer?.perfumeId, sugerencia?.perfume.id, deSiempre?.perfumeId].filter(Boolean),
+  );
   const chips = [...recientes]
     .filter((p) => !idsDeArriba.has(p.id))
     .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
   const ctxAhora = contextoPorDefecto(momentoInicial);
-  const ayerDistinto =
-    ayer && (ayer.momento !== momentoInicial || ayer.contextoId !== ctxAhora)
-      ? ` · ${textoMomento(ayer.momento)} · ${nombreContexto(ayer.contextoId)}`
+  /** Solo se dice el momento y el contexto si no son los que toca ahora. */
+  const siEsDistinto = (u: { momento: Momento; contextoId: string }) =>
+    u.momento !== momentoInicial || u.contextoId !== ctxAhora
+      ? ` · ${textoMomento(u.momento)} · ${nombreContexto(u.contextoId)}`
       : '';
-  const hayAccesos = Boolean(sugerencia || ayer || chips.length > 0);
+  const hayAccesos = Boolean(sugerencia || ayer || deSiempre || chips.length > 0);
   const marca = (id: string) =>
     yaRegistrados.has(id) ? <span className="text-xs opacity-80">✓ {fechaFija ? 'ya' : 'hoy'}</span> : null;
 
@@ -643,401 +666,384 @@ export function FormularioRegistro({
       <div role="status" aria-live="polite">
         {avisoReciente}
       </div>
-      {!elegido ? (
-        <>
-          <div>
-            <label htmlFor="buscador">¿Qué te has puesto?</label>
-            <input
-              id="buscador"
-              ref={cajaBusqueda}
-              type="search"
-              inputMode="search"
-              autoComplete="off"
-              placeholder="Nombre o marca…"
-              value={consulta}
-              onChange={(e) => setConsulta(e.target.value)}
-              className="mt-1"
-            />
-            {/* Lo que aun no esta guardado: un frasco recien comprado, un decant, el probador del aeropuerto. */}
+      <div>
+        <label htmlFor="buscador" className="sr-only">
+          ¿Qué te has puesto?
+        </label>
+        <input
+          id="buscador"
+          ref={cajaBusqueda}
+          type="search"
+          inputMode="search"
+          autoComplete="off"
+          placeholder="¿Qué te has puesto?"
+          value={consulta}
+          onChange={(e) => setConsulta(e.target.value)}
+        />
+      </div>
+
+      {resultados.length > 0 ? (
+        <div className="space-y-1">
+          <ul className="grupo">
+            {resultados.map((p) => (
+              <li key={p.id}>
+                <button type="button" onClick={() => elegir(p)} className="fila-toque">
+                  <span className="nombre-perfume">{p.nombre}</span>
+                  <span className="text-sm text-texto-tenue">{p.marca}</span>
+                  {p.decant ? <span className="etiqueta text-xs">decant</span> : null}
+                  {marca(p.id)}
+                </button>
+              </li>
+            ))}
+          </ul>
+          {coincidencias.length > resultados.length ? (
+            <p className="text-xs text-texto-tenue">
+              Y {coincidencias.length - resultados.length} más: escribe algo más para afinar.
+            </p>
+          ) : null}
+        </div>
+      ) : consulta.trim().length >= MINIMO_BUSQUEDA ? (
+        <div className="tarjeta space-y-3 text-sm">
+          <p>Nada con «{consulta.trim()}» en tu colección.</p>
+          <div className="flex flex-wrap gap-2">
+            {/* Las dos guardan y vuelven aqui a registrarlo. */}
             <Link
-              href={nuevaFragancia()}
-              className="boton-fantasma mt-2 w-full justify-between px-1 text-sm"
+              href={nuevaFragancia('frasco', consulta.trim())}
+              className="boton-secundario px-4 text-sm"
             >
-              <span>
-                <span aria-hidden="true">＋ </span>Nueva fragancia
-              </span>
-              <span aria-hidden="true">›</span>
+              Es un frasco nuevo
+            </Link>
+            <Link
+              href={nuevaFragancia('decant', consulta.trim())}
+              className="boton-fantasma px-3 text-sm"
+            >
+              Es un decant
             </Link>
           </div>
+        </div>
+      ) : null}
 
-          {resultados.length > 0 ? (
+      {hayAccesos && consulta.length < MINIMO_BUSQUEDA ? (
+        <div className="space-y-2">
+          <div className="flex items-baseline justify-between gap-3">
+            <p className="subtitulo">Un toque y listo</p>
+            {/* Lo que se va a guardar, dicho antes de pulsar. */}
+            <p className="text-xs text-texto-tenue">
+              {textoMomento(momentoInicial)} · {nombreContexto(ctxAhora)}
+            </p>
+          </div>
+
+          {sugerencia ? (
+            <div className="flex items-stretch overflow-hidden rounded-xl bg-superficie">
+              <button
+                type="button"
+                disabled={guardando}
+                onClick={() => void tocar(sugerencia.perfume, momentoInicial, ctxAhora)}
+                className="min-h-tactil min-w-0 flex-1 px-4 py-3 text-left active:bg-superficie-alta"
+              >
+                <span className="flex items-baseline gap-2">
+                  <Icono nombre="destellos" relleno className="h-4 w-4 shrink-0 self-center text-acento" />
+                  <span className="nombre-perfume truncate">{sugerencia.perfume.nombre}</span>
+                  {marca(sugerencia.perfume.id)}
+                </span>
+                <span className="block text-xs text-texto-tenue">{sugerencia.motivo}</span>
+              </button>
+              <button
+                type="button"
+                onClick={otraSugerencia}
+                aria-label={`Otro: descartar ${sugerencia.perfume.nombre} por hoy`}
+                className="flex w-14 shrink-0 items-center justify-center border-l border-borde/60 text-acento active:bg-superficie-alta"
+              >
+                <Icono nombre="otro" />
+              </button>
+            </div>
+          ) : null}
+
+          <div className="flex flex-wrap gap-2">
+            {ayer ? (
+              <button
+                type="button"
+                onClick={repetirAyer}
+                disabled={guardando}
+                className="chip text-acento"
+              >
+                <Icono nombre="repetir" className="h-4 w-4" />
+                {ayer.nombre}
+                <span className="text-xs opacity-80">como ayer{siEsDistinto(ayer)}</span>
+                {marca(ayer.perfumeId)}
+              </button>
+            ) : null}
+            {deSiempre ? (
+              <button
+                type="button"
+                disabled={guardando}
+                onClick={() =>
+                  void tocar(
+                    {
+                      id: deSiempre.perfumeId,
+                      nombre: deSiempre.nombre,
+                      marca: '',
+                      spraysHabituales: deSiempre.sprays,
+                    },
+                    deSiempre.momento,
+                    deSiempre.contextoId,
+                  )
+                }
+                className="chip"
+              >
+                {deSiempre.nombre}
+                <span className="text-xs opacity-80">lo de siempre{siEsDistinto(deSiempre)}</span>
+              </button>
+            ) : null}
+            {chips.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                disabled={guardando}
+                onClick={() => void tocar(p, momentoInicial, ctxAhora)}
+                className="chip"
+              >
+                {p.nombre}
+                {marca(p.id)}
+              </button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Lo que aun no esta guardado: un frasco recien comprado, un decant, el probador del aeropuerto. */}
+      {consulta.length < MINIMO_BUSQUEDA ? (
+        <Grupo>
+          <Fila
+            href={nuevaFragancia()}
+            icono="mas"
+            titulo="Nueva fragancia"
+            subtitulo="Un frasco, un decant o una muestra que no está en tu colección"
+          />
+        </Grupo>
+      ) : null}
+
+      {aviso && !elegido ? (
+        <p role="alert" className="aviso-atencion">
+          {aviso}
+        </p>
+      ) : null}
+
+      <Hoja
+        abierta={elegido !== null}
+        alCerrar={reiniciar}
+        titulo={editando ? 'Ajustar el registro' : 'Registrar'}
+      >
+        {elegido ? (
+          <div className="space-y-5">
             <div className="space-y-1">
-              <ul className="tarjeta divide-y divide-borde p-0">
-                {resultados.map((p) => (
-                  <li key={p.id}>
-                    <button type="button" onClick={() => elegir(p)} className="fila-toque">
-                      <span className="nombre-perfume">{p.nombre}</span>
-                      <span className="text-sm text-texto-tenue">{p.marca}</span>
-                      {p.decant ? <span className="etiqueta text-xs">decant</span> : null}
-                      {marca(p.id)}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              {coincidencias.length > resultados.length ? (
-                <p className="text-xs text-texto-tenue">
-                  Y {coincidencias.length - resultados.length} más: escribe algo más para afinar.
-                </p>
-              ) : null}
-            </div>
-          ) : consulta.trim().length >= MINIMO_BUSQUEDA ? (
-            <div className="tarjeta space-y-3 text-sm">
-              <p>Nada con «{consulta.trim()}» en tu colección.</p>
-              <div className="flex flex-wrap gap-2">
-                {/* Las dos guardan y vuelven aqui a registrarlo. */}
-                <Link
-                  href={nuevaFragancia('frasco', consulta.trim())}
-                  className="boton-secundario px-4 text-sm"
-                >
-                  Es un frasco nuevo
-                </Link>
-                <Link
-                  href={nuevaFragancia('decant', consulta.trim())}
-                  className="boton-fantasma px-3 text-sm"
-                >
-                  Es un decant
-                </Link>
-              </div>
-            </div>
-          ) : null}
-
-          {porConfirmar ? (
-            <div role="alert" className="aviso-atencion space-y-2">
-              <p>
-                Ya tienes {porConfirmar.perfume.nombre} registrado {fechaFija ? 'ese día' : 'hoy'}.
-              </p>
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    void registrarAlToque(
-                      porConfirmar.perfume,
-                      porConfirmar.momento,
-                      porConfirmar.contextoId,
-                    )
-                  }
-                  className="boton-secundario px-4 text-sm"
-                >
-                  Registrar otra vez
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPorConfirmar(null)}
-                  className="boton-fantasma px-3 text-sm"
-                >
-                  Cancelar
-                </button>
-              </div>
-            </div>
-          ) : null}
-
-          {hayAccesos && consulta.length < MINIMO_BUSQUEDA ? (
-            <div className="space-y-2">
-              <div className="flex items-baseline justify-between gap-3">
-                <p className="subtitulo">Un toque y listo</p>
-                {/* Lo que se va a guardar, dicho antes de pulsar. */}
-                <p className="text-xs text-texto-tenue">
-                  {textoMomento(momentoInicial)} · {nombreContexto(ctxAhora)}
-                </p>
-              </div>
-
-              {sugerencia ? (
-                <div className="flex items-stretch border border-acento/60">
-                  <button
-                    type="button"
-                    disabled={guardando}
-                    onClick={() => tocar(sugerencia.perfume, momentoInicial, ctxAhora)}
-                    className="min-h-tactil min-w-0 flex-1 px-3 py-2 text-left"
-                  >
-                    <span className="flex items-baseline gap-2">
-                      <span className="text-acento" aria-hidden="true">
-                        ★
-                      </span>
-                      <span className="nombre-perfume truncate">{sugerencia.perfume.nombre}</span>
-                      {marca(sugerencia.perfume.id)}
-                    </span>
-                    <span className="block text-xs text-texto-tenue">{sugerencia.motivo}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={otraSugerencia}
-                    aria-label={`Otro: descartar ${sugerencia.perfume.nombre} por hoy`}
-                    className="boton-fantasma border-l border-acento/30 px-4"
-                  >
-                    ↻
-                  </button>
+                <div>
+                  <p className="nombre-perfume text-xl">{elegido.nombre}</p>
+                  <p className="text-sm text-texto-tenue">
+                    {elegido.marca}
+                    {elegido.decant ? ' · decant' : ''}
+                  </p>
+                </div>
+              {/* Los promedios en una linea: aqui importan, pero no deben empujar el formulario. */}
+              {resumen ? (
+                <div className="space-y-0.5">
+                  <p className="text-sm text-texto-tenue">
+                    {resumen.vecesUsado > 0
+                      ? `${resumen.vecesUsado} ${resumen.vecesUsado === 1 ? 'uso' : 'usos'}`
+                      : 'Todavía no lo has usado'}
+                    {resumen.ultimoUso ? ` · último ${formatearFecha(resumen.ultimoUso)}` : ''}
+                  </p>
+                  <PromediosEnLinea promedios={resumen} />
                 </div>
               ) : null}
+            </div>
 
-              <div className="flex flex-wrap gap-2">
-                {ayer ? (
+            <div>
+              <span className="block text-sm font-medium text-texto-tenue">Momento</span>
+              <div className="segmentado mt-1" role="group" aria-label="Momento">
+                {(['DIA', 'NOCHE'] as const).map((m) => (
                   <button
+                    key={m}
                     type="button"
-                    onClick={repetirAyer}
-                    disabled={guardando}
-                    className="chip border-acento/60 text-acento"
+                    aria-pressed={momento === m}
+                    onClick={() => cambiarMomento(m)}
+                    className="segmento"
                   >
-                    ↺ {ayer.nombre}
-                    <span className="text-xs opacity-80">como ayer{ayerDistinto}</span>
-                    {marca(ayer.perfumeId)}
+                    {textoMomento(m)}
                   </button>
-                ) : null}
-                {chips.map((p) => (
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <span className="block text-sm font-medium text-texto-tenue">Contexto</span>
+              <div className="mt-1 flex flex-wrap gap-2">
+                {contextosDelMomento(contextos, momento).map((c) => (
                   <button
-                    key={p.id}
+                    key={c.id}
                     type="button"
-                    disabled={guardando}
-                    onClick={() => tocar(p, momentoInicial, ctxAhora)}
+                    aria-pressed={contextoId === c.id}
+                    onClick={() => elegirContexto(c.id)}
                     className="chip"
                   >
-                    {p.nombre}
-                    {marca(p.id)}
+                    {c.nombre}
                   </button>
                 ))}
               </div>
             </div>
-          ) : null}
 
-          {aviso ? (
-            <p role="alert" className="aviso-atencion">
-              {aviso}
-            </p>
-          ) : null}
-        </>
-      ) : (
-        <div className="space-y-5">
-          <div className="tarjeta space-y-3">
-            <div className="flex items-start justify-between gap-3">
+            <div className="grid grid-cols-2 gap-3">
               <div>
-                {editando ? <p className="subtitulo">Ajustando el registro</p> : null}
-                <p className="nombre-perfume text-xl">{elegido.nombre}</p>
-                <p className="text-sm text-texto-tenue">
-                  {elegido.marca}
-                  {elegido.decant ? ' · decant' : ''}
-                </p>
-              </div>
-              {editando ? null : (
-                <button type="button" onClick={reiniciar} className="boton-fantasma px-2 text-sm">
-                  Cambiar
-                </button>
-              )}
-            </div>
-            {/* Los promedios en una linea: aqui importan, pero no deben empujar el formulario. */}
-            {resumen ? (
-              <div className="space-y-0.5">
-                <p className="text-sm text-texto-tenue">
-                  {resumen.vecesUsado > 0
-                    ? `${resumen.vecesUsado} ${resumen.vecesUsado === 1 ? 'uso' : 'usos'}`
-                    : 'Todavía no lo has usado'}
-                  {resumen.ultimoUso ? ` · último ${formatearFecha(resumen.ultimoUso)}` : ''}
-                </p>
-                <PromediosEnLinea promedios={resumen} />
-              </div>
-            ) : null}
-          </div>
-
-          <div>
-            <span className="block text-sm font-medium text-texto-tenue">Momento</span>
-            <div className="mt-1 grid grid-cols-2 gap-2">
-              {(['DIA', 'NOCHE'] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  aria-pressed={momento === m}
-                  onClick={() => cambiarMomento(m)}
-                  className="opcion"
-                >
-                  {textoMomento(m)}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div>
-            <span className="block text-sm font-medium text-texto-tenue">Contexto</span>
-            <div className="mt-1 flex flex-wrap gap-2">
-              {contextosDelMomento(contextos, momento).map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={contextoId === c.id}
-                  onClick={() => elegirContexto(c.id)}
-                  className="chip"
-                >
-                  {c.nombre}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3">
-            <div>
-              <label htmlFor="sprays">Sprays</label>
-              <input
-                id="sprays"
-                type="number"
-                inputMode="numeric"
-                min={0}
-                max={100}
-                step={1}
-                value={sprays}
-                onChange={(e) => setSprays(e.target.value)}
-                placeholder={resumen?.spraysHabituales ? String(resumen.spraysHabituales) : 'opcional'}
-                aria-invalid={!spraysValidos}
-                aria-describedby={spraysValidos ? undefined : 'sprays-error'}
-                className="mt-1"
-              />
-              {spraysValidos ? null : (
-                <p id="sprays-error" className="mt-1 text-xs text-id-nula">
-                  Un número entero entre 0 y 100.
-                </p>
-              )}
-            </div>
-            <div>
-              {/* Casi siempre es hoy: la fecha se pliega y se abre si hace falta. */}
-              {verFecha ? (
-                <>
-                  <label htmlFor="fecha">Fecha</label>
-                  <input
-                    id="fecha"
-                    type="date"
-                    value={fecha}
-                    max={hoy}
-                    onChange={(e) => setFecha(e.target.value || fechaInicial)}
-                    className="mt-1"
-                  />
-                </>
-              ) : (
-                <>
-                  <span className="block text-sm font-medium text-texto-tenue">Fecha</span>
-                  <button
-                    type="button"
-                    onClick={() => setVerFecha(true)}
-                    className="opcion mt-1 w-full justify-between font-normal"
-                  >
-                    {fecha === hoy ? 'Hoy' : formatearFecha(fecha)}
-                    <span className="text-sm text-texto-tenue">Cambiar</span>
-                  </button>
-                </>
-              )}
-            </div>
-          </div>
-
-          {previa ? (
-            <div className="tarjeta space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="subtitulo">Idoneidad</span>
-                <InsigniaIdoneidad pct={previa.idoneidad.pct} />
-              </div>
-              <DesgloseIdoneidad
-                detalle={previa.idoneidad.detalle}
-                explicacion={previa.idoneidad.explicacion}
-              />
-              <p className="text-xs text-texto-tenue">{previa.estacion.explicacion}</p>
-            </div>
-          ) : null}
-
-          {duplicado ? (
-            <p className="aviso-atencion">
-              Ya tienes este perfume registrado en esta fecha. Puedes guardarlo igual.
-            </p>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={() => setMasCampos((v) => !v)}
-            className="boton-fantasma w-full justify-between px-1 text-sm"
-            aria-expanded={masCampos}
-          >
-            Duración, valoración y comentario
-            <span aria-hidden="true">{masCampos ? '−' : '+'}</span>
-          </button>
-
-          {masCampos ? (
-            <div className="space-y-3">
-              <div>
-                <label htmlFor="duracion">Duración percibida</label>
-                <select
-                  id="duracion"
-                  value={duracion}
-                  onChange={(e) => setDuracion(e.target.value)}
-                  className="mt-1"
-                >
-                  <option value="">Sin indicar</option>
-                  <option value="MENOS_2H">Menos de 2h</option>
-                  <option value="DE_2_4H">2-4h</option>
-                  <option value="DE_4_6H">4-6h</option>
-                  <option value="DE_6_8H">6-8h</option>
-                  <option value="MAS_8H">Más de 8h</option>
-                </select>
-              </div>
-              <div>
-                <span className="block text-sm font-medium text-texto-tenue">Valoración del día</span>
-                <div className="mt-1 flex gap-2">
-                  {[1, 2, 3, 4, 5].map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      aria-label={`${n} de 5`}
-                      aria-pressed={valoracion === String(n)}
-                      data-activo={Number(valoracion) >= n}
-                      onClick={() => setValoracion(valoracion === String(n) ? '' : String(n))}
-                      className="opcion flex-1 px-0"
-                    >
-                      {n}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div>
-                <label htmlFor="comentario">Comentario</label>
-                <textarea
-                  id="comentario"
-                  rows={3}
-                  value={comentario}
-                  onChange={(e) => setComentario(e.target.value)}
+                <label htmlFor="sprays">Sprays</label>
+                <input
+                  id="sprays"
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={100}
+                  step={1}
+                  value={sprays}
+                  onChange={(e) => setSprays(e.target.value)}
+                  placeholder={resumen?.spraysHabituales ? String(resumen.spraysHabituales) : 'opcional'}
+                  aria-invalid={!spraysValidos}
+                  aria-describedby={spraysValidos ? undefined : 'sprays-error'}
                   className="mt-1"
                 />
+                {spraysValidos ? null : (
+                  <p id="sprays-error" className="mt-1 text-xs text-id-nula">
+                    Un número entero entre 0 y 100.
+                  </p>
+                )}
+              </div>
+              <div>
+                {/* Casi siempre es hoy: la fecha se pliega y se abre si hace falta. */}
+                {verFecha ? (
+                  <>
+                    <label htmlFor="fecha">Fecha</label>
+                    <input
+                      id="fecha"
+                      type="date"
+                      value={fecha}
+                      max={hoy}
+                      onChange={(e) => setFecha(e.target.value || fechaInicial)}
+                      className="mt-1"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <span className="block text-sm font-medium text-texto-tenue">Fecha</span>
+                    <button
+                      type="button"
+                      onClick={() => setVerFecha(true)}
+                      className="opcion mt-1 w-full justify-between bg-fondo font-normal"
+                    >
+                      {fecha === hoy ? 'Hoy' : formatearFecha(fecha)}
+                      <span className="text-sm text-texto-tenue">Cambiar</span>
+                    </button>
+                  </>
+                )}
               </div>
             </div>
-          ) : null}
 
-          {/* Pegado encima de la barra inferior: siempre a mano del pulgar. El
-              error va aqui dentro, donde se ve, y no tapado por la barra. */}
-          <div className="barra-accion space-y-2">
-            {aviso ? (
-              <p role="alert" className="aviso-error">
-                {aviso}
+            {previa ? (
+              <div className="tarjeta space-y-2">
+                <div className="flex items-center justify-between">
+                  <span className="subtitulo">Idoneidad</span>
+                  <InsigniaIdoneidad pct={previa.idoneidad.pct} />
+                </div>
+                <DesgloseIdoneidad
+                  detalle={previa.idoneidad.detalle}
+                  explicacion={previa.idoneidad.explicacion}
+                />
+                <p className="text-xs text-texto-tenue">{previa.estacion.explicacion}</p>
+              </div>
+            ) : null}
+
+            {duplicado ? (
+              <p className="aviso-atencion">
+                Ya tienes este perfume registrado en esta fecha. Puedes guardarlo igual.
               </p>
             ) : null}
-            <div className="flex gap-2">
-              {editando ? (
-                <button type="button" onClick={reiniciar} className="boton-secundario px-4">
-                  Cancelar
-                </button>
+
+            <button
+              type="button"
+              onClick={() => setMasCampos((v) => !v)}
+              className="boton-fantasma w-full justify-between px-1 text-sm"
+              aria-expanded={masCampos}
+            >
+              Duración, valoración y comentario
+              <span aria-hidden="true">{masCampos ? '−' : '+'}</span>
+            </button>
+
+            {masCampos ? (
+              <div className="space-y-3">
+                <div>
+                  <label htmlFor="duracion">Duración percibida</label>
+                  <select
+                    id="duracion"
+                    value={duracion}
+                    onChange={(e) => setDuracion(e.target.value)}
+                    className="mt-1"
+                  >
+                    <option value="">Sin indicar</option>
+                    <option value="MENOS_2H">Menos de 2h</option>
+                    <option value="DE_2_4H">2-4h</option>
+                    <option value="DE_4_6H">4-6h</option>
+                    <option value="DE_6_8H">6-8h</option>
+                    <option value="MAS_8H">Más de 8h</option>
+                  </select>
+                </div>
+                <div>
+                  <span className="block text-sm font-medium text-texto-tenue">Valoración del día</span>
+                  <div className="mt-1 flex gap-2">
+                    {[1, 2, 3, 4, 5].map((n) => (
+                      <button
+                        key={n}
+                        type="button"
+                        aria-label={`${n} de 5`}
+                        aria-pressed={valoracion === String(n)}
+                        data-activo={Number(valoracion) >= n}
+                        onClick={() => setValoracion(valoracion === String(n) ? '' : String(n))}
+                        className="opcion flex-1 px-0"
+                      >
+                        {n}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div>
+                  <label htmlFor="comentario">Comentario</label>
+                  <textarea
+                    id="comentario"
+                    rows={3}
+                    value={comentario}
+                    onChange={(e) => setComentario(e.target.value)}
+                    className="mt-1"
+                  />
+                </div>
+              </div>
+            ) : null}
+
+            {/* Pegado al pie de la hoja: siempre a mano del pulgar. El
+                error va aqui dentro, donde se ve, y no tapado por la barra. */}
+            <div className="barra-accion space-y-2">
+              {aviso ? (
+                <p role="alert" className="aviso-error">
+                  {aviso}
+                </p>
               ) : null}
               <button
                 type="button"
                 onClick={guardar}
                 disabled={guardando || !contextoId || !spraysValidos}
-                className="boton-primario flex-1"
+                className="boton-primario w-full"
               >
                 {guardando ? 'Guardando…' : editando ? 'Guardar cambios' : 'Registrar uso'}
               </button>
             </div>
           </div>
-        </div>
-      )}
+        ) : null}
+      </Hoja>
     </section>
   );
 }

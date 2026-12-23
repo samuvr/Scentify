@@ -22,7 +22,7 @@ export function Parecidos({
   const conVotos = perfumes.some((p) => porcentajePositivo(p) !== null);
   return (
     <div className="space-y-2">
-      <ol className="divide-y divide-borde/70 border-y border-borde/70">
+      <ol className="divide-y divide-borde/70 rounded-xl bg-superficie px-4">
         {perfumes.map((p, i) => {
           const pct = porcentajePositivo(p);
           return (
@@ -41,7 +41,7 @@ export function Parecidos({
               </div>
               {pct !== null ? (
                 <>
-                  <div className="h-1.5 overflow-hidden bg-borde" aria-hidden="true">
+                  <div className="h-1.5 overflow-hidden rounded-full bg-borde" aria-hidden="true">
                     <div className="h-full bg-acento" style={{ width: `${pct}%` }} />
                   </div>
                   <p className="text-xs text-texto-tenue">

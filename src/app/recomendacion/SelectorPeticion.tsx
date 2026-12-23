@@ -47,7 +47,8 @@ export function SelectorPeticion({
       if (valor === null) nuevos.delete(clave);
       else nuevos.set(clave, valor);
     }
-    router.push(`/recomendacion?${nuevos}`);
+    // Se cambia lo que se pregunta, no de pantalla: «atrás» no lo deshace.
+    router.replace(`/recomendacion?${nuevos}`, { scroll: false });
   }
 
   function alternarEstacion(estacion: Estacion) {
@@ -60,8 +61,7 @@ export function SelectorPeticion({
   return (
     <section className="space-y-3">
       <div>
-        <span className="block text-sm font-medium text-texto-tenue">Para</span>
-        <div className="mt-1 grid grid-cols-2 gap-2">
+        <div className="segmentado" role="group" aria-label="Para cuándo">
           {([false, true] as const).map((manana) => (
             <button
               key={String(manana)}
@@ -70,7 +70,7 @@ export function SelectorPeticion({
               // La estacion a mano se conserva: «el resto igual» incluye lo
               // que se haya sobrescrito.
               onClick={() => navegar({ dia: manana ? 'manana' : null })}
-              className="opcion"
+              className="segmento"
             >
               {manana ? 'Mañana' : 'Hoy'}
             </button>
@@ -80,8 +80,7 @@ export function SelectorPeticion({
 
       {atemporal ? null : (
         <div>
-          <span className="block text-sm font-medium text-texto-tenue">Momento</span>
-          <div className="mt-1 grid grid-cols-2 gap-2">
+          <div className="segmentado" role="group" aria-label="Momento">
             {(['DIA', 'NOCHE'] as const).map((m) => (
               <button
                 key={m}
@@ -96,7 +95,7 @@ export function SelectorPeticion({
                     ...(elegido && !admiteMomento(elegido, m) ? { contexto: null } : {}),
                   });
                 }}
-                className="opcion"
+                className="segmento"
               >
                 {m === 'DIA' ? 'Día' : 'Noche'}
               </button>
@@ -106,15 +105,14 @@ export function SelectorPeticion({
       )}
 
       <div>
-        <span className="block text-sm font-medium text-texto-tenue">Contexto</span>
-        <div className="mt-1 flex flex-wrap gap-2">
+        <div className="-mx-4 flex gap-2 overflow-x-auto px-4 py-0.5 [scrollbar-width:none]" role="group" aria-label="Contexto">
           {contextosDelMomento(contextos, momento).map((c) => (
             <button
               key={c.id}
               type="button"
               aria-pressed={contextoId === c.id}
               onClick={() => navegar({ contexto: c.id })}
-              className="chip"
+              className="chip shrink-0"
             >
               {c.nombre}
             </button>

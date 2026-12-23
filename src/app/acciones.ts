@@ -395,9 +395,9 @@ export async function accionGuardarConfiguracion(datos: FormData) {
   }
 
   revalidatePath('/');
-  revalidatePath('/mas/configuracion');
+  revalidatePath('/mas', 'layout');
   revalidatePath('/recomendacion');
-  redirect('/mas/configuracion?guardado=1');
+  redirect('/mas/ubicacion?guardado=1');
 }
 
 /**
@@ -418,7 +418,7 @@ export async function accionGuardarContextos(datos: FormData) {
     if (!leido.ok) {
       const nombre = String(datos.get(`nombre-${id}`) ?? 'Un contexto');
       redirect(
-        `/mas/configuracion?errorContextos=${encodeURIComponent(`${nombre}: ${leido.error}.`)}#contextos`,
+        `/mas/contextos?errorContextos=${encodeURIComponent(`${nombre}: ${leido.error}.`)}`,
       );
     }
     ajustes.set(id, { ...leido.ajuste, atemporal: atemporales.has(id) });
@@ -428,7 +428,7 @@ export async function accionGuardarContextos(datos: FormData) {
   // Momentos y frecuencias cambian el registro, la recomendacion, los
   // huecos, el reparto, el viaje y los filtros de la coleccion.
   revalidatePath('/', 'layout');
-  redirect('/mas/configuracion?guardado=1#contextos');
+  redirect('/mas/contextos?guardado=1');
 }
 
 /* --------------------------------------------------------------- perfumes */
@@ -684,7 +684,7 @@ export async function accionAjustarRecordatorio(cambios: unknown): Promise<{ ok:
     ...analisis.data,
     zona: await zonaDelUsuario(),
   });
-  revalidatePath('/mas/configuracion');
+  revalidatePath('/mas', 'layout');
   return { ok: true };
 }
 

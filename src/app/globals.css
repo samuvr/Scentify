@@ -17,13 +17,77 @@
     /* Evita el zoom de iOS al enfocar un input: 16px es el mínimo seguro. */
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
+    /* Tambien aqui: es lo que se ve al abrir la app y al rebotar el scroll. */
+    @apply bg-fondo;
+    /* Los toques los marca el estado pulsado, no el destello gris de Safari. */
+    -webkit-tap-highlight-color: transparent;
+    /* Lo que ocupa abajo la barra de pestañas; sin ella, solo el margen seguro. */
+    --pie: env(safe-area-inset-bottom);
+  }
+
+  html:has(.barra-pestanas) {
+    --pie: calc(4.25rem + max(env(safe-area-inset-bottom) - 0.5rem, 0.75rem));
+  }
+
+  /* Con una hoja abierta, lo de detras no se mueve. */
+  html:has(dialog[open]) {
+    overflow: hidden;
   }
 
   body {
     @apply bg-fondo text-texto antialiased;
-    /* Respeta el notch y la barra de gestos al arrancar a pantalla completa. */
-    padding-top: env(safe-area-inset-top);
+  }
+
+  /*
+   * El rebote del scroll se deja en iOS, que es parte de como se siente una
+   * app. Fuera de iOS (y con un formulario abierto) recargaria la pagina.
+   */
+  body:has([data-tarea]) {
     overscroll-behavior-y: none;
+  }
+  @supports not (-webkit-touch-callout: none) {
+    body {
+      overscroll-behavior-y: none;
+    }
+  }
+
+  main {
+    padding-top: calc(env(safe-area-inset-top) + 1rem);
+    padding-bottom: calc(var(--pie) + 2rem);
+  }
+  /* La cabecera pone ella el margen de la barra de estado. */
+  main:has(.barra-nav) {
+    padding-top: 0;
+  }
+
+  button,
+  a,
+  summary,
+  [role='button'] {
+    touch-action: manipulation;
+  }
+  button,
+  summary,
+  nav a {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+  summary {
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary {
+    @apply relative flow-root min-h-[2.75rem] cursor-pointer py-2.5 pr-7;
+  }
+  summary::after {
+    content: '';
+    @apply absolute right-1 top-1/2 -mt-1.5 h-2 w-2 rotate-45 border-b-2 border-r-2 border-texto-tenue transition-transform;
+  }
+  details[open] > summary::after {
+    transform: rotate(225deg) translate(-2px, -2px);
   }
 
   /* Áreas táctiles grandes: nada por debajo de 44 px de alto real. */
@@ -37,15 +101,45 @@
   }
 
   /*
-   * Canto vivo en todos los campos. El foco se marca con el acento: es lo
+   * El foco se marca con el acento: es lo
    * mismo que dice "esto esta activo" en el resto de la app.
    */
   input,
   select,
   textarea {
-    @apply w-full border border-borde-control bg-superficie px-4 py-3 text-texto
+    @apply w-full rounded-lg border border-borde-control bg-superficie px-4 py-3 text-texto
            placeholder:text-texto-tenue focus:border-acento focus:outline-none
            focus:ring-1 focus:ring-acento/60;
+  }
+
+  /* Una casilla se ve y se toca como el interruptor de iOS. */
+  input[type='checkbox'] {
+    @apply relative m-0 h-[1.9375rem] min-h-0 w-[3.1875rem] shrink-0 cursor-pointer appearance-none
+           rounded-full border-0 bg-borde-control p-0 transition-colors;
+  }
+  input[type='checkbox']::after {
+    content: '';
+    @apply absolute left-0.5 top-0.5 h-[1.6875rem] w-[1.6875rem] rounded-full bg-white shadow transition-transform;
+  }
+  input[type='checkbox']:checked {
+    @apply bg-acento;
+  }
+  input[type='checkbox']:checked::after {
+    transform: translateX(1.25rem);
+  }
+  input[type='checkbox']:disabled {
+    @apply opacity-50;
+  }
+
+  /* La lupa dentro del campo, como en los buscadores del sistema. */
+  input[type='search'] {
+    @apply rounded-full border-borde bg-superficie-alta pl-11;
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a89b8c' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10.5 4a6.5 6.5 0 1 1 0 13 6.5 6.5 0 0 1 0-13zM15.3 15.3L20 20'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 0.875rem center;
+    background-size: 1.25rem;
   }
 
   /* El formulario es de una columna siempre. */
@@ -66,11 +160,11 @@
    * todo lo demas, que tiene que leerse rapido.
    */
   .titulo {
-    @apply font-display text-3xl font-semibold leading-tight tracking-tight;
+    @apply font-display text-[2rem] font-semibold leading-tight tracking-tight;
   }
 
   .subtitulo {
-    @apply text-xs font-semibold uppercase tracking-wider text-texto-tenue;
+    @apply text-[0.9375rem] font-semibold text-texto-tenue;
   }
 
   .nombre-perfume {
@@ -78,12 +172,12 @@
   }
 
   .tarjeta {
-    @apply border border-borde/70 bg-superficie p-4;
+    @apply rounded-xl bg-superficie p-4;
   }
 
   .boton {
-    @apply inline-flex min-h-tactil items-center justify-center gap-2 px-5
-           text-base font-semibold transition active:scale-[0.98];
+    @apply inline-flex min-h-tactil items-center justify-center gap-2 rounded-full px-5
+           text-base font-semibold transition active:scale-[0.97] active:opacity-80;
   }
 
   .boton-primario {
@@ -133,12 +227,12 @@
    * no es un interruptor), asi el estilo y la accesibilidad no se separan.
    */
   .opcion {
-    @apply boton border border-borde-control bg-superficie px-3 text-texto;
+    @apply boton rounded-lg border border-borde-control bg-superficie px-3 text-texto;
   }
 
   .chip {
-    @apply inline-flex min-h-tactil items-center gap-1.5 border border-borde-control
-           bg-superficie px-4 text-sm text-texto transition active:scale-[0.98];
+    @apply inline-flex min-h-tactil items-center gap-1.5 rounded-full border border-borde-control
+           bg-superficie px-4 text-sm text-texto transition active:scale-[0.97] active:opacity-80;
   }
 
   .opcion:hover:not([aria-pressed='true']):not([data-activo='true']),
@@ -154,7 +248,7 @@
   }
 
   .etiqueta {
-    @apply inline-flex items-center gap-1 bg-superficie-alta px-2 py-0.5 text-xs
+    @apply inline-flex items-center gap-1 rounded-full bg-superficie-alta px-2.5 py-0.5 text-xs
            text-texto-tenue;
   }
 
@@ -165,38 +259,269 @@
   }
 
   .fila-toque {
-    @apply flex min-h-tactil w-full items-center gap-3 px-3 py-2 text-left
-           transition active:bg-superficie-alta;
+    @apply flex min-h-tactil w-full items-center gap-3 px-4 py-2.5 text-left
+           transition-colors active:bg-superficie-alta;
+  }
+
+  /* Lista agrupada: un bloque redondeado con separadores que no llegan al borde. */
+  .grupo {
+    @apply overflow-hidden rounded-xl bg-superficie;
+  }
+  .grupo > li + li {
+    background: linear-gradient(theme('colors.borde'), theme('colors.borde')) no-repeat 1rem 0 / 100% 0.5px;
+  }
+
+  /*
+   * Control segmentado, para elegir uno entre dos o tres que se excluyen. El
+   * elegido se marca con la pastilla clara, como en iOS: el acento queda para
+   * la accion principal.
+   */
+  .segmentado {
+    @apply flex rounded-full bg-superficie-alta p-[3px];
+  }
+  .segmento {
+    @apply flex min-h-[2.625rem] flex-1 items-center justify-center rounded-full px-3 text-[0.9375rem]
+           font-medium text-texto-tenue transition-colors active:opacity-70;
+  }
+  .segmento[aria-pressed='true'],
+  .segmento[aria-current] {
+    @apply bg-[#5a4d41] font-semibold text-texto shadow;
+  }
+
+  /* El material translucido de lo que flota: la barra y los botones de arriba. */
+  .vidrio {
+    background: rgb(48 41 34 / 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow:
+      inset 0 0 0 0.5px rgb(255 255 255 / 0.14),
+      0 6px 24px rgb(0 0 0 / 0.35);
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .vidrio {
+      @apply bg-superficie-alta;
+    }
+  }
+
+  .fila-interruptor {
+    @apply flex min-h-tactil cursor-pointer items-center justify-between gap-4 text-base font-normal text-texto;
+  }
+  /* El dibujo del interruptor, para un boton con role="switch". */
+  .interruptor {
+    @apply relative h-[1.9375rem] w-[3.1875rem] shrink-0 rounded-full bg-borde-control transition-colors;
+  }
+  .interruptor::after {
+    content: '';
+    @apply absolute left-0.5 top-0.5 h-[1.6875rem] w-[1.6875rem] rounded-full bg-white shadow transition-transform;
+  }
+  .interruptor[data-activo='true'] {
+    @apply bg-acento;
+  }
+  .interruptor[data-activo='true']::after {
+    transform: translateX(1.25rem);
+  }
+
+  .boton-redondo {
+    @apply flex h-11 min-h-0 w-11 shrink-0 items-center justify-center rounded-full text-texto
+           transition active:scale-95 active:opacity-70;
+  }
+
+  /* -------------------------------------------------- cabecera (Cabecera.tsx) */
+
+  .barra-nav {
+    @apply pointer-events-none sticky top-0 z-30 -mx-4 px-4;
+    padding-top: env(safe-area-inset-top);
+  }
+  .barra-nav button,
+  .barra-nav a {
+    pointer-events: auto;
+  }
+  /* El contenido se difumina al pasar por debajo, sin una linea que lo corte. */
+  .barra-nav::before {
+    content: '';
+    @apply absolute inset-x-0 top-0 opacity-0 transition-opacity duration-200;
+    bottom: -1rem;
+    background: linear-gradient(theme('colors.fondo') 35%, rgb(20 17 14 / 0.7) 70%, transparent);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    -webkit-mask-image: linear-gradient(black 70%, transparent);
+    mask-image: linear-gradient(black 70%, transparent);
+  }
+  .barra-nav[data-bajada='true']::before {
+    opacity: 1;
+  }
+  .barra-nav-fila {
+    @apply relative flex h-14 items-center justify-between gap-3;
+  }
+  .barra-nav-titulo {
+    @apply min-w-0 flex-1 truncate text-center font-display text-lg font-semibold opacity-0
+           transition-opacity duration-200;
+  }
+  .barra-nav[data-recogida='true'] .barra-nav-titulo {
+    opacity: 1;
+  }
+  .accion-cabecera {
+    @apply relative flex h-11 min-h-0 w-11 items-center justify-center rounded-full text-texto
+           transition active:scale-95 active:opacity-60;
+  }
+  /* En la portada, el titulo grande comparte linea con las acciones. */
+  .cabecera-portada {
+    margin-top: -3.125rem !important;
+  }
+  .cabecera-portada .titulo {
+    @apply pr-24;
+  }
+
+  /* ----------------------------------------------- barra de pestañas y pie */
+
+  .barra-pestanas {
+    @apply pointer-events-none fixed inset-x-0 bottom-0 z-40 px-4;
+    padding-bottom: max(env(safe-area-inset-bottom) - 0.5rem, 0.75rem);
+  }
+  .barra-pestanas > ul {
+    pointer-events: auto;
+  }
+  .barra-pestanas::before {
+    content: '';
+    @apply absolute inset-x-0 bottom-0 -z-10 h-[130%];
+    background: linear-gradient(transparent, rgb(20 17 14 / 0.85) 70%);
+  }
+  .pestana {
+    @apply flex h-[3.375rem] flex-col items-center justify-center gap-1 rounded-full transition
+           active:scale-95;
   }
 
   /*
    * La accion principal de una pantalla, pegada encima de la barra inferior
    * para que el pulgar la tenga siempre a mano aunque el formulario crezca.
-   * 3.5rem es la altura de la barra de navegacion.
    */
   .barra-accion {
-    @apply sticky z-30 -mx-4 border-t border-borde/70 bg-fondo/95 px-4 py-3 backdrop-blur;
-    bottom: calc(3.5rem + env(safe-area-inset-bottom));
+    @apply sticky z-30 -mx-4 px-4 pb-3 pt-6;
+    bottom: var(--pie);
+    background: linear-gradient(transparent, theme('colors.fondo') 1.5rem);
+  }
+  /* Que no asome nada entre el boton y la barra de pestañas. */
+  .barra-accion::after {
+    content: '';
+    @apply pointer-events-none absolute inset-x-0 top-full bg-fondo;
+    height: var(--pie);
+  }
+  .hoja .barra-accion::after {
+    display: none;
+  }
+  .hoja .barra-accion {
+    bottom: 0;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+    background: linear-gradient(transparent, theme('colors.superficie') 1.5rem);
   }
 
   /* Aviso flotante (p. ej. "Registrado · Deshacer"), sobre la barra inferior. */
   .aviso-flotante {
-    @apply fixed inset-x-0 z-50 mx-auto flex max-w-screen-sm items-center justify-between
-           gap-3 border border-borde bg-superficie-alta px-4 py-2 text-sm shadow-lg;
-    bottom: calc(4rem + env(safe-area-inset-bottom));
+    @apply vidrio fixed inset-x-0 z-50 mx-auto flex max-w-md items-center justify-between
+           gap-3 rounded-2xl py-2 pl-5 pr-3 text-sm;
+    bottom: calc(var(--pie) + 0.5rem);
     width: calc(100% - 2rem);
+    animation: asomar 300ms cubic-bezier(0.32, 0.72, 0, 1);
   }
 
-  /* Estados: el filete lateral lleva el tono semantico; el texto, el contraste. */
+  /* Sin conexion o con registros por enviar: arriba del todo, sin tapar nada. */
+  .franja-estado {
+    @apply px-6 pb-1 text-center text-sm text-texto-tenue;
+    padding-top: calc(env(safe-area-inset-top) + 0.5rem);
+    /* La pantalla ya trae su margen de la barra de estado: que no sume dos. */
+    margin-bottom: calc(-1 * env(safe-area-inset-top));
+  }
+  .indicador-actualizar {
+    @apply fixed left-1/2 z-50 -ml-3 h-6 w-6 animate-spin rounded-full border-2 border-texto/20 border-t-acento;
+    top: calc(env(safe-area-inset-top) + 4rem);
+  }
+
+  /* ------------------------------------------------- hojas (Hoja.tsx) */
+
+  .hoja {
+    /* Dentro de un `space-y` heredaria su margen y se saldria por abajo. */
+    margin: 0 !important;
+    @apply h-full max-h-none w-full max-w-none items-end justify-center overflow-hidden bg-transparent p-0 text-texto;
+  }
+  .hoja[open] {
+    display: flex;
+  }
+  .hoja::backdrop {
+    background: rgb(0 0 0 / 0.55);
+    animation: aclarar 250ms ease-out;
+  }
+  .hoja[data-cerrando]::backdrop {
+    opacity: 0;
+    transition: opacity 240ms;
+  }
+  .hoja-cuerpo {
+    @apply flex w-full max-w-screen-sm flex-col rounded-t-3xl bg-superficie;
+    max-height: calc(100dvh - env(safe-area-inset-top) - 1.5rem);
+    padding-bottom: var(--teclado, 0px);
+  }
+  .hoja-cabecera {
+    @apply relative shrink-0 px-4 pb-3 pt-4;
+    touch-action: none;
+  }
+  .hoja-asa {
+    @apply absolute left-1/2 top-1.5 -ml-[1.125rem] h-[5px] w-9 rounded-full bg-texto/25;
+  }
+  .hoja-contenido {
+    @apply min-h-0 overflow-y-auto overscroll-contain px-4;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 1rem);
+  }
+  .hoja-contenido:has(.barra-accion) {
+    padding-bottom: 0;
+  }
+  .hoja .tarjeta,
+  .hoja .grupo {
+    @apply bg-superficie-alta;
+  }
+  .hoja input:not([type='checkbox']),
+  .hoja select,
+  .hoja textarea {
+    @apply bg-fondo;
+  }
+  .hoja-menu {
+    @apply w-full max-w-md space-y-2 px-3;
+    padding-bottom: calc(max(env(safe-area-inset-bottom), 0.75rem));
+  }
+  .opcion-menu {
+    @apply flex min-h-[3.5rem] w-full items-center justify-center gap-1 px-4 py-2 text-center text-lg
+           transition-colors active:bg-borde;
+  }
+  .opcion-menu + .opcion-menu {
+    @apply border-t border-texto/10;
+  }
+
+  /* Estados: el fondo lleva el tono semantico; el texto, el contraste. */
   .aviso-error {
-    @apply border-l-2 border-id-nula bg-superficie-alta py-2 pl-3 text-sm font-medium text-texto;
+    @apply rounded-lg bg-id-nula/15 px-4 py-3 text-sm font-medium text-texto;
   }
 
   .aviso-atencion {
-    @apply border-l-2 border-id-parcial bg-superficie-alta py-2 pl-3 text-sm text-texto;
+    @apply rounded-lg bg-id-parcial/15 px-4 py-3 text-sm text-texto;
   }
 
   .aviso-hecho {
-    @apply border-l-2 border-id-total bg-superficie-alta py-2 pl-3 text-sm text-texto-tenue;
+    @apply rounded-lg bg-id-total/15 px-4 py-3 text-sm text-texto;
+  }
+}
+
+@keyframes asomar {
+  from {
+    transform: translateY(1.5rem);
+    opacity: 0;
+  }
+}
+@keyframes aclarar {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aviso-flotante,
+  .hoja::backdrop {
+    animation: none;
   }
 }

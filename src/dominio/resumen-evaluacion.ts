@@ -57,7 +57,7 @@ export function explicarSupuesto(
 /** El porque del veredicto en una frase. */
 export function resumenEvaluacion(ev: EvaluacionCompra): string {
   if (ev.veredicto === 'sin-datos') {
-    return 'Los contextos que has marcado no tienen frecuencia de uso, o no existen en los momentos marcados. Ponles frecuencia en Configuración para poder valorarlo.';
+    return 'Los contextos que has marcado no tienen frecuencia de uso, o no existen en los momentos marcados. Ponles frecuencia en Contextos para poder valorarlo.';
   }
   const r = recuentoPorNivel(ev.casillas);
   const suma = [

@@ -8,6 +8,7 @@ import { redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import { VALORES_VACIOS } from '@/componentes/valores-perfume';
 import { esUuid } from '@/dominio/navegacion';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import {
   fichaParaAlta,
@@ -60,7 +61,7 @@ export default async function PaginaNuevoPerfume({
 
   return (
     <div className="space-y-5">
-      <h1 className="titulo">{decant ? 'Añadir decant' : 'Añadir perfume'}</h1>
+      <Cabecera titulo={decant ? 'Añadir decant' : 'Añadir perfume'} tarea volver="/coleccion" />
       {miFrasco ? (
         <p className="aviso-atencion">
           Este perfume ya está en tu colección.{' '}

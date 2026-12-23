@@ -78,6 +78,8 @@ export function AccionesRecomendacion({
 
     if (resultado === 'guardado') {
       router.push(paraManana ? '/?registrado=manana' : '/?registrado=1');
+      // Hoy, el calendario y las estadisticas ya no son los de la cache.
+      router.refresh();
       return;
     }
     setAviso(AVISOS[resultado]);

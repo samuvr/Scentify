@@ -110,15 +110,22 @@ Y dos más, menores, que aparecieron al implementar:
 
 ## Lenguaje visual
 
-Oscuro cálido, un solo acento ámbar y canto vivo. La paleta sale de la propia
+Oscuro cálido, un solo acento ámbar. La paleta sale de la propia
 colección (oud, ámbar, cuero) y no de una terminal: fondo casi negro con un punto de
 marrón, superficies en la misma familia y el ámbar `#d6a45e` como único acento.
-Ningún elemento tiene las esquinas redondeadas; el radio se anula en el tema de
-Tailwind, no por convenio, así que un `rounded-*` escrito más adelante seguirá dando
-canto vivo.
+La web lleva formas de iOS porque es la forma de usar Scentify en un iPhone: barra de
+pestañas flotante, listas agrupadas, hojas que suben desde abajo y esquinas redondeadas
+(los radios están en `tailwind.config.ts`). La app móvil conserva el canto vivo.
 
+- **La navegación es la de la app.** Las mismas cinco pestañas (Hoy · Sugerir · Colección ·
+  Wishlist · Tú); cada una recuerda dónde estaba, y volver a tocar la activa lleva a su
+  portada. El mapa está en `src/dominio/pestanas.ts` y lo que toca el historial del
+  navegador, en `src/cliente/historial.ts`. Las altas y ediciones tapan la barra y se
+  cierran con la X. Las rutas no han cambiado: Wishlist sigue en `/mas/wishlist` y Tú en `/mas`.
+- **Tras cambiar datos con `fetch`, `router.refresh()`.** El cliente guarda las pantallas un
+  minuto (`staleTimes`) para que cambiar de pestaña sea inmediato.
 - **El acento significa algo.** Marca la acción principal, lo que está seleccionado
-  y, en los gráficos, el dato que domina. Fuera de eso no aparece.
+  y, en los gráficos, el dato que domina. En un control segmentado lo elegido va en claro. Fuera de eso no aparece.
 - **La idoneidad lleva color** (sección 6.2): verde, verde claro, ámbar y rojo, siempre
   con su etiqueta en texto. En el desglose por eje, el que falla va en rojo y negrita,
   porque es el que hay que ver.
@@ -129,9 +136,9 @@ canto vivo.
   borde, para que no parezca un botón.
 - **Dos voces tipográficas.** Fraunces, servida con `next/font` desde el propio dominio
   (también offline), para títulos y nombres de perfume; la del sistema para todo lo
-  demás. Los encabezados de sección van en versalitas pequeñas (`.subtitulo`).
+  demás. Los encabezados de sección van pequeños y en gris (`.subtitulo`).
 - **Los estados** (`aviso-error`, `aviso-atencion`, `aviso-hecho`) llevan el tono
-  semántico en el filete lateral y el contraste en el texto.
+  semántico en el fondo y el contraste en el texto.
 
 El contraste de cada tono de texto está comprobado contra `superficie-alta`, el fondo
 más claro sobre el que se escribe: el más bajo, `id-nula`, da 5.6:1, por encima del AA
@@ -144,7 +151,7 @@ el momento que toca por la hora (noche a partir de las 18:00), el contexto habit
 ese momento en ese tipo de día (laborable o fin de semana) y la media de sprays del
 perfume. Un aviso flotante ofrece «Deshacer» y «Ajustar» durante ocho segundos. El
 formulario completo sigue ahí para buscar un perfume o cambiar algo, con la fecha
-plegada y el botón de registrar fijo encima de la barra inferior.
+plegada y el botón de registrar fijo al pie de la hoja.
 
 ## Estado del proyecto
 
@@ -303,7 +310,7 @@ que hace `db:seed` contigo— y se entra directamente. Lo único que lo frena es
 por IP (ver «Límite de intentos»).
 
 La primera vez que alguien entra ve el **tutorial** (`/bienvenida`), cinco pasos que se
-pueden saltar. Se recuerda en `usuario.tutorial_visto_en` y se puede repasar en Más →
+pueden saltar. Se recuerda en `usuario.tutorial_visto_en` y se puede repasar en Tú →
 «Cómo funciona» (en la app, Tú → «Cómo funciona»). Las cuentas anteriores al tutorial
 constan como que ya lo han visto.
 
@@ -498,7 +505,7 @@ todos gastándolo a propósito desde unas pocas IP.
   quién se comparte, hay que cambiarla a la vez que los cuestionarios de las tiendas.
 - `/borrar-cuenta`: la página pública que pide Google Play para explicar cómo borrar
   la cuenta sin tener la app.
-- **Más → Tu cuenta** (y `DELETE /api/v1/yo` en la app): borra la cuenta tras pedir la
+- **Tú → Tu cuenta** (y `DELETE /api/v1/yo` en la app): borra la cuenta tras pedir la
   contraseña (o el correo, si solo se entra con Google). Se va todo lo de la cuenta en una transacción; las fichas del catálogo
   que también tiene otra persona se quedan, sin autor.
 - `SCENTIFY_CONTACTO`: el correo de contacto que enseñan las dos páginas públicas.

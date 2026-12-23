@@ -7,11 +7,15 @@
  */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { AccionCabecera } from '@/componentes/AccionCabecera';
+import { Cabecera } from '@/componentes/Cabecera';
 import { FormularioRegistro } from '@/componentes/FormularioRegistro';
+import { InstalarEnIphone } from '@/componentes/InstalarEnIphone';
 import { TarjetaUso } from '@/componentes/TarjetaUso';
 import { usuarioActual } from '@/servicios/auth';
 import { datosDeHoy } from '@/servicios/pantallas';
 import { zonaDelUsuario } from '@/servicios/zona';
+import { fechaLarga } from '@/dominio/calendario';
 import { esUuid } from '@/dominio/navegacion';
 import type { Metadata } from 'next';
 
@@ -40,6 +44,7 @@ export default async function PaginaHoy({
     yaHoy,
     contextoPorMomento,
     sugerencias,
+    habitual,
   } = await datosDeHoy(userId, await zonaDelUsuario());
 
   // Por la noche, o llegando desde el aviso, la tarjeta pregunta «¿Qué tal?».
@@ -67,15 +72,27 @@ export default async function PaginaHoy({
 
   return (
     <div className="space-y-6">
-      <header className="space-y-1">
-        <h1 className="titulo">Hoy estoy usando…</h1>
-        <p className="text-sm text-texto-tenue">
-          {estacion.explicacion}{' '}
-          <Link href="/mas/configuracion" className="underline underline-offset-2">
-            Cambiar ubicación
-          </Link>
-        </p>
-      </header>
+      <Cabecera
+        titulo="Hoy"
+        descripcion={
+          <>
+            <p className="text-base text-texto first-letter:uppercase">{fechaLarga(hoy)}</p>
+            <p>
+              {estacion.explicacion}{' '}
+              <Link href="/mas/ubicacion" className="underline underline-offset-2">
+                Cambiar ubicación
+              </Link>
+            </p>
+          </>
+        }
+        acciones={
+          <>
+            <AccionCabecera href="/mas/calendario" icono="calendario" etiqueta="Calendario" />
+            <AccionCabecera href="/nueva" icono="mas" etiqueta="Nueva fragancia" />
+          </>
+        }
+      />
+      <InstalarEnIphone />
 
       {registrado === 'manana' ? (
         <p className="aviso-hecho" role="status">
@@ -107,6 +124,7 @@ export default async function PaginaHoy({
             contextoPorMomento={contextoPorMomento}
             registrados={yaHoy}
             sugerencias={sugerencias}
+            habitual={habitual}
             toque={toque}
             elegir={esUuid(elegir) ? elegir : undefined}
           />

@@ -25,7 +25,7 @@ export function FotoFrasco({
   return (
     <span
       aria-hidden="true"
-      className={`block shrink-0 overflow-hidden ${hayFoto ? 'bg-white' : 'bg-superficie-alta'} ${className}`}
+      className={`block shrink-0 overflow-hidden rounded-md ${hayFoto ? 'bg-white' : 'bg-superficie-alta'} ${className}`}
     >
       {hayFoto ? (
         <img

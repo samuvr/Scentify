@@ -5,6 +5,7 @@
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { datosDeUsuario, usuarioActual } from '@/servicios/auth';
+import { Cabecera } from '@/componentes/Cabecera';
 import { BotonCerrarSesion } from '@/componentes/BotonCerrarSesion';
 import { FormularioBorrarCuenta } from './FormularioBorrarCuenta';
 import type { Metadata } from 'next';
@@ -26,7 +27,7 @@ export default async function PaginaCuenta({
 
   return (
     <div className="space-y-5">
-      <h1 className="titulo">Tu cuenta</h1>
+      <Cabecera titulo="Tu cuenta" volver="/mas" />
 
       {google === 'vinculada' ? (
         <p className="aviso-hecho" role="status">

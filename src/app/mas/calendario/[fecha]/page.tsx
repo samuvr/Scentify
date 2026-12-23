@@ -3,8 +3,9 @@
  * formulario de la pantalla de inicio apuntando a esa fecha para completar lo
  * que falte.
  */
-import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
+import { AccionCabecera } from '@/componentes/AccionCabecera';
+import { Cabecera } from '@/componentes/Cabecera';
 import { FormularioRegistro } from '@/componentes/FormularioRegistro';
 import { TarjetaUso } from '@/componentes/TarjetaUso';
 import { usuarioActual } from '@/servicios/auth';
@@ -29,6 +30,8 @@ export async function generateMetadata({
   const { fecha } = await params;
   return { title: esFechaIso(fecha) ? fechaLarga(fecha) : 'Calendario' };
 }
+
+const mayuscula = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
 
 export const dynamic = 'force-dynamic';
 
@@ -64,23 +67,17 @@ export default async function PaginaDiaCalendario({
 
   return (
     <div className="space-y-6">
-      <header className="space-y-2">
-        <Link href={`/mas/calendario?mes=${mesDe(fecha)}`} className="text-sm text-texto-tenue underline underline-offset-2">
-          ‹ Calendario
-        </Link>
-        <div className="flex items-center justify-between gap-2">
-          <Link href={`/mas/calendario/${anterior}`} className="boton-fantasma px-3" aria-label="Día anterior">
-            ‹
-          </Link>
-          <h1 className="titulo text-center text-xl first-letter:uppercase">
-            {esHoy ? 'Hoy' : fechaLarga(fecha)}
-          </h1>
-          <Link href={`/mas/calendario/${siguiente}`} className="boton-fantasma px-3" aria-label="Día siguiente">
-            ›
-          </Link>
-        </div>
-        {esHoy ? <p className="text-center text-sm text-texto-tenue">{fechaLarga(fecha)}</p> : null}
-      </header>
+      <Cabecera
+        titulo={esHoy ? 'Hoy' : mayuscula(fechaLarga(fecha))}
+        volver={`/mas/calendario?mes=${mesDe(fecha)}`}
+        descripcion={esHoy ? <p className="first-letter:uppercase">{fechaLarga(fecha)}</p> : undefined}
+        acciones={
+          <>
+            <AccionCabecera href={`/mas/calendario/${anterior}`} icono="atras" etiqueta="Día anterior" />
+            <AccionCabecera href={`/mas/calendario/${siguiente}`} icono="adelante" etiqueta="Día siguiente" />
+          </>
+        }
+      />
 
       <section className="space-y-3">
         <h2 className="subtitulo">

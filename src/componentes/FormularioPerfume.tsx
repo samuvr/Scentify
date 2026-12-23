@@ -949,7 +949,7 @@ export function FormularioPerfume({
    */
   const elegirTipo = !soloEvaluar && !paraWishlist;
   const selectorTipo = () => (
-    <div role="group" aria-label="Frasco o decant" className="grid grid-cols-2 gap-2">
+    <div role="group" aria-label="Frasco o decant" className="segmentado">
       {[
         { decant: false, texto: 'Frasco' },
         { decant: true, texto: 'Decant' },
@@ -967,7 +967,7 @@ export function FormularioPerfume({
               setPaso(PASOS.length - 2);
             }
           }}
-          className="opcion"
+          className="segmento"
         >
           {texto}
         </button>
@@ -1276,7 +1276,7 @@ export function FormularioPerfume({
           <p className="text-sm text-texto-tenue">
             Paso {paso + 1} de {ultimoPaso + 1} · {PASOS[paso]}
           </p>
-          <div className="h-1.5 overflow-hidden bg-borde">
+          <div className="h-1.5 overflow-hidden rounded-full bg-borde">
             <div
               className="h-full bg-acento transition-all"
               style={{ width: `${((paso + 1) / (ultimoPaso + 1)) * 100}%` }}

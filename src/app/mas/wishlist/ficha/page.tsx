@@ -5,6 +5,7 @@
 import { redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import { VALORES_VACIOS } from '@/componentes/valores-perfume';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import { listarContextos, listarFamilias, listarNotas } from '@/servicios/consultas';
 import { opcionesIa } from '@/servicios/ia/config';
@@ -31,13 +32,14 @@ export default async function PaginaFichaNueva({
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="titulo">Perfume nuevo</h1>
-        <p className="text-sm text-texto-tenue">
-          Rellena su ficha como si fuera uno tuyo. No se añade a tu colección: al terminar sigues
-          con el deseo, ya con su valoración.
-        </p>
-      </header>
+      <Cabecera
+        titulo="Perfume nuevo"
+        tarea volver="/mas/wishlist"
+        descripcion={
+          <>Rellena su ficha como si fuera uno tuyo. No se añade a tu colección: al terminar sigues
+          con el deseo, ya con su valoración.</>
+        }
+      />
       <FormularioPerfume
         ia={ia}
         // Solo los parametros: el destino es siempre la pantalla del deseo.

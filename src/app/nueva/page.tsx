@@ -15,6 +15,7 @@ import { redirect } from 'next/navigation';
 import { FormularioPerfume } from '@/componentes/FormularioPerfume';
 import { VALORES_VACIOS } from '@/componentes/valores-perfume';
 import { esFechaIso } from '@/dominio/navegacion';
+import { Cabecera } from '@/componentes/Cabecera';
 import { usuarioActual } from '@/servicios/auth';
 import {
   fichaParaAlta,
@@ -57,15 +58,16 @@ export default async function PaginaNuevaFragancia({
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="titulo">Nueva fragancia</h1>
-        <p className="text-sm text-texto-tenue">
-          Un frasco recién comprado, o un decant, una muestra o el probador de una tienda. Elige
+      <Cabecera
+        titulo="Nueva fragancia"
+        tarea volver="/"
+        descripcion={
+          <>Un frasco recién comprado, o un decant, una muestra o el probador de una tienda. Elige
           qué es, escribe el nombre y la marca y rellena la ficha con IA; al guardarla pasas a
           registrar el uso. Un decant te lo sugeriré hasta que se acabe: si es de un solo uso, al
-          registrarlo dile que se ha acabado.
-        </p>
-      </header>
+          registrarlo dile que se ha acabado.</>
+        }
+      />
 
       {/*
         Ya guardado como frasco o como decant en uso: basta con registrar el

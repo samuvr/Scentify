@@ -29,9 +29,9 @@ export function Comparativa({
   const baja = comparacion.diferencia < 0;
 
   return (
-    <div className={`tarjeta space-y-1 ${destacada ? 'col-span-3 border-acento/50 p-4' : 'p-3'}`}>
+    <div className={`tarjeta space-y-1 ${destacada ? 'col-span-3 p-4' : 'p-3'}`}>
       <div className="flex items-start justify-between gap-1">
-        <p className="subtitulo min-w-0 hyphens-auto">{titulo}</p>
+        <p className="text-sm text-texto-tenue min-w-0 hyphens-auto">{titulo}</p>
         <AyudaIndicador {...explicacion} />
       </div>
       <p className={`font-display font-semibold ${destacada ? 'text-5xl text-acento' : 'text-2xl'}`}>
@@ -68,10 +68,10 @@ export function Barras({
               <span className="min-w-0 truncate">{d.nombre}</span>
               <span className="text-texto-tenue">{d.usos}</span>
             </div>
-            <div className="h-2 overflow-hidden bg-superficie-alta">
+            <div className="h-2 overflow-hidden rounded-full bg-superficie-alta">
               {/* En acento lo que domina (todos, si empatan en cabeza); el resto, neutro. */}
               <div
-                className={`h-full ${d.usos === maximo ? 'bg-acento' : 'bg-texto-tenue/50'}`}
+                className={`h-full rounded-full ${d.usos === maximo ? 'bg-acento' : 'bg-texto-tenue/50'}`}
                 style={{ width: `${Math.round((100 * d.usos) / maximo)}%` }}
               />
             </div>
@@ -104,7 +104,7 @@ export function Heatmap({ semanas, hasta }: { semanas: CeldaHeatmap[][]; hasta: 
                 title={`${formatearFecha(celda.fecha)}: ${celda.registros} ${
                   celda.registros === 1 ? 'registro' : 'registros'
                 }`}
-                className={`h-3 w-3 ${
+                className={`h-3 w-3 rounded-sm ${
                   celda.fecha > hasta ? 'bg-transparent' : tono(celda.registros)
                 }`}
               />

@@ -7,6 +7,7 @@
 import { useState, useTransition } from 'react';
 import { accionBorrarUso, accionCompletarUso } from '@/app/acciones';
 import { BotonEnviar } from '@/componentes/BotonEnviar';
+import { confirmar } from '@/componentes/Menu';
 import type { DuracionPercibida } from '@/dominio/tipos';
 
 export function CompletarUso({
@@ -30,8 +31,13 @@ export function CompletarUso({
   const [borrando, iniciarBorrado] = useTransition();
   const completo = duracion !== null && valoracion !== null;
 
-  function borrar() {
-    if (!window.confirm('¿Borrar este registro? No se puede deshacer.')) return;
+  async function borrar() {
+    const si = await confirmar({
+      titulo: '¿Borrar este registro?',
+      mensaje: 'No se puede deshacer.',
+      boton: 'Borrar',
+    });
+    if (!si) return;
     const datos = new FormData();
     datos.set('usoId', usoId);
     iniciarBorrado(async () => {
@@ -136,7 +142,7 @@ export function CompletarUso({
           */}
           <button
             type="button"
-            onClick={borrar}
+            onClick={() => void borrar()}
             disabled={borrando}
             className="boton-fantasma w-full text-sm text-id-nula"
           >

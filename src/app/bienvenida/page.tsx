@@ -1,6 +1,6 @@
 /**
  * El tutorial: sale la primera vez que se entra (`destinoTrasEntrar`) y se
- * puede repasar desde Mas → Como funciona.
+ * puede repasar desde Tú → Cómo funciona.
  */
 import { redirect } from 'next/navigation';
 import { destinoSeguro, INICIO } from '@/dominio/navegacion';

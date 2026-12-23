@@ -56,7 +56,7 @@ export default async function PaginaBorrarCuenta({
             En la app: <strong>Tú → Cuenta → Borrar la cuenta</strong>.
           </li>
           <li>
-            En la web: inicia sesión y ve a <strong>Más → Tu cuenta → Borrar la cuenta</strong>.
+            En la web: inicia sesión y ve a <strong>Tú → Tu cuenta → Borrar la cuenta</strong>.
           </li>
         </ol>
         <p>Te pedirá la contraseña para confirmar (o tu correo, si entras con Google).</p>

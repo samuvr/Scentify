@@ -10,6 +10,7 @@
  * contexto, y sin conexion lo deja en la cola del movil. "Otro" descarta la
  * sugerencia durante el resto del dia y deja que entre la siguiente.
  */
+import Link from 'next/link';
 import { PromediosEnLinea } from '@/componentes/BloquePromedios';
 import { InsigniaIdoneidad } from '@/componentes/Idoneidad';
 import { AccionesRecomendacion } from './AccionesRecomendacion';
@@ -63,14 +64,16 @@ export function TarjetaPrincipal({
 
   return (
     <article
-      className={`tarjeta space-y-4 p-5 ${recomendacion.parcial ? 'border-dashed border-id-parcial/60' : 'border-acento/50'}`}
+      className={`tarjeta space-y-4 p-5 ${recomendacion.parcial ? 'border border-dashed border-id-parcial/60' : ''}`}
     >
       <div className="space-y-1">
         <div className="flex items-start justify-between gap-3">
           <p className="subtitulo">{peticion.paraManana ? 'Mañana te pondría' : 'Hoy te pondría'}</p>
           <InsigniaIdoneidad pct={idoneidad.pct} />
         </div>
-        <h2 className="nombre-perfume text-3xl">{perfume.nombre}</h2>
+        <h2 className="nombre-perfume text-3xl">
+          <Link href={`/coleccion/${perfume.id}`}>{perfume.nombre}</Link>
+        </h2>
         <p className="text-texto-tenue">
           {perfume.marca}
           {perfume.estado === 'DECANT' ? <EtiquetaDecant /> : null}
@@ -99,10 +102,12 @@ export function FilaRecomendacion({
   const { perfume, idoneidad, motivo } = recomendacion;
 
   return (
-    <li className="space-y-2 py-4">
+    <li className="space-y-2 p-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <p className="nombre-perfume text-lg">{perfume.nombre}</p>
+          <p className="nombre-perfume text-lg">
+            <Link href={`/coleccion/${perfume.id}`}>{perfume.nombre}</Link>
+          </p>
           <p className="text-sm text-texto-tenue">
             {perfume.marca}
             {perfume.estado === 'DECANT' ? <EtiquetaDecant /> : null}

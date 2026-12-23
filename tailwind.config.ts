@@ -8,21 +8,20 @@ export default {
   content: ['./src/app/**/*.{ts,tsx}', './src/componentes/**/*.{ts,tsx}'],
   theme: {
     /**
-     * Sin esquinas redondeadas en ninguna parte. Se anula la escala completa
-     * de Tailwind en vez de limitarse a no usarla, para que la decision sea
-     * estructural: cualquier `rounded-*` que alguien escriba mas adelante
-     * seguira dando canto vivo y no habra que vigilarlo en cada revision.
+     * Esquinas de iOS. La app de Android va a canto vivo; la web es lo que se
+     * instala en los iPhone y sigue las formas de Apple: capsula en lo que
+     * flota y se pulsa, y radios que crecen con el tamaño de la pieza.
      */
     borderRadius: {
       none: '0',
-      sm: '0',
-      DEFAULT: '0',
-      md: '0',
-      lg: '0',
-      xl: '0',
-      '2xl': '0',
-      '3xl': '0',
-      full: '0',
+      sm: '0.375rem',
+      DEFAULT: '0.5rem',
+      md: '0.625rem',
+      lg: '0.75rem',
+      xl: '1rem',
+      '2xl': '1.25rem',
+      '3xl': '1.75rem',
+      full: '9999px',
     },
     extend: {
       /**
@@ -65,9 +64,9 @@ export default {
         'id-nula': '#ec7a66',
       },
       fontFamily: {
-        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+        sans: ['-apple-system', 'system-ui', 'ui-sans-serif', 'Segoe UI', 'Roboto', 'sans-serif'],
         // Solo para nombres de perfume y titulos: el caracter de la app.
-        display: ['var(--fuente-display)', 'Georgia', 'serif'],
+        display: ['var(--fuente-display-ext)', 'var(--fuente-display)', 'Georgia', 'serif'],
       },
       spacing: {
         // Altura minima de area tactil comoda con el pulgar.

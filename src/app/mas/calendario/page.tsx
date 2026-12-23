@@ -5,6 +5,8 @@
  */
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { Cabecera } from '@/componentes/Cabecera';
+import { Icono } from '@/componentes/Icono';
 import { usuarioActual } from '@/servicios/auth';
 import { zonaDelUsuario } from '@/servicios/zona';
 import { hoyIso } from '@/servicios/usos';
@@ -42,33 +44,34 @@ export default async function PaginaCalendario({
 
   return (
     <div className="space-y-5">
-      <header className="space-y-1">
-        <h1 className="titulo">Calendario</h1>
-        <p className="text-sm text-texto-tenue">
-          Pulsa un día para ver qué te pusiste o registrar lo que se te olvidó.
-        </p>
-      </header>
+      <Cabecera
+        titulo="Calendario"
+        volver="/"
+        descripcion={
+          <>Pulsa un día para ver qué te pusiste o registrar lo que se te olvidó.</>
+        }
+      />
 
       <nav aria-label="Cambiar de mes" className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <Link href={enlaceMes(desplazarMes(mes, -1))} className="boton-fantasma px-3" aria-label="Mes anterior">
-            ‹
+          <Link replace href={enlaceMes(desplazarMes(mes, -1))} className="boton-fantasma px-3" aria-label="Mes anterior">
+            <Icono nombre="atras" grosor={2.2} className="h-5 w-5" />
           </Link>
           <h2 className="font-display text-2xl font-semibold">{nombreMes(mes)}</h2>
-          <Link href={enlaceMes(desplazarMes(mes, 1))} className="boton-fantasma px-3" aria-label="Mes siguiente">
-            ›
+          <Link replace href={enlaceMes(desplazarMes(mes, 1))} className="boton-fantasma px-3" aria-label="Mes siguiente">
+            <Icono nombre="adelante" grosor={2.2} className="h-5 w-5" />
           </Link>
         </div>
         <div className="flex items-center justify-between gap-2 text-sm">
-          <Link href={enlaceMes(desplazarMes(mes, -12))} className="boton-fantasma px-2">
+          <Link replace href={enlaceMes(desplazarMes(mes, -12))} className="boton-fantasma px-2">
             « {Number(anio) - 1}
           </Link>
           {mes !== mesActual ? (
-            <Link href={enlaceMes(mesActual)} className="chip">
+            <Link replace href={enlaceMes(mesActual)} className="chip">
               Volver a hoy
             </Link>
           ) : null}
-          <Link href={enlaceMes(desplazarMes(mes, 12))} className="boton-fantasma px-2">
+          <Link replace href={enlaceMes(desplazarMes(mes, 12))} className="boton-fantasma px-2">
             {Number(anio) + 1} »
           </Link>
         </div>
@@ -93,7 +96,7 @@ export default async function PaginaCalendario({
                       ? 'todavía no ha llegado'
                       : 'sin registrar'
                 }`}
-                className={`flex aspect-square flex-col items-center justify-center border text-sm ${
+                className={`flex aspect-square flex-col items-center justify-center rounded-lg border text-sm ${
                   ESTILO_DIA[dia.estado]
                 } ${dia.esHoy ? 'outline outline-2 outline-offset-1 outline-acento' : ''}`}
               >

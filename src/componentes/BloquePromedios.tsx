@@ -47,8 +47,8 @@ export function BloquePromedios({
   return (
     <dl className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
       {datos.map(({ etiqueta, valor }) => (
-        <div key={etiqueta} className="bg-superficie-alta px-3 py-2">
-          <dt className="text-xs uppercase tracking-wide text-texto-tenue">{etiqueta}</dt>
+        <div key={etiqueta} className="rounded-lg bg-superficie px-3 py-2">
+          <dt className="text-xs text-texto-tenue">{etiqueta}</dt>
           <dd className="font-semibold">{valor}</dd>
         </div>
       ))}

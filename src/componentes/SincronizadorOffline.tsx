@@ -134,7 +134,7 @@ export function SincronizadorOffline() {
   return (
     <p
       role="status"
-      className="mb-3 border border-borde bg-superficie-alta px-4 py-2 text-sm text-texto-tenue"
+      className="franja-estado"
     >
       {pendientes > 0 && (sinSesion || enPantallaDeAcceso) ? (
         <>

@@ -24,7 +24,7 @@ export function FormularioBorrarCuenta({ conContrasena }: { conContrasena: boole
         />
       </div>
       <label className="flex items-start gap-3 text-sm">
-        <input type="checkbox" name="confirmo" value="si" required className="mt-0.5 h-5 w-5 shrink-0" />
+        <input type="checkbox" name="confirmo" value="si" required />
         <span>Entiendo que se borra todo y que no se puede deshacer.</span>
       </label>
       {error ? (

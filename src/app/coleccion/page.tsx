@@ -15,11 +15,13 @@ import {
   notasDeLaColeccion,
 } from '@/servicios/consultas';
 import { filtrosDeColeccion } from '@/servicios/pantallas';
+import { Cabecera } from '@/componentes/Cabecera';
 import { formatearFecha } from '@/componentes/BloquePromedios';
 import { tonoDePerfume } from '@/componentes/tono-familia';
 import { FotoFrasco } from '@/componentes/FotoFrasco';
 import { fotoDePerfume } from '@/dominio/foto';
-import { Filtros } from './Filtros';
+import { MenuCabecera } from '@/componentes/Menu';
+import { BotonOrden, Buscador, HojaFiltros } from './Filtros';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = { title: 'Colección' };
@@ -92,21 +94,40 @@ export default async function PaginaColeccion({
       ? 'perfume'
       : 'perfumes';
 
-  return (
-    <div className="space-y-5">
-      <header className="flex items-center justify-between gap-3">
-        <h1 className="titulo">Colección</h1>
-        <div className="flex gap-2">
-          <Link href="/coleccion/varios" className="boton-secundario px-4 text-sm">
-            Varios
-          </Link>
-          <Link href={altaNueva} className="boton-primario px-4 text-sm">
-            + Añadir
-          </Link>
-        </div>
-      </header>
+  const vocabulario = {
+    decants,
+    marcas,
+    familias: familias.map((f) => ({ id: f.id, nombre: f.nombre })),
+    contextos: contextos.map((c) => ({
+      id: c.id,
+      nombre: c.nombre,
+      atemporal: c.atemporal,
+      momentos: c.momentos,
+    })),
+    notas,
+  };
 
-      <nav aria-label="Frascos o decants" className="flex gap-2">
+  return (
+    <div className="space-y-4">
+      <Cabecera
+        titulo="Colección"
+        acciones={
+          <>
+            <HojaFiltros {...vocabulario} />
+            <MenuCabecera
+              icono="mas"
+              etiqueta="Añadir"
+              titulo={decants ? 'Añadir un decant' : 'Añadir a la colección'}
+              opciones={[
+                { texto: decants ? 'Un decant' : 'Un perfume', href: altaNueva },
+                { texto: 'Varios a la vez, con IA', href: '/coleccion/varios' },
+              ]}
+            />
+          </>
+        }
+      />
+
+      <nav aria-label="Frascos o decants" className="segmentado">
         {[
           { aDecants: false, texto: 'Frascos' },
           { aDecants: true, texto: 'Decants' },
@@ -114,33 +135,26 @@ export default async function PaginaColeccion({
           <Link
             key={texto}
             href={enlacePestana(aDecants)}
+            replace
+            scroll={false}
             aria-current={aDecants === decants ? 'page' : undefined}
-            data-activo={aDecants === decants}
-            className="chip flex-1 justify-center"
+            className="segmento"
           >
             {texto}
           </Link>
         ))}
       </nav>
 
-      <Filtros
-        decants={decants}
-        marcas={marcas}
-        familias={familias.map((f) => ({ id: f.id, nombre: f.nombre }))}
-        contextos={contextos.map((c) => ({
-          id: c.id,
-          nombre: c.nombre,
-          atemporal: c.atemporal,
-          momentos: c.momentos,
-        }))}
-        notas={notas}
-      />
+      <Buscador {...vocabulario} />
 
-      <p className="text-sm text-texto-tenue">
-        {cuantos} {nombreLista}
-        {notaActiva ? ` con ${notaActiva.nombre}` : ''}
-        {familiaActiva ? ` de la familia ${familiaActiva.nombre}` : ''}
-      </p>
+      <div className="flex min-h-[2.75rem] items-center justify-between gap-3">
+        <p className="text-sm text-texto-tenue" role="status">
+          {cuantos} {nombreLista}
+          {notaActiva ? ` con ${notaActiva.nombre}` : ''}
+          {familiaActiva ? ` de la familia ${familiaActiva.nombre}` : ''}
+        </p>
+        <BotonOrden />
+      </div>
       {decants ? (
         <p className="text-xs text-texto-tenue">
           Decants, muestras y probadores. Entran en las sugerencias hasta que se acaban; si compras
@@ -153,7 +167,7 @@ export default async function PaginaColeccion({
         un muro. El filete de la izquierda lleva el tono de la familia principal
         y la foto del frasco, cuando la hay, hace reconocible cada fila sin leerla.
       */}
-      <ul className="-mx-4 divide-y divide-borde/60 border-y border-borde/60">
+      <ul className="-mx-4 divide-y divide-borde/60">
         {perfumes.map((perfume) => {
           const tono = tonoDePerfume(perfume.familias);
           return (
@@ -164,7 +178,7 @@ export default async function PaginaColeccion({
               >
                 <span
                   aria-hidden="true"
-                  className="w-1 shrink-0"
+                  className="my-1 w-1 shrink-0 rounded-full"
                   style={{ backgroundColor: tono ?? 'transparent' }}
                 />
                 <FotoFrasco
