@@ -66,7 +66,7 @@ export default {
       fontFamily: {
         sans: ['-apple-system', 'system-ui', 'ui-sans-serif', 'Segoe UI', 'Roboto', 'sans-serif'],
         // Solo para nombres de perfume y titulos: el caracter de la app.
-        display: ['var(--fuente-display)', 'Georgia', 'serif'],
+        display: ['var(--fuente-display-ext)', 'var(--fuente-display)', 'Georgia', 'serif'],
       },
       spacing: {
         // Altura minima de area tactil comoda con el pulgar.
