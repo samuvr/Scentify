@@ -16,7 +16,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx src/db/migrate.ts",
     "db:seed": "tsx src/db/seed.ts",
-    "catalogo": "tsx src/db/catalogo.ts"
+    "catalogo": "tsx src/db/catalogo.ts",
+    "catalogo:cruzar": "tsx src/db/cruzar-catalogo.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.24.0",
