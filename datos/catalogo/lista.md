@@ -1024,10 +1024,12 @@ Mancera | Coco Vanille | EDP
 Montale | Honey Aoud | EDP
 Kilian | Vodka on the Rocks | EDP
 
-## Segunda lista de árabes (sin investigar)
+## Segunda lista de árabes
 
-Escrita de memoria: hay que comprobar que cada perfume existe y su
-concentración. Ya está cruzada con las fichas dadas de alta a mano (24-12-2026).
+Hecha entera (lotes 026–029), con los nombres y concentraciones corregidos en
+el JSON. Fuera por no aparecer en ninguna fuente fiable: French Avenue Azure
+Oasis, Paris Corner North Stag Expressions Onze XI, Zimaya Khafooq, Gulf Orchid
+Pistachio Kunafa, Ibraheem Al Qurashi Musk Al Tahara y Anfar Oud Bouquet.
 
 Lattafa | Badee Al Oud Honor & Glory | EDP
 Lattafa | Badee Al Oud Noble Blush | EDP

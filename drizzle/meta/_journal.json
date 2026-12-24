@@ -358,6 +358,34 @@
       "when": 1798126588063,
       "tag": "0050_catalogo_lote_025",
       "breakpoints": true
+    },
+    {
+      "idx": 51,
+      "version": "7",
+      "when": 1798126693786,
+      "tag": "0051_catalogo_lote_026",
+      "breakpoints": true
+    },
+    {
+      "idx": 52,
+      "version": "7",
+      "when": 1798126695338,
+      "tag": "0052_catalogo_lote_027",
+      "breakpoints": true
+    },
+    {
+      "idx": 53,
+      "version": "7",
+      "when": 1798126696898,
+      "tag": "0053_catalogo_lote_028",
+      "breakpoints": true
+    },
+    {
+      "idx": 54,
+      "version": "7",
+      "when": 1798126698410,
+      "tag": "0054_catalogo_lote_029",
+      "breakpoints": true
     }
   ]
 }
