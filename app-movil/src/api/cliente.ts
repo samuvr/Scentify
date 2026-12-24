@@ -66,44 +66,73 @@ async function cabeceras(conCuerpo: boolean): Promise<Record<string, string>> {
 }
 
 /**
- * Lo que se espera a que conteste el servidor. En Android, OkHttp viene sin
- * limite: con una red que acepta la conexion pero no contesta, la peticion no
- * acabaria nunca (ni se encolaria).
+ * Lo que se espera a que conteste el servidor, y luego a que llegue entera la
+ * respuesta. En Android, OkHttp viene sin limite: con una red que acepta la
+ * conexion pero se queda muda, la peticion no acabaria nunca (ni se
+ * encolaria), y la cola se quedaria parada detras de ella.
  */
 const ESPERA_MS = 15_000;
 
 const sinConexion = () => new ErrorApi(0, 'SIN_CONEXION', 'Sin conexión. Se intentará de nuevo.');
 
-/** La peticion en bruto (para descargas): lanza ErrorApi si no es 2xx. */
-export async function pedirCrudo(
+interface Respuesta {
+  estado: number;
+  cabeceras: Headers;
+  texto: string;
+}
+
+/** La respuesta tal cual (para descargas): lanza ErrorApi si no es 2xx. */
+export async function pedirTexto(
   metodo: Metodo,
   ruta: string,
   cuerpo?: unknown,
   esperaMs: number = ESPERA_MS,
-): Promise<Response> {
+): Promise<Respuesta> {
   if (!URL_API) throw new ErrorApi(0, 'SIN_CONEXION', 'Falta EXPO_PUBLIC_API_URL.');
-  let respuesta: Response;
   const control = new AbortController();
-  const temporizador = setTimeout(() => control.abort(), esperaMs);
+  /** Un plazo para cada paso. Ademas de abortar, deja de esperar por su cuenta. */
+  const conPlazo = async <T>(paso: Promise<T>): Promise<T> => {
+    let temporizador: ReturnType<typeof setTimeout> | undefined;
+    const limite = new Promise<never>((_, rechazar) => {
+      temporizador = setTimeout(() => {
+        rechazar(sinConexion());
+        control.abort();
+      }, esperaMs);
+    });
+    try {
+      return await Promise.race([paso, limite]);
+    } finally {
+      clearTimeout(temporizador);
+    }
+  };
+
+  let respuesta: Response;
   try {
-    respuesta = await fetch(`${URL_API}/api/v1${ruta}`, {
+    const envio = {
       method: metodo,
       headers: await cabeceras(cuerpo !== undefined),
       body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
       signal: control.signal,
-    });
+    };
+    respuesta = await conPlazo(fetch(`${URL_API}/api/v1${ruta}`, envio));
   } catch {
     // Sin red o sin respuesta a tiempo. Reintentar es seguro: POST /usos
     // lleva su id y PATCH, PUT y DELETE son idempotentes.
     throw sinConexion();
-  } finally {
-    clearTimeout(temporizador);
   }
-  if (respuesta.ok) return respuesta;
+
+  let texto = '';
+  try {
+    if (respuesta.status !== 204) texto = await conPlazo(respuesta.text());
+  } catch {
+    // De un error basta el estado: un 401 no es «sin conexion».
+    if (respuesta.ok) throw sinConexion();
+  }
+  if (respuesta.ok) return { estado: respuesta.status, cabeceras: respuesta.headers, texto };
 
   let datos: { error?: { codigo?: CodigoError; mensaje?: string } & Record<string, unknown> } = {};
   try {
-    datos = await respuesta.json();
+    datos = JSON.parse(texto);
   } catch {
     // Un 502 de Vercel, por ejemplo, no trae JSON.
   }
@@ -114,14 +143,7 @@ export async function pedirCrudo(
 }
 
 export async function api<T>(metodo: Metodo, ruta: string, cuerpo?: unknown, esperaMs?: number): Promise<T> {
-  const respuesta = await pedirCrudo(metodo, ruta, cuerpo, esperaMs);
-  if (respuesta.status === 204) return undefined as T;
-  let texto: string;
-  try {
-    texto = await respuesta.text();
-  } catch {
-    throw sinConexion();
-  }
+  const { texto } = await pedirTexto(metodo, ruta, cuerpo, esperaMs);
   if (!texto) return undefined as T;
   try {
     return JSON.parse(texto) as T;
@@ -134,29 +156,19 @@ export async function api<T>(metodo: Metodo, ruta: string, cuerpo?: unknown, esp
 /**
  * Para lo que tarda minutos (la IA): el servidor contesta 200 enseguida, manda
  * espacios para que no se corte y al final el JSON, que puede ser un error.
- * El limite cubre tambien la lectura: con la red caida a medias, Android
- * esperaria para siempre.
  */
 export async function apiLarga<T>(ruta: string, cuerpo: unknown, esperaMs: number): Promise<T> {
-  let temporizador: ReturnType<typeof setTimeout> | undefined;
-  const limite = new Promise<never>((_, rechazar) => {
-    temporizador = setTimeout(() => rechazar(sinConexion()), esperaMs);
-  });
-  try {
-    const datos = await Promise.race([api<unknown>('POST', ruta, cuerpo, esperaMs), limite]);
-    const error = (datos as { error?: { codigo?: CodigoError; mensaje?: string } } | undefined)?.error;
-    // Sin cuerpo: el servidor se ha cortado a medias.
-    if (!datos || error) {
-      throw new ErrorApi(
-        502,
-        error?.codigo ?? 'ERROR_INTERNO',
-        error?.mensaje ?? 'No se ha podido completar. Inténtalo otra vez.',
-      );
-    }
-    return datos as T;
-  } finally {
-    clearTimeout(temporizador);
+  const datos = await api<unknown>('POST', ruta, cuerpo, esperaMs);
+  const error = (datos as { error?: { codigo?: CodigoError; mensaje?: string } } | undefined)?.error;
+  // Sin cuerpo: el servidor se ha cortado a medias.
+  if (!datos || error) {
+    throw new ErrorApi(
+      502,
+      error?.codigo ?? 'ERROR_INTERNO',
+      error?.mensaje ?? 'No se ha podido completar. Inténtalo otra vez.',
+    );
   }
+  return datos as T;
 }
 
 export const get = <T>(ruta: string) => api<T>('GET', ruta);

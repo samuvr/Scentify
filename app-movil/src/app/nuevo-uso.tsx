@@ -311,7 +311,10 @@ function Formulario({
   alCambiarPerfume?: () => void;
 }) {
   const hoy = hoyDelMovil();
-  const fechaInicial = esFechaIso(p.fecha) && p.fecha <= hoy ? p.fecha : hoy;
+  // Solo se apunta para mañana si se viene de una sugerencia para mañana.
+  const manana = desplazarDias(hoy, 1);
+  const ultimaFecha = p.fecha === manana ? manana : hoy;
+  const fechaInicial = esFechaIso(p.fecha) && p.fecha <= ultimaFecha ? p.fecha : hoy;
   const momentoInicial: Momento =
     p.momento === 'DIA' || p.momento === 'NOCHE' ? p.momento : fechaInicial === hoy ? momentoDelMovil() : 'DIA';
   const contextoPorDefecto = (m: Momento) =>
@@ -443,7 +446,7 @@ function Formulario({
           <CampoFecha
             valor={fechaDeCalendario}
             alCambiar={(f) => f && setFecha(f)}
-            maximo={hoy}
+            maximo={ultimaFecha}
             vacio="Otro día…"
           />
         </View>

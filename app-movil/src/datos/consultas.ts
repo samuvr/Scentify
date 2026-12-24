@@ -5,11 +5,10 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createAsyncStoragePersister } from '@tanstack/query-async-storage-persister';
-import { focusManager, QueryClient } from '@tanstack/react-query';
+import { defaultShouldDehydrateQuery, focusManager, type Query, QueryClient } from '@tanstack/react-query';
 import { AppState, Platform } from 'react-native';
 import { ErrorApi } from '~/api/cliente';
-
-const SEMANA = 7 * 24 * 60 * 60 * 1000;
+import { SEMANA, seGuardaEnElMovil } from './persistencia';
 
 export const clienteConsultas = new QueryClient({
   defaultOptions: {
@@ -34,6 +33,10 @@ export const persistidor = createAsyncStoragePersister({
 export const OPCIONES_PERSISTENCIA = {
   persister: persistidor,
   maxAge: SEMANA,
+  dehydrateOptions: {
+    shouldDehydrateQuery: (consulta: Query) =>
+      defaultShouldDehydrateQuery(consulta) && seGuardaEnElMovil(consulta),
+  },
   // Cambiar este numero tira la cache vieja si cambia la forma de los datos.
   buster: '2',
 };
