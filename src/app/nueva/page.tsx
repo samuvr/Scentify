@@ -47,7 +47,7 @@ export default async function PaginaNuevaFragancia({
     opcionesIa(userId),
     listarContextos(userId),
     listarFamilias(),
-    listarNotas(),
+    listarNotas(userId),
     previos.url ? fichaPorUrl(previos.url) : null,
   ]);
   const [loMio, fichaCatalogo] = fichaDeLaUrl

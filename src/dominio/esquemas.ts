@@ -141,6 +141,12 @@ export const esquemaUsarIa = z.object({
   campos: z.array(z.enum(CAMPOS_DE_IA)).min(1),
 });
 
+/**
+ * Las notas de una ficha son de todos: sin tope, un alta podia meter miles en
+ * el vocabulario comun. El mismo que al leer la respuesta de la IA.
+ */
+const MAXIMO_NOTAS = 90;
+
 export const esquemaPerfume = z.object({
   /** Ficha del catalogo elegida al dar de alta, si se ha elegido una. */
   fichaId: z.string().uuid().nullable().optional(),
@@ -190,11 +196,11 @@ export const esquemaPerfume = z.object({
       nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']),
       orden: z.number().int().optional(),
     }),
-  ),
-  familiaIds: z.array(z.string().uuid()),
-  contextoIds: z.array(z.string().uuid()).min(1, 'Marca al menos un contexto.'),
-  estaciones: z.array(z.enum(ESTACIONES)).min(1, 'Marca al menos una estación.'),
-  momentos: z.array(z.enum(MOMENTOS)).min(1, 'Marca al menos un momento del día.'),
+  ).max(MAXIMO_NOTAS, `Como mucho ${MAXIMO_NOTAS} notas.`),
+  familiaIds: z.array(z.string().uuid()).max(20, 'Demasiadas familias.'),
+  contextoIds: z.array(z.string().uuid()).min(1, 'Marca al menos un contexto.').max(100, 'Demasiados contextos.'),
+  estaciones: z.array(z.enum(ESTACIONES)).min(1, 'Marca al menos una estación.').max(ESTACIONES.length),
+  momentos: z.array(z.enum(MOMENTOS)).min(1, 'Marca al menos un momento del día.').max(MOMENTOS.length),
   confirmarDuplicado: z.boolean().optional(),
   /** El deseo de la wishlist del que viene el alta: se marca como conseguido. */
   deseoId: z.string().uuid().nullable().optional(),
@@ -264,7 +270,7 @@ export const esquemaEvaluacion = z.object({
   /** La piramide entera: el parecido mira salida, corazon y fondo. */
   notas: z
     .array(z.object({ nombre: z.string().min(1).max(80), nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']) }))
-    .max(90),
+    .max(MAXIMO_NOTAS),
   /** «Me recuerda a», segun la respuesta de la IA. */
   recuerdaA: z.array(esquemaParecido).max(MAXIMO_PARECIDOS),
 });

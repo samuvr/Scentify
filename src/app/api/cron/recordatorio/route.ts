@@ -21,6 +21,8 @@ import { limpiarIntentosViejos } from '@/servicios/intentos';
 import { limpiarEnlacesCaducados } from '@/servicios/recuperar-clave';
 
 export const dynamic = 'force-dynamic';
+/** Lo mismo que espera el workflow horario, con margen. */
+export const maxDuration = 230;
 
 function autorizado(peticion: Request): boolean {
   const esperado = process.env.CRON_SECRET;

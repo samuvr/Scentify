@@ -27,7 +27,7 @@ export default async function PaginaFichaNueva({
     opcionesIa(userId),
     listarContextos(userId),
     listarFamilias(),
-    listarNotas(),
+    listarNotas(userId),
   ]);
 
   return (

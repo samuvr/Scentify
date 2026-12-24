@@ -109,7 +109,7 @@ export const usuario = pgTable('usuario', {
   creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
   /**
    * Las cookies de sesion de la web emitidas antes de esto ya no valen. Se
-   * pone al restablecer la contraseña: la cookie no tiene tabla detras y es
+   * pone al restablecer la contraseña y al cerrar todas las sesiones: la cookie no tiene tabla detras y es
    * la unica forma de cerrar las sesiones abiertas en otros navegadores.
    */
   sesionesDesde: timestamp('sesiones_desde', { withTimezone: true }),
@@ -141,6 +141,12 @@ export const nota = pgTable(
     id: uuid('id').primaryKey().defaultRandom(),
     nombre: text('nombre').notNull(),
     nombreNormalizado: text('nombre_normalizado').notNull().unique(),
+    /**
+     * La ha escrito alguien en un alta. A los demas no se les propone hasta que
+     * salga en una ficha revisada: si no, una sola cuenta podria llenar de
+     * basura el desplegable de todos (ver `listarNotas`).
+     */
+    propuesta: boolean('propuesta').notNull().default(false),
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [index('idx_nota_normalizado').on(t.nombreNormalizado)],
@@ -461,7 +467,7 @@ export const uso = pgTable(
       sql`${t.valoracionDia} is null or ${t.valoracionDia} between 1 and 5`,
     ),
     check('ck_uso_sprays', sql`${t.sprays} is null or ${t.sprays} between 0 and 100`),
-    check('ck_uso_estaciones_efectivas', sql`cardinality(${t.estacionesEfectivas}) between 1 and 2`),
+    check('ck_uso_estaciones_efectivas', sql`cardinality(${t.estacionesEfectivas}) between 1 and 4`),
     check(
       'ck_uso_estacion_dominante',
       sql`${t.estacionEfectiva} = any(${t.estacionesEfectivas})`,

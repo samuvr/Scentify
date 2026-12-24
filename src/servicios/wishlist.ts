@@ -13,12 +13,13 @@
 import 'server-only';
 import { and, asc, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
 import type { z } from 'zod';
-import { crearDb, schema } from '@/db';
+import { crearDb, enUnaTransaccion, schema, type Db } from '@/db';
 import type { esquemaDeseo, esquemaFichaNueva } from '@/dominio/esquemas';
 import { fotoDeFicha } from '@/dominio/foto';
 import { detectarSolapamiento, explicarSolapamiento, type Solapamiento } from '@/dominio/solapamiento';
-import { claveBusqueda, normalizar } from '@/dominio/texto';
+import { claveBusqueda } from '@/dominio/texto';
 import { fichaPorUrl } from './consultas';
+import { resolverNotas } from './notas';
 import { esLaFichaElegida, resolverFicha } from './perfumes';
 import { valorarFicha, valorarFichas, type ValoracionFicha } from './valorar-ficha';
 
@@ -135,15 +136,13 @@ export async function crearDeseo(userId: string, datos: DatosDeseo): Promise<str
     const repetido = await deseoDeFicha(userId, perfume.fichaId);
     if (repetido) throw new ErrorDeseoRepetido(repetido);
   }
-  const db = crearDb();
-  const [creado] = await db
-    .insert(schema.wishlist)
-    .values({ userId, ...perfume, ...loDelUsuario(datos) })
-    .returning({ id: schema.wishlist.id });
-  if (!creado) throw new Error('No se pudo crear el deseo.');
-
-  if (!perfume.fichaId) await guardarNotasFondo(creado.id, datos.notasFondo ?? []);
-  return creado.id;
+  const notas = await resolverNotas(userId, perfume.fichaId ? [] : (datos.notasFondo ?? []));
+  const id = crypto.randomUUID();
+  await enUnaTransaccion((tx) => [
+    tx.insert(schema.wishlist).values({ id, userId, ...perfume, ...loDelUsuario(datos) }),
+    ...altaDeNotasFondo(tx, id, notas),
+  ]);
+  return id;
 }
 
 export async function actualizarDeseo(
@@ -180,8 +179,13 @@ export async function actualizarDeseo(
     const repetido = await deseoDeFicha(userId, perfume.fichaId, id);
     if (repetido) throw new ErrorDeseoRepetido(repetido);
   }
-  await db.update(w).set({ ...perfume, ...loDelUsuario(datos) }).where(eq(w.id, id));
-  await guardarNotasFondo(id, perfume.fichaId ? [] : (datos.notasFondo ?? []));
+  const notas = await resolverNotas(userId, perfume.fichaId ? [] : (datos.notasFondo ?? []));
+  // El UPDATE primero: bloquea la fila y dos guardados a la vez no chocan.
+  await enUnaTransaccion((tx) => [
+    tx.update(w).set({ ...perfume, ...loDelUsuario(datos) }).where(eq(w.id, id)),
+    tx.delete(schema.wishlistNota).where(eq(schema.wishlistNota.wishlistId, id)),
+    ...altaDeNotasFondo(tx, id, notas),
+  ]);
   return true;
 }
 
@@ -322,45 +326,15 @@ export async function marcarConvertido(
 
 /* ------------------------------------------------------- notas de fondo */
 
-/** Crea las notas que falten y devuelve sus ids, como en el alta de perfumes. */
-async function resolverNotas(nombres: string[]): Promise<string[]> {
-  const db = crearDb();
-  const limpias = nombres
-    .map((nombre) => ({ nombre: nombre.trim(), nombreNormalizado: normalizar(nombre) }))
-    .filter(
-      (n, i, lista) =>
-        n.nombreNormalizado &&
-        lista.findIndex((o) => o.nombreNormalizado === n.nombreNormalizado) === i,
-    );
-  if (limpias.length === 0) return [];
-
-  await db
-    .insert(schema.nota)
-    .values(limpias)
-    .onConflictDoNothing({ target: schema.nota.nombreNormalizado });
-
-  const filas = await db
-    .select({ id: schema.nota.id, normalizado: schema.nota.nombreNormalizado })
-    .from(schema.nota)
-    .where(inArray(schema.nota.nombreNormalizado, limpias.map((n) => n.nombreNormalizado)));
-
-  // Se conserva el orden en que las escribio el usuario.
-  const porNombre = new Map(filas.map((f) => [f.normalizado, f.id]));
-  return limpias
-    .map((n) => porNombre.get(n.nombreNormalizado))
-    .filter((id): id is string => Boolean(id));
-}
-
-async function guardarNotasFondo(deseoId: string, nombres: string[]): Promise<void> {
-  const db = crearDb();
-  await db.delete(schema.wishlistNota).where(eq(schema.wishlistNota.wishlistId, deseoId));
-
-  const ids = await resolverNotas(nombres);
-  if (ids.length === 0) return;
-  await db
-    .insert(schema.wishlistNota)
-    .values(ids.map((notaId, orden) => ({ wishlistId: deseoId, notaId, orden })));
-}
+/** Las notas de fondo de un deseo que no las tiene, para una transaccion. */
+const altaDeNotasFondo = (tx: Db, deseoId: string, notas: Map<string, string>) =>
+  notas.size === 0
+    ? []
+    : [
+        tx
+          .insert(schema.wishlistNota)
+          .values([...notas.values()].map((notaId, orden) => ({ wishlistId: deseoId, notaId, orden }))),
+      ];
 
 /** Las notas de fondo de cada deseo: las de su ficha o, sin ella, las que se escribieron. */
 async function notasFondoDeDeseos(deseoIds: string[]): Promise<Map<string, string[]>> {

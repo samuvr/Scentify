@@ -187,8 +187,8 @@ async function resolverEstacion(
   userId: string,
   datos: Pick<DatosUso, 'fecha' | 'momento' | 'estacionesForzadas'>,
 ): Promise<ResultadoEstacionEfectiva> {
-  const forzadas = datos.estacionesForzadas;
-  if (forzadas && forzadas.length > 0) {
+  const forzadas = [...new Set(datos.estacionesForzadas)];
+  if (forzadas.length > 0) {
     const dominante = forzadas[0] as Estacion;
     return {
       estaciones: forzadas,

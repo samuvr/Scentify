@@ -1,11 +1,12 @@
 /** Alta y baja de la suscripcion de avisos del navegador (seccion 10.4). */
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { esEndpointDePush } from '@/dominio/push-web';
 import { usuarioActual } from '@/servicios/auth';
 import { borrarSuscripcion, guardarSuscripcion } from '@/servicios/recordatorio';
 
 const esquema = z.object({
-  endpoint: z.string().url().max(1000),
+  endpoint: z.string().max(1000).refine(esEndpointDePush),
   keys: z.object({ p256dh: z.string().min(1).max(200), auth: z.string().min(1).max(200) }),
 });
 

@@ -6,7 +6,7 @@
 import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
-import { pedirCrudo } from '~/api/cliente';
+import { pedirTexto } from '~/api/cliente';
 import { hoyMovil } from './fechas';
 
 export type QueExportar = 'coleccion' | 'usos' | 'ia';
@@ -28,9 +28,8 @@ function nombreDeArchivo(cabecera: string | null, que: QueExportar): string {
 /** Devuelve el nombre del archivo exportado. Lanza ErrorApi si falla. */
 export async function exportar(que: QueExportar, titulo: string): Promise<string> {
   // Generar una exportacion grande puede tardar mas que una peticion normal.
-  const respuesta = await pedirCrudo('GET', `/exportar/${que}`, undefined, 60_000);
-  const nombre = nombreDeArchivo(respuesta.headers.get('content-disposition'), que);
-  const contenido = await respuesta.text();
+  const { cabeceras, texto: contenido } = await pedirTexto('GET', `/exportar/${que}`, undefined, 60_000);
+  const nombre = nombreDeArchivo(cabeceras.get('content-disposition'), que);
   const { tipo, uti } = POR_DEFECTO[que];
 
   if (Platform.OS === 'web') {

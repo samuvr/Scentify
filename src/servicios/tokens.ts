@@ -8,7 +8,7 @@
 import 'server-only';
 import { createHash, randomBytes } from 'node:crypto';
 import { and, eq, gt, lt } from 'drizzle-orm';
-import { crearDb, schema } from '@/db';
+import { crearDb, enUnaTransaccion, schema } from '@/db';
 import { apuntarActividad } from './actividad';
 
 const PREFIJO = 'sct_';
@@ -74,9 +74,17 @@ export async function revocarToken(tokenId: string): Promise<void> {
   await crearDb().delete(schema.tokenApi).where(eq(schema.tokenApi.id, tokenId));
 }
 
-/** Cierra todas las sesiones de la app de una cuenta. */
-export async function revocarTokens(userId: string): Promise<void> {
-  await crearDb().delete(schema.tokenApi).where(eq(schema.tokenApi.userId, userId));
+/**
+ * Cierra la sesion de una cuenta en todas partes: la app, los navegadores (su
+ * cookie no tiene tabla: se corta por la hora) y sus avisos.
+ */
+export async function cerrarTodasLasSesiones(userId: string): Promise<void> {
+  await enUnaTransaccion((tx) => [
+    tx.update(schema.usuario).set({ sesionesDesde: new Date() }).where(eq(schema.usuario.id, userId)),
+    // Los avisos de la app cuelgan de estos y caen en cascada.
+    tx.delete(schema.tokenApi).where(eq(schema.tokenApi.userId, userId)),
+    tx.delete(schema.pushSuscripcion).where(eq(schema.pushSuscripcion.userId, userId)),
+  ]);
 }
 
 /** Limpieza para el cron: los caducados no sirven para nada. */
