@@ -55,7 +55,7 @@ export default async function PaginaEditar({
     fichaDePerfume(userId, id),
     listarContextos(userId),
     listarFamilias(),
-    listarNotas(),
+    listarNotas(userId),
     esAdmin(userId),
   ]);
   if (!ficha) notFound();

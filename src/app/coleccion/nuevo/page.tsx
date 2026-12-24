@@ -49,7 +49,7 @@ export default async function PaginaNuevoPerfume({
     opcionesIa(userId),
     listarContextos(userId),
     listarFamilias(),
-    listarNotas(),
+    listarNotas(userId),
     // Desde un deseo con la URL de una ficha antigua: si esa ficha ya esta
     // en el catalogo, se usa tal cual.
     esUuid(previos.ficha) ? previos.ficha : previos.url ? fichaPorUrl(previos.url) : null,

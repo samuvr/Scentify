@@ -11,12 +11,13 @@
  * mismo dia no hace nada.
  */
 import 'server-only';
-import { and, eq, inArray, sql } from 'drizzle-orm';
+import { and, desc, eq, inArray, notInArray, sql } from 'drizzle-orm';
 import webpush from 'web-push';
 import { crearDb, schema } from '@/db';
 import { elegirZona, fechaEnZona, ZONA_POR_DEFECTO } from '@/dominio/zona';
 import { decidirAviso } from '@/dominio/aviso-diario';
 import { mensajeExpo, type MensajeExpo } from '@/dominio/aviso-app';
+import { esEndpointDePush } from '@/dominio/push-web';
 import { enviarAExpo, movilesAppDe } from './push-app';
 import { DIAS_HABITUAL, perfumeHabitual, usoDeAyer } from './consultas';
 import { desplazarDias, usosDelDia } from './usos';
@@ -92,6 +93,9 @@ function configurarVapid(): boolean {
   return true;
 }
 
+/** Navegadores con avisos por cuenta; al pasarse, se olvida el mas antiguo. */
+const MAXIMO_SUSCRIPCIONES = 10;
+
 export async function guardarSuscripcion(
   userId: string,
   suscripcion: { endpoint: string; keys: { p256dh: string; auth: string } },
@@ -107,8 +111,21 @@ export async function guardarSuscripcion(
     })
     .onConflictDoUpdate({
       target: schema.pushSuscripcion.endpoint,
-      set: { userId, p256dh: suscripcion.keys.p256dh, auth: suscripcion.keys.auth },
+      set: {
+        userId,
+        p256dh: suscripcion.keys.p256dh,
+        auth: suscripcion.keys.auth,
+        creadoEn: new Date(),
+      },
     });
+  const { pushSuscripcion: p } = schema;
+  const recientes = db
+    .select({ endpoint: p.endpoint })
+    .from(p)
+    .where(eq(p.userId, userId))
+    .orderBy(desc(p.creadoEn))
+    .limit(MAXIMO_SUSCRIPCIONES);
+  await db.delete(p).where(and(eq(p.userId, userId), notInArray(p.endpoint, recientes)));
 }
 
 /** Solo la del propio usuario: el endpoint lo manda el cliente. */
@@ -128,6 +145,62 @@ export interface ResultadoRecordatorios {
   /** A la app nativa (Expo). */
   enviadosApp: number;
   omitidos: string[];
+}
+
+interface EnvioWeb {
+  userId: string;
+  endpoint: string;
+  claves: { p256dh: string; auth: string };
+  cuerpo: string;
+}
+
+/** Lo que se espera a cada navegador, y a todos juntos. */
+const PLAZO_ENVIO_WEB_MS = 4_000;
+const PLAZO_WEB_MS = 60_000;
+const ENVIOS_WEB_A_LA_VEZ = 20;
+
+/**
+ * Los avisos a navegadores, varios a la vez y con plazo. La direccion la pone
+ * cada usuario, asi que alguna puede no contestar nunca: no puede frenar a los
+ * demas ni dejar la pasada colgada.
+ */
+async function enviarAWeb(envios: EnvioWeb[], resultado: ResultadoRecordatorios): Promise<void> {
+  const limite = Date.now() + PLAZO_WEB_MS;
+  const cola = [...envios];
+
+  const enviarUno = async (e: EnvioWeb) => {
+    // Guardada antes de comprobarse al darla de alta.
+    if (!esEndpointDePush(e.endpoint)) return borrarSuscripcion(e.userId, e.endpoint);
+    let temporizador: ReturnType<typeof setTimeout> | undefined;
+    try {
+      await Promise.race([
+        webpush.sendNotification({ endpoint: e.endpoint, keys: e.claves }, e.cuerpo, {
+          timeout: PLAZO_ENVIO_WEB_MS,
+        }),
+        // El de web-push es de inactividad: un goteo de datos no lo dispara.
+        new Promise<never>((_, rechazar) => {
+          temporizador = setTimeout(() => rechazar(new Error('Sin respuesta')), PLAZO_ENVIO_WEB_MS);
+        }),
+      ]);
+      resultado.enviados += 1;
+    } catch (error) {
+      // 404 y 410 significan que la suscripcion ya no vale: se limpia.
+      const estado = (error as { statusCode?: number }).statusCode;
+      if (estado === 404 || estado === 410) await borrarSuscripcion(e.userId, e.endpoint);
+      else resultado.omitidos.push(`${e.endpoint.slice(0, 40)}…: ${String(error)}`);
+    } finally {
+      clearTimeout(temporizador);
+    }
+  };
+
+  await Promise.all(
+    Array.from({ length: ENVIOS_WEB_A_LA_VEZ }, async () => {
+      while (cola.length > 0 && Date.now() < limite) {
+        await enviarUno(cola.shift()!).catch((error) => resultado.omitidos.push(String(error)));
+      }
+    }),
+  );
+  if (cola.length > 0) resultado.omitidos.push(`${cola.length} avisos web sin enviar: se acabó el tiempo.`);
 }
 
 /**
@@ -150,8 +223,10 @@ export async function enviarRecordatoriosPendientes(
   // Sin VAPID no hay avisos al navegador, pero la app nativa no lo necesita.
   const conVapid = configurarVapid();
   if (!conVapid) resultado.omitidos.push('Sin claves VAPID: no se avisa a los navegadores.');
-  // Los de la app se juntan y se envian al final, de cien en cien.
+  // Se juntan y se envian al final: primero los de la app, que van de cien en
+  // cien a un solo sitio, y luego los de los navegadores, que pueden tardar.
   const mensajesApp: MensajeExpo[] = [];
+  const enviosWeb: EnvioWeb[] = [];
 
   const db = crearDb();
   const configuraciones = await db
@@ -164,10 +239,9 @@ export async function enviarRecordatoriosPendientes(
       ),
     );
 
-  // Lo de la app se envia al final aunque la pasada se corte a medias: los
-  // usuarios ya anotados como avisados no se volverian a intentar hoy.
-  try {
-    for (const { userId, valor } of configuraciones) {
+  for (const { userId, valor } of configuraciones) {
+    // Un fallo con uno no deja sin aviso a los demas.
+    try {
       const ajuste = valor as Partial<AjusteRecordatorio> | null;
       if (!ajuste?.activo) continue;
       resultado.revisados += 1;
@@ -220,34 +294,33 @@ export async function enviarRecordatoriosPendientes(
             .where(eq(schema.pushSuscripcion.userId, userId))
         : [];
 
+      const cuerpo = JSON.stringify({
+        titulo: aviso.titulo,
+        cuerpo: aviso.cuerpo,
+        url: aviso.url,
+        urlSinAcciones: aviso.urlSinAcciones,
+        acciones: aviso.acciones,
+      });
       for (const s of suscripciones) {
-        try {
-          await webpush.sendNotification(
-            { endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } },
-            JSON.stringify({
-              titulo: aviso.titulo,
-              cuerpo: aviso.cuerpo,
-              url: aviso.url,
-              urlSinAcciones: aviso.urlSinAcciones,
-              acciones: aviso.acciones,
-            }),
-          );
-          resultado.enviados += 1;
-        } catch (error) {
-          // 404 y 410 significan que la suscripcion ya no vale: se limpia.
-          const estado = (error as { statusCode?: number }).statusCode;
-          if (estado === 404 || estado === 410) await borrarSuscripcion(userId, s.endpoint);
-          else resultado.omitidos.push(`${s.endpoint.slice(0, 40)}…: ${String(error)}`);
-        }
+        enviosWeb.push({
+          userId,
+          endpoint: s.endpoint,
+          claves: { p256dh: s.p256dh, auth: s.auth },
+          cuerpo,
+        });
       }
-    }
-  } finally {
-    if (mensajesApp.length > 0) {
-      const app = await enviarAExpo(mensajesApp, pedir);
-      resultado.enviadosApp = app.enviados;
-      resultado.omitidos.push(...app.errores);
+    } catch (error) {
+      console.error('[recordatorio]', error);
+      resultado.omitidos.push(`Un usuario: ${String(error)}`);
     }
   }
+
+  if (mensajesApp.length > 0) {
+    const app = await enviarAExpo(mensajesApp, pedir);
+    resultado.enviadosApp = app.enviados;
+    resultado.omitidos.push(...app.errores);
+  }
+  await enviarAWeb(enviosWeb, resultado);
 
   return resultado;
 }

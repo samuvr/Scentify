@@ -3,7 +3,7 @@
  *
  * POST   { email, password, dispositivo? } → 201 { token, caducaEn, usuario }
  * DELETE                                  → 204, cierra la de este dispositivo
- * DELETE ?todas=1                         → 204, cierra la de todos
+ * DELETE ?todas=1                         → 204, cierra la de todos, tambien los navegadores
  *
  * Tras muchos fallos seguidos, 429 DEMASIADOS_INTENTOS con Retry-After.
  */
@@ -19,7 +19,7 @@ import {
   publica,
   sinContenido,
 } from '@/servicios/api-v1';
-import { crearToken, revocarToken, revocarTokens } from '@/servicios/tokens';
+import { cerrarTodasLasSesiones, crearToken, revocarToken } from '@/servicios/tokens';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,7 +42,7 @@ export const POST = publica(async ({ peticion }) => {
 });
 
 export const DELETE = conSesion(async ({ peticion, userId, tokenId }) => {
-  if (new URL(peticion.url).searchParams.get('todas') === '1') await revocarTokens(userId);
+  if (new URL(peticion.url).searchParams.get('todas') === '1') await cerrarTodasLasSesiones(userId);
   else await revocarToken(tokenId);
   return sinContenido();
 });

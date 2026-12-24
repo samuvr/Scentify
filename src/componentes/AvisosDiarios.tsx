@@ -41,7 +41,8 @@ export function AvisosDiarios({
 }) {
   const [estado, setEstado] = useState<Estado>('cargando');
   const [suscrito, setSuscrito] = useState(false);
-  const [activo, setActivo] = useState(ajuste.activo);
+  const ajusteActivo = ajuste.activo;
+  const [activo, setActivo] = useState(ajusteActivo);
   const [cierre, setCierre] = useState(ajuste.cierre !== false);
   const [hora, setHora] = useState(Math.min(ajuste.hora, horaMaxima));
   const [error, setError] = useState<string | null>(null);
@@ -62,10 +63,23 @@ export function AvisosDiarios({
     }
     navigator.serviceWorker.ready
       .then((registro) => registro.pushManager.getSubscription())
-      .then((suscripcion) => setSuscrito(Boolean(suscripcion)))
+      .then(async (suscripcion) => {
+        // Cerrar todas las sesiones o cambiar la contraseña borra las
+        // suscripciones del servidor, pero el navegador conserva la suya: se
+        // vuelve a mandar, o saldria activado sin que llegara nada.
+        if (suscripcion && ajusteActivo) {
+          const r = await fetch('/api/push', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify(suscripcion.toJSON()),
+          });
+          if (!r.ok) return setSuscrito(false);
+        }
+        setSuscrito(Boolean(suscripcion));
+      })
       .catch(() => setSuscrito(false))
       .finally(() => setEstado('listo'));
-  }, [clavePublica]);
+  }, [clavePublica, ajusteActivo]);
 
   async function guardar(cambios: { activo?: boolean; hora?: number; cierre?: boolean }) {
     const respuesta = await accionAjustarRecordatorio(cambios);

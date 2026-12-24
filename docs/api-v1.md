@@ -28,7 +28,8 @@ POST /api/v1/sesion
   vez al día). Si caduca o se revoca, la respuesta es 401 `NO_AUTENTICADO` y
   la app vuelve a la pantalla de entrada.
 - `DELETE /api/v1/sesion` cierra la sesión de ese dispositivo.
-  `DELETE /api/v1/sesion?todas=1` cierra la de todos. Las dos responden 204.
+  `DELETE /api/v1/sesion?todas=1` cierra la de todos: los demás móviles y los
+  navegadores, con sus avisos. Las dos responden 204.
 - El cron diario borra los tokens caducados.
 
 `POST /api/v1/registro` crea la cuenta con `{ email, password, dispositivo? }` y
@@ -268,6 +269,11 @@ alarga la espera.
 
 Una IPv6 cuenta por su /64. Si algo falla en el servidor tras apuntar el intento,
 no cuenta como fallo.
+
+El catálogo y sus notas son comunes, así que lo que añade una cuenta también tiene tope:
+200 fichas nuevas y 300 notas nuevas al día, y 90 notas por ficha. Pasado el tope, 422
+`DATOS_NO_VALIDOS`. `GET /vocabulario` no trae las notas que ha escrito otra cuenta hasta
+que salen en una ficha revisada.
 
 La web aplica lo mismo a sus formularios. El cron borra los fallos de más de
 un día.

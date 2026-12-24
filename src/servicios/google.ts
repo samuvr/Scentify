@@ -228,6 +228,7 @@ export async function cuentaDeGoogle(quien: IdentidadGoogle): Promise<ResultadoG
             })
             .where(deEsta),
           tx.delete(schema.tokenApi).where(eq(schema.tokenApi.userId, cuenta.id)),
+          tx.delete(schema.pushSuscripcion).where(eq(schema.pushSuscripcion.userId, cuenta.id)),
         ],
   );
   return {

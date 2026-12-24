@@ -233,6 +233,8 @@ export async function restablecerClave(
           .where(and(eq(schema.enlaceRestablecer.userId, userId), ne(schema.enlaceRestablecer.id, enlace.id))),
         // Los tokens de avisos cuelgan de estos y caen en cascada.
         tx.delete(schema.tokenApi).where(eq(schema.tokenApi.userId, userId)),
+        // Los del navegador cuelgan solo de la cuenta: hay que quitarlos.
+        tx.delete(schema.pushSuscripcion).where(eq(schema.pushSuscripcion.userId, userId)),
       ]);
     } catch (error) {
       // La contraseña no ha cambiado: el enlace no puede quedar gastado, o

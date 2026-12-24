@@ -69,7 +69,8 @@ import { miFrascoDeFicha } from '@/servicios/consultas';
 import { valorarFicha } from '@/servicios/valorar-ficha';
 import type { EvaluacionCompra } from '@/dominio/evaluacion-compra';
 import { evaluarCompraDe } from '@/servicios/pantalla-evaluar';
-import { guardarSuscripcion, borrarSuscripcion, leerRecordatorio } from '@/servicios/recordatorio';
+import { leerRecordatorio } from '@/servicios/recordatorio';
+import { cerrarTodasLasSesiones } from '@/servicios/tokens';
 import { guardarAjuste, guardarContextos } from '@/servicios/ajustes';
 import { leerAjusteContexto, type AjusteContexto } from '@/dominio/contextos';
 import { ajustarMarca, rechazarPropuesta } from '@/servicios/recategorizacion';
@@ -193,6 +194,13 @@ export async function accionRestablecerClave(_previo: string | null, datos: Form
 }
 
 export async function accionCerrarSesion() {
+  await cerrarSesion();
+  redirect('/login');
+}
+
+/** En todos los navegadores y en la app, como el mismo boton de la app. */
+export async function accionCerrarTodasLasSesiones() {
+  await cerrarTodasLasSesiones(await exigirUsuario());
   await cerrarSesion();
   redirect('/login');
 }
@@ -570,7 +578,11 @@ export async function accionGuardarDeseo(
       return { ok: false, error: 'Ese deseo ya no está en la wishlist.' };
     }
   } catch (error) {
-    if (error instanceof ErrorDeseoRepetido || error instanceof ErrorFichaDesconocida) {
+    if (
+      error instanceof ErrorDeseoRepetido ||
+      error instanceof ErrorFichaDesconocida ||
+      error instanceof ErrorValidacion
+    ) {
       return { ok: false, error: error.message };
     }
     throw error;
@@ -591,7 +603,12 @@ export async function accionCrearFicha(
   if (!analisis.success) {
     return { ok: false, error: analisis.error.issues[0]?.message ?? 'Datos no válidos.' };
   }
-  return { ok: true, id: await crearFichaDeCatalogo(userId, analisis.data) };
+  try {
+    return { ok: true, id: await crearFichaDeCatalogo(userId, analisis.data) };
+  } catch (error) {
+    if (error instanceof ErrorValidacion) return { ok: false, error: error.message };
+    throw error;
+  }
 }
 
 /** La valoracion automatica de un perfume del catalogo, antes de guardar el deseo. */
@@ -686,19 +703,6 @@ export async function accionAjustarRecordatorio(cambios: unknown): Promise<{ ok:
   });
   revalidatePath('/mas', 'layout');
   return { ok: true };
-}
-
-export async function accionSuscribirAvisos(suscripcion: {
-  endpoint: string;
-  keys: { p256dh: string; auth: string };
-}) {
-  const userId = await exigirUsuario();
-  await guardarSuscripcion(userId, suscripcion);
-}
-
-export async function accionCancelarAvisos(endpoint: string) {
-  const userId = await exigirUsuario();
-  await borrarSuscripcion(userId, endpoint);
 }
 
 /**

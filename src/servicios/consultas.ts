@@ -825,9 +825,35 @@ export async function historialDePerfume(userId: string, perfumeId: string) {
 
 /* -------------------------------------------------- vocabulario y wishlist */
 
-export async function listarNotas() {
-  const db = crearDb();
-  return db.select().from(schema.nota).orderBy(asc(schema.nota.nombre));
+/**
+ * Las notas que se proponen al escribir. Una que ha escrito otra cuenta no
+ * sale hasta que esta en una ficha revisada; las propias, desde el principio.
+ */
+export async function listarNotas(userId: string) {
+  const { nota, fichaNota, ficha, perfume, wishlistNota, wishlist } = schema;
+  return crearDb()
+    .select({ id: nota.id, nombre: nota.nombre })
+    .from(nota)
+    .where(
+      sql`not ${nota.propuesta}
+        or exists (
+          select 1 from ${fichaNota}
+          join ${ficha} on ${ficha.id} = ${fichaNota.fichaId}
+          where ${fichaNota.notaId} = ${nota.id} and (
+            ${ficha.revisadaEn} is not null or ${ficha.deCatalogo} or ${ficha.creadaPor} = ${userId}
+            or exists (
+              select 1 from ${perfume}
+              where ${perfume.fichaId} = ${ficha.id} and ${perfume.userId} = ${userId}
+            )
+          )
+        )
+        or exists (
+          select 1 from ${wishlistNota}
+          join ${wishlist} on ${wishlist.id} = ${wishlistNota.wishlistId}
+          where ${wishlistNota.notaId} = ${nota.id} and ${wishlist.userId} = ${userId}
+        )`,
+    )
+    .orderBy(asc(nota.nombre));
 }
 
 export async function listarFamilias() {
