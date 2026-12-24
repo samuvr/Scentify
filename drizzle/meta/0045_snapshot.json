@@ -1,5 +1,5 @@
 {
-  "id": "793444f2-77bc-491f-938b-a75f7f37b92a",
+  "id": "85e8c9da-94ec-472f-949b-ea5b8b6155e2",
   "prevId": "e38afba6-367a-41f0-9331-83706e11d176",
   "version": "7",
   "dialect": "postgresql",
@@ -45,15 +45,15 @@
         "ajuste_user_id_usuario_id_fk": {
           "name": "ajuste_user_id_usuario_id_fk",
           "tableFrom": "ajuste",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -250,26 +250,26 @@
         "contexto_user_id_usuario_id_fk": {
           "name": "contexto_user_id_usuario_id_fk",
           "tableFrom": "contexto",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "uq_contexto_usuario_slug": {
           "name": "uq_contexto_usuario_slug",
+          "nullsNotDistinct": false,
           "columns": [
             "user_id",
             "slug"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -344,9 +344,9 @@
             }
           ],
           "isUnique": true,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "idx_enlace_restablecer_usuario": {
           "name": "idx_enlace_restablecer_usuario",
@@ -359,24 +359,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "enlace_restablecer_user_id_usuario_id_fk": {
           "name": "enlace_restablecer_user_id_usuario_id_fk",
           "tableFrom": "enlace_restablecer",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -422,10 +422,10 @@
       "uniqueConstraints": {
         "familia_slug_unique": {
           "name": "familia_slug_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "slug"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -574,10 +574,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"ficha\".\"concentracion\" is not null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "uq_ficha_clave_sin_concentracion": {
           "name": "uq_ficha_clave_sin_concentracion",
@@ -590,10 +590,10 @@
             }
           ],
           "isUnique": true,
-          "with": {},
-          "method": "btree",
           "where": "\"ficha\".\"concentracion\" is null",
-          "concurrently": false
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
         },
         "idx_ficha_busqueda": {
           "name": "idx_ficha_busqueda",
@@ -606,24 +606,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "ficha_creada_por_usuario_id_fk": {
           "name": "ficha_creada_por_usuario_id_fk",
           "tableFrom": "ficha",
+          "tableTo": "usuario",
           "columnsFrom": [
             "creada_por"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -673,37 +673,37 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "ficha_familia_ficha_id_ficha_id_fk": {
           "name": "ficha_familia_ficha_id_ficha_id_fk",
           "tableFrom": "ficha_familia",
+          "tableTo": "ficha",
           "columnsFrom": [
             "ficha_id"
           ],
-          "tableTo": "ficha",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "ficha_familia_familia_id_familia_id_fk": {
           "name": "ficha_familia_familia_id_familia_id_fk",
           "tableFrom": "ficha_familia",
+          "tableTo": "familia",
           "columnsFrom": [
             "familia_id"
           ],
-          "tableTo": "familia",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
+          "onDelete": "restrict",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -763,37 +763,37 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "ficha_nota_ficha_id_ficha_id_fk": {
           "name": "ficha_nota_ficha_id_ficha_id_fk",
           "tableFrom": "ficha_nota",
+          "tableTo": "ficha",
           "columnsFrom": [
             "ficha_id"
           ],
-          "tableTo": "ficha",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "ficha_nota_nota_id_nota_id_fk": {
           "name": "ficha_nota_nota_id_nota_id_fk",
           "tableFrom": "ficha_nota",
+          "tableTo": "nota",
           "columnsFrom": [
             "nota_id"
           ],
-          "tableTo": "nota",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
+          "onDelete": "restrict",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -854,9 +854,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1066,24 +1066,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "llamada_ia_user_id_usuario_id_fk": {
           "name": "llamada_ia_user_id_usuario_id_fk",
           "tableFrom": "llamada_ia",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1124,6 +1124,13 @@
           "primaryKey": false,
           "notNull": true
         },
+        "propuesta": {
+          "name": "propuesta",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
         "creado_en": {
           "name": "creado_en",
           "type": "timestamp with time zone",
@@ -1144,9 +1151,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {},
@@ -1154,10 +1161,10 @@
       "uniqueConstraints": {
         "nota_nombre_normalizado_unique": {
           "name": "nota_nombre_normalizado_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "nombre_normalizado"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -1271,9 +1278,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "idx_perfume_ficha": {
           "name": "idx_perfume_ficha",
@@ -1286,37 +1293,37 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "perfume_user_id_usuario_id_fk": {
           "name": "perfume_user_id_usuario_id_fk",
           "tableFrom": "perfume",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "perfume_ficha_id_ficha_id_fk": {
           "name": "perfume_ficha_id_ficha_id_fk",
           "tableFrom": "perfume",
+          "tableTo": "ficha",
           "columnsFrom": [
             "ficha_id"
           ],
-          "tableTo": "ficha",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
+          "onDelete": "restrict",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1363,37 +1370,37 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "perfume_contexto_perfume_id_perfume_id_fk": {
           "name": "perfume_contexto_perfume_id_perfume_id_fk",
           "tableFrom": "perfume_contexto",
+          "tableTo": "perfume",
           "columnsFrom": [
             "perfume_id"
           ],
-          "tableTo": "perfume",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "perfume_contexto_contexto_id_contexto_id_fk": {
           "name": "perfume_contexto_contexto_id_contexto_id_fk",
           "tableFrom": "perfume_contexto",
+          "tableTo": "contexto",
           "columnsFrom": [
             "contexto_id"
           ],
-          "tableTo": "contexto",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
+          "onDelete": "restrict",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1433,15 +1440,15 @@
         "perfume_estacion_perfume_id_perfume_id_fk": {
           "name": "perfume_estacion_perfume_id_perfume_id_fk",
           "tableFrom": "perfume_estacion",
+          "tableTo": "perfume",
           "columnsFrom": [
             "perfume_id"
           ],
-          "tableTo": "perfume",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1481,15 +1488,15 @@
         "perfume_momento_perfume_id_perfume_id_fk": {
           "name": "perfume_momento_perfume_id_perfume_id_fk",
           "tableFrom": "perfume_momento",
+          "tableTo": "perfume",
           "columnsFrom": [
             "perfume_id"
           ],
-          "tableTo": "perfume",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1586,24 +1593,24 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "push_suscripcion_user_id_usuario_id_fk": {
           "name": "push_suscripcion_user_id_usuario_id_fk",
           "tableFrom": "push_suscripcion",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1673,37 +1680,37 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "push_token_app_user_id_usuario_id_fk": {
           "name": "push_token_app_user_id_usuario_id_fk",
           "tableFrom": "push_token_app",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "push_token_app_sesion_id_token_api_id_fk": {
           "name": "push_token_app_sesion_id_token_api_id_fk",
           "tableFrom": "push_token_app",
+          "tableTo": "token_api",
           "columnsFrom": [
             "sesion_id"
           ],
-          "tableTo": "token_api",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -1766,41 +1773,41 @@
         "recomendacion_descarte_user_id_usuario_id_fk": {
           "name": "recomendacion_descarte_user_id_usuario_id_fk",
           "tableFrom": "recomendacion_descarte",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "recomendacion_descarte_perfume_id_perfume_id_fk": {
           "name": "recomendacion_descarte_perfume_id_perfume_id_fk",
           "tableFrom": "recomendacion_descarte",
+          "tableTo": "perfume",
           "columnsFrom": [
             "perfume_id"
           ],
-          "tableTo": "perfume",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "recomendacion_descarte_contexto_id_contexto_id_fk": {
           "name": "recomendacion_descarte_contexto_id_contexto_id_fk",
           "tableFrom": "recomendacion_descarte",
+          "tableTo": "contexto",
           "columnsFrom": [
             "contexto_id"
           ],
-          "tableTo": "contexto",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1847,15 +1854,15 @@
         "recordatorio_enviado_user_id_usuario_id_fk": {
           "name": "recordatorio_enviado_user_id_usuario_id_fk",
           "tableFrom": "recordatorio_enviado",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -1934,34 +1941,34 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "token_api_user_id_usuario_id_fk": {
           "name": "token_api_user_id_usuario_id_fk",
           "tableFrom": "token_api",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "token_api_hash_unique": {
           "name": "token_api_hash_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "hash"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -2107,9 +2114,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "idx_uso_perfume_fecha": {
           "name": "idx_uso_perfume_fecha",
@@ -2128,9 +2135,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "idx_uso_contexto": {
           "name": "idx_uso_contexto",
@@ -2143,50 +2150,50 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "uso_user_id_usuario_id_fk": {
           "name": "uso_user_id_usuario_id_fk",
           "tableFrom": "uso",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "uso_perfume_id_perfume_id_fk": {
           "name": "uso_perfume_id_perfume_id_fk",
           "tableFrom": "uso",
+          "tableTo": "perfume",
           "columnsFrom": [
             "perfume_id"
           ],
-          "tableTo": "perfume",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
+          "onDelete": "restrict",
+          "onUpdate": "no action"
         },
         "uso_contexto_id_contexto_id_fk": {
           "name": "uso_contexto_id_contexto_id_fk",
           "tableFrom": "uso",
+          "tableTo": "contexto",
           "columnsFrom": [
             "contexto_id"
           ],
-          "tableTo": "contexto",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
+          "onDelete": "restrict",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2207,7 +2214,7 @@
         },
         "ck_uso_estaciones_efectivas": {
           "name": "ck_uso_estaciones_efectivas",
-          "value": "cardinality(\"uso\".\"estaciones_efectivas\") between 1 and 2"
+          "value": "cardinality(\"uso\".\"estaciones_efectivas\") between 1 and 4"
         },
         "ck_uso_estacion_dominante": {
           "name": "ck_uso_estacion_dominante",
@@ -2283,17 +2290,17 @@
       "uniqueConstraints": {
         "usuario_email_unique": {
           "name": "usuario_email_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "email"
-          ],
-          "nullsNotDistinct": false
+          ]
         },
         "usuario_google_sub_unique": {
           "name": "usuario_google_sub_unique",
+          "nullsNotDistinct": false,
           "columns": [
             "google_sub"
-          ],
-          "nullsNotDistinct": false
+          ]
         }
       },
       "policies": {},
@@ -2399,9 +2406,9 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         },
         "idx_wishlist_ficha": {
           "name": "idx_wishlist_ficha",
@@ -2414,50 +2421,50 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "wishlist_user_id_usuario_id_fk": {
           "name": "wishlist_user_id_usuario_id_fk",
           "tableFrom": "wishlist",
+          "tableTo": "usuario",
           "columnsFrom": [
             "user_id"
           ],
-          "tableTo": "usuario",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "wishlist_ficha_id_ficha_id_fk": {
           "name": "wishlist_ficha_id_ficha_id_fk",
           "tableFrom": "wishlist",
+          "tableTo": "ficha",
           "columnsFrom": [
             "ficha_id"
           ],
-          "tableTo": "ficha",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         },
         "wishlist_convertido_a_perfume_id_perfume_id_fk": {
           "name": "wishlist_convertido_a_perfume_id_perfume_id_fk",
           "tableFrom": "wishlist",
+          "tableTo": "perfume",
           "columnsFrom": [
             "convertido_a_perfume_id"
           ],
-          "tableTo": "perfume",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "set null"
+          "onDelete": "set null",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {},
@@ -2507,37 +2514,37 @@
             }
           ],
           "isUnique": false,
-          "with": {},
+          "concurrently": false,
           "method": "btree",
-          "concurrently": false
+          "with": {}
         }
       },
       "foreignKeys": {
         "wishlist_nota_wishlist_id_wishlist_id_fk": {
           "name": "wishlist_nota_wishlist_id_wishlist_id_fk",
           "tableFrom": "wishlist_nota",
+          "tableTo": "wishlist",
           "columnsFrom": [
             "wishlist_id"
           ],
-          "tableTo": "wishlist",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "cascade"
+          "onDelete": "cascade",
+          "onUpdate": "no action"
         },
         "wishlist_nota_nota_id_nota_id_fk": {
           "name": "wishlist_nota_nota_id_nota_id_fk",
           "tableFrom": "wishlist_nota",
+          "tableTo": "nota",
           "columnsFrom": [
             "nota_id"
           ],
-          "tableTo": "nota",
           "columnsTo": [
             "id"
           ],
-          "onUpdate": "no action",
-          "onDelete": "restrict"
+          "onDelete": "restrict",
+          "onUpdate": "no action"
         }
       },
       "compositePrimaryKeys": {
@@ -2637,10 +2644,10 @@
     }
   },
   "schemas": {},
-  "views": {},
   "sequences": {},
   "roles": {},
   "policies": {},
+  "views": {},
   "_meta": {
     "columns": {},
     "schemas": {},

@@ -46,10 +46,11 @@ export function fechaLargaMayuscula(fecha: string): string {
   return texto.charAt(0).toUpperCase() + texto.slice(1);
 }
 
-/** «Hoy», «Ayer» o «9 oct». */
+/** «Mañana», «Hoy», «Ayer» o «9 oct». */
 export function fechaRelativa(fecha: string, hoy: string): string {
   if (fecha === hoy) return 'Hoy';
   if (fecha === desplazarDias(hoy, -1)) return 'Ayer';
+  if (fecha === desplazarDias(hoy, 1)) return 'Mañana';
   const [a, m, d] = fecha.split('-').map(Number) as [number, number, number];
   const mes = NOMBRES_MES[m - 1]!.slice(0, 3).toLowerCase();
   return a === Number(hoy.slice(0, 4)) ? `${d} ${mes}` : `${d} ${mes} ${a}`;

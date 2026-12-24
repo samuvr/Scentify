@@ -1,6 +1,6 @@
 {
-  "id": "a91fb89d-318c-487b-becc-66c1341907c1",
-  "prevId": "9ea32540-ba0d-467c-ae47-a01ebfdce28c",
+  "id": "5e0a05d9-d39d-475e-981b-4aaafc7a61bf",
+  "prevId": "34890bb4-2c99-40f8-be1c-a752e1b20686",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -1124,6 +1124,13 @@
           "primaryKey": false,
           "notNull": true
         },
+        "propuesta": {
+          "name": "propuesta",
+          "type": "boolean",
+          "primaryKey": false,
+          "notNull": true,
+          "default": false
+        },
         "creado_en": {
           "name": "creado_en",
           "type": "timestamp with time zone",
@@ -2207,7 +2214,7 @@
         },
         "ck_uso_estaciones_efectivas": {
           "name": "ck_uso_estaciones_efectivas",
-          "value": "cardinality(\"uso\".\"estaciones_efectivas\") between 1 and 2"
+          "value": "cardinality(\"uso\".\"estaciones_efectivas\") between 1 and 4"
         },
         "ck_uso_estacion_dominante": {
           "name": "ck_uso_estacion_dominante",

@@ -9,6 +9,13 @@ export default defineConfig({
       // cuela en el cliente. En los tests de integracion no hay cliente, asi
       // que se sustituye por un modulo vacio.
       'server-only': fileURLToPath(new URL('./tests/stubs/server-only.ts', import.meta.url)),
+      // La app (`tests/app`): su codigo sin pantallas, con lo nativo de mentira.
+      '~': fileURLToPath(new URL('./app-movil/src', import.meta.url)),
+      'react-native': fileURLToPath(new URL('./tests/stubs/react-native.ts', import.meta.url)),
+      '@react-native-async-storage/async-storage': fileURLToPath(
+        new URL('./tests/stubs/async-storage.ts', import.meta.url),
+      ),
+      'expo-localization': fileURLToPath(new URL('./tests/stubs/expo-localization.ts', import.meta.url)),
     },
   },
   test: {

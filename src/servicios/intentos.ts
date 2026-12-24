@@ -53,6 +53,12 @@ export const LIMITES = {
   recuperarIp: { maximo: 10, ventanaMs: 60 * MINUTO },
   /** Los enlaces son de 32 bytes: esto es solo para no dejar probar sin fin. */
   restablecerIp: { maximo: 20, ventanaMs: 15 * MINUTO },
+  /**
+   * El catalogo y sus notas son de todos: lo que una cuenta añade al dia tiene
+   * tope, holgado para quien da de alta una coleccion entera de golpe.
+   */
+  notasNuevas: { maximo: 300, ventanaMs: 24 * 60 * MINUTO },
+  fichasNuevas: { maximo: 200, ventanaMs: 24 * 60 * MINUTO },
 } satisfies Record<string, Limite>;
 
 /** Las filas se guardan como mucho esto; el cron borra lo anterior. */
@@ -111,6 +117,8 @@ export const claves = {
     ip ? [[`recuperar:ip:${claveDeIp(ip)}`, LIMITES.recuperarIp]] : [],
   restablecerIp: (ip: string | null): ClaveLimitada[] =>
     ip ? [[`restablecer:ip:${claveDeIp(ip)}`, LIMITES.restablecerIp]] : [],
+  notasNuevas: (userId: string): ClaveLimitada => [`notas:${userId}`, LIMITES.notasNuevas],
+  fichasNuevas: (userId: string): ClaveLimitada => [`fichas:${userId}`, LIMITES.fichasNuevas],
 };
 
 /**
@@ -170,6 +178,32 @@ export async function reservarIntento(
     return { esperar: espera };
   }
   return { ids };
+}
+
+/**
+ * Gasta `cuantos` de un cupo, o nada si no caben (y devuelve false). Como en
+ * `reservarIntento`, primero se apunta y luego se cuenta: varias peticiones a
+ * la vez no se cuelan.
+ */
+export async function gastarCupo([clave, limite]: ClaveLimitada, cuantos = 1): Promise<boolean> {
+  const db = crearDb();
+  const ahora = new Date();
+  const apuntadas = await db
+    .insert(schema.intentoFallido)
+    .values(Array.from({ length: cuantos }, () => ({ clave, creadoEn: ahora })))
+    .returning({ id: schema.intentoFallido.id });
+  const [fila] = await db
+    .select({ total: count() })
+    .from(schema.intentoFallido)
+    .where(
+      and(
+        eq(schema.intentoFallido.clave, clave),
+        gt(schema.intentoFallido.creadoEn, new Date(ahora.getTime() - limite.ventanaMs)),
+      ),
+    );
+  if ((fila?.total ?? 0) <= limite.maximo) return true;
+  await liberarIntento({ ids: apuntadas.map((a) => a.id) });
+  return false;
 }
 
 /** ¿Entro bien el dueño de este correo desde este sitio en el ultimo dia? */

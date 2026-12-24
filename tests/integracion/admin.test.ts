@@ -83,8 +83,11 @@ cuando('Portal de administración', () => {
     }
   });
 
-  it('la ficha dada de alta a mano sale en nuevas hasta revisarla', async () => {
+  // Se repite si falla: el contador es de todo el catalogo, y otro test que
+  // corra a la vez puede dar de alta una ficha justo en medio.
+  it('la ficha dada de alta a mano sale en nuevas hasta revisarla', { retry: 4 }, async () => {
     const { fichasNuevas, marcarRevisada, resumenDelPortal } = await import('@/servicios/admin');
+    await marcarRevisada(fichaId, false);
     const nuevas = await fichasNuevas();
     const mia = nuevas.find((f) => f.id === fichaId);
     expect(mia).toMatchObject({ frascos: 1, deCatalogo: false, fotoEn: null });

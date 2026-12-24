@@ -52,7 +52,7 @@ export default async function PaginaEvaluar({
     opcionesIa(userId),
     listarContextos(userId),
     listarFamilias(),
-    listarNotas(),
+    listarNotas(userId),
     esUuid(previos.ficha) ? previos.ficha : previos.url ? fichaPorUrl(previos.url) : null,
   ]);
   const [miFrasco, fichaCatalogo] = fichaDeLaUrl

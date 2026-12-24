@@ -10,7 +10,7 @@
  */
 import { useTransition } from 'react';
 import { confirmar } from './Menu';
-import { accionCerrarSesion } from '@/app/acciones';
+import { accionCerrarSesion, accionCerrarTodasLasSesiones } from '@/app/acciones';
 
 async function darDeBajaAvisos(): Promise<void> {
   if (!('serviceWorker' in navigator)) return;
@@ -28,22 +28,34 @@ async function darDeBajaAvisos(): Promise<void> {
 export function BotonCerrarSesion() {
   const [saliendo, iniciar] = useTransition();
 
-  async function salir() {
-    if (!(await confirmar({ titulo: '¿Cerrar la sesión en este dispositivo?', boton: 'Cerrar sesión' }))) return;
+  async function salir(titulo: string, cerrar: () => Promise<void>) {
+    if (!(await confirmar({ titulo, boton: 'Cerrar sesión' }))) return;
     iniciar(async () => {
       await darDeBajaAvisos().catch(() => undefined);
-      await accionCerrarSesion();
+      await cerrar();
     });
   }
 
   return (
-    <button
-      type="button"
-      className="fila-toque justify-center rounded-xl bg-superficie text-id-nula"
-      disabled={saliendo}
-      onClick={() => void salir()}
-    >
-      {saliendo ? 'Cerrando sesión…' : 'Cerrar sesión'}
-    </button>
+    <div className="space-y-2">
+      <button
+        type="button"
+        className="fila-toque w-full justify-center rounded-xl bg-superficie text-id-nula"
+        disabled={saliendo}
+        onClick={() => void salir('¿Cerrar la sesión en este dispositivo?', accionCerrarSesion)}
+      >
+        {saliendo ? 'Cerrando sesión…' : 'Cerrar sesión'}
+      </button>
+      <button
+        type="button"
+        className="fila-toque w-full justify-center rounded-xl bg-superficie text-id-nula"
+        disabled={saliendo}
+        onClick={() =>
+          void salir('¿Cerrar la sesión en todos los navegadores y en la app?', accionCerrarTodasLasSesiones)
+        }
+      >
+        Cerrar sesión en todos los dispositivos
+      </button>
+    </div>
   );
 }

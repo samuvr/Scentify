@@ -12,17 +12,20 @@
  *
  * Las cardinalidades minimas —al menos un contexto, una estacion y un momento—
  * se validan aqui, porque son reglas que una tabla hija no puede imponer por si
- * sola. Las notas nuevas se crean al vuelo, deduplicando por nombre normalizado.
+ * sola. Las notas nuevas se crean al vuelo (`notas.ts`).
  */
 import 'server-only';
 import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
-import { crearDb, schema } from '@/db';
+import { crearDb, enUnaTransaccion, schema, type Db } from '@/db';
 import { decodificarFoto } from '@/dominio/foto';
 import type { ParecidosLeidos } from '@/dominio/parecidos';
 import { claveBusqueda, normalizar } from '@/dominio/texto';
 import { esDecant, type Estacion, type EstadoPerfume, type Momento } from '@/dominio/tipos';
 import { esAdmin } from './admin';
+import { ErrorValidacion } from './errores';
 import { procedenciaDeFicha } from './ia/registro';
+import { claves, gastarCupo } from './intentos';
+import { resolverNotas } from './notas';
 
 export interface NotaDeEntrada {
   nombre: string;
@@ -97,7 +100,7 @@ export type DatosFicha = Pick<
   momentosSugeridos?: Momento[];
 };
 
-export class ErrorValidacion extends Error {}
+export { ErrorValidacion };
 
 /**
  * El alta seria un segundo frasco del mismo perfume. No es un error de datos:
@@ -137,32 +140,6 @@ async function comprobarContextos(userId: string, contextoIds: string[]): Promis
     .from(schema.contexto)
     .where(and(eq(schema.contexto.userId, userId), inArray(schema.contexto.id, unicos)));
   if (mios.length !== unicos.length) throw new ErrorValidacion('Contexto no encontrado.');
-}
-
-/**
- * Devuelve los ids de las notas, creando las que no existan.
- * La deduplicacion es por `nombre_normalizado`, asi que "Ámbar" y "ambar" son
- * la misma nota y la estadistica por nota no se parte en dos.
- */
-async function resolverNotas(nombres: string[]): Promise<Map<string, string>> {
-  const db = crearDb();
-  const normalizados = [...new Set(nombres.map(normalizar).filter(Boolean))];
-  if (normalizados.length === 0) return new Map();
-
-  const nuevas = nombres
-    .map((nombre) => ({ nombre: nombre.trim(), nombreNormalizado: normalizar(nombre) }))
-    .filter((n, i, lista) => n.nombreNormalizado && lista.findIndex((o) => o.nombreNormalizado === n.nombreNormalizado) === i);
-
-  await db.insert(schema.nota).values(nuevas).onConflictDoNothing({
-    target: schema.nota.nombreNormalizado,
-  });
-
-  const filas = await db
-    .select({ id: schema.nota.id, normalizado: schema.nota.nombreNormalizado })
-    .from(schema.nota)
-    .where(inArray(schema.nota.nombreNormalizado, normalizados));
-
-  return new Map(filas.map((f) => [f.normalizado, f.id]));
 }
 
 /* ------------------------------------------------------------------ ficha */
@@ -227,16 +204,13 @@ export async function fichaPorClave(
   return fichaConLaMismaClave({ ...datos, notas: [], familiaIds: [] });
 }
 
-/** Reescribe la piramide y las familias de una ficha. Siempre a la vez. */
-async function sincronizarFicha(fichaId: string, datos: DatosFicha): Promise<void> {
-  const db = crearDb();
-  const notas = await resolverNotas(datos.notas.map((n) => n.nombre));
-
-  await Promise.all([
-    db.delete(schema.fichaNota).where(eq(schema.fichaNota.fichaId, fichaId)),
-    db.delete(schema.fichaFamilia).where(eq(schema.fichaFamilia.fichaId, fichaId)),
-  ]);
-
+/** La piramide y las familias de una ficha que no las tiene, para una transaccion. */
+function altaDePiramide(
+  tx: Db,
+  fichaId: string,
+  datos: Pick<DatosFicha, 'notas' | 'familiaIds'>,
+  notas: Map<string, string>,
+): PromiseLike<unknown>[] {
   const filasNota = datos.notas
     .map((n, i) => {
       const notaId = notas.get(normalizar(n.nombre));
@@ -249,16 +223,28 @@ async function sincronizarFicha(fichaId: string, datos: DatosFicha): Promise<voi
       (f, i, lista) => lista.findIndex((o) => o.notaId === f.notaId && o.nivel === f.nivel) === i,
     );
   const familiaIds = [...new Set(datos.familiaIds)];
-
-  await Promise.all([
-    filasNota.length ? db.insert(schema.fichaNota).values(filasNota) : null,
-    familiaIds.length
-      ? db
-          .insert(schema.fichaFamilia)
-          .values(familiaIds.map((familiaId, orden) => ({ fichaId, familiaId, orden })))
-      : null,
-  ]);
+  return [
+    ...(filasNota.length ? [tx.insert(schema.fichaNota).values(filasNota)] : []),
+    ...(familiaIds.length
+      ? [
+          tx
+            .insert(schema.fichaFamilia)
+            .values(familiaIds.map((familiaId, orden) => ({ fichaId, familiaId, orden }))),
+        ]
+      : []),
+  ];
 }
+
+/**
+ * Cambia la piramide y las familias de una ficha por otras. En la transaccion
+ * tiene que ir detras de algo que bloquee la fila de la ficha: asi dos
+ * guardados a la vez van uno detras de otro, sin chocar ni mezclarse.
+ */
+const cambioDePiramide = (...[tx, fichaId, ...resto]: Parameters<typeof altaDePiramide>) => [
+  tx.delete(schema.fichaNota).where(eq(schema.fichaNota.fichaId, fichaId)),
+  tx.delete(schema.fichaFamilia).where(eq(schema.fichaFamilia.fichaId, fichaId)),
+  ...altaDePiramide(tx, fichaId, ...resto),
+];
 
 /**
  * Sobre una ficha que ya tenia otra persona, solo se rellena lo que falte.
@@ -336,13 +322,17 @@ async function completarFicha(userId: string, fichaId: string, datos: DatosFicha
   const faltanFamilias = (tiene?.familias ?? 0) === 0 && datos.familiaIds.length > 0;
   if (!faltaPiramide && !faltanFamilias) return;
 
-  // `sincronizarFicha` reescribe las dos cosas: lo que ya hubiera se conserva.
+  // Se reescriben las dos cosas: lo que ya hubiera se conserva.
   const actuales = await leerPiramideYFamilias(fichaId);
-  await sincronizarFicha(fichaId, {
-    ...datos,
+  const piramide = {
     notas: faltaPiramide ? datos.notas : actuales.notas,
     familiaIds: faltanFamilias ? datos.familiaIds : actuales.familiaIds,
-  });
+  };
+  const notas = await resolverNotas(userId, piramide.notas.map((n) => n.nombre));
+  await enUnaTransaccion((tx) => [
+    tx.select({ id: schema.ficha.id }).from(schema.ficha).where(eq(schema.ficha.id, fichaId)).for('update'),
+    ...cambioDePiramide(tx, fichaId, piramide, notas),
+  ]);
 }
 
 async function leerPiramideYFamilias(fichaId: string) {
@@ -376,8 +366,9 @@ async function sobrescribirFicha(fichaId: string, datos: DatosFicha): Promise<st
   const otra = await fichaConLaMismaClave(datos);
   if (otra && otra !== fichaId) return otra;
 
-  const db = crearDb();
   const campos = camposFicha(datos);
+  // Solo llega aqui quien administra: sin tope de notas nuevas.
+  const notas = await resolverNotas(null, datos.notas.map((n) => n.nombre));
   const f = schema.ficha;
   // Si cambia que perfume es, lo que un administrador vio ya no vale: con otro
   // nombre o marca la foto seria la de otro frasco, y con cualquier cambio de
@@ -386,16 +377,19 @@ async function sobrescribirFicha(fichaId: string, datos: DatosFicha): Promise<st
   const mismoPerfume = sql`${f.busquedaNormalizada} = ${campos.busquedaNormalizada}`;
   const mismaClave = sql`${mismoPerfume} and ${f.concentracion} is not distinct from ${campos.concentracion}::concentracion`;
   try {
-    await db
-      .update(f)
-      .set({
-        ...campos,
-        foto: sql`case when ${mismoPerfume} then ${f.foto} end`,
-        fotoEn: sql`case when ${mismoPerfume} then ${f.fotoEn} end`,
-        revisadaEn: sql`case when ${mismaClave} then ${f.revisadaEn} end`,
-        actualizadoEn: new Date(),
-      })
-      .where(eq(f.id, fichaId));
+    await enUnaTransaccion((tx) => [
+      tx
+        .update(f)
+        .set({
+          ...campos,
+          foto: sql`case when ${mismoPerfume} then ${f.foto} end`,
+          fotoEn: sql`case when ${mismoPerfume} then ${f.fotoEn} end`,
+          revisadaEn: sql`case when ${mismaClave} then ${f.revisadaEn} end`,
+          actualizadoEn: new Date(),
+        })
+        .where(eq(f.id, fichaId)),
+      ...cambioDePiramide(tx, fichaId, datos, notas),
+    ]);
   } catch (error) {
     // Alguien ha creado esa misma ficha entre la comprobacion y el update.
     if (esClaveRepetida(error)) {
@@ -404,7 +398,6 @@ async function sobrescribirFicha(fichaId: string, datos: DatosFicha): Promise<st
     }
     throw error;
   }
-  await sincronizarFicha(fichaId, datos);
   return fichaId;
 }
 
@@ -425,21 +418,24 @@ export async function resolverFicha(userId: string, entrada: DatosFicha): Promis
     return existente;
   }
 
-  const db = crearDb();
-  const [creada] = await db
-    .insert(schema.ficha)
-    .values({ ...camposFicha(datos), creadaPor: userId })
+  if (!(await gastarCupo(claves.fichasNuevas(userId))) && !(await esAdmin(userId))) {
+    throw new ErrorValidacion('Hoy has añadido demasiados perfumes nuevos al catálogo. Prueba mañana.');
+  }
+  const notas = await resolverNotas(userId, datos.notas.map((n) => n.nombre));
+  const id = crypto.randomUUID();
+  try {
+    await enUnaTransaccion((tx) => [
+      tx.insert(schema.ficha).values({ id, ...camposFicha(datos), creadaPor: userId }),
+      ...altaDePiramide(tx, id, datos, notas),
+    ]);
+    return id;
+  } catch (error) {
     // Carrera con otra alta de la misma ficha: gana la primera.
-    .onConflictDoNothing()
-    .returning({ id: schema.ficha.id });
-  if (!creada) {
-    const ganadora = await fichaConLaMismaClave(datos);
-    if (!ganadora) throw new Error('No se pudo crear la ficha.');
+    const ganadora = esClaveRepetida(error) ? await fichaConLaMismaClave(datos) : null;
+    if (!ganadora) throw error;
     await completarFicha(userId, ganadora, datos);
     return ganadora;
   }
-  await sincronizarFicha(creada.id, datos);
-  return creada.id;
 }
 
 /**
@@ -476,28 +472,28 @@ async function borrarFichaSiHuerfana(fichaId: string): Promise<void> {
 
 /* ----------------------------------------------------------------- frasco */
 
-/** Reescribe las tres tablas personales de un frasco. Siempre a la vez. */
-async function sincronizarFrasco(
+/** Las marcas de un frasco que no las tiene, para una transaccion. */
+function altaDeMarcas(
+  tx: Db,
   perfumeId: string,
   datos: Pick<DatosPerfume, 'contextoIds' | 'estaciones' | 'momentos'>,
-): Promise<void> {
-  const db = crearDb();
-  await Promise.all([
-    db.delete(schema.perfumeContexto).where(eq(schema.perfumeContexto.perfumeId, perfumeId)),
-    db.delete(schema.perfumeEstacion).where(eq(schema.perfumeEstacion.perfumeId, perfumeId)),
-    db.delete(schema.perfumeMomento).where(eq(schema.perfumeMomento.perfumeId, perfumeId)),
-  ]);
-  await Promise.all([
-    db
+): PromiseLike<unknown>[] {
+  // `onConflictDoNothing` por las marcas que se añaden sueltas desde una
+  // propuesta (`recategorizacion.ts`), que no pasan por la fila del perfume.
+  return [
+    tx
       .insert(schema.perfumeContexto)
-      .values([...new Set(datos.contextoIds)].map((contextoId) => ({ perfumeId, contextoId }))),
-    db
+      .values([...new Set(datos.contextoIds)].map((contextoId) => ({ perfumeId, contextoId })))
+      .onConflictDoNothing(),
+    tx
       .insert(schema.perfumeEstacion)
-      .values([...new Set(datos.estaciones)].map((estacion) => ({ perfumeId, estacion }))),
-    db
+      .values([...new Set(datos.estaciones)].map((estacion) => ({ perfumeId, estacion })))
+      .onConflictDoNothing(),
+    tx
       .insert(schema.perfumeMomento)
-      .values([...new Set(datos.momentos)].map((momento) => ({ perfumeId, momento }))),
-  ]);
+      .values([...new Set(datos.momentos)].map((momento) => ({ perfumeId, momento })))
+      .onConflictDoNothing(),
+  ];
 }
 
 function camposFrasco(datos: DatosPerfume) {
@@ -592,15 +588,12 @@ export async function crearPerfume(userId: string, entrada: DatosPerfume): Promi
       ? await sobrescribirFicha(datos.fichaId, await conProcedencia(userId, datos))
       : datos.fichaId;
 
-  const db = crearDb();
-  const [creado] = await db
-    .insert(schema.perfume)
-    .values({ userId, fichaId, ...camposFrasco(datos) })
-    .returning({ id: schema.perfume.id });
-
-  if (!creado) throw new Error('No se pudo crear el perfume.');
-  await sincronizarFrasco(creado.id, datos);
-  return creado.id;
+  const id = crypto.randomUUID();
+  await enUnaTransaccion((tx) => [
+    tx.insert(schema.perfume).values({ id, userId, fichaId, ...camposFrasco(datos) }),
+    ...altaDeMarcas(tx, id, datos),
+  ]);
+  return id;
 }
 
 /**
@@ -617,26 +610,32 @@ export async function actualizarPerfume(
   await comprobarContextos(userId, datos.contextoIds);
   const db = crearDb();
 
-  const actualizadas = await db
-    .update(schema.perfume)
-    .set({ ...camposFrasco(datos), actualizadoEn: new Date() })
-    .where(and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId)))
-    .returning({ id: schema.perfume.id, fichaId: schema.perfume.fichaId });
-
-  const frasco = actualizadas[0];
+  const mio = and(eq(schema.perfume.userId, userId), eq(schema.perfume.id, perfumeId));
+  const [frasco] = await db.select({ fichaId: schema.perfume.fichaId }).from(schema.perfume).where(mio);
   if (!frasco) throw new ErrorValidacion('Perfume no encontrado.');
 
   const fichaFinal = (await esAdmin(userId))
     ? await sobrescribirFicha(frasco.fichaId, await conProcedencia(userId, datos))
     : frasco.fichaId;
-  if (fichaFinal !== frasco.fichaId) {
-    await db
+  const cambiaDeFicha = fichaFinal !== frasco.fichaId;
+
+  // El UPDATE va primero: bloquea la fila, y otro guardado del mismo perfume
+  // espera en vez de chocar o dejar mezcladas las marcas de los dos.
+  await enUnaTransaccion((tx) => [
+    tx
       .update(schema.perfume)
-      .set({ fichaId: fichaFinal })
-      .where(eq(schema.perfume.id, perfumeId));
-    await borrarFichaSiHuerfana(frasco.fichaId);
-  }
-  await sincronizarFrasco(perfumeId, datos);
+      .set({
+        ...camposFrasco(datos),
+        ...(cambiaDeFicha ? { fichaId: fichaFinal } : {}),
+        actualizadoEn: new Date(),
+      })
+      .where(mio),
+    tx.delete(schema.perfumeContexto).where(eq(schema.perfumeContexto.perfumeId, perfumeId)),
+    tx.delete(schema.perfumeEstacion).where(eq(schema.perfumeEstacion.perfumeId, perfumeId)),
+    tx.delete(schema.perfumeMomento).where(eq(schema.perfumeMomento.perfumeId, perfumeId)),
+    ...altaDeMarcas(tx, perfumeId, datos),
+  ]);
+  if (cambiaDeFicha) await borrarFichaSiHuerfana(frasco.fichaId);
 }
 
 /**

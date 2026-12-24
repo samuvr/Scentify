@@ -57,7 +57,7 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
-    "test": "node --test --experimental-strip-types pruebas/*.test.ts"
+    "test": "npm --prefix .. test -- tests/app"
   },
   "private": true
 }

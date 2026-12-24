@@ -65,7 +65,7 @@ export async function guardarLote(userId: string, entrada: unknown): Promise<Res
         const id = await crearDeseo(userId, { ...item.data.deseo, prioridad: 'EN_EL_RADAR' });
         resultados.push({ ok: true, destino: 'WISHLIST', id });
       } catch (error) {
-        if (!(error instanceof ErrorDeseoRepetido)) throw error;
+        if (!(error instanceof ErrorDeseoRepetido || error instanceof ErrorValidacion)) throw error;
         resultados.push({ ok: false, error: error.message });
       }
       continue;

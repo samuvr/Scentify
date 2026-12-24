@@ -17,7 +17,7 @@ export const GET = conSesion(async ({ userId }) => {
   const [contextos, familias, notas, marcas] = await Promise.all([
     listarContextos(userId),
     listarFamilias(),
-    listarNotas(),
+    listarNotas(userId),
     marcasDeLaColeccion(userId),
   ]);
   return json({

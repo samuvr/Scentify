@@ -85,9 +85,13 @@ function usosDe(p: Pick<Pendiente, 'ruta' | 'cuerpo'>): string[] {
   return ids;
 }
 
-function hayAnteriorSobre(pendientes: Pendiente[], p: Pick<Pendiente, 'id' | 'ruta' | 'cuerpo'>): boolean {
+/**
+ * Cuenta tambien la que lleva el mismo id (tocar otra vez el mismo campo): si
+ * la nueva se enviara antes, la vieja llegaria despues y la pisaria.
+ */
+function hayAnteriorSobre(pendientes: Pendiente[], p: Pick<Pendiente, 'ruta' | 'cuerpo'>): boolean {
   const usos = usosDe(p);
-  return usos.length > 0 && pendientes.some((x) => x.id !== p.id && usosDe(x).some((u) => usos.includes(u)));
+  return usos.length > 0 && pendientes.some((x) => usosDe(x).some((u) => usos.includes(u)));
 }
 
 async function cargar(): Promise<Pendiente[]> {
@@ -179,7 +183,9 @@ export function vaciarCola(): Promise<void> {
           ]);
         }
       }
-      await guardar((await cargar()).filter((x) => x.id !== siguiente.id));
+      // Por referencia y no por id: mientras se enviaba puede haber entrado en
+      // la cola otra con el mismo id y un valor mas nuevo, y esa sigue pendiente.
+      await guardar((await cargar()).filter((x) => x !== siguiente));
     }
     if (enviado) invalidarTrasUso();
   })().finally(() => {
