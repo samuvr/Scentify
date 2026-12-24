@@ -129,11 +129,6 @@ export function proyectar(llamadas: LlamadaIa[]) {
 
 /* ------------------------------------------------------------------- csv */
 
-/**
- * Un texto que escribe un modelo a partir de webs ajenas puede empezar por
- * «=»: Excel lo ejecutaria como formula al abrir el fichero.
- */
-const seguro = (t: string | null) => (t && /^[=+\-@\t\r]/.test(t) ? `'${t}` : (t ?? ''));
 const siNo = (v: boolean | null) => (v === null ? '' : v ? 'si' : 'no');
 
 export function filasCsvIa(llamadas: LlamadaIa[]): FilaCsv[] {
@@ -148,12 +143,12 @@ export function filasCsvIa(llamadas: LlamadaIa[]): FilaCsv[] {
       l.creadoEn.toISOString(),
       l.tipo,
       l.origen,
-      seguro(l.modelo),
+      l.modelo,
       l.estado,
-      seguro(l.nombre),
-      seguro(l.marca),
+      l.nombre ?? '',
+      l.marca ?? '',
       l.concentracion ?? '',
-      seguro(l.candidatos.join(' | ')),
+      l.candidatos.join(' | '),
       String(l.tokensEntrada),
       String(l.tokensCacheLectura),
       String(l.tokensCacheEscritura),
@@ -162,13 +157,13 @@ export function filasCsvIa(llamadas: LlamadaIa[]): FilaCsv[] {
       String(l.paginas),
       l.ms === null ? '' : String(l.ms),
       l.coste === null ? '' : l.coste.toFixed(6),
-      seguro(l.error),
+      l.error ?? '',
       siNo(l.aciertoMarca),
       siNo(l.aciertoNombre),
       siNo(l.aciertoConcentracion),
       siNo(l.enCandidatos),
       l.valoracion ?? '',
-      seguro(l.nota),
+      l.nota ?? '',
     ]),
   ];
 }

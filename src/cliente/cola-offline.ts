@@ -15,6 +15,8 @@ const ETIQUETA_SYNC = 'sincronizar-usos';
 
 export interface UsoPendiente {
   id: string;
+  /** De que cuenta es. No lo trae lo que se encolo antes de guardarlo. */
+  usuarioId?: string;
   perfumeId: string;
   fecha: string;
   momento: 'DIA' | 'NOCHE';
@@ -50,6 +52,20 @@ export const EVENTO_COLA = 'scentify:cola';
  * Se trata como la falta de red, y nunca se tira el registro por ello.
  */
 const SIN_SESION = 401;
+
+/**
+ * El uso es de otra cuenta de este navegador: se queda en la cola hasta que
+ * entre la suya. Cualquier otro 409 es un rechazo como los demas.
+ */
+const OTRA_CUENTA = 'OTRA_CUENTA';
+
+/** Un uso de la cola que el servidor no ha aceptado: hay que decirlo. */
+export interface UsoDescartado {
+  id: string;
+  fecha: string;
+  momento: 'DIA' | 'NOCHE';
+  motivo: string;
+}
 
 function avisarCambioDeCola(sinSesion = false) {
   window.dispatchEvent(new CustomEvent(EVENTO_COLA, { detail: { sinSesion } }));
@@ -167,12 +183,20 @@ export async function descartarPendiente(id: string): Promise<void> {
 }
 
 /**
- * Reenvia todo lo pendiente. Devuelve cuantos se han sincronizado y si se ha
- * parado por falta de sesion, para que el aviso pida entrar.
+ * Reenvia todo lo pendiente. Devuelve cuantos se han sincronizado, si se ha
+ * parado por falta de sesion (para que el aviso pida entrar), cuantos son de
+ * otra cuenta y los que el servidor ha rechazado.
  */
-export async function vaciarCola(): Promise<{ enviados: number; sinSesion: boolean }> {
+export async function vaciarCola(): Promise<{
+  enviados: number;
+  sinSesion: boolean;
+  deOtraCuenta: number;
+  descartados: UsoDescartado[];
+}> {
   const pendientes = await usosPendientes();
   let enviados = 0;
+  let deOtraCuenta = 0;
+  const descartados: UsoDescartado[] = [];
   for (const uso of pendientes) {
     let respuesta: Response;
     try {
@@ -182,13 +206,26 @@ export async function vaciarCola(): Promise<{ enviados: number; sinSesion: boole
       break; // Sigue sin haber red: se deja el resto para el proximo intento.
     }
     // Sin sesion no sale ninguno: se paran todos, y se conservan.
-    if (respuesta.status === SIN_SESION) return { enviados, sinSesion: true };
+    if (respuesta.status === SIN_SESION) return { enviados, sinSesion: true, deOtraCuenta, descartados };
     // El resto de 4xx no se va a arreglar solo: se saca de la cola para no
     // reintentar eternamente un registro roto. Un 5xx se queda para luego.
-    if (respuesta.ok || (respuesta.status >= 400 && respuesta.status < 500)) {
+    if (respuesta.ok) {
       await olvidarPendiente(uso.id);
-      if (respuesta.ok) enviados += 1;
+      enviados += 1;
+    } else if (respuesta.status >= 400 && respuesta.status < 500) {
+      const cuerpo = await respuesta.json().catch(() => null);
+      if (cuerpo?.codigo === OTRA_CUENTA) {
+        deOtraCuenta += 1;
+        continue;
+      }
+      await olvidarPendiente(uso.id);
+      descartados.push({
+        id: uso.id,
+        fecha: uso.fecha,
+        momento: uso.momento,
+        motivo: typeof cuerpo?.error === 'string' ? cuerpo.error : 'Datos no válidos',
+      });
     }
   }
-  return { enviados, sinSesion: false };
+  return { enviados, sinSesion: false, deOtraCuenta, descartados };
 }

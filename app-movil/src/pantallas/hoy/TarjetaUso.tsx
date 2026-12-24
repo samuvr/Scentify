@@ -8,7 +8,6 @@
  * pregunta ademas si se ha acabado.
  */
 import Ionicons from '@expo/vector-icons/Ionicons';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
@@ -17,11 +16,10 @@ import { haptico } from '~/componentes/hapticos';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { abrirAcciones, avisarConAlerta, confirmar } from './acciones';
 import { borrarUso, completarUso, marcarDecant } from './datos';
+import { apuntarDecantSigue, decantSigue } from './decants';
 import { textoMomento } from './fechas';
 import { DesgloseIdoneidad, InsigniaIdoneidad, SelectorDuracion, SelectorValoracion } from './piezas';
 import type { DuracionPercibida, UsoRegistrado } from './tipos';
-
-const claveDecant = (usoId: string) => `scentify.decant-sigue.${usoId}`;
 
 export const abrirFicha = (perfumeId: string) => router.push(`/coleccion/${perfumeId}` as Href, { withAnchor: true });
 
@@ -207,8 +205,8 @@ function PreguntaDecant({
 
   useEffect(() => {
     let vigente = true;
-    AsyncStorage.getItem(claveDecant(usoId))
-      .then((v) => vigente && setSigue(v === '1'))
+    decantSigue(usoId)
+      .then((v) => vigente && setSigue(v))
       .catch(() => vigente && setSigue(false));
     return () => {
       vigente = false;
@@ -255,7 +253,7 @@ function PreguntaDecant({
           style={{ flex: 1 }}
           alPulsar={() => {
             setSigue(true);
-            void AsyncStorage.setItem(claveDecant(usoId), '1');
+            void apuntarDecantSigue(usoId).catch(() => undefined);
           }}
         />
       </View>

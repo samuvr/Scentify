@@ -23,20 +23,22 @@ import { color } from '~/tema';
 
 void SplashScreen.preventAutoHideAsync();
 
-function Navegacion() {
+/** `listo`: las fuentes han cargado (o fallado). Mientras, sesion y cache ya van leyendose. */
+function Navegacion({ listo }: { listo: boolean }) {
   const { estado } = useSesion();
-  const dentro = estado.fase === 'dentro';
+  const cargando = !listo || estado.fase === 'cargando';
+  const dentro = !cargando && estado.fase === 'dentro';
   useAvisos(dentro);
   useEffect(() => (dentro ? vigilarCola() : undefined), [dentro]);
   useEffect(() => {
-    if (estado.fase !== 'cargando') void SplashScreen.hideAsync();
-  }, [estado.fase]);
-  const tutorial = estado.fase === 'dentro' && estado.tutorial;
+    if (!cargando) void SplashScreen.hideAsync();
+  }, [cargando]);
+  const tutorial = listo && estado.fase === 'dentro' && estado.tutorial;
   useEffect(() => {
     if (tutorial) router.push('/bienvenida');
   }, [tutorial]);
   usePermisosAlEntrar(dentro, Boolean(tutorial));
-  if (estado.fase === 'cargando') return null;
+  if (cargando) return null;
 
   return (
     <Stack screenOptions={{ ...OPCIONES_CABECERA, headerShown: false }}>
@@ -59,16 +61,15 @@ function Navegacion() {
 export default function Raiz() {
   const [fuentes, errorFuentes] = useFonts({ Fraunces_400Regular, Fraunces_600SemiBold });
   useEffect(() => vigilarPrimerPlano(), []);
-  // Si la fuente no carga se sigue con la del sistema: sin esto la pantalla
-  // de inicio no se ocultaria nunca.
-  if (!fuentes && !errorFuentes) return null;
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
       <SafeAreaProvider>
         <PersistQueryClientProvider client={clienteConsultas} persistOptions={OPCIONES_PERSISTENCIA}>
           <ProveedorSesion>
             <StatusBar style="light" />
-            <Navegacion />
+            {/* Si la fuente no carga se sigue con la del sistema: sin esto la
+                pantalla de inicio no se ocultaria nunca. */}
+            <Navegacion listo={fuentes || Boolean(errorFuentes)} />
           </ProveedorSesion>
         </PersistQueryClientProvider>
       </SafeAreaProvider>

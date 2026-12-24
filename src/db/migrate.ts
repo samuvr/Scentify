@@ -1,8 +1,11 @@
 /**
  * Aplica las migraciones de `drizzle/` en orden, segun `meta/_journal.json`.
  * Se ejecuta en local con `npm run db:migrate`, y en Vercel dentro del
- * `buildCommand` de vercel.json, de modo que cada despliegue deja la base al
- * dia antes de servir nada. No esta en el script `build` de package.json a
+ * `buildCommand` de vercel.json, despues de compilar: si el codigo no compila,
+ * la base no se toca, y el despliegue nuevo no se sirve hasta que ha migrado.
+ * Mientras tanto (y si algo falla despues) sigue publicada la version anterior
+ * con la base nueva: quitar o renombrar una columna va en dos despliegues,
+ * primero el codigo que deja de usarla y luego la migracion. No esta en el script `build` de package.json a
  * proposito: asi compilar en local no exige tener una base de datos.
  */
 import './entorno';

@@ -22,6 +22,8 @@ vi.mock('next/headers', () => ({
   headers: async () => new Headers(),
 }));
 
+vi.mock('next/cache', () => ({ revalidatePath: () => undefined }));
+
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 const R = crypto.randomUUID().replace(/-/g, '').slice(0, 10);
 
@@ -45,6 +47,9 @@ cuando('Topes y guardados completos', () => {
     estado: 'LO_TENGO' as const,
     contextoIds: [contextos[0]!],
   });
+
+  const suContexto = async (userId: string) =>
+    (await db.select({ id: schema.contexto.id }).from(schema.contexto).where(eq(schema.contexto.userId, userId)))[0]!.id;
 
   beforeAll(async () => {
     vi.stubEnv('AUTH_SECRET', 'secreto-de-pruebas-de-mas-de-32-caracteres');
@@ -115,6 +120,78 @@ cuando('Topes y guardados completos', () => {
       Array.from({ length: 4 }, () => crearFichaDeCatalogo(yo.id, ficha('Gemela', [`Rareza ${R}`]))),
     );
     expect(new Set(ids).size).toBe(1);
+  });
+
+  it('un doble toque no da de alta dos veces el mismo perfume, y confirmarlo sí', async () => {
+    const { crearPerfume, ErrorDuplicado } = await import('@/servicios/perfumes');
+    const id = await crearPerfume(yo.id, frasco('Doble toque'));
+    const [f] = await db.select().from(schema.perfume).where(eq(schema.perfume.id, id));
+    await db.delete(schema.perfume).where(eq(schema.perfume.id, id));
+    const elegida = { ...frasco('Doble toque'), fichaId: f!.fichaId };
+    const r = await Promise.allSettled(Array.from({ length: 4 }, () => crearPerfume(yo.id, elegida)));
+    expect(r.filter((x) => x.status === 'fulfilled')).toHaveLength(1);
+    for (const x of r) if (x.status === 'rejected') expect(x.reason).toBeInstanceOf(ErrorDuplicado);
+    await crearPerfume(yo.id, { ...elegida, confirmarDuplicado: true });
+    const mios = await db.select({ id: schema.perfume.id }).from(schema.perfume).where(eq(schema.perfume.fichaId, f!.fichaId));
+    expect(mios).toHaveLength(2);
+  });
+
+  it('ni apunta dos veces el mismo deseo', async () => {
+    const { crearDeseo, actualizarDeseo, ErrorDeseoRepetido } = await import('@/servicios/wishlist');
+    const { crearPerfume } = await import('@/servicios/perfumes');
+    const id = await crearPerfume(otra.id, { ...frasco('Deseado'), contextoIds: [await suContexto(otra.id)] });
+    const [f] = await db.select().from(schema.perfume).where(eq(schema.perfume.id, id));
+    const deseo = { fichaId: f!.fichaId, prioridad: 'LO_QUIERO' as const };
+    const r = await Promise.allSettled(Array.from({ length: 4 }, () => crearDeseo(yo.id, deseo)));
+    const hechos = r.filter((x): x is PromiseFulfilledResult<string> => x.status === 'fulfilled');
+    expect(hechos).toHaveLength(1);
+    for (const x of r) if (x.status === 'rejected') expect(x.reason).toBeInstanceOf(ErrorDeseoRepetido);
+    // Editar el que ya hay sigue funcionando, y sigue siendo suyo.
+    expect(await actualizarDeseo(yo.id, hechos[0]!.value, { ...deseo, notas: 'regalo' })).toBe(true);
+    const [w] = await db.select().from(schema.wishlist).where(eq(schema.wishlist.id, hechos[0]!.value));
+    expect(w).toMatchObject({ userId: yo.id, notas: 'regalo' });
+  });
+
+  it('la foto cambia de dirección solo cuando cambia la foto', async () => {
+    const { crearPerfume, actualizarPerfume } = await import('@/servicios/perfumes');
+    const { fichaDePerfume } = await import('@/servicios/consultas');
+    const foto = (letra: string) => `data:image/jpeg;base64,${letra.repeat(8)}`;
+    const datos = frasco('Con foto');
+    const id = await crearPerfume(yo.id, { ...datos, foto: foto('A') });
+    const version = async () => {
+      const { perfume } = (await fichaDePerfume(yo.id, id))!;
+      expect(perfume).not.toHaveProperty('foto');
+      return { tiene: perfume.tieneFoto, en: perfume.fotoEn?.getTime() ?? null };
+    };
+    const antes = await version();
+    expect(antes.tiene).toBe(true);
+    await actualizarPerfume(yo.id, id, { ...datos, valoracion: 4 });
+    await actualizarPerfume(yo.id, id, { ...datos, foto: foto('A') });
+    expect(await version()).toEqual(antes);
+    await actualizarPerfume(yo.id, id, { ...datos, foto: foto('B') });
+    expect((await version()).en).toBeGreaterThan(antes.en!);
+    await actualizarPerfume(yo.id, id, { ...datos, foto: null });
+    expect(await version()).toEqual({ tiene: false, en: null });
+  });
+
+  it('un uso de la cola de otra cuenta no se guarda en esta, y se distingue de un rechazo', async () => {
+    const { abrirSesion } = await import('@/servicios/auth');
+    const { crearPerfume } = await import('@/servicios/perfumes');
+    const { POST } = await import('@/app/api/usos/route');
+    const perfumeId = await crearPerfume(yo.id, frasco('En cola'));
+    await abrirSesion(yo.id);
+    const mandar = (mas: object) =>
+      llamar(POST as never, {
+        metodo: 'POST',
+        cuerpo: {
+          id: crypto.randomUUID(), perfumeId, fecha: '2026-01-05', momento: 'NOCHE', contextoId: contextos[0], ...mas,
+        },
+      });
+    expect(await mandar({ usuarioId: otra.id })).toMatchObject({ estado: 409, datos: { codigo: 'OTRA_CUENTA' } });
+    expect((await mandar({ usuarioId: yo.id })).estado).toBe(201);
+    // Lo encolado antes de este cambio no dice de quien es.
+    expect((await mandar({})).estado).toBe(201);
+    expect((await mandar({ fecha: '2026-02-30' })).estado).toBe(400);
   });
 
   it('dos guardados a la vez del mismo perfume no fallan ni se mezclan', async () => {

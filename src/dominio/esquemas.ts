@@ -6,6 +6,7 @@
  * para validar antes de mandar.
  */
 import { z } from 'zod';
+import { esFechaIso } from './navegacion';
 import { MAXIMO_FOTO_IA, MAXIMO_FOTO } from './foto';
 import { esquemaParecido } from './parecidos';
 import { MAXIMO_PARECIDOS } from './parecidos-puro';
@@ -48,6 +49,10 @@ export const MENSAJE_RECUPERAR =
  * pide enlaces con tu correo no te deja sin poder cambiar la contraseña.
  */
 export function mensajeEsperaRecuperar(segundos: number): string {
+  // Mas de una hora es el tope del dia: el ultimo enlace puede haber caducado.
+  if (segundos > 3600) {
+    return `Hoy ya se han pedido demasiados enlaces para este correo. Si el último te llegó hace menos de una hora, todavía sirve; si no, vuelve a probar dentro de ${Math.ceil(segundos / 3600)} horas.`;
+  }
   const cuando = segundos < 90 ? 'en un minuto' : `dentro de ${Math.ceil(segundos / 60)} minutos`;
   return `Ya se han pedido varios enlaces para este correo. Usa el del último correo que te haya llegado (vale una hora) o vuelve a probar ${cuando}.`;
 }
@@ -67,10 +72,28 @@ export const MOMENTOS = ['DIA', 'NOCHE'] as const;
 
 export const DURACIONES = ['MENOS_2H', 'DE_2_4H', 'DE_4_6H', 'DE_6_8H', 'MAS_8H'] as const;
 
+/** Un dia que existe: «2025-02-30» tiene la forma, pero la base lo rechaza con un 500. */
+export const esquemaFecha = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/, 'La fecha va en AAAA-MM-DD.')
+  .refine(esFechaIso, 'Esa fecha no existe.');
+
+/**
+ * El enlace de la ficha se pinta como enlace: solo http(s). Otra cosa
+ * (`javascript:`…) se descarta sin bloquear el guardado.
+ */
+const esquemaEnlace = z
+  .string()
+  .url()
+  .max(500)
+  .nullable()
+  .optional()
+  .transform((url) => (url && !/^https?:\/\//i.test(url) ? null : url));
+
 export const esquemaUso = z.object({
   id: z.string().uuid().optional(),
   perfumeId: z.string().uuid(),
-  fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  fecha: esquemaFecha,
   momento: z.enum(MOMENTOS),
   contextoId: z.string().uuid(),
   sprays: z.coerce.number().int().min(0).max(100).nullable().optional(),
@@ -155,23 +178,14 @@ export const esquemaPerfume = z.object({
   marca: z.string().min(1).max(200),
   concentracion: esquemaConcentracion.nullable().optional(),
   anioLanzamiento: z.coerce.number().int().min(1700).max(2200).nullable().optional(),
-  volumenMl: z.coerce.number().int().positive().nullable().optional(),
-  fechaCompra: z
-    .string()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, 'La fecha va en AAAA-MM-DD.')
-    // Que exista: «2025-02-30» no es una fecha (y la base de datos la rechazaria con un 500).
-    .refine((f) => {
-      const d = new Date(`${f}T00:00:00Z`);
-      return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === f;
-    }, 'Esa fecha no existe.')
-    .nullable()
-    .optional(),
+  volumenMl: z.coerce.number().int().positive().max(10_000, 'Son demasiados ml.').nullable().optional(),
+  fechaCompra: esquemaFecha.nullable().optional(),
   estado: z.enum(['LO_TENGO', 'LO_TUVE', 'DECANT', 'DECANT_GASTADO']),
   valoracion: z.coerce.number().int().min(1).max(5).nullable().optional(),
   notasPersonales: z.string().max(4000).nullable().optional(),
   /** Foto propia del frasco. Sin el campo se queda la que hubiera; null la quita. */
   foto: esquemaFoto.nullable().optional(),
-  fragranticaUrl: z.string().url().max(500).nullable().optional(),
+  fragranticaUrl: esquemaEnlace,
   /**
    * «Me recuerda a», si la respuesta de la IA lo trae en este alta o
    * edicion. La fecha la pone el servidor. Si no tiene la forma esperada se
@@ -195,7 +209,7 @@ export const esquemaPerfume = z.object({
     z.object({
       nombre: z.string().min(1).max(80),
       nivel: z.enum(['SALIDA', 'CORAZON', 'FONDO']),
-      orden: z.number().int().optional(),
+      orden: z.number().int().min(0).max(32_767).optional(),
     }),
   ).max(MAXIMO_NOTAS, `Como mucho ${MAXIMO_NOTAS} notas.`),
   familiaIds: z.array(z.string().uuid()).max(20, 'Demasiadas familias.'),
@@ -252,9 +266,9 @@ export const esquemaDeseo = z
     nombre: z.string().trim().min(1).max(200).optional(),
     marca: z.string().trim().min(1).max(200).optional(),
     prioridad: z.enum(['EN_EL_RADAR', 'LO_QUIERO', 'LO_NECESITO']),
-    precioObjetivo: z.coerce.number().min(0).nullable().optional(),
+    precioObjetivo: z.coerce.number().min(0).max(99_999_999.99, 'Ese precio es demasiado alto.').nullable().optional(),
     notas: z.string().max(2000).nullable().optional(),
-    fragranticaUrl: z.string().url().max(500).nullable().optional(),
+    fragranticaUrl: esquemaEnlace,
     notasFondo: z.array(z.string().min(1).max(80)).max(30).optional(),
   })
   .refine((d) => d.fichaId || d.ficha || (d.nombre && d.marca), {

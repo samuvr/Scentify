@@ -74,6 +74,7 @@ export default async function PaginaRecomendacion({
   });
 
   const peticion = {
+    usuarioId: userId,
     momento,
     contextoId: contextoElegido?.id ?? '',
     fecha,

@@ -70,7 +70,8 @@ export function fotoDePerfume(
   perfume: {
     id: string;
     tieneFoto: boolean;
-    actualizadoEn: Date | string | null;
+    /** Cuando se puso la foto propia. Editar el resto no la vuelve a descargar. */
+    fotoEn: Date | string | null;
     fichaId: string;
     /** Cuando se puso la foto de la ficha, o null si no tiene. */
     fotoDeFichaEn: Date | string | null;
@@ -79,7 +80,7 @@ export function fotoDePerfume(
   tamano: 'grande' | 'miniatura',
   para: 'web' | 'app' = 'web',
 ): string | null {
-  if (perfume.tieneFoto) return urlDeFotoPropia(perfume.id, perfume.actualizadoEn, para);
+  if (perfume.tieneFoto) return urlDeFotoPropia(perfume.id, perfume.fotoEn, para);
   return fotoDeFicha(
     { id: perfume.fichaId, fotoEn: perfume.fotoDeFichaEn, fragranticaUrl: perfume.fragranticaUrl },
     tamano,

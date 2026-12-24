@@ -15,7 +15,7 @@
  * sola. Las notas nuevas se crean al vuelo (`notas.ts`).
  */
 import 'server-only';
-import { and, eq, inArray, isNull, sql } from 'drizzle-orm';
+import { and, eq, inArray, isNull, sql, type SQL } from 'drizzle-orm';
 import { crearDb, enUnaTransaccion, schema, type Db } from '@/db';
 import { decodificarFoto } from '@/dominio/foto';
 import type { ParecidosLeidos } from '@/dominio/parecidos';
@@ -353,6 +353,25 @@ async function leerPiramideYFamilias(fichaId: string) {
   return { notas, familiaIds: familias.map((f) => f.id) };
 }
 
+/**
+ * El `userId` de un alta que solo vale si `yaHay` no encuentra nada: si lo
+ * encuentra queda en null y la fila no entra (`noCabe`). Con la fila de la
+ * cuenta bloqueada antes en la misma transaccion (`bloquearCuenta`), dos altas
+ * iguales a la vez (un doble toque) no se cuelan las dos.
+ */
+export const siNoHay = (userId: string, yaHay: SQL) =>
+  sql`(select ${userId}::uuid where not exists (${yaHay}))`;
+
+export const bloquearCuenta = (tx: Db, userId: string) =>
+  tx
+    .select({ id: schema.usuario.id })
+    .from(schema.usuario)
+    .where(eq(schema.usuario.id, userId))
+    .for('no key update');
+
+/** Violacion de NOT NULL: la de `siNoHay`. */
+export const noCabe = (error: unknown) => (error as { code?: string })?.code === '23502';
+
 const esClaveRepetida = (error: unknown) => (error as { code?: string })?.code === '23505';
 
 /**
@@ -508,6 +527,14 @@ function camposFrasco(datos: DatosPerfume) {
   };
 }
 
+/** Cuando se puso la foto, que es la version de su direccion: solo cambia con ella. */
+const fotoEnNueva = (foto: string | null | undefined) =>
+  foto === undefined
+    ? undefined
+    : foto === null
+      ? null
+      : sql`case when ${schema.perfume.foto} is distinct from ${foto} then now() else ${schema.perfume.fotoEn} end`;
+
 /**
  * Mi frasco de la ficha a la que iria este alta, si ya lo tengo: la elegida
  * del catalogo o la que tenga el mismo nombre, marca y concentracion. Se mira
@@ -589,10 +616,22 @@ export async function crearPerfume(userId: string, entrada: DatosPerfume): Promi
       : datos.fichaId;
 
   const id = crypto.randomUUID();
-  await enUnaTransaccion((tx) => [
-    tx.insert(schema.perfume).values({ id, userId, fichaId, ...camposFrasco(datos) }),
-    ...altaDeMarcas(tx, id, datos),
-  ]);
+  const fotoEn = datos.foto ? new Date() : null;
+  // Con `existente`, ya ha dicho que quiere otro igual.
+  const dueno = existente
+    ? userId
+    : siNoHay(userId, sql`select 1 from ${schema.perfume} p where p.user_id = ${userId} and p.ficha_id = ${fichaId}`);
+  try {
+    await enUnaTransaccion((tx) => [
+      bloquearCuenta(tx, userId),
+      tx.insert(schema.perfume).values({ id, userId: dueno, fichaId, fotoEn, ...camposFrasco(datos) }),
+      ...altaDeMarcas(tx, id, datos),
+    ]);
+  } catch (error) {
+    // Otra alta igual ha entrado mientras: se decide de nuevo, ya con ella.
+    if (!existente && noCabe(error)) return crearPerfume(userId, { ...entrada, fichaId });
+    throw error;
+  }
   return id;
 }
 
@@ -626,6 +665,7 @@ export async function actualizarPerfume(
       .update(schema.perfume)
       .set({
         ...camposFrasco(datos),
+        fotoEn: fotoEnNueva(datos.foto),
         ...(cambiaDeFicha ? { fichaId: fichaFinal } : {}),
         actualizadoEn: new Date(),
       })

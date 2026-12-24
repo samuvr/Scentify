@@ -53,8 +53,7 @@ export function zonaDelMovil(): string {
 
 type Metodo = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
-async function cabeceras(conCuerpo: boolean): Promise<Record<string, string>> {
-  const token = await leerToken();
+async function cabeceras(conCuerpo: boolean, token: string | null): Promise<Record<string, string>> {
   const ubicacion = await cabeceraUbicacion();
   return {
     accept: 'application/json',
@@ -73,7 +72,7 @@ async function cabeceras(conCuerpo: boolean): Promise<Record<string, string>> {
  */
 const ESPERA_MS = 15_000;
 
-const sinConexion = () => new ErrorApi(0, 'SIN_CONEXION', 'Sin conexión. Se intentará de nuevo.');
+const sinConexion = () => new ErrorApi(0, 'SIN_CONEXION', 'Sin conexión: no se ha podido completar. Inténtalo cuando vuelva la red.');
 
 interface Respuesta {
   estado: number;
@@ -107,10 +106,12 @@ export async function pedirTexto(
   };
 
   let respuesta: Response;
+  let token: string | null = null;
   try {
+    token = await leerToken();
     const envio = {
       method: metodo,
-      headers: await cabeceras(cuerpo !== undefined),
+      headers: await cabeceras(cuerpo !== undefined, token),
       body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
       signal: control.signal,
     };
@@ -138,8 +139,35 @@ export async function pedirTexto(
   }
   const { codigo = 'ERROR_INTERNO', mensaje = 'Algo ha fallado. Inténtalo otra vez.', ...extra } =
     datos.error ?? {};
-  if (respuesta.status === 401 && codigo === 'NO_AUTENTICADO') alPerderSesion();
+  if (respuesta.status === 401 && codigo === 'NO_AUTENTICADO') {
+    // Una respuesta que llega tarde puede ser de la sesion anterior: si ya se
+    // ha entrado otra vez, la de ahora no se toca.
+    const actual = await leerToken().catch(() => token);
+    if (actual === token) alPerderSesion();
+  }
   throw new ErrorApi(respuesta.status, codigo, mensaje, extra);
+}
+
+/**
+ * Cierra en el servidor una sesion que ya no es la de la app (se salio sin
+ * red). True si ya no hay nada que cerrar; false si hay que volver a probar.
+ */
+export async function cerrarSesionDe(token: string, esperaMs = ESPERA_MS): Promise<boolean> {
+  if (!URL_API) return false;
+  const control = new AbortController();
+  const temporizador = setTimeout(() => control.abort(), esperaMs);
+  try {
+    const { status } = await fetch(`${URL_API}/api/v1/sesion`, {
+      method: 'DELETE',
+      headers: { accept: 'application/json', authorization: `Bearer ${token}` },
+      signal: control.signal,
+    });
+    return status === 204 || status === 401;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(temporizador);
+  }
 }
 
 export async function api<T>(metodo: Metodo, ruta: string, cuerpo?: unknown, esperaMs?: number): Promise<T> {

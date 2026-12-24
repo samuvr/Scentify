@@ -2,7 +2,12 @@
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest';
 import { cargar } from './entorno-app';
 
-vi.mock('~/sesion/token', () => ({ leerToken: async () => 'sct_prueba' }));
+const llavero = vi.hoisted(() => ({ token: 'sct_prueba', porCerrar: [] as string[] }));
+vi.mock('~/sesion/token', () => ({
+  leerToken: async () => llavero.token,
+  leerPorCerrar: async () => llavero.porCerrar,
+  guardarPorCerrar: async (t: string[]) => void (llavero.porCerrar = t),
+}));
 vi.mock('~/ubicacion/ubicacion', () => ({ cabeceraUbicacion: async () => null }));
 
 /** Cabeceras y medio cuerpo, y luego nada. */
@@ -51,5 +56,34 @@ describe('cliente de la API de la app', () => {
     );
     await expect(cliente.api('GET', '/hoy')).rejects.toMatchObject({ estado: 401, message: 'Entra.' });
     expect(perdida).toHaveBeenCalledOnce();
+  });
+
+  it('un 401 de la sesión anterior no echa a quien ha vuelto a entrar', async () => {
+    const perdida = vi.fn();
+    cliente.cuandoSePierdaLaSesion(perdida);
+    vi.stubGlobal('fetch', async () => {
+      llavero.token = 'sct_nueva';
+      return Response.json({ error: { codigo: 'NO_AUTENTICADO', mensaje: 'Entra.' } }, { status: 401 });
+    });
+    await expect(cliente.api('GET', '/hoy')).rejects.toMatchObject({ estado: 401 });
+    expect(perdida).not.toHaveBeenCalled();
+  });
+
+  it('salir sin red aparta el token, y se cierra al volver la red', async () => {
+    const { cerrarOApartar, cerrarPendientes } = await cargar('~/sesion/por-cerrar');
+    vi.stubGlobal('fetch', async () => {
+      throw new TypeError('sin red');
+    });
+    await cerrarOApartar('sct_vieja', 50);
+    await cerrarPendientes();
+    expect(llavero.porCerrar).toEqual(['sct_vieja']);
+    const pedido = vi.fn(async (_url: string, _init: RequestInit) => new Response(null, { status: 204 }));
+    vi.stubGlobal('fetch', pedido);
+    await cerrarPendientes();
+    expect(llavero.porCerrar).toEqual([]);
+    expect(pedido.mock.calls[0]![1]).toMatchObject({
+      method: 'DELETE',
+      headers: { authorization: 'Bearer sct_vieja' },
+    });
   });
 });

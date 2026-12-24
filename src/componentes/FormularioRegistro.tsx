@@ -100,6 +100,7 @@ const AVISO_SIN_SESION =
 
 
 export function FormularioRegistro({
+  usuarioId,
   contextos,
   coleccion,
   recientes,
@@ -114,6 +115,8 @@ export function FormularioRegistro({
   elegir: elegirInicial,
   fechaFija,
 }: {
+  /** De quien es lo que se registre, por si se queda en la cola. */
+  usuarioId: string;
   contextos: Contexto[];
   /**
    * La coleccion activa entera, para buscar en el propio movil: sin esperar a
@@ -389,6 +392,7 @@ export function FormularioRegistro({
     setReciente({ usoId, perfume, momento: m, contextoId: ctx, fecha: fechaUso, estado: 'guardando' });
     const resultado = await encolarUso({
       id: usoId,
+      usuarioId,
       perfumeId: perfume.id,
       fecha: fechaUso,
       momento: m,
@@ -542,7 +546,7 @@ export function FormularioRegistro({
     // El que se ajusta aun estaba en la cola: se cambia ahi mismo.
     if (editando?.encolado) await descartarPendiente(editando.usoId).catch(() => undefined);
 
-    const resultado = await encolarUso(uso);
+    const resultado = await encolarUso({ ...uso, usuarioId });
     setGuardando(false);
 
     if (resultado === 'guardado') {

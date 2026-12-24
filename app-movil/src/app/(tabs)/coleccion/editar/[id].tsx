@@ -4,22 +4,47 @@
  * decant) pasa a frasco con la compra de hoy y el volumen por rellenar.
  */
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 import { esUuid } from '@/dominio/navegacion';
-import { Boton, Cargando, ErrorConReintento } from '~/componentes/ui';
+import { Aviso, Boton, Cargando, ErrorConReintento } from '~/componentes/ui';
 import { useFicha, useVocabulario } from '~/pantallas/coleccion/datos';
 import { FormularioPerfume, type Valores } from '~/pantallas/coleccion/Formulario';
 import { TextoCabecera } from '~/pantallas/coleccion/piezas';
 import { esDecant, hoyIso } from '~/pantallas/coleccion/textos';
 import { color, espacio } from '~/tema';
 
+/** Con copia guardada, lo que se espera a la de ahora antes de abrir con la vieja. */
+const ESPERA_MS = 6_000;
+
 export default function EditarPerfume() {
   const { id, ia, comprado } = useLocalSearchParams<{ id: string; ia?: string; comprado?: string }>();
   const ficha = useFicha(esUuid(id) ? id : undefined);
   const vocabulario = useVocabulario();
 
-  if (!ficha.data || !vocabulario.data) {
-    const fallo = ficha.error ?? vocabulario.error;
+  /**
+   * El formulario se rellena una vez, al montarse, y guarda el perfume entero:
+   * abierto con lo guardado en el movil, pisaria lo que se hubiera cambiado
+   * desde la web. Se espera a lo de ahora; sin red, se abre con lo que hay y se
+   * avisa. Una vez abierto ya no se quita, aunque se refresque por detras.
+   */
+  const [abierto, setAbierto] = useState<'al-dia' | 'guardado' | null>(null);
+  const hayFicha = Boolean(ficha.data);
+  const { isFetching } = ficha;
+  // `isPaused`: ha fallado una vez y espera a tener red para repetir.
+  const sinLoDeAhora = ficha.isError || ficha.isPaused;
+  useEffect(() => {
+    if (abierto || !hayFicha) return;
+    if (!isFetching) {
+      setAbierto(sinLoDeAhora ? 'guardado' : 'al-dia');
+      return;
+    }
+    const temporizador = setTimeout(() => setAbierto('guardado'), ESPERA_MS);
+    return () => clearTimeout(temporizador);
+  }, [abierto, hayFicha, isFetching, sinLoDeAhora]);
+
+  if (!ficha.data || !vocabulario.data || !abierto) {
+    const fallo = (ficha.data ? null : ficha.error) ?? (vocabulario.data ? null : vocabulario.error);
     return (
       <View style={{ flex: 1, backgroundColor: color.fondo, padding: espacio.l, gap: espacio.l }}>
         <Stack.Screen
@@ -67,6 +92,11 @@ export default function EditarPerfume() {
   return (
     <>
       <Stack.Screen options={{ title: recienComprado ? 'Lo he comprado' : `Editar` }} />
+      {abierto === 'guardado' ? (
+        <View style={{ backgroundColor: color.fondo, paddingHorizontal: espacio.l, paddingTop: espacio.s }}>
+          <Aviso>Sin conexión: son los datos de la última vez. Si lo has cambiado en otro sitio, espera a tener red.</Aviso>
+        </View>
+      ) : null}
       <FormularioPerfume
         vocabulario={vocabulario.data}
         perfumeId={perfume.id}

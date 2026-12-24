@@ -115,6 +115,7 @@ export default async function PaginaHoy({
         <section className="space-y-3">
           {registrados.length > 0 ? <h2 className="subtitulo">¿Te pones otro?</h2> : null}
           <FormularioRegistro
+            usuarioId={userId}
             contextos={contextos}
             coleccion={coleccion}
             recientes={recientes}

@@ -73,9 +73,10 @@ POST /api/v1/recuperar
 - Responde **202 con el mismo mensaje exista o no la cuenta**, y tarda lo mismo
   (hay un tiempo mínimo de respuesta de ~1 s): no sirve para saber quién tiene
   cuenta. Solo 400 `DATOS_NO_VALIDOS` si el correo está mal escrito y 429 al
-  pasarse del límite (3 por correo y hora, 10 por IP), con `reintentarEn` en
+  pasarse del límite (por correo, 3 a la hora y 10 al día; 10 por IP y hora), con `reintentarEn` en
   segundos. Como pedir uno anula el anterior, el último correo que haya llegado
-  sigue valiendo mientras dure el límite: el mensaje del 429 lo recuerda.
+  sigue valiendo mientras dure el límite de una hora: el mensaje del 429 lo
+  recuerda (y con el del día avisa de que puede haber caducado).
 - Si hay cuenta, le llega un correo con `{SCENTIFY_URL}/restablecer?token=…`
   (`SCENTIFY_URL` es obligatoria en producción; solo en desarrollo se usa el
   origen de la petición). El enlace caduca en una hora,
@@ -143,7 +144,7 @@ Todos los errores tienen la misma forma:
 | 410 | `ENLACE_USADO` / `ENLACE_CADUCADO` | El enlace de restablecer la contraseña ya se usó o pasó su hora. |
 | 422 | `DATOS_NO_VALIDOS` | El formato es válido pero la regla de negocio no se cumple (p. ej., umbrales desordenados; `motivo` dice cuál). |
 | 429 | `DEMASIADOS_INTENTOS` | Demasiados fallos seguidos al entrar o confirmar con la contraseña, o demasiados registros o demasiadas peticiones de enlace para cambiarla. Trae `Retry-After` y `reintentarEn` (segundos). La app debe enseñar el mensaje, no reintentar sola. |
-| 429 | `TOPE_IA` | Se ha llegado al límite de IA de hoy. |
+| 429 | `TOPE_IA` | Se ha llegado al límite de IA de hoy: el de la cuenta, el de gasto entre todas o el de la conexión (120 fotos y 40 fichas al día por IP). El mensaje dice cuál. |
 | 502, 503, 504 | `IA_NO_DISPONIBLE` | La IA no ha podido: apagada, fallo del proveedor o demasiado tiempo. |
 | 500 | `ERROR_INTERNO` | Se registra en el servidor; el mensaje es genérico. |
 
@@ -264,6 +265,7 @@ alarga la espera.
 | Registrarse | la IP | 10 registros en 1 h, salgan bien o mal. Sin tope global: cerraría el registro a todos. Con Google no cuenta. |
 | Borrar la cuenta | la cuenta | 5 contraseñas malas en 15 min |
 | Pedir el enlace (`/recuperar`) | el correo | 3 peticiones en 1 h, haya o no cuenta (cada una manda un correo: cuentan todas, no solo los fallos) |
+| Pedir el enlace (`/recuperar`) | el correo | 10 peticiones en 24 h |
 | Pedir el enlace (`/recuperar`) | la IP | 10 peticiones en 1 h |
 | Usar el enlace (`/restablecer`) | la IP | 20 enlaces que no valen en 15 min |
 

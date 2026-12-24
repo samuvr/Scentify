@@ -93,7 +93,11 @@ export async function pedirRestablecimiento(
   const inicio = Date.now();
   const correo = email.trim().toLowerCase();
   // Depende solo del correo y de la IP, no de si hay cuenta: no enumera.
-  const reserva = await reservarIntento([claves.recuperarCorreo(correo), ...claves.recuperarIp(ip)]);
+  const reserva = await reservarIntento([
+    claves.recuperarCorreo(correo),
+    claves.recuperarCorreoDia(correo),
+    ...claves.recuperarIp(ip),
+  ]);
   if ('esperar' in reserva) return { ok: false, esperar: reserva.esperar };
 
   try {

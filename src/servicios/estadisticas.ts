@@ -45,11 +45,11 @@ async function indicadoresDe(
   userId: string,
   rango: RangoFechas,
   filtros: FiltrosEstadisticas,
-  totalColeccion: number,
+  totalColeccion: Promise<number>,
 ): Promise<Indicadores> {
   const db = crearDb();
   const u = schema.uso;
-  const [fila] = await db
+  const consulta = db
     .select({
       usos: sql<number>`count(*)::int`,
       perfumesDistintos: sql<number>`count(distinct ${u.perfumeId})::int`,
@@ -57,12 +57,13 @@ async function indicadoresDe(
     })
     .from(u)
     .where(and(...condicionesUso(userId, rango, filtros)));
+  const [[fila], total] = await Promise.all([consulta, totalColeccion]);
 
   const usos = fila?.usos ?? 0;
   return {
     usos,
     perfumesDistintos: fila?.perfumesDistintos ?? 0,
-    rotacion: indiceRotacion(fila?.perfumesDistintos ?? 0, totalColeccion),
+    rotacion: indiceRotacion(fila?.perfumesDistintos ?? 0, total),
     tasaAcierto: usos === 0 ? 0 : Math.round((100 * (fila?.totales ?? 0)) / usos),
   };
 }
@@ -102,15 +103,16 @@ export async function calcularEstadisticas(
   const donde = and(...condicionesUso(userId, rango, filtros));
 
   // El denominador de la rotacion es lo que tengo, no lo que tuve.
-  const [conteo] = await db
+  const contando = db
     .select({ total: sql<number>`count(*)::int` })
     .from(p)
-    .where(and(eq(p.userId, userId), inArray(p.estado, LO_QUE_TENGO), eq(p.archivado, false)));
-  const totalColeccion = conteo?.total ?? 0;
+    .where(and(eq(p.userId, userId), inArray(p.estado, LO_QUE_TENGO), eq(p.archivado, false)))
+    .then(([conteo]) => conteo?.total ?? 0);
 
   const anterior = periodoAnterior(rango);
 
   const [
+    totalColeccion,
     indicadores,
     indicadoresAnteriores,
     ranking,
@@ -124,8 +126,9 @@ export async function calcularEstadisticas(
     [desglose],
     masFallados,
   ] = await Promise.all([
-    indicadoresDe(userId, rango, filtros, totalColeccion),
-    indicadoresDe(userId, anterior, filtros, totalColeccion),
+    contando,
+    indicadoresDe(userId, rango, filtros, contando),
+    indicadoresDe(userId, anterior, filtros, contando),
 
     db
       .select({

@@ -4,7 +4,7 @@
  *   rellena el uso. Si falla (sin conexion), el uso se puede guardar igual.
  */
 import { z } from 'zod';
-import { ESTACIONES } from '@/dominio/esquemas';
+import { ESTACIONES, esquemaFecha } from '@/dominio/esquemas';
 import { consulta, conSesion, ErrorApi, json, validar } from '@/servicios/api-v1';
 import { ErrorValidacion } from '@/servicios/perfumes';
 import { previsualizarIdoneidad } from '@/servicios/usos';
@@ -13,7 +13,7 @@ export const dynamic = 'force-dynamic';
 
 const esquema = z.object({
   perfumeId: z.string().uuid(),
-  fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'La fecha va en AAAA-MM-DD.'),
+  fecha: esquemaFecha,
   momento: z.enum(['DIA', 'NOCHE']),
   contextoId: z.string().uuid(),
   estacionesForzadas: z

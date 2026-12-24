@@ -15,6 +15,7 @@ import {
   type PropuestaRechazada,
   type UsoParaEvidencia,
 } from '@/dominio/recategorizacion';
+import type { PerfumeCandidato } from '@/dominio/recomendacion';
 import { ESTACIONES, MOMENTOS } from '@/dominio/huecos';
 import type { Estacion, Momento } from '@/dominio/tipos';
 import { candidatosParaRecomendar } from './consultas';
@@ -105,9 +106,11 @@ export async function propuestasDeLaColeccion(
   userId: string,
   hoy: string,
   perfumeId?: string,
+  /** La coleccion, si quien llama ya la esta leyendo. */
+  leida?: Promise<PerfumeCandidato[]>,
 ): Promise<PropuestaDePerfume[]> {
   const [coleccion, rechazadas, { usosPorPerfume, descartesPorPerfume }] = await Promise.all([
-    candidatosParaRecomendar(userId),
+    leida ?? candidatosParaRecomendar(userId, perfumeId),
     rechazosVigentes(userId, hoy),
     evidencia(userId, hoy, perfumeId ? [perfumeId] : undefined),
   ]);

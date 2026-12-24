@@ -352,6 +352,7 @@ cuando('recuperar la contraseña', () => {
     const { mensajeEsperaRecuperar } = await import('@/dominio/esquemas');
     expect(mensajeEsperaRecuperar(3000)).toMatch(/último correo.*dentro de 50 minutos/);
     expect(mensajeEsperaRecuperar(30)).toMatch(/en un minuto/);
+    expect(mensajeEsperaRecuperar(20 * 3600)).toMatch(/menos de una hora.*dentro de 20 horas/);
   });
 
   it('borrar la cuenta borra también sus enlaces', async () => {

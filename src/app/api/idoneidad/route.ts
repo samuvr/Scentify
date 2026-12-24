@@ -5,13 +5,14 @@
  */
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { esquemaFecha } from '@/dominio/esquemas';
 import { usuarioActual } from '@/servicios/auth';
 import { ErrorValidacion } from '@/servicios/perfumes';
 import { previsualizarIdoneidad } from '@/servicios/usos';
 
 const esquema = z.object({
   perfumeId: z.string().uuid(),
-  fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  fecha: esquemaFecha,
   momento: z.enum(['DIA', 'NOCHE']),
   contextoId: z.string().uuid(),
 });
