@@ -19,7 +19,7 @@
  * Funcion pura: las listas del usuario entran por parametro.
  */
 import { familiasDeAcordes, type FamiliaConocida } from './familias';
-import { MAXIMO_PARECIDOS, type Parecido } from './parecidos';
+import { MAXIMO_PARECIDOS, type Parecido } from './parecidos-puro';
 import { normalizar } from './texto';
 import type { Estacion, Momento } from './tipos';
 import { VOCABULARIO_NOTAS } from './vocabulario-notas';

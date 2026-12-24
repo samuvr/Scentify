@@ -7,7 +7,8 @@
  */
 import { z } from 'zod';
 import { MAXIMO_FOTO_IA, MAXIMO_FOTO } from './foto';
-import { esquemaParecido, MAXIMO_PARECIDOS } from './parecidos';
+import { esquemaParecido } from './parecidos';
+import { MAXIMO_PARECIDOS } from './parecidos-puro';
 
 const esquemaEmail = z.string().trim().email('Ese correo no es válido.').max(200);
 

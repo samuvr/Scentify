@@ -6,7 +6,7 @@
  * fichas antiguas llevan votos; los de la IA, no.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import type { Parecido } from '@/dominio/parecidos';
+import type { Parecido } from '@/dominio/parecidos-puro';
 
 const cuando = process.env.DATABASE_URL ? describe : describe.skip;
 // Las fichas sobreviven a las cuentas: nombres unicos por corrida.
