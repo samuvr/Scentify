@@ -22,6 +22,12 @@ function fetchDeMentira(urls: string[]) {
   return vi.fn(async (entrada: string | URL | Request) => {
     const url = String(entrada instanceof Request ? entrada.url : entrada);
     urls.push(url);
+    const q = new URL(url).searchParams;
+    const dias: string[] = [];
+    for (let d = q.get('start_date'); d && d <= q.get('end_date')!; ) {
+      dias.push(d);
+      d = new Date(Date.parse(`${d}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
+    }
     const cuerpo = url.includes('geocoding-api')
       ? {
           results: [
@@ -30,10 +36,10 @@ function fetchDeMentira(urls: string[]) {
         }
       : {
           daily: {
-            time: ['x'],
-            temperature_2m_max: [36],
-            temperature_2m_min: [26],
-            relative_humidity_2m_mean: [40],
+            time: dias,
+            temperature_2m_max: dias.map(() => 36),
+            temperature_2m_min: dias.map(() => 26),
+            relative_humidity_2m_mean: dias.map(() => 40),
           },
         };
     return { ok: true, json: async () => cuerpo } as Response;
@@ -107,7 +113,8 @@ cuando('API v1: modo viaje', () => {
     expect(r.datos.contextosNoche).toEqual([yo.noche]);
     // Redondeadas a dos decimales, en la respuesta y en lo que se manda fuera.
     expect(r.datos.destino).toEqual({ lat: 37.38, lon: -5.97, etiqueta: 'Sevilla' });
-    expect(urls.length).toBe(3);
+    // Una sola peticion para todo el viaje.
+    expect(urls.length).toBe(1);
     for (const url of urls) {
       const q = new URL(url).searchParams;
       expect(q.get('latitude')).toBe('37.38');

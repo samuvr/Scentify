@@ -99,7 +99,7 @@ export default async function PaginaEditar({
         recienComprado={recienComprado}
         fotoActual={
           ficha.perfume.tieneFoto
-            ? urlDeFotoPropia(ficha.perfume.id, ficha.perfume.actualizadoEn)
+            ? urlDeFotoPropia(ficha.perfume.id, ficha.perfume.fotoEn)
             : null
         }
         hayFotoDeFicha={ficha.perfume.fotoDeFichaEn !== null}

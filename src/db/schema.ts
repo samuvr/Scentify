@@ -364,6 +364,8 @@ export const perfume = pgTable(
      * Nunca se lee en los listados: se sirve en `/api/perfumes/[id]/foto`.
      */
     foto: text('foto'),
+    /** Cuando se puso la foto: la version de su direccion. Null sin foto. */
+    fotoEn: timestamp('foto_en', { withTimezone: true }),
     archivado: boolean('archivado').notNull().default(false),
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
     actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull().defaultNow(),
@@ -826,6 +828,8 @@ export const llamadaIa = pgTable(
     check('ck_llamada_ia_tipo', sql`${t.tipo} in ('FOTO', 'FICHA')`),
     check('ck_llamada_ia_estado', sql`${t.estado} in ('EN_CURSO', 'OK', 'ERROR')`),
     index('idx_llamada_ia_tope').on(t.userId, t.tipo, t.creadoEn),
+    // El gasto de hoy entre todos y el listado de la prueba.
+    index('idx_llamada_ia_creado').on(t.creadoEn),
   ],
 );
 

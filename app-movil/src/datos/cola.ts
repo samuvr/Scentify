@@ -203,17 +203,15 @@ export async function olvidarCola() {
 /**
  * Al entrar: lo pendiente se conserva si vuelve a entrar la misma cuenta (un
  * 401 no lo borra) y se tira si entra otra (o si no se sabe de quien era).
+ * Devuelve si antes habia otra cuenta en el movil.
  */
-export async function asignarCola(usuarioId: string) {
+export async function asignarCola(usuarioId: string): Promise<boolean> {
   const dueno = await AsyncStorage.getItem(CLAVE_DUENO).catch(() => null);
-  if (dueno !== usuarioId) {
-    const pendientes = await cargar();
-    if (pendientes.length > 0 || (await cargarDescartados()).length > 0) {
-      await guardar([]);
-      await guardarDescartados([]);
-    }
-    await AsyncStorage.setItem(CLAVE_DUENO, usuarioId);
-  }
+  if (dueno === usuarioId) return false;
+  if ((await cargar()).length > 0) await guardar([]);
+  if ((await cargarDescartados()).length > 0) await guardarDescartados([]);
+  await AsyncStorage.setItem(CLAVE_DUENO, usuarioId);
+  return dueno !== null;
 }
 
 /** Al volver a la app y cada minuto mientras haya algo pendiente. */

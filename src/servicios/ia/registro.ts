@@ -9,6 +9,7 @@ import type { LlamadaIa, ValoracionFicha } from '@/dominio/estadisticas-ia';
 import { normalizar } from '@/dominio/texto';
 import { esAdmin } from '../admin';
 import type { FichaDePrompt } from '@/dominio/ficha-por-prompt';
+import { claves, gastarCupo } from '../intentos';
 import { configIa, ErrorIa } from './config';
 
 const t = schema.llamadaIa;
@@ -51,6 +52,8 @@ export async function topesDe(userId: string) {
 export async function reservarLlamada(
   userId: string,
   datos: Pick<typeof t.$inferInsert, 'tipo' | 'origen' | 'modelo' | 'nombre' | 'marca' | 'concentracion'>,
+  /** De donde viene, para el tope por sitio. Sin ella (o quien administra) no se mira. */
+  ip: string | null = null,
 ): Promise<string> {
   const db = crearDb();
   const [fila] = await db.insert(t).values({ userId, ...datos }).returning({ id: t.id });
@@ -60,12 +63,16 @@ export async function reservarLlamada(
     gastadoHoy(),
   ]);
   const tope = topes[datos.tipo];
-  const motivo =
+  let motivo =
     usadas > tope
       ? `Has llegado al tope de hoy (${tope} ${datos.tipo === 'FOTO' ? 'fotos' : 'fichas'}). Mañana se reinicia.`
       : gastado > configIa().topeGasto
         ? 'La IA de Scentify ha llegado a su límite de hoy. Mañana vuelve a funcionar.'
         : null;
+  // Lo ultimo: quien ya esta en su tope no gasta el de los que comparten wifi.
+  if (!motivo && ip && !(await esAdmin(userId)) && !(await gastarCupo(claves.iaIp(ip, datos.tipo)))) {
+    motivo = 'Se ha usado demasiado la IA desde esta conexión. Prueba mañana.';
+  }
   if (motivo) {
     await db.delete(t).where(eq(t.id, fila!.id));
     throw new ErrorIa('TOPE', motivo);

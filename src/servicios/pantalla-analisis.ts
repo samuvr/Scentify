@@ -242,10 +242,11 @@ export type DatosReparto = ReturnType<typeof calcularReparto>;
 export async function datosDeHuecos(userId: string, zona: string): Promise<DatosHuecos> {
   const hoy = hoyIso(zona);
   const desde = desplazarDias(hoy, -(DIAS_HUECOS_VIVIDOS - 1));
+  const leida = candidatosParaRecomendar(userId);
   const [contextos, coleccion, propuestas, usosVividos] = await Promise.all([
     listarContextos(userId),
-    candidatosParaRecomendar(userId),
-    propuestasDeLaColeccion(userId, hoy),
+    leida,
+    propuestasDeLaColeccion(userId, hoy, undefined, leida),
     usosPorCombinacion(userId, desde),
   ]);
   return calcularHuecos(contextos, coleccion, propuestas, usosVividos, desde);
@@ -266,10 +267,11 @@ export async function datosDeReparto(userId: string, zona: string): Promise<Dato
 export async function datosDeAnalisis(userId: string, zona: string) {
   const hoy = hoyIso(zona);
   const desde = desplazarDias(hoy, -(DIAS_HUECOS_VIVIDOS - 1));
+  const leida = candidatosParaRecomendar(userId);
   const [contextos, coleccion, propuestas, usosVividos, real] = await Promise.all([
     listarContextos(userId),
-    candidatosParaRecomendar(userId),
-    propuestasDeLaColeccion(userId, hoy),
+    leida,
+    propuestasDeLaColeccion(userId, hoy, undefined, leida),
     usosPorCombinacion(userId, desde),
     frecuenciaRealDeContextos(userId, hoy),
   ]);

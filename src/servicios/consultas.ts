@@ -143,7 +143,11 @@ export async function marcasDePerfume(perfumeIds: string[]) {
  * Los filtros duros los aplica el dominio, no la consulta, para que el mismo
  * dato sirva tambien a la deteccion de huecos de la fase 2.
  */
-export async function candidatosParaRecomendar(userId: string): Promise<PerfumeCandidato[]> {
+export async function candidatosParaRecomendar(
+  userId: string,
+  /** Solo este, para la ficha de un perfume. */
+  perfumeId?: string,
+): Promise<PerfumeCandidato[]> {
   const db = crearDb();
   const agregados = agregadosDeUso(userId);
 
@@ -163,7 +167,12 @@ export async function candidatosParaRecomendar(userId: string): Promise<PerfumeC
     .from(schema.perfume)
     .innerJoin(schema.ficha, eq(schema.ficha.id, schema.perfume.fichaId))
     .leftJoin(agregados, eq(agregados.perfumeId, schema.perfume.id))
-    .where(eq(schema.perfume.userId, userId));
+    .where(
+      and(
+        eq(schema.perfume.userId, userId),
+        perfumeId ? eq(schema.perfume.id, perfumeId) : undefined,
+      ),
+    );
 
   const marcas = await marcasDePerfume(perfumes.map((p) => p.id));
 
@@ -550,6 +559,8 @@ export async function listarColeccion(userId: string, filtros: FiltrosColeccion 
       // Solo si la hay: la foto en si se pide aparte, por su ruta.
       tieneFoto: sql<boolean>`${p.foto} is not null`,
       fotoDeFichaEn: f.fotoEn,
+      fotoEn: p.fotoEn,
+      // Sale en `GET /perfumes`: hay versiones de la app instaladas.
       actualizadoEn: p.actualizadoEn,
       vecesUsado: agregados.vecesUsado,
       ultimoUso: agregados.ultimoUso,
@@ -706,9 +717,15 @@ export async function nombreDePerfume(userId: string, perfumeId: string): Promis
 
 export async function fichaDePerfume(userId: string, perfumeId: string) {
   const db = crearDb();
+  const { foto: _foto, ...sinFoto } = getTableColumns(schema.perfume);
   const [fila] = await db
     .select({
-      frasco: schema.perfume,
+      // La foto no viaja con la ficha (son decenas de kB): se sirve por su ruta,
+      // y aqui basta saber si la hay.
+      frasco: {
+        ...sinFoto,
+        tieneFoto: sql<boolean>`${schema.perfume.foto} is not null`,
+      },
       // Sin `ficha.foto`, que es la imagen entera: basta saber cuando se puso.
       ficha: {
         id: schema.ficha.id,
@@ -727,14 +744,10 @@ export async function fichaDePerfume(userId: string, perfumeId: string) {
     .limit(1);
   if (!fila) return null;
   const fichaId = fila.ficha.id;
-  // La foto no viaja con la ficha: se sirve por su ruta, y aqui basta saber
-  // si la hay.
-  const { foto, ...frasco } = fila.frasco;
   // Frasco y ficha en un solo objeto: las pantallas no tienen por que saber
   // que parte es de todos y que parte es solo mia.
   const perfume = {
-    ...frasco,
-    tieneFoto: foto !== null,
+    ...fila.frasco,
     nombre: fila.ficha.nombre,
     marca: fila.ficha.marca,
     concentracion: fila.ficha.concentracion,
@@ -1048,7 +1061,7 @@ export async function fotosDePerfumes(userId: string, ids: string[]): Promise<Ma
       fragranticaUrl: f.fragranticaUrl,
       tieneFoto: sql<boolean>`${p.foto} is not null`,
       fotoDeFichaEn: f.fotoEn,
-      actualizadoEn: p.actualizadoEn,
+      fotoEn: p.fotoEn,
     })
     .from(p)
     .innerJoin(f, eq(f.id, p.fichaId))

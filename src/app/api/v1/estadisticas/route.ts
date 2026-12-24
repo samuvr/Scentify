@@ -3,6 +3,7 @@
  *   → { rango, estadisticas, propuestas }  los mismos calculos que la web.
  */
 import { z } from 'zod';
+import { esquemaFecha } from '@/dominio/esquemas';
 import { rangoDePeriodo } from '@/dominio/estadisticas';
 import { consulta, conSesion, json, validar } from '@/servicios/api-v1';
 import { calcularEstadisticas } from '@/servicios/estadisticas';
@@ -11,12 +12,10 @@ import { hoyIso } from '@/servicios/usos';
 
 export const dynamic = 'force-dynamic';
 
-const fecha = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'La fecha va en AAAA-MM-DD.');
-
 const esquema = z.object({
   periodo: z.enum(['30d', '90d', 'anio-en-curso', '365d', 'personalizado']).default('30d'),
-  desde: fecha.optional(),
-  hasta: fecha.optional(),
+  desde: esquemaFecha.optional(),
+  hasta: esquemaFecha.optional(),
   momento: z.enum(['DIA', 'NOCHE']).optional(),
   contexto: z.string().uuid().optional(),
 });

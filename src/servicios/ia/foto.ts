@@ -20,10 +20,10 @@ export interface FotoLeida {
 }
 
 /** `foto` es un data URL JPEG, ya validado. */
-export async function leerFoto(userId: string, foto: string): Promise<FotoLeida> {
+export async function leerFoto(userId: string, foto: string, ip: string | null = null): Promise<FotoLeida> {
   await exigirIa(userId, 'foto');
   const modelo = configIa().modeloFoto;
-  const llamadaId = await reservarLlamada(userId, { tipo: 'FOTO', origen: 'FOTO', modelo });
+  const llamadaId = await reservarLlamada(userId, { tipo: 'FOTO', origen: 'FOTO', modelo }, ip);
   const inicio = performance.now();
   let consumo = SIN_CONSUMO;
   try {

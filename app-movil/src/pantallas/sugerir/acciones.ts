@@ -12,10 +12,10 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { randomUUID } from 'expo-crypto';
 import { router } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { api, ErrorApi, esSinConexion } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
-import { enviarOEncolar } from '~/datos/cola';
+import { enviarOEncolar, escucharCola } from '~/datos/cola';
 import { claves } from '~/datos/consultas';
 import { claveSugerir, desplazarFecha, hoyDelMovil } from './datos';
 import type { PeticionSugerir, Recomendacion, RespuestaRecomendacion } from './tipos';
@@ -34,29 +34,64 @@ const AVISOS = {
 
 const MOMENTO_CORTO = { DIA: 'Día', NOCHE: 'Noche' } as const;
 
+/** El dia para el que es la sugerencia, con el reloj del movil al mirarlo. */
+const fechaDe = (datos: RespuestaRecomendacion | undefined) =>
+  datos?.paraManana ? desplazarFecha(hoyDelMovil(), 1) : hoyDelMovil();
+
 export function useAccionesSugerir(peticion: PeticionSugerir, datos: RespuestaRecomendacion | undefined) {
   const clienteConsultas = useQueryClient();
   const [estados, setEstados] = useState<Record<string, EstadoTarjeta>>({});
+  /** Lo apuntado sin red: la clave de la tarjeta y el id de su uso en la cola. */
+  const [enCola, setEnCola] = useState<Record<string, string>>({});
   const [aviso, setAviso] = useState<AvisoSugerir | null>(null);
 
-  const marcar = useCallback((id: string, estado: EstadoTarjeta | null) => {
+  /**
+   * Por perfume y tambien por dia, momento y contexto: apuntarlo para hoy de
+   * dia no bloquea ponerselo de noche o mañana.
+   */
+  const claveDe = useCallback(
+    (perfumeId: string) =>
+      [perfumeId, fechaDe(datos), datos?.momento, datos?.contextoElegido?.id ?? ''].join('|'),
+    [datos],
+  );
+
+  // «Apuntado» dura lo que el uso siga en la cola: enviado (o rechazado, y
+  // entonces hay que poder repetirlo), la tarjeta vuelve a estar libre.
+  useEffect(() => {
+    if (Object.keys(enCola).length === 0) return;
+    return escucharCola((pendientes) => {
+      const ids = new Set(pendientes.map((p) => p.id));
+      const quedan = Object.entries(enCola).filter(([, id]) => ids.has(id));
+      if (quedan.length < Object.keys(enCola).length) setEnCola(Object.fromEntries(quedan));
+    });
+  }, [enCola]);
+
+  const estadoDe = useCallback(
+    (perfumeId: string): EstadoTarjeta | undefined => {
+      const clave = claveDe(perfumeId);
+      return estados[clave] ?? (enCola[clave] ? 'apuntado' : undefined);
+    },
+    [claveDe, enCola, estados],
+  );
+
+  const marcar = useCallback((clave: string, estado: EstadoTarjeta | null) => {
     setEstados((actual) => {
       const nuevo = { ...actual };
-      if (estado) nuevo[id] = estado;
-      else delete nuevo[id];
+      if (estado) nuevo[clave] = estado;
+      else delete nuevo[clave];
       return nuevo;
     });
   }, []);
 
   const meLoPongo = useCallback(
     async (r: Recomendacion) => {
-      if (!datos?.contextoElegido || estados[r.perfume.id]) return;
+      if (!datos?.contextoElegido || estadoDe(r.perfume.id)) return;
       const { perfume } = r;
       const contexto = datos.contextoElegido;
-      const hoy = hoyDelMovil();
+      const tarjeta = claveDe(perfume.id);
       // El mismo id en la cola y en el uso: reenviarlo no lo duplica.
       const id = randomUUID();
-      marcar(perfume.id, 'guardando');
+      marcar(tarjeta, 'guardando');
       setAviso(null);
       try {
         const { encolado } = await enviarOEncolar({
@@ -66,7 +101,7 @@ export function useAccionesSugerir(peticion: PeticionSugerir, datos: RespuestaRe
           cuerpo: {
             id,
             perfumeId: perfume.id,
-            fecha: datos.paraManana ? desplazarFecha(hoy, 1) : hoy,
+            fecha: fechaDe(datos),
             momento: datos.momento,
             contextoId: contexto.id,
             sprays: perfume.promedios?.spraysHabituales ?? null,
@@ -82,30 +117,32 @@ export function useAccionesSugerir(peticion: PeticionSugerir, datos: RespuestaRe
         haptico.exito();
         if (encolado) {
           // Ya esta en la cola: otro toque lo apuntaria dos veces.
-          marcar(perfume.id, 'apuntado');
+          setEnCola((actual) => ({ ...actual, [tarjeta]: id }));
+          marcar(tarjeta, null);
           setAviso({ tipo: 'info', texto: AVISOS.encolado });
           return;
         }
-        marcar(perfume.id, null);
+        marcar(tarjeta, null);
         router.navigate('/hoy');
       } catch (error) {
         haptico.error();
-        marcar(perfume.id, null);
+        marcar(tarjeta, null);
         setAviso({
           tipo: 'error',
           texto: error instanceof ErrorApi ? error.message : 'No se ha podido registrar. Inténtalo otra vez.',
         });
       }
     },
-    [datos, estados, marcar],
+    [claveDe, datos, estadoDe, marcar],
   );
 
   const otro = useCallback(
     async (r: Recomendacion) => {
-      if (!datos || estados[r.perfume.id]) return;
+      if (!datos || estadoDe(r.perfume.id)) return;
       const { perfume } = r;
       const clave = claveSugerir(peticion);
-      marcar(perfume.id, 'descartando');
+      const tarjeta = claveDe(perfume.id);
+      marcar(tarjeta, 'descartando');
       setAviso(null);
       try {
         await api('POST', '/descartes', {
@@ -135,22 +172,21 @@ export function useAccionesSugerir(peticion: PeticionSugerir, datos: RespuestaRe
               : 'No se ha podido descartar. Inténtalo otra vez.',
         });
       } finally {
-        marcar(perfume.id, null);
+        marcar(tarjeta, null);
       }
     },
-    [clienteConsultas, datos, estados, marcar, peticion],
+    [claveDe, clienteConsultas, datos, estadoDe, marcar, peticion],
   );
 
   /** Registrar con mas detalle (sprays, valoracion…): la hoja de registro. */
   const conDetalles = useCallback(
     (r: Recomendacion) => {
       if (!datos) return;
-      const hoy = hoyDelMovil();
       router.push({
         pathname: '/nuevo-uso',
         params: {
           perfumeId: r.perfume.id,
-          fecha: datos.paraManana ? desplazarFecha(hoy, 1) : hoy,
+          fecha: fechaDe(datos),
           momento: datos.momento,
           ...(datos.contextoElegido ? { contextoId: datos.contextoElegido.id } : {}),
         },
@@ -159,5 +195,5 @@ export function useAccionesSugerir(peticion: PeticionSugerir, datos: RespuestaRe
     [datos],
   );
 
-  return { estados, aviso, setAviso, meLoPongo, otro, conDetalles };
+  return { estadoDe, aviso, setAviso, meLoPongo, otro, conDetalles };
 }

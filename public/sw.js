@@ -48,10 +48,20 @@
  *     de otras personas) van siempre a la red y no se guardan.
  * v19: la web estrena navegacion (cinco pestañas): fuera las pantallas guardadas
  *     con la barra de antes. Wishlist y Tú tambien abren sin conexion.
+ * v20: las respuestas de la IA dejan de guardarse, lo pendiente de otra cuenta
+ *     se queda en la cola, y los estaticos con hash van en su cache, con tope.
  */
-const VERSION = 'v19';
+const VERSION = 'v20';
 const CACHE_ARMAZON = `scentify-armazon-${VERSION}`;
 const CACHE_DATOS = `scentify-datos-${VERSION}`;
+/**
+ * Los ficheros con hash de Next, de este despliegue y de los anteriores. Sin
+ * VERSION a proposito: una pestaña abierta puede pedir los de antes. En vez de
+ * tirarlos de golpe se quitan los mas viejos al pasar del tope; sin el, cada
+ * despliegue dejaba los suyos para siempre.
+ */
+const CACHE_ESTATICOS = 'scentify-estaticos';
+const MAXIMO_ESTATICOS = 200;
 const ETIQUETA_SYNC = 'sincronizar-usos';
 
 const BD = 'scentify';
@@ -84,6 +94,9 @@ async function precachearArmazon() {
     ARMAZON.map(async (url) => {
       const respuesta = await fetch(url, { credentials: 'same-origin', cache: 'no-store' });
       if (guardable(respuesta)) await cache.put(url, respuesta);
+      // Sin leer, la respuesta retiene su conexion: con HTTP/1.1 (en local) se
+      // agotaban y la instalacion no acababa.
+      else await respuesta.body?.cancel();
     }),
   );
 }
@@ -99,7 +112,7 @@ self.addEventListener('activate', (evento) => {
       .then((claves) =>
         Promise.all(
           claves
-            .filter((c) => c.startsWith('scentify-') && !c.endsWith(VERSION))
+            .filter((c) => c.startsWith('scentify-') && c !== CACHE_ESTATICOS && !c.endsWith(VERSION))
             .map((c) => caches.delete(c)),
         ),
       )
@@ -164,8 +177,18 @@ async function cachePrimero(peticion) {
   const guardada = await caches.match(peticion);
   if (guardada) return guardada;
   const respuesta = await fetch(peticion);
-  if (respuesta.ok) (await caches.open(CACHE_ARMAZON)).put(peticion, respuesta.clone());
+  if (!respuesta.ok) return respuesta;
+  const conHash = new URL(peticion.url).pathname.startsWith('/_next/static/');
+  const cache = await caches.open(conHash ? CACHE_ESTATICOS : CACHE_ARMAZON);
+  await cache.put(peticion, respuesta.clone()).catch(() => undefined);
+  if (conHash) await recortarEstaticos(cache).catch(() => undefined);
   return respuesta;
+}
+
+/** Las claves salen en el orden en que se guardaron: sobran las primeras. */
+async function recortarEstaticos(cache) {
+  const claves = await cache.keys();
+  await Promise.all(claves.slice(0, Math.max(0, claves.length - MAXIMO_ESTATICOS)).map((c) => cache.delete(c)));
 }
 
 self.addEventListener('fetch', (evento) => {
@@ -177,8 +200,10 @@ self.addEventListener('fetch', (evento) => {
 
   // La idoneidad tiene que fallar de verdad cuando no hay red, no dar una
   // respuesta vieja que confunda. Las exportaciones, incluida la copia
-  // completa, no se guardan: son la cuenta entera en un fichero.
+  // completa, no se guardan: son la cuenta entera en un fichero. Tampoco lo de
+  // la IA: cada respuesta es de una sola vez.
   if (
+    url.pathname.startsWith('/api/ia/') ||
     url.pathname.startsWith('/api/idoneidad') ||
     url.pathname.startsWith('/api/exportar')
   ) {
@@ -269,6 +294,7 @@ function operar(modo, operacion) {
  */
 async function vaciarCola() {
   const pendientes = await operar('readonly', (almacen) => almacen.getAll());
+  const descartados = [];
 
   for (const uso of pendientes) {
     let respuesta;
@@ -289,15 +315,26 @@ async function vaciarCola() {
       for (const cliente of clientes) cliente.postMessage({ tipo: 'sesion-caducada' });
       return;
     }
-    // El resto de 4xx no se arregla reintentando: se saca de la cola para no
-    // quedarse atascado en un registro roto para siempre.
-    if (respuesta.ok || (respuesta.status >= 400 && respuesta.status < 500)) {
-      await operar('readwrite', (almacen) => almacen.delete(uso.id));
+    if (!respuesta.ok) {
+      // Un 5xx se queda para luego.
+      if (respuesta.status < 400 || respuesta.status >= 500) continue;
+      const cuerpo = await respuesta.json().catch(() => null);
+      // De otra cuenta de este navegador: espera a que entre la suya.
+      if (cuerpo?.codigo === 'OTRA_CUENTA') continue;
+      descartados.push({
+        id: uso.id,
+        fecha: uso.fecha,
+        momento: uso.momento,
+        motivo: typeof cuerpo?.error === 'string' ? cuerpo.error : 'Datos no válidos',
+      });
     }
+    // Enviado, o rechazado: esto ultimo no se arregla reintentando, y se saca
+    // para no quedarse atascado en un registro roto para siempre.
+    await operar('readwrite', (almacen) => almacen.delete(uso.id));
   }
 
   const clientes = await self.clients.matchAll({ type: 'window' });
-  for (const cliente of clientes) cliente.postMessage({ tipo: 'usos-sincronizados' });
+  for (const cliente of clientes) cliente.postMessage({ tipo: 'usos-sincronizados', descartados });
 }
 
 self.addEventListener('sync', (evento) => {
@@ -381,6 +418,7 @@ self.addEventListener('push', (evento) => {
       data: {
         url: conBotones ? datos.url : (datos.urlSinAcciones ?? datos.url),
         acciones: datos.acciones ?? [],
+        usuarioId: datos.usuarioId,
       },
     }),
   );
@@ -415,9 +453,11 @@ function responder(titulo, opciones = {}) {
   });
 }
 
-async function registrarDesdeAviso(plantilla) {
+async function registrarDesdeAviso(plantilla, usuarioId) {
   const uso = {
     id: crypto.randomUUID(),
+    // De la cuenta a la que se le mando el aviso, este quien este dentro.
+    ...(usuarioId ? { usuarioId } : {}),
     perfumeId: plantilla.perfumeId,
     fecha: plantilla.fecha,
     momento: plantilla.momento,
@@ -519,7 +559,7 @@ self.addEventListener('notificationclick', (evento) => {
   }
   const accion = action ? (datos.acciones ?? []).find((a) => a.id === action) : null;
   if (accion?.registrar) {
-    evento.waitUntil(registrarDesdeAviso(accion.registrar));
+    evento.waitUntil(registrarDesdeAviso(accion.registrar, datos.usuarioId));
     return;
   }
   if (accion?.completar) {

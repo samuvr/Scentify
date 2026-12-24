@@ -6,5 +6,5 @@ import { atender } from '../atender';
 export const maxDuration = 60;
 
 export function POST(peticion: Request) {
-  return atender(peticion, esquemaFotoIa, (userId, { foto }) => leerFoto(userId, foto));
+  return atender(peticion, esquemaFotoIa, (userId, { foto }, ip) => leerFoto(userId, foto, ip));
 }

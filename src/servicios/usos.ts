@@ -112,6 +112,11 @@ async function climaSinBloquear(
 
 /** Lo que una pantalla espera al tiempo antes de pintar con el calendario. */
 export const ESPERA_CLIMA_PANTALLA_MS = 1500;
+/**
+ * Al registrar se espera mas, porque la estacion queda guardada con el uso; pero
+ * menos que los 4 s a los que la web da el envio por perdido y lo encola.
+ */
+const ESPERA_CLIMA_REGISTRO_MS = 3000;
 
 export interface DatosUso {
   /** Generado en el cliente: hace idempotente el reenvio de la cola offline. */
@@ -140,9 +145,10 @@ export interface ResultadoRegistro {
 export async function previsualizarIdoneidad(
   userId: string,
   datos: Pick<DatosUso, 'perfumeId' | 'fecha' | 'momento' | 'contextoId' | 'estacionesForzadas'>,
+  esperaClimaMs = ESPERA_CLIMA_PANTALLA_MS,
 ): Promise<{ idoneidad: Idoneidad; estacion: ResultadoEstacionEfectiva }> {
   const { contextoAtemporal } = await comprobarPropiedad(userId, datos.perfumeId, datos.contextoId);
-  const estacion = await resolverEstacion(userId, datos);
+  const estacion = await resolverEstacion(userId, datos, esperaClimaMs);
   const marcas = await marcasParaIdoneidad(datos.perfumeId);
   const idoneidad = calcularIdoneidad(marcas, {
     momento: datos.momento,
@@ -186,6 +192,7 @@ async function comprobarPropiedad(
 async function resolverEstacion(
   userId: string,
   datos: Pick<DatosUso, 'fecha' | 'momento' | 'estacionesForzadas'>,
+  esperaMaximaMs: number,
 ): Promise<ResultadoEstacionEfectiva> {
   const forzadas = [...new Set(datos.estacionesForzadas)];
   if (forzadas.length > 0) {
@@ -199,12 +206,12 @@ async function resolverEstacion(
       explicacion: 'Estación elegida a mano.',
     };
   }
-  return estacionEfectivaDe(userId, datos.fecha, datos.momento);
+  return estacionEfectivaDe(userId, datos.fecha, datos.momento, undefined, { esperaMaximaMs });
 }
 
 /** La fila que se inserta para un uso, con su snapshot ya calculado. */
 async function filaDeUso(userId: string, datos: DatosUso) {
-  const { idoneidad, estacion } = await previsualizarIdoneidad(userId, datos);
+  const { idoneidad, estacion } = await previsualizarIdoneidad(userId, datos, ESPERA_CLIMA_REGISTRO_MS);
   const id = datos.id ?? crypto.randomUUID();
   const fila = {
     id,

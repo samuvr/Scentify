@@ -10,13 +10,21 @@ export type FilaCsv = string[];
 
 /* ------------------------------------------------------------- escritura */
 
+/**
+ * Un texto que empieza por «=», «+», «-» o «@» lo ejecuta Excel como formula al
+ * abrir el fichero, y aqui hay textos de otros (fichas del catalogo, lo que
+ * escribe la IA): va con un apostrofo delante. Los numeros negativos, tal cual.
+ */
+const sinFormula = (valor: string) =>
+  /^[=+\-@\t\r]/.test(valor) && !/^-\d+(?:[.,]\d+)?$/.test(valor) ? `'${valor}` : valor;
+
 /** Entrecomilla solo cuando hace falta, y duplica las comillas interiores. */
 function escaparCampo(valor: string): string {
   return /[",\n\r]/.test(valor) ? `"${valor.replace(/"/g, '""')}"` : valor;
 }
 
 export function serializarCsv(filas: FilaCsv[]): string {
-  return filas.map((fila) => fila.map(escaparCampo).join(',')).join('\r\n');
+  return filas.map((fila) => fila.map((campo) => escaparCampo(sinFormula(campo))).join(',')).join('\r\n');
 }
 
 /* --------------------------------------------------------------- lectura */

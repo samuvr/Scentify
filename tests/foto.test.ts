@@ -19,7 +19,7 @@ describe('foto del frasco', () => {
         {
           id: ID,
           tieneFoto: true,
-          actualizadoEn: editado,
+          fotoEn: editado,
           fichaId: FICHA,
           fotoDeFichaEn: editado,
           fragranticaUrl: URL_FRAGRANTICA,
@@ -35,7 +35,7 @@ describe('foto del frasco', () => {
       {
         id: ID,
         tieneFoto: false,
-        actualizadoEn: null,
+        fotoEn: null,
         fichaId: FICHA,
         fotoDeFichaEn: puesta,
         fragranticaUrl: URL_FRAGRANTICA,
@@ -50,7 +50,7 @@ describe('foto del frasco', () => {
   });
 
   it('sin propia ni de ficha, la de Fragrantica; sin ninguna, nada', () => {
-    const base = { id: ID, tieneFoto: false, actualizadoEn: null, fichaId: FICHA, fotoDeFichaEn: null };
+    const base = { id: ID, tieneFoto: false, fotoEn: null, fichaId: FICHA, fotoDeFichaEn: null };
     expect(fotoDePerfume({ ...base, fragranticaUrl: URL_FRAGRANTICA }, 'grande')).toContain('31861');
     expect(fotoDePerfume({ ...base, fragranticaUrl: null }, 'grande')).toBeNull();
   });

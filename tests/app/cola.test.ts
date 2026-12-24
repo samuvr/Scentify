@@ -81,4 +81,14 @@ describe('cola sin conexión de la app', () => {
     await cola.vaciarCola();
     expect(recibido.at(-1)).toBe(4);
   });
+
+  it('dice si antes había otra cuenta en el móvil, y tira lo suyo', async () => {
+    expect(await cola.asignarCola('ana')).toBe(false);
+    expect(await cola.asignarCola('ana')).toBe(false);
+    api.mockRejectedValueOnce(sinRed());
+    await cola.enviarOEncolar(valorar(3));
+    expect(await cola.asignarCola('luis')).toBe(true);
+    await cola.vaciarCola();
+    expect(recibido).toEqual([]);
+  });
 });

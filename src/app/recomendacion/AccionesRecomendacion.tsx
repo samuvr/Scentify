@@ -29,6 +29,7 @@ const AVISOS = {
 } as const;
 
 export function AccionesRecomendacion({
+  usuarioId,
   perfumeId,
   nombre,
   sprays,
@@ -39,6 +40,8 @@ export function AccionesRecomendacion({
   estaciones,
   compacto = false,
 }: {
+  /** De quien es lo que se registre, por si se queda en la cola. */
+  usuarioId: string;
   perfumeId: string;
   nombre: string;
   sprays: number | null;
@@ -64,6 +67,7 @@ export function AccionesRecomendacion({
     const hoy = hoySegunElMovil();
     const resultado = await encolarUso({
       id: crypto.randomUUID(),
+      usuarioId,
       perfumeId,
       fecha: paraManana ? desplazar(hoy, 1) : hoy,
       momento,

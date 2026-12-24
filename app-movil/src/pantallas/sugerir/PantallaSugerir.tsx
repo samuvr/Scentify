@@ -87,7 +87,7 @@ export function PantallaSugerir() {
   }, [consulta]);
 
   const accionesDe = (r: Recomendacion): AccionesTarjeta => ({
-    estado: acciones.estados[r.perfume.id],
+    estado: acciones.estadoDe(r.perfume.id),
     paraManana: datos?.paraManana ?? false,
     alAbrir: () => router.push(`/coleccion/${r.perfume.id}`, { withAnchor: true }),
     alPonerselo: () => void acciones.meLoPongo(r),

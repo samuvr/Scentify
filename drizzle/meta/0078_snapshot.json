@@ -1,6 +1,6 @@
 {
-  "id": "c7151e42-f2b5-4e14-a6ac-eaadb8437dff",
-  "prevId": "663f4b01-7b66-4363-8189-729d47f1a017",
+  "id": "7c799440-cf50-459c-8676-ce64f1aa8c0a",
+  "prevId": "2fca20a8-e392-44c1-a50b-763581d4912e",
   "version": "7",
   "dialect": "postgresql",
   "tables": {
@@ -1069,6 +1069,21 @@
           "with": {},
           "method": "btree",
           "concurrently": false
+        },
+        "idx_llamada_ia_creado": {
+          "name": "idx_llamada_ia_creado",
+          "columns": [
+            {
+              "expression": "creado_en",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "with": {},
+          "method": "btree",
+          "concurrently": false
         }
       },
       "foreignKeys": {
@@ -1229,6 +1244,12 @@
         "foto": {
           "name": "foto",
           "type": "text",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "foto_en": {
+          "name": "foto_en",
+          "type": "timestamp with time zone",
           "primaryKey": false,
           "notNull": false
         },

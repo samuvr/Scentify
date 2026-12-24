@@ -15,6 +15,7 @@
  */
 import { NextResponse } from 'next/server';
 import { enviarRecordatoriosPendientes, limpiarRecordatoriosViejos } from '@/servicios/recordatorio';
+import { limpiarClimaViejo } from '@/servicios/clima';
 import { comprobarRecibos } from '@/servicios/push-app';
 import { borrarTokensCaducados } from '@/servicios/tokens';
 import { limpiarIntentosViejos } from '@/servicios/intentos';
@@ -47,5 +48,6 @@ export async function GET(peticion: Request) {
   // de restablecer la contraseña ya caducados.
   await limpiarIntentosViejos();
   await limpiarEnlacesCaducados();
+  await limpiarClimaViejo();
   return NextResponse.json({ ...resultado, recibos });
 }
