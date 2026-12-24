@@ -203,7 +203,7 @@ son relativas al servidor.
 | `PUT /ajustes/umbrales` | Los umbrales de temperatura, comunes a todas las cuentas. Solo para quien administra. | 204; 403 si no administras; 422 con `motivo` si no están en orden. |
 | `PUT /ajustes/contextos` | `[{ id, atemporal, momentos, usosSemana, pctNoche }]` | 204 |
 | `PATCH /ajustes/recordatorio` | `{ activo?, hora?, cierre? }` | El recordatorio guardado, con la zona de la cabecera. |
-| `PUT /push` | `{ token: "ExponentPushToken[…]", plataforma: ios\|android }` | 204. Mandarlo en cada arranque: el token puede cambiar, y de paso se guarda la zona del móvil para la hora del recordatorio. |
+| `PUT /push` | `{ token: "ExponentPushToken[…]", plataforma: ios\|android, canal? }` | 204. `canal` es el canal de Android que ha creado la app (`recordatorio-2`); sin él se usa `recordatorio`, el de las versiones anteriores. Mandarlo en cada arranque: el token puede cambiar, y de paso se guarda la zona del móvil para la hora del recordatorio. |
 | `DELETE /push` | `{ token }` | 204. Al cerrar sesión no hace falta: el token se va con la sesión. |
 
 ## Avisos
@@ -230,7 +230,9 @@ acción:
 
 Una acción con `registrar` se guarda con `POST /usos` (el `id` lo genera la app); una
 con `completar`, con `PATCH /usos/:id` y su `duracionPercibida`. El canal de Android
-es `recordatorio`.
+es el que diga la app en `PUT /push`: `recordatorio-2` (suena y vibra) o, si no dice
+ninguno, `recordatorio`. Para cambiar el sonido o la vibración hace falta otro canal:
+Android no deja tocarlos en uno ya creado.
 
 ### Respuestas con latido
 

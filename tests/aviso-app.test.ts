@@ -53,18 +53,24 @@ describe('aviso en la app nativa', () => {
 
   it('el mensaje lleva el aviso entero en data, con los ids de los botones', () => {
     const aviso = decidirAviso({ hoy: HOY, usosDeHoy: [], ayer, habitual, preguntarCierre: true })!;
-    const m = mensajeExpo('ExponentPushToken[aaaaaaaaaaaaaaaa]', aviso);
+    const m = mensajeExpo({ token: 'ExponentPushToken[aaaaaaaaaaaaaaaa]', canal: 'recordatorio-2' }, aviso);
     expect(m).toMatchObject({
       to: 'ExponentPushToken[aaaaaaaaaaaaaaaa]',
       title: '¿Qué te has puesto hoy?',
       sound: 'default',
-      channelId: 'recordatorio',
+      channelId: 'recordatorio-2',
       categoryId: 'registrar-repetir-habitual',
       ttl: 86400,
       data: { tipo: 'registrar', url: '/', urlSinAcciones: '/?toque=ayer' },
     });
     expect(m.data.acciones.map((a) => a.id)).toEqual(['repetir', 'habitual']);
     expect(m.data.acciones[0]!.registrar).toMatchObject({ perfumeId: 'p-1', fecha: HOY });
+  });
+
+  it('una versión de la app que no dice su canal sigue recibiendo por el anterior', () => {
+    const aviso = decidirAviso({ hoy: HOY, usosDeHoy: [], ayer, habitual, preguntarCierre: true })!;
+    const m = mensajeExpo({ token: 'ExponentPushToken[aaaaaaaaaaaaaaaa]', canal: null }, aviso);
+    expect(m.channelId).toBe('recordatorio');
   });
 
   it('solo DeviceNotRegistered borra el token', () => {

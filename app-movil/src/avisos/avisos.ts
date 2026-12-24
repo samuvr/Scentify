@@ -22,10 +22,9 @@ import { Platform } from 'react-native';
 import { api } from '~/api/cliente';
 import { haptico } from '~/componentes/hapticos';
 import { enviarOEncolar } from '~/datos/cola';
-import { color } from '~/tema';
+import { CANAL_ANDROID, CANAL_ANDROID_ANTERIOR } from '@/dominio/aviso-app';
+import { crearCanal, quitarCanal } from './canales';
 import { reprogramarSiguiente } from './siguiente';
-
-const CANAL = 'recordatorio';
 
 interface PlantillaUso {
   perfumeId: string;
@@ -83,14 +82,7 @@ async function declararCategorias() {
   ]);
 }
 
-async function prepararCanal() {
-  if (Platform.OS !== 'android') return;
-  await Notifications.setNotificationChannelAsync(CANAL, {
-    name: 'Recordatorio diario',
-    importance: Notifications.AndroidImportance.DEFAULT,
-    lightColor: color.acento,
-  });
-}
+const prepararCanal = () => crearCanal(CANAL_ANDROID, 'Recordatorio diario', CANAL_ANDROID_ANTERIOR);
 
 function idProyecto(): string | undefined {
   const extra = Constants.expoConfig?.extra as { eas?: { projectId?: string } } | undefined;
@@ -108,7 +100,15 @@ async function registrarToken(): Promise<boolean> {
   const projectId = idProyecto();
   if (!projectId) return false;
   const { data: token } = await Notifications.getExpoPushTokenAsync({ projectId });
-  await api('PUT', '/push', { token, plataforma: Platform.OS === 'ios' ? 'ios' : 'android' });
+  if (Platform.OS === 'ios') {
+    await api('PUT', '/push', { token, plataforma: 'ios' });
+    return true;
+  }
+  // El servidor manda por el canal que se le diga aquí: tiene que existir ya, y
+  // el anterior no se quita hasta que lo sabe.
+  await prepararCanal();
+  await api('PUT', '/push', { token, plataforma: 'android', canal: CANAL_ANDROID });
+  await quitarCanal(CANAL_ANDROID_ANTERIOR).catch(() => undefined);
   return true;
 }
 
@@ -236,7 +236,8 @@ export function useAvisos(dentro: boolean) {
       handleNotification: async () => ({
         shouldShowBanner: true,
         shouldShowList: true,
-        shouldPlaySound: false,
+        // Con la app abierta también suena y, en Android, vibra.
+        shouldPlaySound: true,
         shouldSetBadge: false,
       }),
     });

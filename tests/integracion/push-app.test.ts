@@ -30,6 +30,12 @@ function expoFalso(ticket: (to: string, i: number) => object, recibos: Record<st
   return { pedir, llamadas };
 }
 
+/** Solo los tokens de sus moviles. */
+async function tokensDe(userId: string) {
+  const { movilesAppDe } = await import('@/servicios/push-app');
+  return (await movilesAppDe(userId)).map((m) => m.token);
+}
+
 cuando('Avisos de la app nativa', () => {
   const yo = { id: '', token: '', sesion: '' };
   const otra = { id: '', token: '' };
@@ -56,7 +62,6 @@ cuando('Avisos de la app nativa', () => {
   });
 
   it('alta: valida el token y guarda la zona del móvil para el recordatorio', async () => {
-    const { tokensAppDe } = await import('@/servicios/push-app');
     const { leerRecordatorio } = await import('@/servicios/recordatorio');
 
     const sin = await llamar(ruta.PUT, { metodo: 'PUT', cuerpo: { token: TOKEN, plataforma: 'ios' } });
@@ -85,47 +90,61 @@ cuando('Avisos de la app nativa', () => {
     });
     const r = await ruta.PUT(peticion(), { params: Promise.resolve({}) });
     expect(r.status).toBe(204);
-    expect(await tokensAppDe(yo.id)).toEqual([TOKEN]);
+    expect(await tokensDe(yo.id)).toEqual([TOKEN]);
     expect((await leerRecordatorio(yo.id)).zona).toBe('America/Mexico_City');
 
     // Repetirlo (cada arranque de la app) no duplica nada.
     await ruta.PUT(peticion(), { params: Promise.resolve({}) });
-    expect(await tokensAppDe(yo.id)).toEqual([TOKEN]);
+    expect(await tokensDe(yo.id)).toEqual([TOKEN]);
   });
 
   it('el mismo móvil con otra cuenta: el token pasa a la nueva', async () => {
-    const { tokensAppDe } = await import('@/servicios/push-app');
     await llamar(ruta.PUT, {
       metodo: 'PUT',
       token: otra.token,
       cuerpo: { token: TOKEN, plataforma: 'android' },
     });
-    expect(await tokensAppDe(otra.id)).toEqual([TOKEN]);
-    expect(await tokensAppDe(yo.id)).toEqual([]);
+    expect(await tokensDe(otra.id)).toEqual([TOKEN]);
+    expect(await tokensDe(yo.id)).toEqual([]);
 
     // Y la baja solo vale para el dueño.
     const ajena = await llamar(ruta.DELETE, { metodo: 'DELETE', token: yo.token, cuerpo: { token: TOKEN } });
     expect(ajena.estado).toBe(204);
-    expect(await tokensAppDe(otra.id)).toEqual([TOKEN]);
+    expect(await tokensDe(otra.id)).toEqual([TOKEN]);
     await llamar(ruta.DELETE, { metodo: 'DELETE', token: otra.token, cuerpo: { token: TOKEN } });
-    expect(await tokensAppDe(otra.id)).toEqual([]);
+    expect(await tokensDe(otra.id)).toEqual([]);
+  });
+
+  it('guarda el canal de Android; una versión que no lo dice vuelve al anterior', async () => {
+    const { movilesAppDe } = await import('@/servicios/push-app');
+    const alta = (extra: object) =>
+      llamar(ruta.PUT, {
+        metodo: 'PUT',
+        token: yo.token,
+        cuerpo: { token: TOKEN, plataforma: 'android', ...extra },
+      });
+    expect((await alta({ canal: 'recordatorio-2' })).estado).toBe(204);
+    expect(await movilesAppDe(yo.id)).toEqual([{ token: TOKEN, canal: 'recordatorio-2' }]);
+    expect((await alta({ canal: 'inventado' })).estado).toBe(400);
+    expect((await alta({})).estado).toBe(204);
+    expect(await movilesAppDe(yo.id)).toEqual([{ token: TOKEN, canal: null }]);
   });
 
   it('cerrar sesión en el móvil se lleva su token', async () => {
-    const { guardarTokenApp, tokensAppDe } = await import('@/servicios/push-app');
+    const { guardarTokenApp } = await import('@/servicios/push-app');
     const { crearToken, sesionDeToken, revocarToken } = await import('@/servicios/tokens');
     const segunda = (await crearToken(yo.id, 'Android')).token;
     const sesion = (await sesionDeToken(segunda))!;
     await guardarTokenApp(sesion, OTRO, 'android');
     await guardarTokenApp({ userId: yo.id, tokenId: yo.sesion }, TOKEN, 'ios');
-    expect((await tokensAppDe(yo.id)).sort()).toEqual([TOKEN, OTRO].sort());
+    expect((await tokensDe(yo.id)).sort()).toEqual([TOKEN, OTRO].sort());
     await revocarToken(sesion.tokenId);
-    expect(await tokensAppDe(yo.id)).toEqual([TOKEN]);
+    expect(await tokensDe(yo.id)).toEqual([TOKEN]);
   });
 
   it('una sesión caducada no recibe avisos aunque su token siga en la tabla', async () => {
     const { crearDb, schema } = await import('@/db');
-    const { guardarTokenApp, tokensAppDe } = await import('@/servicios/push-app');
+    const { guardarTokenApp } = await import('@/servicios/push-app');
     const { crearToken, sesionDeToken } = await import('@/servicios/tokens');
     const vieja = (await sesionDeToken((await crearToken(yo.id, 'Viejo')).token))!;
     await guardarTokenApp(vieja, OTRO, 'android');
@@ -133,7 +152,7 @@ cuando('Avisos de la app nativa', () => {
       .update(schema.tokenApi)
       .set({ caducaEn: new Date(Date.now() - 1000) })
       .where(eq(schema.tokenApi.id, vieja.tokenId));
-    expect(await tokensAppDe(yo.id)).toEqual([TOKEN]);
+    expect(await tokensDe(yo.id)).toEqual([TOKEN]);
     // La limpieza del cron se la lleva con la sesion.
     const { borrarTokensCaducados } = await import('@/servicios/tokens');
     await borrarTokensCaducados();
@@ -146,7 +165,7 @@ cuando('Avisos de la app nativa', () => {
 
   it('envío: los ok quedan pendientes de recibo; los muertos se borran al momento', async () => {
     const { crearDb, schema } = await import('@/db');
-    const { enviarAExpo, guardarTokenApp, tokensAppDe } = await import('@/servicios/push-app');
+    const { enviarAExpo, guardarTokenApp } = await import('@/servicios/push-app');
     const { mensajeExpo } = await import('@/dominio/aviso-app');
     const { decidirAviso } = await import('@/dominio/aviso-diario');
     await guardarTokenApp({ userId: yo.id, tokenId: yo.sesion }, OTRO, 'android');
@@ -157,10 +176,10 @@ cuando('Avisos de la app nativa', () => {
         ? { status: 'error', message: 'x', details: { error: 'DeviceNotRegistered' } }
         : { status: 'ok', id: `ticket-${R}` },
     );
-    const r = await enviarAExpo([mensajeExpo(TOKEN, aviso), mensajeExpo(OTRO, aviso)], expo.pedir);
+    const r = await enviarAExpo([mensajeExpo({ token: TOKEN, canal: null }, aviso), mensajeExpo({ token: OTRO, canal: null }, aviso)], expo.pedir);
     expect(r).toEqual({ enviados: 1, olvidados: 1, errores: [] });
     expect(expo.llamadas[0]!.url).toBe('https://exp.host/--/api/v2/push/send');
-    expect(await tokensAppDe(yo.id)).toEqual([TOKEN]);
+    expect(await tokensDe(yo.id)).toEqual([TOKEN]);
     const [pendiente] = await crearDb()
       .select()
       .from(schema.pushReciboPendiente)
@@ -169,14 +188,14 @@ cuando('Avisos de la app nativa', () => {
 
     // Si Expo falla entero, se anota y no rompe nada.
     const caido = (async () => new Response('caído', { status: 503 })) as unknown as typeof fetch;
-    const r2 = await enviarAExpo([mensajeExpo(TOKEN, aviso)], caido);
+    const r2 = await enviarAExpo([mensajeExpo({ token: TOKEN, canal: null }, aviso)], caido);
     expect(r2.enviados).toBe(0);
     expect(r2.errores[0]).toMatch(/Expo 503/);
   });
 
   it('recibos: el que dice DeviceNotRegistered borra el token; se esperan 15 minutos', async () => {
     const { crearDb, schema } = await import('@/db');
-    const { comprobarRecibos, tokensAppDe } = await import('@/servicios/push-app');
+    const { comprobarRecibos } = await import('@/servicios/push-app');
     const expo = expoFalso(() => ({}), {
       [`ticket-${R}`]: { status: 'error', details: { error: 'DeviceNotRegistered' } },
     });
@@ -189,7 +208,7 @@ cuando('Avisos de la app nativa', () => {
     const luego = new Date(Date.now() + 20 * 60 * 1000);
     const r = await comprobarRecibos(luego, expo.pedir);
     expect(r.olvidados).toBeGreaterThanOrEqual(1);
-    expect(await tokensAppDe(yo.id)).toEqual([]);
+    expect(await tokensDe(yo.id)).toEqual([]);
     const quedan = await crearDb()
       .select()
       .from(schema.pushReciboPendiente)

@@ -13,7 +13,7 @@
 import 'server-only';
 import { and, eq, gt, inArray, lt } from 'drizzle-orm';
 import { crearDb, schema } from '@/db';
-import { enTrozos, tokenMuerto, type MensajeExpo, type TicketExpo } from '@/dominio/aviso-app';
+import { enTrozos, tokenMuerto, type MensajeExpo, type MovilApp, type TicketExpo } from '@/dominio/aviso-app';
 
 const URL_ENVIO = 'https://exp.host/--/api/v2/push/send';
 const URL_RECIBOS = 'https://exp.host/--/api/v2/push/getReceipts';
@@ -33,14 +33,15 @@ export async function guardarTokenApp(
   sesion: { userId: string; tokenId: string },
   token: string,
   plataforma: Plataforma,
+  canal: string | null = null,
 ): Promise<void> {
   const ahora = new Date();
   await crearDb()
     .insert(schema.pushTokenApp)
-    .values({ token, userId: sesion.userId, sesionId: sesion.tokenId, plataforma })
+    .values({ token, userId: sesion.userId, sesionId: sesion.tokenId, plataforma, canal })
     .onConflictDoUpdate({
       target: schema.pushTokenApp.token,
-      set: { userId: sesion.userId, sesionId: sesion.tokenId, plataforma, actualizadoEn: ahora },
+      set: { userId: sesion.userId, sesionId: sesion.tokenId, plataforma, canal, actualizadoEn: ahora },
     });
 }
 
@@ -54,17 +55,16 @@ export async function borrarTokenApp(userId: string, token: string): Promise<boo
 }
 
 /**
- * Los tokens de los moviles con la sesion aun valida. Una sesion caducada se
+ * Los moviles (token y canal) con la sesion aun valida. Una sesion caducada se
  * borra en la limpieza del cron, pero hasta entonces su token sigue en la
  * tabla y no debe recibir nada.
  */
-export async function tokensAppDe(userId: string, ahora = new Date()): Promise<string[]> {
-  const filas = await crearDb()
-    .select({ token: schema.pushTokenApp.token })
+export async function movilesAppDe(userId: string, ahora = new Date()): Promise<MovilApp[]> {
+  return crearDb()
+    .select({ token: schema.pushTokenApp.token, canal: schema.pushTokenApp.canal })
     .from(schema.pushTokenApp)
     .innerJoin(schema.tokenApi, eq(schema.tokenApi.id, schema.pushTokenApp.sesionId))
     .where(and(eq(schema.pushTokenApp.userId, userId), gt(schema.tokenApi.caducaEn, ahora)));
-  return filas.map((f) => f.token);
 }
 
 async function olvidarTokens(tokens: string[]): Promise<void> {

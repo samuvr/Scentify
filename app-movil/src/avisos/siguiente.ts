@@ -11,11 +11,13 @@ import * as Notifications from 'expo-notifications';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Platform } from 'react-native';
-import { color } from '~/tema';
+import { crearCanal, quitarCanal } from './canales';
 
 const CLAVE = 'scentify.siguiente';
 const ID = 'que-me-pongo';
-const CANAL = 'que-me-pongo';
+const CANAL = 'que-me-pongo-2';
+/** El de las versiones que no vibraban. */
+const CANAL_ANTERIOR = 'que-me-pongo';
 
 export interface AvisoSiguiente {
   activo: boolean;
@@ -49,13 +51,7 @@ async function programar(a: AvisoSiguiente): Promise<void> {
   if (Platform.OS === 'web') return;
   await Notifications.cancelScheduledNotificationAsync(ID);
   if (!a.activo) return;
-  if (Platform.OS === 'android') {
-    await Notifications.setNotificationChannelAsync(CANAL, {
-      name: 'Qué me pongo a continuación',
-      importance: Notifications.AndroidImportance.DEFAULT,
-      lightColor: color.acento,
-    });
-  }
+  await crearCanal(CANAL, 'Qué me pongo a continuación', CANAL_ANTERIOR);
   await Notifications.scheduleNotificationAsync({
     identifier: ID,
     content:
@@ -69,6 +65,7 @@ async function programar(a: AvisoSiguiente): Promise<void> {
       channelId: CANAL,
     },
   });
+  await quitarCanal(CANAL_ANTERIOR).catch(() => undefined);
 }
 
 export async function guardarSiguiente(a: AvisoSiguiente): Promise<void> {

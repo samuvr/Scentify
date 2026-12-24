@@ -20,8 +20,16 @@
  */
 import type { AvisoDiario } from './aviso-diario';
 
-/** Canal de Android del aviso: la app lo crea con este id. */
-export const CANAL_ANDROID = 'recordatorio';
+/** Canal de Android del aviso, con vibración: la app lo crea con este id y lo dice en `PUT /push`. */
+export const CANAL_ANDROID = 'recordatorio-2';
+/** El de las versiones de la app que no dicen su canal (no vibraba). */
+export const CANAL_ANDROID_ANTERIOR = 'recordatorio';
+
+/** Un móvil al que avisar; `canal` es null si su versión de la app no lo dice. */
+export interface MovilApp {
+  token: string;
+  canal: string | null;
+}
 
 /** Formato de los tokens que da Expo: `ExponentPushToken[…]` (o `ExpoPushToken[…]`). */
 const TOKEN_EXPO = /^Expo(?:nent)?PushToken\[[A-Za-z0-9_-]{10,100}\]$/;
@@ -56,13 +64,13 @@ export interface MensajeExpo {
   };
 }
 
-export function mensajeExpo(token: string, aviso: AvisoDiario): MensajeExpo {
+export function mensajeExpo(movil: MovilApp, aviso: AvisoDiario): MensajeExpo {
   return {
-    to: token,
+    to: movil.token,
     title: aviso.titulo,
     body: aviso.cuerpo,
     sound: 'default',
-    channelId: CANAL_ANDROID,
+    channelId: movil.canal ?? CANAL_ANDROID_ANTERIOR,
     categoryId: categoriaDelAviso(aviso),
     ttl: 60 * 60 * 24,
     data: {

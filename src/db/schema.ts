@@ -671,6 +671,8 @@ export const pushTokenApp = pgTable(
       .notNull()
       .references(() => tokenApi.id, { onDelete: 'cascade' }),
     plataforma: text('plataforma').notNull(),
+    /** Canal de Android que ha creado la app; null en iPhone y en versiones que no lo dicen. */
+    canal: text('canal'),
     creadoEn: timestamp('creado_en', { withTimezone: true }).notNull().defaultNow(),
     actualizadoEn: timestamp('actualizado_en', { withTimezone: true }).notNull().defaultNow(),
   },

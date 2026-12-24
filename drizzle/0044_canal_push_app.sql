@@ -1,0 +1,1 @@
+ALTER TABLE "push_token_app" ADD COLUMN "canal" text;
