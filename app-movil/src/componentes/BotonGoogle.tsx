@@ -1,5 +1,5 @@
 /** «Continuar con Google», para entrar y para registrarse. Solo si el servidor lo tiene. */
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { View } from 'react-native';

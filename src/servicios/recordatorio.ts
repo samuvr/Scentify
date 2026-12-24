@@ -17,7 +17,7 @@ import { crearDb, schema } from '@/db';
 import { elegirZona, fechaEnZona, ZONA_POR_DEFECTO } from '@/dominio/zona';
 import { decidirAviso } from '@/dominio/aviso-diario';
 import { mensajeExpo, type MensajeExpo } from '@/dominio/aviso-app';
-import { enviarAExpo, tokensAppDe } from './push-app';
+import { enviarAExpo, movilesAppDe } from './push-app';
 import { DIAS_HABITUAL, perfumeHabitual, usoDeAyer } from './consultas';
 import { desplazarDias, usosDelDia } from './usos';
 
@@ -199,8 +199,8 @@ export async function enviarRecordatoriosPendientes(
 
       // Sin claves VAPID, quien solo tiene navegadores no puede recibir nada:
       // no se anota, y si se arreglan las claves una segunda pasada aun avisa.
-      const tokens = await tokensAppDe(userId);
-      if (!conVapid && tokens.length === 0) continue;
+      const moviles = await movilesAppDe(userId);
+      if (!conVapid && moviles.length === 0) continue;
 
       // Anotar antes de enviar: si el envio falla a medias, no se repite el aviso
       // a las suscripciones que si lo recibieron.
@@ -211,7 +211,7 @@ export async function enviarRecordatoriosPendientes(
         .returning({ fecha: schema.recordatorioEnviado.fecha });
       if (anotado.length === 0) continue;
 
-      for (const token of tokens) mensajesApp.push(mensajeExpo(token, aviso));
+      for (const movil of moviles) mensajesApp.push(mensajeExpo(movil, aviso));
 
       const suscripciones = conVapid
         ? await db

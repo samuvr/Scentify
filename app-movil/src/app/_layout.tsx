@@ -2,7 +2,10 @@
  * Raiz: fuentes, cache persistente, sesion y la pila principal. Con sesion se
  * ve la app (pestañas y lo que se abre encima); sin ella, la entrada.
  */
-import { Fraunces_400Regular, Fraunces_600SemiBold, useFonts } from '@expo-google-fonts/fraunces';
+// Cada variante por su ruta: desde la raíz del paquete se empaquetan las 18.
+import { Fraunces_400Regular } from '@expo-google-fonts/fraunces/400Regular';
+import { Fraunces_600SemiBold } from '@expo-google-fonts/fraunces/600SemiBold';
+import { useFonts } from '@expo-google-fonts/fraunces/useFonts';
 import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
