@@ -463,6 +463,13 @@
       "when": 1798131485167,
       "tag": "0065_catalogo_lote_039",
       "breakpoints": true
+    },
+    {
+      "idx": 66,
+      "version": "7",
+      "when": 1798131893596,
+      "tag": "0066_marca_mercadona",
+      "breakpoints": true
     }
   ]
 }
