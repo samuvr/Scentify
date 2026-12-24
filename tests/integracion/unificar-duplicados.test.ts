@@ -39,8 +39,8 @@ cuando('unificar duplicados', () => {
         await tx`UPDATE ficha SET foto = NULL, foto_en = NULL, fragrantica_url = NULL WHERE id = ${buena!.id}`;
 
         const repetida = await alta('Lattafa Perfumes', 'Yara', 'data:foto');
-        // Sauvage sin concentracion puede ser cualquiera de tres: se deja.
-        const ambigua = await alta('Dior', 'Sauvage', null);
+        // El catalogo solo tiene el EDP, que es otro perfume: se deja.
+        const distinta = await alta('Rochas', 'Mademoiselle Rochas Eau de Toilette', null);
         const [frasco] = await tx`
           INSERT INTO perfume (user_id, ficha_id, valoracion) VALUES (${usuario}, ${repetida}, 4) RETURNING id`;
         const [deseo] = await tx`
@@ -52,7 +52,7 @@ cuando('unificar duplicados', () => {
         await tx.unsafe(MIGRACION);
 
         expect(await tx`SELECT 1 FROM ficha WHERE id = ${repetida}`).toHaveLength(0);
-        expect(await tx`SELECT 1 FROM ficha WHERE id = ${ambigua}`).toHaveLength(1);
+        expect(await tx`SELECT 1 FROM ficha WHERE id = ${distinta}`).toHaveLength(1);
         const [f] = await tx`SELECT ficha_id, valoracion FROM perfume WHERE id = ${frasco!.id}`;
         expect(f).toMatchObject({ ficha_id: buena!.id, valoracion: 4 });
         const [w] = await tx`SELECT ficha_id FROM wishlist WHERE id = ${deseo!.id}`;

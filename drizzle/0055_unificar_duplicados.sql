@@ -28,6 +28,7 @@ BEGIN
     ('Carolina Herrera', 'Good Girl', NULL, 'Carolina Herrera', 'Good Girl', 'EDP'),
     ('Davidoff', 'Cool Water', NULL, 'Davidoff', 'Cool Water', 'EDT'),
     ('Dior', 'Miss Dior Eau de Parfum 2021', NULL, 'Dior', 'Miss Dior', 'EDP'),
+    ('Dior', 'Sauvage', NULL, 'Dior', 'Sauvage', 'EDT'),
     ('Dior', 'Sauvage Parfum', NULL, 'Dior', 'Sauvage', 'PARFUM'),
     ('Dolce Gabbana', 'Light Blue', NULL, 'Dolce&Gabbana', 'Light Blue', 'EDT'),
     ('Dolce Gabbana', 'Light Blue Eau de Toilette', NULL, 'Dolce&Gabbana', 'Light Blue', 'EDT'),
@@ -58,6 +59,7 @@ BEGIN
     ('Tous', 'LoveMe', NULL, 'Tous', 'LoveMe', 'EDP'),
     ('Valentino', 'Valentino Uomo Born In Roma Intense', NULL, 'Valentino', 'Born in Roma Uomo Intense', 'EDP'),
     ('Yves Saint Laurent', 'Black Opium', NULL, 'Yves Saint Laurent', 'Black Opium', 'EDP'),
+    ('Yves Saint Laurent', 'Libre', NULL, 'Yves Saint Laurent', 'Libre', 'EDP'),
     ('Yves Saint Laurent', 'MYSLF Eau de Parfum', NULL, 'Yves Saint Laurent', 'MYSLF', 'EDP'),
     ('Zara', 'Orchid', NULL, 'Zara', 'Orchid', 'EDP'),
     ('Zara', 'Wonder Rose', NULL, 'Zara', 'Wonder Rose', 'EDT')
