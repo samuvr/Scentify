@@ -1,0 +1,1824 @@
+[
+  {
+    "nombre": "Azur",
+    "marca": "Puig",
+    "concentracion": "EDT",
+    "anio": 1969,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Tomillo"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Pachulí",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "chipre"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "chipre",
+      "floral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Clásico femenino español que junta cítricos y tomillo en una salida muy mediterránea. El corazón de jazmín y lirio de los valles es discreto, y el musgo de roble con pachulí le da un fondo de chipre a la antigua. Fresco y sencillo para diario.",
+    "fuentes": [
+      "https://www.primor.eu/es_es/puig-azur-edt-51225.html",
+      "https://nottier.com/perfumes/antonio-puig/azur-de-puig",
+      "https://kiwla.com/products/Puig-AZUR-Eau-de-Toilette-spray-for-woman"
+    ]
+  },
+  {
+    "nombre": "Maja",
+    "marca": "Myrurgia",
+    "concentracion": "EDT",
+    "anio": 1921,
+    "notas": {
+      "salida": [
+        "Cítricos",
+        "Geranio",
+        "Azahar",
+        "Tabaco"
+      ],
+      "corazon": [
+        "Clavel",
+        "Clavo",
+        "Nuez moscada",
+        "Rosa",
+        "Jazmín",
+        "Lavanda",
+        "Cuero"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Benjuí",
+        "Ciprés",
+        "Musgo de roble",
+        "Pachulí",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "floral",
+      "ambarado"
+    ],
+    "familias": [
+      "especiado",
+      "oriental",
+      "floral",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Oriental especiado de los años veinte dominado por el clavel y el clavo. Lavanda, rosa y un toque de cuero arropan las especias, y el fondo de benjuí, musgo y pachulí lo hace cálido y envolvente. Tiene un carácter clásico y muy reconocible.",
+    "fuentes": [
+      "https://fragplace.com/en/fragrances/13888/myrurgia/maja",
+      "https://myrurgia.blogspot.com/2014/03/maja-by-myrurgia-c1921.html",
+      "https://www.parfum-centrum.com/myrurgia-maja-eau-de-toilette-100-ml-woman_z696882"
+    ]
+  },
+  {
+    "nombre": "Agua de Colonia Concentrada",
+    "marca": "Álvarez Gómez",
+    "concentracion": "EDC",
+    "anio": 1912,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Bergamota",
+        "Eucalipto"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Geranio"
+      ],
+      "fondo": [
+        "Romero",
+        "Tomillo"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "herbal"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Colonia madrileña de toda la vida, con un limón vivo que manda desde el primer momento. Lavanda, geranio y hierbas mediterráneas como el romero y el tomillo la llevan a un terreno verde y limpio. Muy fresca y fácil de usar a cualquier hora del día.",
+    "fuentes": [
+      "https://nstperfume.com/2011/08/04/alvarez-gomez-agua-de-colonia-concentrada-fragrance-review/",
+      "https://www.parfumo.com/Perfumes/Alvarez_Gmez/Agua_de_Colonia_Concentrada",
+      "https://makeup.ie/product/310591/"
+    ]
+  },
+  {
+    "nombre": "Heno de Pravia",
+    "marca": "Heno de Pravia",
+    "concentracion": "EDC",
+    "anio": null,
+    "notas": {
+      "salida": [
+        "Lavanda"
+      ],
+      "corazon": [
+        "Geranio"
+      ],
+      "fondo": [
+        "Musgo",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "fresco",
+      "jabonoso"
+    ],
+    "familias": [
+      "verde",
+      "aromatico",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Colonia familiar inspirada en el heno recién segado de Asturias. La lavanda y el geranio dan una impresión verde y jabonosa, apoyada en un fondo suave de musgo y maderas. Huele a limpio y se usa sin pensarlo.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Perfumeria_Gal/Heno_de_Pravia",
+      "https://farma2go.com/en/products/heno-de-pravia-original-eau-de-cologne-780ml-en"
+    ]
+  },
+  {
+    "nombre": "Nº1 Azahar Radiante",
+    "marca": "Victorio & Lucchino",
+    "concentracion": "EDT",
+    "anio": 2015,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Pimienta rosa",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Azahar",
+        "Rosa",
+        "Tiaré"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "cítrico",
+      "limpio"
+    ],
+    "familias": [
+      "floral",
+      "citrico",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "El azahar es el centro de esta agua femenina, acompañado de rosa y tiaré. La bergamota, el petit grain y la pimienta rosa le dan chispa al principio, y el almizcle deja un final limpio. Alegre y ligera para los meses de sol.",
+    "fuentes": [
+      "https://www.druni.es/agua-n1-victorio-lucchino-eau-toilette-mujer",
+      "https://fragplace.com/en/fragrances/27840/victorio-lucchino/n-1-azahar-radiante",
+      "https://makeup.ie/product/340103/"
+    ]
+  },
+  {
+    "nombre": "Nº4 Peonía Imperial",
+    "marca": "Victorio & Lucchino",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Manzana",
+        "Grosella negra",
+        "Frambuesa"
+      ],
+      "corazon": [
+        "Peonía",
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ámbar",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "rosado"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Agua floral que arranca con manzana roja, grosella y frambuesa jugosas. La peonía ocupa el centro junto a rosa y jazmín, y un fondo suave de sándalo y almizcle la redondea. Femenina, luminosa y sin complicaciones.",
+    "fuentes": [
+      "https://www.fragrancex.com/products/victorio-and-lucchino/no4-peonia-imperial-perfume",
+      "https://www.parfumo.com/Perfumes/Victorio__Lucchino/Aguas_de_Victorio__Lucchino__N4_Peonia_Imperial",
+      "https://www.druni.es/agua-n4-victorio-lucchino-eau-toilette-mujer"
+    ]
+  },
+  {
+    "nombre": "In Black",
+    "marca": "Massimo Dutti",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Hoja de violeta"
+      ],
+      "corazon": [
+        "Geranio",
+        "Cardamomo",
+        "Nuez moscada"
+      ],
+      "fondo": [
+        "Notas ahumadas",
+        "Ámbar",
+        "Cuero",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "amaderado",
+      "cuero"
+    ],
+    "familias": [
+      "especiado",
+      "amaderado",
+      "cuero",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Masculino especiado con una salida verde de hoja de violeta y bergamota. El cardamomo y la nuez moscada lo calientan antes de un fondo de maderas ahumadas, cuero y vainilla. Sobrio y elegante, mejor para la noche.",
+    "fuentes": [
+      "https://www.beautyscene.net/fragrances-for-men/massimo-dutti-in-black/amp/",
+      "https://www.parfumo.com/Perfumes/Massimo_Dutti/Massimo_Dutti_In_Black",
+      "https://thefashionisto.com/a-dynamic-oriol-elcacho-stars-in-massimo-duttis-in-black-fragrance-commercial"
+    ]
+  },
+  {
+    "nombre": "The Golden Secret",
+    "marca": "Antonio Banderas",
+    "concentracion": "EDT",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Menta",
+        "Manzana"
+      ],
+      "corazon": [
+        "Pimienta negra",
+        "Nuez moscada",
+        "Comino"
+      ],
+      "fondo": [
+        "Cedro",
+        "Cuero",
+        "Musgo"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "fresco",
+      "amaderado"
+    ],
+    "familias": [
+      "fresco-especiado",
+      "amaderado",
+      "cuero",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Manzana licorosa y menta marcan un comienzo fresco y algo dulce. Pimienta, nuez moscada y comino le dan calor en el corazón, y el cedro y el cuero lo asientan. Un masculino versátil y con desparpajo.",
+    "fuentes": [
+      "https://nstperfume.com/2011/07/14/antonio-banderas-the-golden-secret-new-fragrance/",
+      "https://www.ferwer.com/product/16212",
+      "https://www.fragrancex.com/products/antonio-banderas/the-golden-secret-cologne"
+    ]
+  },
+  {
+    "nombre": "King of Seduction",
+    "marca": "Antonio Banderas",
+    "concentracion": "EDT",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Bergamota",
+        "Piña",
+        "Melón",
+        "Manzana"
+      ],
+      "corazon": [
+        "Notas marinas",
+        "Neroli",
+        "Jazmín",
+        "Cardamomo"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Almizcle blanco",
+        "Cedro",
+        "Cuero de gamuza",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "marino",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "marino",
+      "fresco",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Fresco y afrutado, con pomelo, piña y manzana verde muy presentes en la salida. Un acorde marino con neroli y cardamomo lo mantiene ligero hasta un fondo limpio de maderas y almizcle. Pensado para el buen tiempo y el uso diario.",
+    "fuentes": [
+      "https://www.tendance-parfums.com/es/king-of-seduction-eau-de-toilette-antonio-banderas.html",
+      "https://nstperfume.com/2014/07/10/antonio-banderas-king-of-seduction-new-fragrance/",
+      "https://www.fragrancex.com/products/antonio-banderas/king-of-seduction-cologne"
+    ]
+  },
+  {
+    "nombre": "Her Golden Secret",
+    "marca": "Antonio Banderas",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Melocotón",
+        "Manzana"
+      ],
+      "corazon": [
+        "Gardenia",
+        "Azahar",
+        "Grosella negra"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vainilla",
+        "Cedro",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "La pareja femenina de The Golden Secret cambia las especias por melocotón y manzana. Gardenia y azahar forman un corazón cremoso, y la vainilla con haba tonka lo endulza sin exceso. Cálida, amable y fácil de llevar.",
+    "fuentes": [
+      "https://makeup.uk/product/66645",
+      "https://nstperfume.com/2013/07/02/antonio-banderas-her-golden-secret-new-fragrance/",
+      "https://www.fragrancex.com/products/antonio-banderas/her-golden-secret-perfume"
+    ]
+  },
+  {
+    "nombre": "Agua Lavanda",
+    "marca": "Puig",
+    "concentracion": "EDC",
+    "anio": 1940,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Bergamota",
+        "Romero"
+      ],
+      "corazon": [
+        "Geranio",
+        "Nuez moscada"
+      ],
+      "fondo": [
+        "Cedro",
+        "Musgo de roble",
+        "Haba tonka",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "lavanda",
+      "limpio"
+    ],
+    "familias": [
+      "aromatico",
+      "fougere",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Lavanda mediterránea sin adornos, realzada por romero y bergamota. El geranio y una pizca de nuez moscada llevan a un fondo de musgo de roble, cedro y haba tonka con aire de barbería clásica. Limpia y atemporal.",
+    "fuentes": [
+      "https://fragplace.com/fragrances/64759/antonio-puig/agua-lavanda",
+      "https://www.puig.com/en/colonias-absolutas-puig/"
+    ]
+  },
+  {
+    "nombre": "212 Heroes",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDT",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Pera",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Geranio",
+        "Salvia"
+      ],
+      "fondo": [
+        "Cuero",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "aromático",
+      "almizclado"
+    ],
+    "familias": [
+      "afrutado",
+      "aromatico",
+      "almizclado",
+      "cuero"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Pera madura con un punto de jengibre, en clave juvenil y desenfadada. El geranio y la salvia aportan frescor aromático, y el fondo mezcla almizcle con un acorde de cuero suave que recuerda a la piel. Informal y de uso diario.",
+    "fuentes": [
+      "https://www.carolinaherrera.com/ww/en/p-fragrance/212-heroes",
+      "https://makeup.uk/product/542222/",
+      "https://nstperfume.com/2021/03/22/carolina-herrera-212-men-heroes-new-fragrance/"
+    ]
+  },
+  {
+    "nombre": "Bad Boy Le Parfum",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2021,
+    "notas": {
+      "salida": [
+        "Cannabis",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Pimienta negra",
+        "Geranio"
+      ],
+      "fondo": [
+        "Cuero",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "especiado",
+      "cuero"
+    ],
+    "familias": [
+      "amaderado",
+      "cuero",
+      "especiado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Versión más seca y oscura de Bad Boy, con un acorde de cannabis y pomelo en la salida. La pimienta negra y el geranio le dan filo, y el fondo se apoya en cuero y vetiver. Menos dulce que el original y con más carácter.",
+    "fuentes": [
+      "https://www.theperfumeshop.com/carolina-herrera/bad-boy-le-parfum/eau-de-parfum-spray/p/75660EDPJU",
+      "https://www.scentsangel.com/products/carolina-herrera-bad-boy-le-parfum-eau-de-parfum",
+      "https://www.fragrancex.com/products/carolina-herrera/bad-boy-le-parfum-cologne"
+    ]
+  },
+  {
+    "nombre": "Bad Boy Extreme",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Jengibre",
+        "Salvia"
+      ],
+      "corazon": [
+        "Vetiver",
+        "Cacao"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "gourmand",
+      "terroso",
+      "especiado"
+    ],
+    "familias": [
+      "gourmand",
+      "amaderado",
+      "calido-especiado",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "El lado más goloso de Bad Boy, construido sobre cacao y vetiver. El jengibre y la salvia abren con un toque picante, y el pachulí con haba tonka deja un rastro denso y cálido. Hecho para noches de frío.",
+    "fuentes": [
+      "https://www.carolinaherrera.com/fr/en/p-fragrance/badboy-extreme",
+      "https://johnlewis.com/carolina-herrera-bad-boy-eau-de-parfum-extreme/p110879269",
+      "https://www.lookfantastic.com/p/carolina-herrera-bad-boy-extreme-eau-de-parfum-100ml/14887098"
+    ]
+  },
+  {
+    "nombre": "212 VIP Black",
+    "marca": "Carolina Herrera",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Absenta",
+        "Anís",
+        "Hinojo"
+      ],
+      "corazon": [
+        "Lavanda"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "anisado",
+      "dulce"
+    ],
+    "familias": [
+      "aromatico",
+      "dulce",
+      "fougere",
+      "almizclado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Anís, hinojo y absenta crean una salida fría y con aire de licor. La lavanda hace de puente hacia una vainilla oscura con almizcle, dulce pero no pesada. Un perfume de fiesta, directo y con presencia.",
+    "fuentes": [
+      "https://www.carolinaherrera.com/ww/en/p-fragrance/212-vip-black",
+      "https://www.debenhams.ie/product/carolina-herrera-212-vip-black-100ml-eau-de-parfum_p-3936609f-a2a0-49fd-b48c-b3ef52a9e1a3",
+      "https://www.fragrancenet.com/cologne/carolina-herrera/212-vip-black/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Le Beau Paradise Garden",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Menta",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Agua de coco",
+        "Higo"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "tropical",
+      "amaderado"
+    ],
+    "familias": [
+      "verde",
+      "fresco",
+      "amaderado",
+      "afrutado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Le Beau trasladado a un jardín tropical, con agua de coco e higo verde como protagonistas. La menta y el jengibre refrescan la salida, y el sándalo con haba tonka conserva la cremosidad de la línea. Veraniego y fácil de disfrutar.",
+    "fuentes": [
+      "https://www.jeanpaulgaultier.com/ww/en/fragrances/range-le-beau/le-beau-paradise-garden-eau-de-parfum",
+      "https://www.adorebeauty.com.au/p/jean-paul-gaultier/jean-paul-gaultier-le-beau-paradise-garden-eau-de-parfum-75ml.html",
+      "https://www.scento.com/perfumes/le-beau-paradise-garden-jean-paul-gaultier.md",
+      "https://www.theperfumeshop.com/jean-paul-gaultier/le-beau-paradise-garden/eau-de-parfum-spray/p/63080EDPJU"
+    ]
+  },
+  {
+    "nombre": "Divine Elixir",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "PARFUM",
+    "anio": 2025,
+    "notas": {
+      "salida": [
+        "Sal"
+      ],
+      "corazon": [
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral blanco",
+      "salado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "oriental",
+      "gourmand"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Divine en versión concentrada, con una tuberosa carnosa en primer plano. La nota salada de la línea contrasta con un fondo dulce de haba tonka y vainilla. Opulenta y con mucha presencia, para la noche.",
+    "fuentes": [
+      "https://www.jeanpaulgaultier.com/ww/en/p/range-gaultier-divine/gaultier-divine-elixir-parfum-000000000065216983",
+      "https://www.scento.com/perfumes/gaultier-divine-elixir-jean-paul-gaultier.md",
+      "https://nstperfume.com/2025/05/15/jean-paul-gaultier-divine-elixir-new-perfume/"
+    ]
+  },
+  {
+    "nombre": "Scandal Absolu",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "PARFUM",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Higo"
+      ],
+      "corazon": [
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral blanco",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "amaderado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Higo negro maduro y tuberosa en una fórmula corta y rotunda. El sándalo pone un fondo cremoso que alarga la flor blanca sin aligerarla. Es la lectura más densa y nocturna de Scandal.",
+    "fuentes": [
+      "https://www.jeanpaulgaultier.com/ww/en/p/range-scandal/scandal-absolu-parfum-concentre-000000000065189842",
+      "https://www.theperfumeshop.com/jean-paul-gaultier/scandal-absolu/eau-de-parfum-refillable-spray/p/18420PRFJU"
+    ]
+  },
+  {
+    "nombre": "Le Male Lover",
+    "marca": "Jean Paul Gaultier",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Pimienta blanca"
+      ],
+      "corazon": [
+        "Ámbar gris"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "salado",
+      "especiado",
+      "avainillado"
+    ],
+    "familias": [
+      "fresco-especiado",
+      "ambar",
+      "marino",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Edición limitada que lleva Le Male a la playa. La pimienta blanca abre con chispa, el ámbar gris aporta un aire salino de piel al sol y la vainilla mantiene el lazo con el original. Cálido, pero apto para el verano.",
+    "fuentes": [
+      "https://theperfumeshop.com/jean-paul-gaultier/le-male-lover/eau-de-parfum-spray/p/75720EDPJU",
+      "https://nstperfume.com/2024/01/26/jean-paul-gaultier-le-male-lover-new-fragrance",
+      "https://www.jeanpaulgaultier.com/ww/en/fragrances/range-le-male/le-male-lover-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Million Gold for Her",
+    "marca": "Rabanne",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Rosa"
+      ],
+      "corazon": [
+        "Flores blancas"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Notas minerales"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "almizclado",
+      "mineral"
+    ],
+    "familias": [
+      "floral",
+      "almizclado",
+      "mineral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Rosa de brillo metálico sobre un ramo de flores blancas. El almizcle mineral, con un punto salado, le quita dulzor y la hace más moderna que otras de la familia Million. Limpia, luminosa y versátil.",
+    "fuentes": [
+      "https://www.sephora.com/product/1-million-for-her-eau-de-parfum-P514732",
+      "https://www.woolworths.co.za/prod/_/A-509142174",
+      "https://www.ulta.com/p/million-gold-her-eau-de-parfum-pimprod2049534?cps=skino",
+      "https://rabanne.com/ww/en/the-rabanne-edition/article/fragrance/million-gold-for-her-new-feminine-signature"
+    ]
+  },
+  {
+    "nombre": "Million Gold",
+    "marca": "Rabanne",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Sándalo"
+      ],
+      "fondo": [
+        "Canela",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "especiado",
+      "cremoso"
+    ],
+    "familias": [
+      "amaderado",
+      "calido-especiado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "El sándalo cremoso lleva el peso de este Million, más amaderado que dulce. Mandarina y cardamomo iluminan la salida, y la canela con cedro deja una estela cálida. Elegante y con buena presencia en meses fríos.",
+    "fuentes": [
+      "https://www.sephora.fr/p/million-gold---eau-de-parfum-intense-boisee-epicee-ambree-P1000203532.html",
+      "https://www.sephora.com/product/paco-rabanne-million-gold-eau-de-parfum-intense-P513258",
+      "https://www.bosshunting.com.au/style/grooming/rabanne-million-gold-edp-intense"
+    ]
+  },
+  {
+    "nombre": "Invictus Parfum",
+    "marca": "Rabanne",
+    "concentracion": "PARFUM",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Pimienta rosa",
+        "Notas marinas"
+      ],
+      "corazon": [
+        "Jabón",
+        "Mirto",
+        "Hoja de violeta"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Cashmeran",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "limpio",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "marino",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Invictus más limpio y adulto, con lavanda y bruma marina en la salida. El acorde de jabón negro y la hoja de violeta dan sensación de recién duchado, y el sándalo con cashmeran lo hace suave y duradero. Vale casi para todo.",
+    "fuentes": [
+      "https://www.scento.com/perfumes/invictus-parfum-rabanne.md",
+      "https://www.brownthomas.com/beauty/fragrance/men/invictus-parfum/2000775199.html",
+      "https://www.theperfumeshop.com/rabanne/invictus-parfum/parfum-spray/p/75880PRFJU"
+    ]
+  },
+  {
+    "nombre": "Eros Najim",
+    "marca": "Versace",
+    "concentracion": "PARFUM",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Azafrán",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Oud",
+        "Cedro",
+        "Caramelo"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vetiver",
+        "Haba tonka",
+        "Incienso"
+      ]
+    },
+    "acordes": [
+      "oud",
+      "dulce",
+      "especiado"
+    ],
+    "familias": [
+      "oriental",
+      "amaderado",
+      "calido-especiado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Eros con acento oriental, donde el oud se funde con caramelo. Mandarina, azafrán y cardamomo abren con brillo especiado, y el incienso con pachulí oscurece el fondo. Dulce, potente y claramente nocturno.",
+    "fuentes": [
+      "https://www.versace.com/sk/en/men/accessories/fragrances-body-care/eros-najim-parfum-200-ml/R740311-R200MLS_RNUL.html",
+      "https://www.lookfantastic.com/p/versace-eros-najim-parfum-100ml/16718358/",
+      "https://www.scento.com/perfumes/eros-najim-versace.md"
+    ]
+  },
+  {
+    "nombre": "Pour Femme Dylan Blue",
+    "marca": "Versace",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Grosella negra",
+        "Manzana",
+        "Trébol",
+        "Nomeolvides",
+        "Shiso"
+      ],
+      "corazon": [
+        "Rosa",
+        "Melocotón",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Estoraque",
+        "Maderas blancas",
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Manzana verde y grosella negra dan un comienzo jugoso, con matices verdes de shiso y trébol. Rosa, jazmín y melocotón forman el corazón, y el pachulí con almizcle le da cuerpo. Femenino, fresco y con más fondo de lo que parece.",
+    "fuentes": [
+      "https://www.notino.co.uk/-/pd/VER04862",
+      "https://www.theperfumeshop.com/versace/pour-femme-dylan-blue/eau-de-parfum-spray/p/13860EDPJU",
+      "https://nstperfume.com/2017/10/16/versace-pour-femme-dylan-blue-new-perfume"
+    ]
+  },
+  {
+    "nombre": "Yellow Diamond",
+    "marca": "Versace",
+    "concentracion": "EDT",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Cidra",
+        "Pera",
+        "Neroli",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Nenúfar",
+        "Fresia",
+        "Azahar",
+        "Mimosa"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Palo santo",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "floral",
+      "luminoso"
+    ],
+    "familias": [
+      "floral",
+      "citrico",
+      "afrutado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Floral solar que empieza como un sorbete de pera y cidra. Fresia, mimosa y nenúfar mantienen un corazón aéreo, y el fondo de almizcle con palo santo apenas pesa. Alegre y muy cómodo en primavera.",
+    "fuentes": [
+      "https://www.theperfumeshop.com/versace/yellow-diamond/eau-de-toilette-spray/p/1231909",
+      "https://nstperfume.com/2011/08/02/versace-yellow-diamond-new-perfume",
+      "https://www.independent.com.mt/articles/2011-12-11/news/yellow-diamond-by-versace-302925"
+    ]
+  },
+  {
+    "nombre": "Born in Roma Uomo Extradose",
+    "marca": "Valentino",
+    "concentracion": "PARFUM",
+    "anio": 2025,
+    "notas": {
+      "salida": [
+        "Especias",
+        "Bergamota",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Lavanda"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Madera de gaiac"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "aromático",
+      "amaderado"
+    ],
+    "familias": [
+      "fougere",
+      "especiado",
+      "amaderado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "La versión más intensa de Born in Roma Uomo sube el volumen de las especias. La lavanda conserva el esqueleto de fougère, y el vetiver con madera de gaiac lo vuelve más seco y profundo. Para salir de noche.",
+    "fuentes": [
+      "https://www.dillards.com/p/valentino-born-in-roma-uomo-extradose-parfum-mens-fragrance/519835362",
+      "https://www.next.co.uk/style/su726158/h15722",
+      "https://escentual.com/blogs/editorial/valentino-born-in-roma-uomo-extradose-parfum-review"
+    ]
+  },
+  {
+    "nombre": "Born in Roma Donna Extradose",
+    "marca": "Valentino",
+    "concentracion": "PARFUM",
+    "anio": 2025,
+    "notas": {
+      "salida": [
+        "Grosella negra"
+      ],
+      "corazon": [
+        "Ron"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "licoroso",
+      "avainillado"
+    ],
+    "familias": [
+      "dulce",
+      "gourmand",
+      "afrutado",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Born in Roma Donna en clave licorosa, con un acorde de ron en el centro. La grosella negra pone la chispa afrutada y la vainilla cierra con un fondo dulce y envolvente. Golosa e intensa, para noches frías.",
+    "fuentes": [
+      "https://escentual.com/blogs/editorial/valentino-born-in-roma-donna-extradose-parfum-review",
+      "https://lookfantastic.com/p/valentino-born-in-roma-extradose-donna-parfum-100ml/15789066",
+      "https://www.parfumo.com/Perfumes/Valentino/valentino-donna-born-in-roma-extradose"
+    ]
+  },
+  {
+    "nombre": "Born in Roma Donna Green Stravaganza",
+    "marca": "Valentino",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Té negro",
+        "Notas ahumadas"
+      ],
+      "corazon": [
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "té ahumado",
+      "floral",
+      "avainillado"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "ambar",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un té lapsang souchong, negro y ahumado, da a esta Born in Roma una salida poco habitual. El jazmín suaviza el conjunto y la vainilla lo lleva al terreno cálido de la línea. Original sin dejar de ser fácil de llevar.",
+    "fuentes": [
+      "https://www.lookfantastic.com/p/valentino-born-in-roma-donna-green-stravaganza-eau-de-parfum-100ml/14991033",
+      "https://www.dillards.com/p/valentino-born-in-roma-donna-green-stravaganza-eau-de-parfum/518152281",
+      "https://niceonesa.com/en/valentino-born-in-roma-donna-green-stravaganza-eau-de-toilette-n29670"
+    ]
+  },
+  {
+    "nombre": "Luna Rossa Carbon",
+    "marca": "Prada",
+    "concentracion": "EDP",
+    "anio": 2026,
+    "notas": {
+      "salida": [
+        "Lavanda"
+      ],
+      "corazon": [
+        "Regaliz"
+      ],
+      "fondo": [
+        "Ciprés"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "anisado",
+      "amaderado"
+    ],
+    "familias": [
+      "aromatico",
+      "fougere",
+      "amaderado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "La lavanda de Luna Rossa Carbon gana cuerpo en esta concentración gracias a un acorde de regaliz. El ciprés aporta un final amaderado y seco que compensa el dulzor. Limpio, oscuro y con aire contemporáneo.",
+    "fuentes": [
+      "https://www.prada.com/ca/en/p/luna-rossa-carbon-edp-100-ml/2A1159_B008_F0Z99_P_ML100",
+      "https://escentual.com/products/prada-luna-rossa-carbon-eau-de-parfum",
+      "https://theperfumeshop.com/prada/luna-rossa-carbon/eau-de-parfum-spray/p/76380EDPJU"
+    ]
+  },
+  {
+    "nombre": "Paradoxe Virtual Flower",
+    "marca": "Prada",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Bergamota"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Neroli"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ambreta"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "limpio",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "almizclado",
+      "fresco",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Jazmín de trazo transparente, recreado por Prada con ayuda de inteligencia artificial. La bergamota y el neroli lo mantienen fresco, y el almizcle con ambreta deja un efecto de piel limpia. La opción más ligera de Paradoxe.",
+    "fuentes": [
+      "https://www.prada-beauty.com/fragrance/paradoxe/paradoxe-virtual-flower-eau-de-parfum/MPL01718.html",
+      "https://www.theperfumeshop.com/prada/paradoxe-virtual-flower/eau-de-parfum-spray/p/14400EDPJU",
+      "https://www.tendance-parfums.com/en/marque/prada/parfum-femme/paradoxe"
+    ]
+  },
+  {
+    "nombre": "L'Interdit",
+    "marca": "Givenchy",
+    "concentracion": "PARFUM",
+    "anio": 2025,
+    "notas": {
+      "salida": [
+        "Pera nashi",
+        "Jengibre",
+        "Almendra amarga"
+      ],
+      "corazon": [
+        "Azahar",
+        "Tuberosa",
+        "Jazmín",
+        "Mimosa"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vetiver",
+        "Mirra",
+        "Opopónaco",
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      "floral blanco",
+      "balsámico",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "resinoso",
+      "amaderado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "El ramo blanco de L'Interdit se vuelve más denso con la mimosa y un fondo de bálsamos. Pera, jengibre y almendra amarga animan la salida, y el pachulí con vetiver conserva el contraste oscuro de la línea. Lujosa y de noche.",
+    "fuentes": [
+      "https://www.givenchybeauty.com/ca/en/p/linterdit-parfum-F10100342.html",
+      "https://www.theperfumeshop.com/givenchy/linterdit/parfum-spray/p/20130PRFJU",
+      "https://www.dillards.com/p/givenchy-linterdit-parfum/520732722"
+    ]
+  },
+  {
+    "nombre": "Idôle Power",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Pomarose",
+        "Lichi",
+        "Yuzu"
+      ],
+      "corazon": [
+        "Rosa",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle blanco",
+        "Maderas ambaradas"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "amaderado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Idôle en versión intensa, con una salida frutal que recuerda a la manzana caramelizada. La rosa sigue siendo el centro, ahora más dulce y redonda, sobre un sándalo cremoso con almizcle. Moderna y con buena estela.",
+    "fuentes": [
+      "https://en.parfumdreams.de/Lancome/Womens-fragrances/Idole/Eau-de-Parfum-Spray-Intense/index_135561.aspx",
+      "https://nstperfume.com/2024/12/27/lancome-idole-power-new-perfume",
+      "https://www.dillards.com/p/lancome-idole-power-eau-de-parfum-intense/519588777"
+    ]
+  },
+  {
+    "nombre": "Y Intense",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Bayas de enebro",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Geranio",
+        "Salvia"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Pachulí",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "amaderado",
+      "especiado"
+    ],
+    "familias": [
+      "aromatico",
+      "fougere",
+      "amaderado",
+      "fresco-especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un Y más seco y oscuro, con el enebro y el jengibre en primera línea. Lavanda, geranio y salvia sostienen el corazón de fougère, y el pachulí con vetiver le da profundidad. Sirve igual para la oficina que para salir.",
+    "fuentes": [
+      "https://www.scento.com/perfumes/y-eau-de-parfum-intense-yves-saint-laurent.md",
+      "https://www.fragplace.com/fragrances/23558/yves-saint-laurent/y-eau-de-parfum-intense",
+      "https://www.theperfumeshop.com/yves-saint-laurent/y-intense/eau-de-parfum-spray/p/77250EDPJU"
+    ]
+  },
+  {
+    "nombre": "L'Homme Le Parfum",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDP",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Cardamomo",
+        "Albahaca"
+      ],
+      "corazon": [
+        "Geranio",
+        "Hoja de violeta"
+      ],
+      "fondo": [
+        "Cedro",
+        "Vetiver",
+        "Ambroxán"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "cítrico",
+      "aromático"
+    ],
+    "familias": [
+      "amaderado",
+      "aromatico",
+      "citrico",
+      "fresco-especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "L'Homme con más madera y menos azúcar. Limón, cardamomo y albahaca abren con frescura especiada, la hoja de violeta aporta un matiz verde y el cedro con vetiver marca el final. Pulido y muy fácil de combinar.",
+    "fuentes": [
+      "https://en.parfumdreams.de/Yves-Saint-Laurent/Mens-fragrances/LHomme/Le-Parfum/index_91489.aspx",
+      "https://www.notino.ie/yves-saint-laurent/lhomme-le-parfum-eau-de-parfum-for-men/",
+      "https://www.scento.com/perfumes/lhomme-le-parfum-yves-saint-laurent.md"
+    ]
+  },
+  {
+    "nombre": "Black Opium Intense",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Absenta",
+        "Mora"
+      ],
+      "corazon": [
+        "Regaliz",
+        "Azahar",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Café",
+        "Vainilla",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "café",
+      "dulce",
+      "anisado"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "oriental",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un Black Opium más nocturno, con absenta y mora en lugar de la salida clara del original. El regaliz oscurece las flores blancas, y el café con vainilla sigue siendo la firma del fondo. Dulce, con un filo amargo.",
+    "fuentes": [
+      "https://www.yslbeauty.com/int/fragrance/fragrance-for-her/black-opium/black-opium-eau-de-parfum-intense/WW-50291YSL.html",
+      "https://www.johnlewis.com/yves-saint-laurent-black-opium-eau-de-parfum-intense/p3971400?size=30ml",
+      "https://www.fragrancex.com/products/yves-saint-laurent/black-opium-intense-perfume"
+    ]
+  },
+  {
+    "nombre": "Miss Dior Essence",
+    "marca": "Dior",
+    "concentracion": "PARFUM",
+    "anio": 2025,
+    "notas": {
+      "salida": [
+        "Mora",
+        "Flor de saúco"
+      ],
+      "corazon": [
+        "Jazmín"
+      ],
+      "fondo": [
+        "Madera de roble"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "amaderado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Miss Dior reinterpretada por Francis Kurkdjian con una mora casi en mermelada. La flor de saúco la aligera, el jazmín aporta sensualidad y la madera de roble deja un final oscuro y compacto. Más carnal que las demás de la línea.",
+    "fuentes": [
+      "https://www.dior.com/en_int/beauty/products/miss-dior-essence-Y0000088.html",
+      "https://diormagazine.dior.com/dior-magazine-en/dior-magazine-51/beauty/the-essence-of-miss-dior",
+      "https://nstperfume.com/2025/08/20/christian-dior-miss-dior-essence-new-perfume/"
+    ]
+  },
+  {
+    "nombre": "Fahrenheit",
+    "marca": "Dior",
+    "concentracion": "PARFUM",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Cuero de gamuza",
+        "Regaliz"
+      ],
+      "corazon": [
+        "Hoja de violeta",
+        "Ron",
+        "Cilantro",
+        "Comino"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "cuero",
+      "avainillado",
+      "especiado"
+    ],
+    "familias": [
+      "cuero",
+      "oriental",
+      "calido-especiado",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "El cuero y la violeta de Fahrenheit se vuelven aquí más cálidos y licorosos. El ron y el comino engordan el corazón, y una vainilla profunda sustituye la aspereza del original. Denso y elegante, para el frío.",
+    "fuentes": [
+      "https://dior.com/en_gb/beauty/products/Y0866230-",
+      "https://www.scento.com/perfumes/fahrenheit-le-parfum-dior.md",
+      "https://scentverdict.com/perfume/dior-fahrenheit-parfum"
+    ]
+  },
+  {
+    "nombre": "Bleu de Chanel L'Exclusif",
+    "marca": "Chanel",
+    "concentracion": "PARFUM",
+    "anio": 2025,
+    "notas": {
+      "salida": [],
+      "corazon": [
+        "Labdanum",
+        "Cuero"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Ámbar",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "ambarado",
+      "resinoso"
+    ],
+    "familias": [
+      "amaderado",
+      "ambar",
+      "resinoso",
+      "cuero"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "El Bleu más profundo, con el sándalo por delante de la frescura habitual de la línea. El labdanum aporta un matiz resinoso que roza el cuero y lo hace más misterioso. Intenso y reposado, para ocasiones especiales.",
+    "fuentes": [
+      "https://www.chanel.com/us/fragrance/p/107210/bleu-de-chanel-lexclusif-parfum-spray/",
+      "https://manforhimself.com/products/bleu-de-chanel-lexclusif-review/",
+      "https://www.realmenrealstyle.com/bleu-de-chanel-lexclusif/",
+      "https://vogue.sg/bleu-de-chanel-lexclusif/"
+    ]
+  },
+  {
+    "nombre": "Chance Eau Splendide",
+    "marca": "Chanel",
+    "concentracion": "EDP",
+    "anio": 2025,
+    "notas": {
+      "salida": [
+        "Frambuesa"
+      ],
+      "corazon": [
+        "Geranio",
+        "Iris"
+      ],
+      "fondo": [
+        "Cedro",
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "limpio"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Una Chance chispeante que empieza con frambuesa ácida. El geranio rosado y un velo de iris forman un corazón luminoso, y el cedro con almizcle blanco lo deja limpio y suave. Alegre y muy ponible de día.",
+    "fuentes": [
+      "https://www.chanel.com/us/fragrance/p/136210/chance-eau-splendide-eau-de-parfum-spray/",
+      "https://moodiedavittreport.com/?p=444605",
+      "https://www.journalduluxe.fr/fr/beaute/chanel-nouveau-parfum-chance-eau-splendide"
+    ]
+  },
+  {
+    "nombre": "Sì Intense",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Grosella negra"
+      ],
+      "corazon": [
+        "Rosa",
+        "Davana"
+      ],
+      "fondo": [
+        "Té negro",
+        "Vainilla",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "chipre"
+    ],
+    "familias": [
+      "chipre",
+      "afrutado",
+      "floral",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "La grosella negra de Sì, más concentrada y con una rosa de tono licoroso gracias a la davana. El té negro añade un matiz ahumado que equilibra la vainilla y el pachulí del fondo. Segura, cálida y con mucha duración.",
+    "fuentes": [
+      "https://www.parfumo.com/Parfums/Giorgio_Armani/si-2023-eau-de-parfum-intense",
+      "https://www.boots.com/giorgio-armani-si-eau-de-parfum-intense-30ml-10333295",
+      "https://www.johnlewis.com/giorgio-armani-si-eau-de-parfum-intense-refillable/p110752233",
+      "https://www.sephora.me/ae-en/p/s%C3%AC-eau-de-parfum-intense/P10052761"
+    ]
+  }
+]

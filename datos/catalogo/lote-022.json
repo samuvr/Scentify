@@ -1,0 +1,2206 @@
+[
+  {
+    "nombre": "Paragon",
+    "marca": "Initio",
+    "concentracion": "EXTRAIT",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Salvia",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Ciruela",
+        "Palo santo",
+        "Pimienta negra"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Oud"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "aromático",
+      "ahumado"
+    ],
+    "familias": [
+      "amaderado",
+      "aromatico",
+      "especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Salvia y lavanda abren con un aire casi ritual, que la ciruela vuelve más jugoso. El palo santo y el sándalo lo llevan hacia una madera cremosa, con una sombra discreta de oud. Sereno y envolvente.",
+    "fuentes": [
+      "https://blog.myer.com.au/p/initio-paragon-extrait-de-parfum-spray-90ml",
+      "https://www.venbafragrance.com/collections/all-bottles/products/initio-parfums-paragon-extrait",
+      "https://www.parfumo.com/Perfumes/Initio/paragon"
+    ]
+  },
+  {
+    "nombre": "High Frequency",
+    "marca": "Initio",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Magnolia",
+        "Jazmín"
+      ],
+      "corazon": [
+        "Almendra",
+        "Heliotropo",
+        "Sándalo",
+        "Hedione"
+      ],
+      "fondo": [
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "almendrado",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "dulce",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Flores blancas muy transparentes sobre una almendra suave y empolvada. El heliotropo y la vainilla le dan una textura de piel cálida, sin llegar a ser un postre. Íntimo y luminoso.",
+    "fuentes": [
+      "https://www.escentual.com/initio010",
+      "https://harveynichols.com/initio-parfums/high-frequency-eau-de-parfum-90ml-802292-94123",
+      "https://www.scento.com/perfumes/high-frequency-initio-parfums-prives.md"
+    ]
+  },
+  {
+    "nombre": "Casamorati 1888",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Pimienta verde",
+        "Clavo",
+        "Cilantro"
+      ],
+      "corazon": [
+        "Neroli",
+        "Rosa",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Sándalo",
+        "Pachulí",
+        "Abedul"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "amaderado",
+      "floral"
+    ],
+    "familias": [
+      "calido-especiado",
+      "amaderado",
+      "floral",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Un especiado de aire antiguo, con clavo y pimienta verde muy presentes desde el principio. La rosa y el ylang-ylang suavizan el centro antes de un fondo de sándalo, ámbar y abedul. Señorial y con mucho cuerpo.",
+    "fuentes": [
+      "https://xerjoff.com/USA/casamorati/288-1888eau-de-parfum-30ml-8033488154509.html",
+      "https://www.harveynichols.com/xerjoff/casamorati-1888-1888-eau-de-parfum-100ml-600010-82700/",
+      "https://www.venbafragrance.com/collections/all/products/xerjoff-mefisto-1888-edp-3-4-oz"
+    ]
+  },
+  {
+    "nombre": "Casamorati Dama Bianca",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Lima",
+        "Kumquat",
+        "Iris"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Lirio de los valles",
+        "Violeta",
+        "Lila"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Cedro",
+        "Vainilla",
+        "Ambreta",
+        "Almizcle blanco",
+        "Malta"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "atalcado",
+      "vainilla"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "dulce",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Floral empolvado que arranca con un chispazo de lima y kumquat. Violeta, lila e iris forman un corazón delicado, y la malta tostada con vainilla deja un fondo mullido y reconfortante.",
+    "fuentes": [
+      "https://www.dillards.com/p/xerjoff-casamorati-dama-bianca-eau-de-parfum/520792801",
+      "https://www.parfumo.com/Perfumes/casamorati/dama-bianca-eau-de-parfum",
+      "https://luckyscent.com/product/67403/dama-bianca-by-xerjoff-casamorati"
+    ]
+  },
+  {
+    "nombre": "Opera",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Notas afrutadas",
+        "Rosa"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Nuez moscada",
+        "Cuero",
+        "Ámbar"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Pachulí",
+        "Vetiver",
+        "Almizcle",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "cuero",
+      "ambarado"
+    ],
+    "familias": [
+      "afrutado",
+      "cuero",
+      "ambar",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Fruta madura y rosa turca en una entrada opulenta, muy de noche de gala. El cuero y la nuez moscada le dan carácter, y la vainilla con pachulí lo redondea. Generoso y teatral.",
+    "fuentes": [
+      "https://xerjoff.com/products/opera-eau-de-parfum",
+      "https://www.fragrancex.com/products/xerjoff/xerjoff-opera-perfume",
+      "https://www.notino.co.uk/xerjoff/opera-eau-de-parfum-unisex/"
+    ]
+  },
+  {
+    "nombre": "Nio",
+    "marca": "Xerjoff",
+    "concentracion": "EDP",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Neroli",
+        "Pimienta rosa",
+        "Cardamomo",
+        "Nuez moscada"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Notas verdes"
+      ],
+      "fondo": [
+        "Cedro",
+        "Madera de gaiac",
+        "Ámbar",
+        "Vetiver",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "citrico",
+      "fresco-especiado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Neroli y bergamota llenos de luz, con un pellizco de especias frías. El centro verde lo mantiene fresco mientras asoman el cedro y el vetiver. Un cítrico elegante para el buen tiempo.",
+    "fuentes": [
+      "https://www.niche-beauty.com/en-at/products/xerjoff-nio/691-025",
+      "https://www.myer.com.au/p/xerjoff-nio-50ml-parfum",
+      "https://www.parfumo.com/Perfumes/Xerjoff/Nio",
+      "https://scentverdict.com/perfume/xerjoff-nio-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Sultan Vetiver",
+    "marca": "Nishane",
+    "concentracion": "EXTRAIT",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Vetiver",
+        "Bergamota",
+        "Pimienta",
+        "Absenta"
+      ],
+      "corazon": [
+        "Vetiver",
+        "Neroli",
+        "Haba tonka"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Maderas ambaradas",
+        "Cuero"
+      ]
+    },
+    "acordes": [
+      "terroso",
+      "amaderado",
+      "verde"
+    ],
+    "familias": [
+      "amaderado",
+      "verde",
+      "especiado",
+      "cuero"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un estudio del vetiver que reúne varias procedencias de la raíz, de la más verde a la más ahumada. Absenta y pimienta afilan la salida, y el cuero oscurece el final. Seco, terroso y sin concesiones.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Nishane/Sultan_Vetiver",
+      "https://www.notino.co.uk/nishane/sultan-vetiver-perfume-extract-unisex/",
+      "https://www.fragrancex.com/products/nishane/sultan-vetiver-cologne"
+    ]
+  },
+  {
+    "nombre": "B-612",
+    "marca": "Nishane",
+    "concentracion": "EXTRAIT",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Geranio",
+        "Ciprés"
+      ],
+      "corazon": [
+        "Cashmeran",
+        "Cedro",
+        "Sándalo",
+        "Pachulí"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Musgo de roble",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "fougère",
+      "aromático",
+      "amaderado"
+    ],
+    "familias": [
+      "fougere",
+      "aromatico",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Fougère moderno inspirado en el asteroide de El Principito. La lavanda y el geranio se apoyan en maderas suaves y cashmeran, y el musgo con tonka le da un poso clásico. Limpio y con presencia.",
+    "fuentes": [
+      "https://www.notino.co.uk/nishane/b-612-perfume-extract-unisex/",
+      "https://www.myer.com.au/p/nishane-b-612-extrait-de-parfum-50ml",
+      "https://www.venbafragrance.com/collections/unisex/products/nishane-b-612"
+    ]
+  },
+  {
+    "nombre": "Tempfluo",
+    "marca": "Nishane",
+    "concentracion": "EXTRAIT",
+    "anio": 2022,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Azafrán"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Azahar",
+        "Praliné"
+      ],
+      "fondo": [
+        "Cashmeran",
+        "Cedro",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "amaderado",
+      "gourmand"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Azahar y jazmín bañados en praliné, con un toque de azafrán que evita el exceso de dulzor. El fondo de maderas suaves y vainilla es cálido y muy envolvente. Solar, pero con peso.",
+    "fuentes": [
+      "https://www.dillards.com/p/nishane-tempfluo-extrait-de-parfum/517419248",
+      "https://www.myer.com.au/p/nishane-tempfluo-extrait-de-parfum-50ml",
+      "https://www.scentsplit.com/products/nishane-tempfluo-sample-decants"
+    ]
+  },
+  {
+    "nombre": "Lemon Line",
+    "marca": "Mancera",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Naranja",
+        "Lavanda"
+      ],
+      "corazon": [
+        "Flores blancas",
+        "Geranio",
+        "Ámbar"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Musgo de roble"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "almizclado"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "fresco",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Limón directo y chispeante, con un matiz de lavanda que recuerda a las colonias de siempre. Las flores blancas pasan de puntillas y queda un almizcle limpio con algo de musgo. Fácil y muy refrescante.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Mancera/Lemon_Line",
+      "https://www.scentsplit.com/products/mancera-lemon-line-sample-decants",
+      "https://www.fragrancex.com/products/mancera/mancera-lemon-line-perfume"
+    ]
+  },
+  {
+    "nombre": "Sicily",
+    "marca": "Mancera",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Pomelo",
+        "Melocotón",
+        "Piña",
+        "Bergamota",
+        "Manzana"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Rosa",
+        "Violeta",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "cítrico",
+      "floral"
+    ],
+    "familias": [
+      "afrutado",
+      "citrico",
+      "floral",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Macedonia de cítricos y frutas dulces con mucho brillo. Un ramo floral ligero la acompaña y el almizcle blanco alarga la sensación de limpio. Alegre y vacacional.",
+    "fuentes": [
+      "https://www.scento.com/perfumes/sicily-mancera.md",
+      "https://www.niche-beauty.com/en-at/products/mancera-paris-sicily/910-044",
+      "https://scentverdict.com/perfume/mancera-sicily-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Vanilla Extasy",
+    "marca": "Montale",
+    "concentracion": "EDP",
+    "anio": 2008,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Melocotón",
+        "Albaricoque"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Jazmín",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Vainilla",
+        "Benjuí",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "vainilla",
+      "afrutado",
+      "floral"
+    ],
+    "familias": [
+      "dulce",
+      "gourmand",
+      "afrutado",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Vainilla soleada con piel de melocotón y albaricoque. El jazmín y el ylang-ylang le dan un aire floral cremoso, y el benjuí con sándalo la vuelve densa y duradera.",
+    "fuentes": [
+      "https://www.montaleparfums.com/en/gourmand/79-vanilla-extasy-argent.html",
+      "https://www.notino.co.uk/montale/vanilla-extasy-eau-de-parfum-for-women/",
+      "https://www.parfumo.com/Perfumes/Montale/Vanilla_Extasy"
+    ]
+  },
+  {
+    "nombre": "Pure Gold",
+    "marca": "Montale",
+    "concentracion": "EDP",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Bergamota",
+        "Melocotón",
+        "Piña"
+      ],
+      "corazon": [
+        "Rosa",
+        "Pachulí",
+        "Lirio de los valles",
+        "Violeta"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Musgo de roble",
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "ambarado"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "ambar",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Frutas doradas y mandarina en una salida jugosa y brillante. La rosa y la violeta suavizan el centro, y el ámbar con musgo aporta fondo. Femenino, vistoso y optimista.",
+    "fuentes": [
+      "https://montaleparfums.com/en/floral/63-pure-gold-or-brillant.html",
+      "https://www.scento.com/perfumes/pure-gold-montale.md",
+      "https://scentverdict.com/perfume/montale-pure-gold-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Darley",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Menta",
+        "Limón",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Canela"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "especiado",
+      "ambarado"
+    ],
+    "familias": [
+      "aromatico",
+      "fresco-especiado",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "La menta y el limón dan un arranque frío que enseguida se templa con canela. La lavanda ordena el conjunto y el pachulí con ámbar lo cierra con calidez. Pulcro y caballeresco.",
+    "fuentes": [
+      "https://us.parfums-de-marly.com/products/darley",
+      "https://www.osmoz.com/perfumes/parfums-de-marly/4885/darley",
+      "https://www.fragrancenet.com/cologne/parfums-de-marly/parfums-de-marly-darley/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Safanad",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Pera",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Azahar",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Vainilla",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "ambarado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "ambar",
+      "dulce",
+      "oriental"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Flores blancas en su versión más señorial, con pera y naranja que las aligeran al principio. El ylang-ylang les da untuosidad y el fondo de ámbar, vainilla y sándalo las envuelve. Clásico y cálido.",
+    "fuentes": [
+      "https://johnlewis.com/parfums-de-marly-safanad-eau-de-parfum-75ml/p110425901",
+      "https://www.harrods.com/en-ae/p/parfums-de-marly-safanad-eau-de-parfum-75ml-000000000005036975",
+      "https://www.scento.com/perfumes/safanad-parfums-de-marly.md"
+    ]
+  },
+  {
+    "nombre": "Cassili",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Grosella roja",
+        "Rosa"
+      ],
+      "corazon": [
+        "Ciruela",
+        "Mimosa",
+        "Frangipani"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Haba tonka",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Rosa jugosa con el punto ácido de la grosella roja. La mimosa y el frangipani la llevan a un terreno solar y empolvado, y la vainilla con tonka deja una estela golosa. Romántico y fácil de llevar.",
+    "fuentes": [
+      "https://niche-beauty.com/en-ee/products/parfums-de-marly-cassili/651-033",
+      "https://zgoperfumery.com/products/parfums-de-marly-cassili-eau-de-parfum",
+      "https://nstperfume.com/2019/05/27/parfums-de-marly-cassili-new-fragrance/"
+    ]
+  },
+  {
+    "nombre": "Palatine",
+    "marca": "Parfums de Marly",
+    "concentracion": "EDP",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Bergamota",
+        "Pera"
+      ],
+      "corazon": [
+        "Violeta",
+        "Lavanda",
+        "Notas florales"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Pachulí",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "atalcado",
+      "afrutado"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "afrutado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "La violeta manda, tierna y empolvada, con la pera dándole jugo. La lavanda le añade un matiz aromático poco habitual y el pachulí con vainilla la asienta. Elegante y con aire de tocador actual.",
+    "fuentes": [
+      "https://us.parfums-de-marly.com/products/palatine",
+      "https://www.dillards.com/p/parfums-de-marly-palatine-eau-de-parfum/519164733",
+      "https://nstperfume.com/2024/09/10/parfums-de-marly-palatine-new-fragrance/"
+    ]
+  },
+  {
+    "nombre": "Lumière Noire pour Homme",
+    "marca": "Maison Francis Kurkdjian",
+    "concentracion": "EDT",
+    "anio": 2009,
+    "notas": {
+      "salida": [
+        "Artemisa",
+        "Canela"
+      ],
+      "corazon": [
+        "Rosa",
+        "Cardamomo",
+        "Nuez moscada"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Comino"
+      ]
+    },
+    "acordes": [
+      "floral especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "calido-especiado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Una rosa oscura pensada en masculino, rodeada de canela y artemisa. El comino le da un calor casi de piel y el pachulí la hunde en la sombra. Seductora y con personalidad.",
+    "fuentes": [
+      "https://www.scento.com/cz/perfumes/lumiere-noire-pour-homme-maison-francis-kurkdjian",
+      "https://www.parfumo.com/Perfumes/Maison_Francis_Kurkdjian/lumiere-noire-homme",
+      "https://selfridges.com/SG/en/cat/maison-francis-kurkdjian-lumiere-noire-pour-homme-eau-de-toilette-70ml_496-83022651-MFK1030502"
+    ]
+  },
+  {
+    "nombre": "Isola Blu",
+    "marca": "Roja Parfums",
+    "concentracion": "PARFUM",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Bergamota",
+        "Lima",
+        "Lavanda",
+        "Tomillo"
+      ],
+      "corazon": [
+        "Manzana",
+        "Grosella negra",
+        "Coco",
+        "Azahar",
+        "Jazmín",
+        "Azucena",
+        "Champaca"
+      ],
+      "fondo": [
+        "Hierba",
+        "Mate",
+        "Gálbano",
+        "Pimienta rosa",
+        "Anís",
+        "Pachulí",
+        "Musgo de roble",
+        "Cedro",
+        "Enebro",
+        "Vainilla",
+        "Haba tonka",
+        "Ámbar",
+        "Abedul",
+        "Cuero",
+        "Ámbar gris",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "afrutado"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "afrutado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Cítricos mediterráneos con tomillo y lavanda, como una brisa de isla. La manzana, la grosella y un hilo de coco le dan un tono vacacional, y un fondo larguísimo de hierbas, maderas y ámbar gris lo sostiene.",
+    "fuentes": [
+      "https://rojaparfums.com/collections/art/products/isola-travel",
+      "https://rojaparfums.com/collections/art/products/isola",
+      "https://www.santaeulalia.com/en/products/roja-parfums-perfume-isola-blu-890-001161-01",
+      "https://cafleurebon.com/?p=267379"
+    ]
+  },
+  {
+    "nombre": "Oud Minérale",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Sal"
+      ],
+      "corazon": [
+        "Bálsamo de abeto",
+        "Algas",
+        "Notas marinas"
+      ],
+      "fondo": [
+        "Oud",
+        "Ámbar",
+        "Estoraque",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "marino",
+      "amaderado",
+      "salado"
+    ],
+    "familias": [
+      "marino",
+      "amaderado",
+      "mineral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Oud llevado a la orilla del mar: sal, algas y un golpe de abeto resinoso. La madera aparece seca y ahumada, sin dulzor, sobre ámbar y estoraque. Un contraste raro y con mucha estela.",
+    "fuentes": [
+      "https://www.lookfantastic.com/p/tom-ford-oud-minerale-eau-de-parfum-100ml/15056087/?rctxt=fbt",
+      "https://www.theperfumeshop.com/tom-ford/oud-minerale/eau-de-parfum-spray/p/72981EDPJU",
+      "https://kafkaesqueblog.com/2017/11/29/review-en-bref-tom-ford-oud-minerale/"
+    ]
+  },
+  {
+    "nombre": "Myrrhe Mystère",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2023,
+    "notas": {
+      "salida": [
+        "Mirra",
+        "Absenta"
+      ],
+      "corazon": [
+        "Sándalo",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Cuero"
+      ]
+    },
+    "acordes": [
+      "resinoso",
+      "vainilla",
+      "amaderado"
+    ],
+    "familias": [
+      "resinoso",
+      "oriental",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Mirra en primer plano, balsámica y ligeramente amarga por la absenta. El sándalo le da cremosidad y la vainilla, con un punto de cuero negro, la vuelve golosa y nocturna. Denso y muy abrigado.",
+    "fuentes": [
+      "https://www.lookfantastic.com/p/tom-ford-myrrhe-mystere-eau-de-parfum-50ml/17784995",
+      "https://nstperfume.com/2023/08/07/tom-ford-myrrhe-mystere-new-fragrance/"
+    ]
+  },
+  {
+    "nombre": "Café Rose",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Azafrán",
+        "Pimienta negra",
+        "Rosa"
+      ],
+      "corazon": [
+        "Rosa",
+        "Café"
+      ],
+      "fondo": [
+        "Incienso",
+        "Ámbar",
+        "Sándalo",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "rosa",
+      "especiado",
+      "café"
+    ],
+    "familias": [
+      "floral",
+      "calido-especiado",
+      "amaderado",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Tres rosas teñidas de azafrán y pimienta, con el café como sombra tostada más que como protagonista. Incienso, ámbar y pachulí le dan un fondo oscuro y suave. Sofisticado, para noches frescas.",
+    "fuentes": [
+      "https://kafkaesqueblog.com/2013/03/14/perfume-reviews-tom-ford-private-blend-cafe-rose-the-jardin-noir-collection/",
+      "https://www.osmoz.com/perfumes/tom-ford/6800/cafe-rose",
+      "https://www.tendance-parfums.com/en/cafe-rose-tom-ford.html"
+    ]
+  },
+  {
+    "nombre": "Santal Blush",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Canela",
+        "Alcaravea",
+        "Fenogreco",
+        "Semilla de zanahoria",
+        "Especias"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Benjuí",
+        "Cedro",
+        "Almizcle",
+        "Oud"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "especiado",
+      "cremoso"
+    ],
+    "familias": [
+      "amaderado",
+      "calido-especiado",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Sándalo cremoso con un rubor de especias cálidas. El ylang-ylang y la rosa le dan una carnalidad discreta, y el benjuí con almizcle lo pega a la piel. Suave, sensual y poco estridente.",
+    "fuentes": [
+      "https://www.scentsplit.com/products/tom-ford-santal-blush-sample-decants",
+      "https://www.osmoz.com/perfumes/tom-ford/2733/santal-blush"
+    ]
+  },
+  {
+    "nombre": "Jasmin Rouge",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Canela",
+        "Jengibre",
+        "Cardamomo",
+        "Pimienta negra",
+        "Pimienta blanca"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Retama",
+        "Neroli",
+        "Ylang-ylang",
+        "Salvia esclarea"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Labdanum",
+        "Cuero",
+        "Maderas",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "especiado",
+      "ambarado"
+    ],
+    "familias": [
+      "floral",
+      "calido-especiado",
+      "ambar",
+      "cuero"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Un jazmín voluptuoso, encendido por pimientas y canela. La salvia y la retama le ponen un matiz seco, y el fondo de labdanum, cuero y vainilla lo hace rotundo. Para vestirse de noche.",
+    "fuentes": [
+      "https://harrods.com/en-gb/p/tom-ford-jasmin-rouge-eau-de-parfum-50ml-000000000002600501",
+      "https://www.tomfordbeauty.com/products/jasmin-rouge-eau-de-parfum",
+      "https://www.fragrancenet.com/perfume/tom-ford/tom-ford-jasmin-rouge/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Velvet Orchid",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Mandarina",
+        "Miel",
+        "Ron"
+      ],
+      "corazon": [
+        "Orquídea",
+        "Jazmín",
+        "Rosa",
+        "Azahar",
+        "Magnolia",
+        "Heliotropo",
+        "Narciso",
+        "Jacinto"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Mirra",
+        "Cuero de gamuza",
+        "Sándalo",
+        "Labdanum",
+        "Bálsamo de Perú"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "ambarado"
+    ],
+    "familias": [
+      "floral",
+      "oriental",
+      "dulce",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Hermana más aterciopelada de Black Orchid, con miel y ron en la salida. Un ramo floral espeso rodea a la orquídea, y la vainilla con mirra y gamuza deja un final suave y licoroso. Opulento y nocturno.",
+    "fuentes": [
+      "https://johnlewis.com/tom-ford-velvet-orchid-eau-de-parfum/p1711259",
+      "https://www.parfumo.com/Perfumes/Tom_Ford/Velvet_Orchid_Eau_de_Parfum",
+      "https://fashiongonerogue.com/tom-ford-introduces-velvet-orchid-eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Oud Wood",
+    "marca": "Tom Ford",
+    "concentracion": "PARFUM",
+    "anio": 2024,
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Pimienta rosa",
+        "Romero"
+      ],
+      "corazon": [
+        "Oud",
+        "Pachulí",
+        "Sándalo",
+        "Vetiver"
+      ],
+      "fondo": [
+        "Ámbar",
+        "Haba tonka",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "oud",
+      "amaderado",
+      "especiado"
+    ],
+    "familias": [
+      "amaderado",
+      "calido-especiado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Relectura más densa del oud pulido de la casa. El romero y el cardamomo aportan una entrada aromática, el pachulí engrosa la madera y el ámbar con vainilla la calienta. Oscuro, pero igual de elegante.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Tom_Ford/oud-wood-parfum",
+      "https://www.scento.com/se/perfumes/oud-wood-parfum-tom-ford",
+      "https://www.tomfordbeauty.com/product/oud-wood-parfum",
+      "https://fragplace.com/en/fragrances/28597/tom-ford/oud-wood-parfum"
+    ]
+  },
+  {
+    "nombre": "Orchid Soleil",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Pimienta rosa",
+        "Naranja amarga",
+        "Ciprés"
+      ],
+      "corazon": [
+        "Lirio araña rojo",
+        "Tuberosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Pachulí",
+        "Castaña",
+        "Nata montada",
+        "Orquídea"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "dulce",
+      "cremoso"
+    ],
+    "familias": [
+      "floral",
+      "dulce",
+      "gourmand"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "La orquídea de la casa se va a la playa, con tuberosa cremosa y un toque de naranja amarga. La castaña y la nata montada la vuelven golosa, casi de crema solar cara. Cálida y llamativa.",
+    "fuentes": [
+      "https://fraganty.ai/perfume/orchid-soleil",
+      "https://scentsplit.com/products/tom-ford-orchid-soleil-sample-decants",
+      "https://nstperfume.com/2016/05/16/tom-ford-orchid-soleil-new-fragrance"
+    ]
+  },
+  {
+    "nombre": "Mandarino di Amalfi",
+    "marca": "Tom Ford",
+    "concentracion": "EDP",
+    "anio": 2014,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Estragón",
+        "Menta",
+        "Grosella negra",
+        "Pomelo",
+        "Limón",
+        "Albahaca"
+      ],
+      "corazon": [
+        "Pimienta negra",
+        "Cilantro",
+        "Azahar",
+        "Salvia esclarea",
+        "Shiso",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Ámbar",
+        "Labdanum",
+        "Almizcle",
+        "Civeta"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "verde"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "verde",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Mandarina recién pelada entre menta, albahaca y estragón. El corazón de hierbas y azahar conserva el frescor más tiempo de lo habitual, y el vetiver lo deja limpio y seco. Verano italiano sin complicaciones.",
+    "fuentes": [
+      "https://harrods.com/en-at/p/tom-ford-mandarino-di-amalfi-eau-de-parfum-50ml-000000000004178683",
+      "https://www.parfumo.com/Perfumes/Tom_Ford/Mandarino_di_Amalfi_Eau_de_Parfum",
+      "https://www.fragrancenet.com/fragrances/tom-ford/tom-ford-mandarino-di-amalfi/eau-de-parfum"
+    ]
+  },
+  {
+    "nombre": "Eau Sauvage",
+    "marca": "Dior",
+    "concentracion": "PARFUM",
+    "anio": 2017,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Lavanda",
+        "Cidra"
+      ],
+      "corazon": [
+        "Vetiver"
+      ],
+      "fondo": [
+        "Elemí"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "amaderado",
+      "resinoso"
+    ],
+    "familias": [
+      "amaderado",
+      "citrico",
+      "aromatico",
+      "resinoso"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "El clásico cítrico de la casa en una versión más grave y concentrada. La bergamota y la lavanda dan paso pronto a un vetiver serio, que el elemí tiñe de resina especiada. Sobrio y muy elegante.",
+    "fuentes": [
+      "https://www.theperfumeshop.com/ie/dior/eau-sauvage/eau-de-parfum-spray/p/65251EDPJU",
+      "https://www.dior.com/en_sa/beauty/products/eau-sauvage-parfum",
+      "https://scentgrail.com/holy-grail-scents/dior-eau-sauvage-parfum-2017-review/"
+    ]
+  },
+  {
+    "nombre": "Jicky",
+    "marca": "Guerlain",
+    "concentracion": "EDT",
+    "anio": 1889,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón",
+        "Romero",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Albahaca",
+        "Iris",
+        "Pachulí",
+        "Rosa",
+        "Jazmín",
+        "Vetiver",
+        "Haba tonka"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Benjuí",
+        "Cuero",
+        "Sándalo",
+        "Palo de rosa",
+        "Ámbar",
+        "Especias"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "cítrico",
+      "vainilla"
+    ],
+    "familias": [
+      "aromatico",
+      "fougere",
+      "dulce",
+      "especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un monumento del siglo XIX que sigue sonando atrevido. Lavanda y romero chocan con una vainilla cálida y un fondo de cuero y maderas algo animal. Aromático, ambiguo y con mucha historia.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Guerlain/Jicky_Eau_de_Toilette",
+      "https://fragplace.com/en/fragrances/26764/guerlain/jicky-eau-de-toilette",
+      "https://en.wikipedia.com/wiki/Jicky"
+    ]
+  },
+  {
+    "nombre": "Vol de Nuit",
+    "marca": "Guerlain",
+    "concentracion": "EDT",
+    "anio": 1933,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Limón",
+        "Azahar",
+        "Naranja",
+        "Bergamota",
+        "Gálbano"
+      ],
+      "corazon": [
+        "Iris",
+        "Narciso",
+        "Vainilla",
+        "Aldehídos"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle",
+        "Iris",
+        "Especias",
+        "Musgo de roble"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "atalcado",
+      "amaderado"
+    ],
+    "familias": [
+      "chipre",
+      "verde",
+      "atalcado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "El gálbano corta el aire con un verde afilado antes de que lleguen el narciso y el iris. Después todo se vuelve empolvado, con musgo, especias y vainilla. Misterioso y de una elegancia de otra época.",
+    "fuentes": [
+      "https://en.parfumdreams.de/GUERLAIN/Womens-fragrances/Vol-de-Nuit/Eau-de-Toilette-Spray/index_60477.aspx",
+      "https://www.guerlain.com/int/en-int/p/les-legendaires-vol-de-nuit---eau-de-toilette-P014312.html",
+      "https://guerlainperfumes.blogspot.com/2013/01/vol-de-nuit-c1933.html"
+    ]
+  },
+  {
+    "nombre": "Pour Monsieur",
+    "marca": "Chanel",
+    "concentracion": "EDT",
+    "anio": 1955,
+    "notas": {
+      "salida": [
+        "Limón",
+        "Verbena",
+        "Neroli",
+        "Naranja"
+      ],
+      "corazon": [
+        "Albahaca",
+        "Cardamomo",
+        "Jengibre",
+        "Cilantro"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Vetiver",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "cítrico",
+      "especiado"
+    ],
+    "familias": [
+      "chipre",
+      "citrico",
+      "aromatico",
+      "fresco-especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Chipre masculino de manual: limón y neroli limpios sobre un musgo sobrio. El cardamomo le da un frescor especiado que lo distingue de una colonia. Discreto, refinado y sin edad.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chanel/Pour_Monsieur_A_Gentleman_s_Cologne_For_Men",
+      "https://www.chanel.com/gb/fragrance/p/117460/pour-monsieur-eau-de-toilette-spray/"
+    ]
+  },
+  {
+    "nombre": "Eau d'Orange Verte",
+    "marca": "Hermès",
+    "concentracion": "EDC",
+    "anio": 1979,
+    "notas": {
+      "salida": [
+        "Naranja",
+        "Limón",
+        "Mandarina",
+        "Menta"
+      ],
+      "corazon": [
+        "Grosella negra"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "verde",
+      "fresco"
+    ],
+    "familias": [
+      "citrico",
+      "verde",
+      "fresco",
+      "chipre"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Naranja entera, con su piel y sus hojas, refrescada con menta. La yema de grosella acentúa el lado verde y un hilo de musgo y pachulí impide que se evapore sin más. Colonia tónica para el calor.",
+    "fuentes": [
+      "https://www.hermes.com/be/en/product/eau-d-orange-verte-eau-de-cologne-V101914V0/",
+      "https://www.hermes.com/th/en/product/eau-d-orange-verte-eau-de-cologne-V24726/",
+      "https://nstperfume.com/tag/francoise-caron/page/5"
+    ]
+  },
+  {
+    "nombre": "Équipage",
+    "marca": "Hermès",
+    "concentracion": "EDT",
+    "anio": 1970,
+    "notas": {
+      "salida": [
+        "Salvia esclarea",
+        "Macis",
+        "Palo de rosa",
+        "Bergamota",
+        "Aldehídos",
+        "Naranja",
+        "Estragón",
+        "Mejorana"
+      ],
+      "corazon": [
+        "Clavel",
+        "Agujas de pino",
+        "Canela",
+        "Lirio de los valles",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Vetiver",
+        "Pachulí",
+        "Haba tonka",
+        "Almizcle",
+        "Vainilla",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "amaderado",
+      "aromático"
+    ],
+    "familias": [
+      "amaderado",
+      "especiado",
+      "aromatico",
+      "chipre"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "El primer masculino de la casa, con hierbas y nuez de macis en la salida. El clavel y el pino construyen un corazón seco y especiado, y el musgo con vetiver remite a sillas de montar y tweed. Serio y muy bien cortado.",
+    "fuentes": [
+      "https://www.scento.com/perfumes/equipage-hermes.md",
+      "https://www.parfumo.com/Perfumes/Hermes/Equipage_Eau_de_Toilette",
+      "https://www.hermes.com/be/en/product/equipage-eau-de-toilette-V107405V0/"
+    ]
+  },
+  {
+    "nombre": "Paris",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDT",
+    "anio": 1983,
+    "notas": {
+      "salida": [
+        "Mimosa",
+        "Azahar",
+        "Bergamota",
+        "Rosa",
+        "Notas verdes"
+      ],
+      "corazon": [
+        "Azucena",
+        "Violeta",
+        "Jazmín",
+        "Ylang-ylang",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Iris",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "atalcado",
+      "rosa"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Rosa y violeta a lo grande, con todo el descaro de los ochenta. La mimosa y las flores blancas la ensanchan, y el iris con sándalo le da un acabado empolvado. Romántico y de estela larga.",
+    "fuentes": [
+      "https://www.scento.com/perfume-database/perfumes/ysl-paris-toilette",
+      "https://scentadvice.com/paris-edt-1983-yves-saint-laurent/",
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent/Paris_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Rive Gauche",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDT",
+    "anio": 1971,
+    "notas": {
+      "salida": [
+        "Aldehídos",
+        "Bergamota",
+        "Melocotón",
+        "Madreselva",
+        "Limón"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Jazmín",
+        "Gardenia",
+        "Iris",
+        "Magnolia",
+        "Geranio",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Almizcle",
+        "Vetiver",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "aldehídico",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "floral",
+      "chipre",
+      "atalcado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Aldehídos fríos y metálicos sobre un ramo floral muy vestido. El musgo y el vetiver le dan un final seco, casi andrógino. Un retrato de mujer independiente que conserva su carácter.",
+    "fuentes": [
+      "https://johnlewis.com/yves-saint-laurent-rive-gauche-eau-de-toilette-spray/p51466",
+      "https://en.wikipedia.org/wiki/Rive_Gauche_(perfume)"
+    ]
+  },
+  {
+    "nombre": "Jazz",
+    "marca": "Yves Saint Laurent",
+    "concentracion": "EDT",
+    "anio": 1988,
+    "notas": {
+      "salida": [
+        "Anís",
+        "Cardamomo",
+        "Nuez moscada",
+        "Cilantro",
+        "Lavanda",
+        "Estragón",
+        "Albahaca",
+        "Bergamota",
+        "Canela",
+        "Artemisa"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Clavel",
+        "Geranio",
+        "Iris"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Sándalo",
+        "Cedro",
+        "Cuero",
+        "Tabaco",
+        "Almizcle",
+        "Ámbar",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "fougère",
+      "especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "fougere",
+      "aromatico",
+      "especiado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Fougère especiado de finales de los ochenta, con anís, cardamomo y hierbas en plena improvisación. El clavel y el geranio lo mantienen seco, y el fondo de musgo, tabaco y cuero suena grave. Masculino y con ritmo.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Yves_Saint_Laurent/Jazz_1988_Eau_de_Toilette",
+      "https://en.wikipedia.org/wiki/Jazz_(perfume)",
+      "https://scentverdict.com/perfume/yves-saint-laurent-jazz-eau-de-toilette"
+    ]
+  },
+  {
+    "nombre": "Climat",
+    "marca": "Lancôme",
+    "concentracion": "EDT",
+    "anio": 1967,
+    "notas": {
+      "salida": [
+        "Lirio de los valles",
+        "Jazmín",
+        "Narciso",
+        "Violeta",
+        "Bergamota",
+        "Melocotón",
+        "Rosa"
+      ],
+      "corazon": [
+        "Aldehídos"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Musgo de roble",
+        "Ámbar",
+        "Almizcle",
+        "Haba tonka",
+        "Bambú",
+        "Civeta",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "aldehídico",
+      "floral",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Floral aldehídico de otra época, con lirio de los valles, violeta y narciso muy entrelazados. Los aldehídos le dan un brillo jabonoso y el fondo de sándalo y musgo, con un guiño animal, lo ancla. Delicado y ceremonioso.",
+    "fuentes": [
+      "https://www.parfumo.com/Parfums/Lancome/Climat_Eau_de_Toilette",
+      "https://fragplace.com/en/fragrances/47459/lancome/climat-vintage",
+      "https://www.fragrancex.com/products/lancome/climat-perfume"
+    ]
+  },
+  {
+    "nombre": "Gentleman Original",
+    "marca": "Givenchy",
+    "concentracion": "EDT",
+    "anio": 1975,
+    "notas": {
+      "salida": [
+        "Estragón",
+        "Canela"
+      ],
+      "corazon": [
+        "Pachulí",
+        "Vetiver"
+      ],
+      "fondo": [
+        "Cuero"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "cuero",
+      "especiado"
+    ],
+    "familias": [
+      "amaderado",
+      "cuero",
+      "especiado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "El Gentleman de los setenta: pachulí terroso sin disimulo, con un golpe de estragón y canela. El vetiver lo seca y el cuero ruso le da un final áspero y elegante. Nada que ver con las versiones actuales de iris.",
+    "fuentes": [
+      "https://www.givenchybeauty.com/ca/en/p/gentleman-original-P000378.html",
+      "https://www.givenchybeauty.com/gb/p/gentleman-original-P011181.html",
+      "https://www.parfumo.com/Perfumes/Givenchy/Givenchy_Gentleman_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Insensé",
+    "marca": "Givenchy",
+    "concentracion": "EDT",
+    "anio": 1993,
+    "notas": {
+      "salida": [
+        "Grosella negra",
+        "Mandarina",
+        "Albahaca"
+      ],
+      "corazon": [
+        "Magnolia",
+        "Lirio de los valles",
+        "Iris",
+        "Lentisco"
+      ],
+      "fondo": [
+        "Bálsamo de abeto"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "verde",
+      "fresco"
+    ],
+    "familias": [
+      "floral",
+      "verde",
+      "aromatico",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Un floral para hombre cuando casi nadie se atrevía. Magnolia y lirio de los valles se cruzan con grosella y albahaca, y el lentisco con abeto les da una espina verde y resinosa. Fresco y muy singular.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/insense-by-givenchy.26120837",
+      "https://fragplace.com/fragrances/35053/givenchy/insense",
+      "https://www.parfumo.com/Perfumes/Givenchy/Insense_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Femme",
+    "marca": "Rochas",
+    "concentracion": "EDT",
+    "anio": 1989,
+    "notas": {
+      "salida": [
+        "Melocotón",
+        "Canela",
+        "Ciruela",
+        "Palo de rosa",
+        "Bergamota",
+        "Albaricoque",
+        "Limón"
+      ],
+      "corazon": [
+        "Clavel",
+        "Clavo",
+        "Iris",
+        "Jazmín",
+        "Rosa",
+        "Romero",
+        "Ylang-ylang"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Musgo de roble",
+        "Cuero",
+        "Ámbar",
+        "Benjuí",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "afrutado",
+      "especiado"
+    ],
+    "familias": [
+      "chipre",
+      "afrutado",
+      "calido-especiado",
+      "floral"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Chipre frutal de ciruela y melocotón maduros, con un velo de especias. Las flores quedan en segundo plano ante un fondo de musgo, cuero y ámbar. Carnal, elegante y de carácter fuerte.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Rochas/Rochas_Femme_1989_Eau_de_Toilette",
+      "https://www.fragrancex.com/products/rochas/femme-rochas-perfume"
+    ]
+  },
+  {
+    "nombre": "Moustache Original 1949",
+    "marca": "Rochas",
+    "concentracion": "EDT",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón"
+      ],
+      "corazon": [
+        "Lavanda",
+        "Neroli",
+        "Violeta"
+      ],
+      "fondo": [
+        "Musgo",
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "chipre"
+    ],
+    "familias": [
+      "aromatico",
+      "citrico",
+      "chipre"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Puesta al día del masculino histórico de la casa. Cítricos y lavanda huelen a barbería limpia, la violeta aporta un punto empolvado y el musgo con pachulí lo mantiene clásico. Cómodo y pulcro.",
+    "fuentes": [
+      "https://www.cosma-parfumeries.com/uk_en/rochas-moustache-eau-de-toilette.html",
+      "https://www.tendance-parfums.com/en/moustache-original-1949-eau-de-toilette-rochas.html",
+      "https://scentverdict.com/perfume/rochas-moustache-original-1949-eau-de-toilette"
+    ]
+  },
+  {
+    "nombre": "Pour un Homme",
+    "marca": "Caron",
+    "concentracion": "EDT",
+    "anio": 1934,
+    "notas": {
+      "salida": [
+        "Lavanda"
+      ],
+      "corazon": [
+        "Rosa"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "vainilla",
+      "ambarado"
+    ],
+    "familias": [
+      "aromatico",
+      "dulce",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Lavanda generosa y vainilla: una idea sencilla que no ha envejecido. La rosa apenas se nota y el ámbar con almizcle le da un final tierno y afeitado. Reconfortante y elegante a cualquier edad.",
+    "fuentes": [
+      "https://parfumscaron.com/en/products/pour-un-homme-vaporisateur",
+      "https://www.parfumo.com/Perfumes/Caron/pour-un-homme-de-caron-1934-eau-de-toilette"
+    ]
+  },
+  {
+    "nombre": "Tabac Blond",
+    "marca": "Caron",
+    "concentracion": "PARFUM",
+    "anio": 1919,
+    "notas": {
+      "salida": [
+        "Clavo",
+        "Clavel"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Rosa"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Cuero",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "cuero",
+      "especiado",
+      "floral"
+    ],
+    "familias": [
+      "cuero",
+      "especiado",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Cuero nacido en 1919, con clavel y clavo, creado para las mujeres que empezaban a fumar en público. El ylang-ylang lo suaviza y el cedro con pachulí lo deja seco y ahumado. Audaz y nada complaciente.",
+    "fuentes": [
+      "https://www.parfumscaron.com/en/products/tabac-blond-1",
+      "https://parfumscaron.com/en/products/tabac-blond-recharge-100-ml",
+      "https://nstperfume.com/2007/02/15/caron-tabac-blond-perfume-review/"
+    ]
+  }
+]
