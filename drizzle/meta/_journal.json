@@ -477,6 +477,90 @@
       "when": 1798132536584,
       "tag": "0067_fotos_e_indices",
       "breakpoints": true
+    },
+    {
+      "idx": 68,
+      "version": "7",
+      "when": 1798133656772,
+      "tag": "0068_catalogo_lote_040",
+      "breakpoints": true
+    },
+    {
+      "idx": 69,
+      "version": "7",
+      "when": 1798133657837,
+      "tag": "0069_catalogo_lote_041",
+      "breakpoints": true
+    },
+    {
+      "idx": 70,
+      "version": "7",
+      "when": 1798133658936,
+      "tag": "0070_catalogo_lote_042",
+      "breakpoints": true
+    },
+    {
+      "idx": 71,
+      "version": "7",
+      "when": 1798133660018,
+      "tag": "0071_catalogo_lote_043",
+      "breakpoints": true
+    },
+    {
+      "idx": 72,
+      "version": "7",
+      "when": 1798133661136,
+      "tag": "0072_catalogo_lote_044",
+      "breakpoints": true
+    },
+    {
+      "idx": 73,
+      "version": "7",
+      "when": 1798133662270,
+      "tag": "0073_catalogo_lote_045",
+      "breakpoints": true
+    },
+    {
+      "idx": 74,
+      "version": "7",
+      "when": 1798133663401,
+      "tag": "0074_catalogo_lote_046",
+      "breakpoints": true
+    },
+    {
+      "idx": 75,
+      "version": "7",
+      "when": 1798133664544,
+      "tag": "0075_catalogo_lote_047",
+      "breakpoints": true
+    },
+    {
+      "idx": 76,
+      "version": "7",
+      "when": 1798133665744,
+      "tag": "0076_catalogo_lote_048",
+      "breakpoints": true
+    },
+    {
+      "idx": 77,
+      "version": "7",
+      "when": 1798133666964,
+      "tag": "0077_catalogo_lote_049",
+      "breakpoints": true
+    },
+    {
+      "idx": 78,
+      "version": "7",
+      "when": 1798133668165,
+      "tag": "0078_catalogo_lote_050",
+      "breakpoints": true
+    },
+    {
+      "idx": 79,
+      "version": "7",
+      "when": 1798133669365,
+      "tag": "0079_catalogo_lote_051",
+      "breakpoints": true
     }
   ]
 }
