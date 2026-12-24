@@ -7,7 +7,7 @@
  * el servidor, como el formulario, que es de cliente.
  */
 import { formatearFecha } from '@/componentes/BloquePromedios';
-import { porcentajePositivo, type Parecido } from '@/dominio/parecidos';
+import { porcentajePositivo, type Parecido } from '@/dominio/parecidos-puro';
 
 const cifra = (n: number) => n.toLocaleString('es-ES');
 

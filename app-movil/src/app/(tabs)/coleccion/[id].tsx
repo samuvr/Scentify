@@ -8,7 +8,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Pressable, RefreshControl, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { esUuid } from '@/dominio/navegacion';
-import { porcentajePositivo } from '@/dominio/parecidos';
+import { porcentajePositivo } from '@/dominio/parecidos-puro';
 import { explicarPropuesta, nombreDeValor } from '@/dominio/recategorizacion';
 import { esSinConexion, get } from '~/api/cliente';
 import { claves, clienteConsultas } from '~/datos/consultas';

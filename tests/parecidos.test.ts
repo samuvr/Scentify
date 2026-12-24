@@ -3,7 +3,8 @@
  * porcentaje de los votos de las fichas antiguas.
  */
 import { describe, expect, it } from 'vitest';
-import { parecidosValidos, porcentajePositivo } from '@/dominio/parecidos';
+import { parecidosValidos } from '@/dominio/parecidos';
+import { porcentajePositivo } from '@/dominio/parecidos-puro';
 
 const CON_VOTOS = [
   { marca: 'Armaf', nombre: 'Club de Nuit Intense Man', positivos: 1200, negativos: 87 },

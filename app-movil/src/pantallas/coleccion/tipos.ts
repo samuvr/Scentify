@@ -6,7 +6,7 @@
  * las rutas de `src/app/api/v1/perfumes`, `catalogo` y `vocabulario`. Si
  * cambia un servicio, cambia aqui.
  */
-import type { Parecido } from '@/dominio/parecidos';
+import type { Parecido } from '@/dominio/parecidos-puro';
 import type { PropuestaMarca } from '@/dominio/recategorizacion';
 import type {
   DuracionPercibida,

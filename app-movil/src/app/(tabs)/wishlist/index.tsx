@@ -203,7 +203,7 @@ export default function Wishlist() {
               deseo={item.deseo}
               alPulsar={acciones}
               alEditar={abrirEdicion}
-              alQuitar={(d) => void quitar(d)}
+              alQuitar={quitar}
               alEvaluar={abrirEvaluar}
             />
           ) : (

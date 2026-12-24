@@ -5,20 +5,20 @@
  */
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { SymbolView, type SymbolViewProps } from 'expo-symbols';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Platform, StyleSheet, Text, View } from 'react-native';
 import { api } from '~/api/cliente';
 import { Boton, Pantalla, Parrafo, Titulo } from '~/componentes/ui';
+import { ICONOS } from '~/iconos-pestanas';
 import { color, espacio } from '~/tema';
 
-/** La barra inferior, con los mismos iconos que `(tabs)/_layout.tsx` en cada sistema. */
+/** La barra inferior, con los mismos iconos que `(tabs)/_layout.tsx`. */
 const PESTANAS = [
-  { clave: 'hoy', titulo: 'Hoy', sf: 'sun.max', sfActivo: 'sun.max.fill', md: 'today' },
-  { clave: 'sugerir', titulo: 'Sugerir', sf: 'sparkles', sfActivo: 'sparkles', md: 'auto_awesome' },
-  { clave: 'coleccion', titulo: 'Colección', sf: 'square.grid.2x2', sfActivo: 'square.grid.2x2.fill', md: 'grid_view' },
-  { clave: 'wishlist', titulo: 'Wishlist', sf: 'heart', sfActivo: 'heart.fill', md: 'favorite' },
-  { clave: 'tu', titulo: 'Tú', sf: 'person.crop.circle', sfActivo: 'person.crop.circle.fill', md: 'person' },
+  { clave: 'hoy', titulo: 'Hoy' },
+  { clave: 'sugerir', titulo: 'Sugerir' },
+  { clave: 'coleccion', titulo: 'Colección' },
+  { clave: 'wishlist', titulo: 'Wishlist' },
+  { clave: 'tu', titulo: 'Tú' },
 ] as const;
 
 interface Captura {
@@ -125,10 +125,15 @@ function CapturaDeSeccion({ captura }: { captura: Captura }) {
         {PESTANAS.map((p) => {
           const activa = p.clave === captura.pestana;
           const tono = activa ? color.acento : color.textoTenue;
-          const nombre: SymbolViewProps['name'] = { ios: activa ? p.sfActivo : p.sf, android: p.md, web: p.md };
+          const { sf, src } = ICONOS[p.clave];
           return (
             <View key={p.clave} style={[estilos.pestana, activa && estilos.pestanaActiva]}>
-              <SymbolView name={nombre} size={20} tintColor={tono} />
+              <Image
+                source={Platform.OS === 'ios' ? `sf:${activa ? sf.selected : sf.default}` : src}
+                tintColor={tono}
+                contentFit="contain"
+                style={estilos.icono}
+              />
               <Text allowFontScaling={false} numberOfLines={1} style={[estilos.textoPestana, { color: tono }]}>
                 {p.titulo}
               </Text>
@@ -208,6 +213,7 @@ const estilos = StyleSheet.create({
     borderTopWidth: 2,
     borderTopColor: 'transparent',
   },
+  icono: { width: 20, height: 20 },
   pestanaActiva: { borderTopColor: color.acento, backgroundColor: color.superficieAlta },
   textoPestana: { fontSize: 10, fontWeight: '600' },
 });

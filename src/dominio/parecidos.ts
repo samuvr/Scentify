@@ -15,20 +15,14 @@
  * de llegar a la base de datos.
  */
 import { z } from 'zod';
-
-/** Cuantos se guardan, del mas parecido al menos. */
-export const MAXIMO_PARECIDOS = 3;
+import { MAXIMO_PARECIDOS, type Parecido } from './parecidos-puro';
 
 export const esquemaParecido = z.object({
   nombre: z.string().min(1).max(200),
-  /** Null si no se separa del nombre. */
   marca: z.string().max(200).nullable(),
-  /** Votos de Fragrantica: solo en las fichas antiguas. */
   positivos: z.number().int().min(0).optional(),
   negativos: z.number().int().min(0).optional(),
-});
-
-export type Parecido = z.infer<typeof esquemaParecido>;
+}) satisfies z.ZodType<Parecido>;
 
 const esquemaParecidosLeidos = z.object({
   leidosEn: z.string().datetime(),
@@ -42,10 +36,4 @@ export type ParecidosLeidos = z.infer<typeof esquemaParecidosLeidos>;
 export function parecidosValidos(crudo: unknown): ParecidosLeidos | null {
   const analisis = esquemaParecidosLeidos.safeParse(crudo);
   return analisis.success ? analisis.data : null;
-}
-
-/** Porcentaje de votos a favor sobre el total de ese perfume. Null sin votos. */
-export function porcentajePositivo(parecido: Pick<Parecido, 'positivos' | 'negativos'>): number | null {
-  const total = (parecido.positivos ?? 0) + (parecido.negativos ?? 0);
-  return total > 0 ? Math.round((100 * (parecido.positivos ?? 0)) / total) : null;
 }
