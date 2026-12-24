@@ -5,14 +5,18 @@ están cargadas y no se repiten aquí. Al investigar un lote se toman las 50
 siguientes sin hacer; si alguna resulta no existir o estar mal, se corrige
 aquí.
 
-Estado: hechos los 760 primeros de la lista (lotes 002–020), hasta
-«Goldfield & Banks | Silky Woods». Los que se quedaron sin investigar están en
-«Pendientes». Fuera por no existir, ser ambiguos o no tener pirámide fiable:
-Givenchy L'Homme Absolu, Chanel Coco Mademoiselle L'Eau Privée, Van Cleef &
-Arpels Oriental Zarafa, Xerjoff More Than Words y 40 Knots, Zara Bohemian
-Bouquet, Ultra Silver y Seoul, Lattafa The Kingdom y Hayaati, Electimuss
-Vanilla Edmonda, Louis Vuitton Afternoon Swim, y los de una sola molécula
-(Juliette Has a Gun Not a Perfume, Escentric Molecules Molecule 01 y 02).
+Estado: hecha entera (lotes 002–025). Fuera por no existir, ser ambiguos o no
+tener pirámide fiable: Givenchy L'Homme Absolu y Gentleman Réserve Privée
+PARFUM, Chanel Coco Mademoiselle L'Eau Privée, Van Cleef & Arpels Oriental
+Zarafa, Xerjoff More Than Words y 40 Knots, Zara Bohemian Bouquet, Ultra Silver
+y Seoul, Lattafa The Kingdom y Hayaati, Electimuss Vanilla Edmonda, Louis
+Vuitton Afternoon Swim, Mind Games Magnus Gambit, Parle Moi de Parfum Guerrilla
+1, Creed Silver Mountain Water PARFUM, Maison Margiela Replica Jazz Club PARFUM,
+Tom Ford Ombré Leather EXTRAIT, Gianfranco Ferré Ferré, Benetton United Colors
+of Benetton, Massimo Dutti Eau Fraîche, Carolina Herrera Good Girl EDT y
+Herrera Confidential Sublime Vanilla, Bvlgari Allegra Magnifying Vanilla,
+Victoria's Secret Bare Vanilla, y los de una sola molécula (Juliette Has a Gun
+Not a Perfume, Escentric Molecules Molecule 01 y 02).
 
 ## Diseñador · masculino
 
@@ -1018,8 +1022,183 @@ Mancera | Coco Vanille | EDP
 Montale | Honey Aoud | EDP
 Kilian | Vodka on the Rocks | EDP
 
-## Pendientes (quedaron sin investigar; van primero en la próxima tanda)
+## Segunda lista de árabes (sin investigar)
 
-Frédéric Malle | Lipstick Rose | EDP
-Frédéric Malle | Promise | EDP
-Serge Lutens | Ambre Sultan | EDP
+Escrita de memoria: hay que comprobar que cada perfume existe, su concentración
+y que no esté ya dado de alta a mano en producción (a veces con otra marca,
+como «Lattafa Perfumes») antes de buscarlo.
+
+Lattafa | Yara Candy | EDP
+Lattafa | Yara Elixir | EDP
+Lattafa | Asad Bourbon | EDP
+Lattafa | Asad Elixir | EDP
+Lattafa | Badee Al Oud Honor & Glory | EDP
+Lattafa | Badee Al Oud Noble Blush | EDP
+Lattafa | Fakhar Platin | EDP
+Lattafa | Ana Abiyedh Rouge | EDP
+Lattafa | Ana Abiyedh Poudrée | EDP
+Lattafa | Ameer Al Oudh Intense Oud | EDP
+Lattafa | Qaed Al Fursan Unlimited | EDP
+Lattafa | Ishq Al Shuyukh Silver | EDP
+Lattafa | Maahir | EDP
+Lattafa | Maahir Black Edition | EDP
+Lattafa | Emeer | EDP
+Lattafa | Opulent Musk | EDP
+Lattafa | Opulent Oud | EDP
+Lattafa | Sheikh Al Shuyukh Luxe Edition | EDP
+Lattafa | Al Noble Ameer | EDP
+Lattafa | Al Noble Wazeer | EDP
+Lattafa | Ramz Gold | EDP
+Lattafa | Sakeena | EDP
+Lattafa | Angham | EDP
+Lattafa | Her Confession | EDP
+Lattafa | His Confession | EDP
+Lattafa | Victoria | EDP
+Lattafa | Afeef | EDP
+Lattafa | Mayar Natural Intense | EDP
+Lattafa | Mayar Cherry Intense | EDP
+Lattafa | Nasheet | EDP
+Lattafa | Liam Grey | EDP
+Lattafa | Pride Winners Trophy Gold | EDP
+Lattafa | Eclaire Pistache | EDP
+Lattafa | Eclaire Banoffi | EDP
+Lattafa Pride | Shaheen Gold | EDP
+Lattafa Pride | Al Qiam Gold | EDP
+Lattafa Pride | Vintage Radio | EDP
+Lattafa Pride | Tharwah Gold | EDP
+Lattafa Pride | La Collection D'Antiquités 1910 | EDP
+Afnan | 9am | EDP
+Afnan | 9am pour Femme | EDP
+Afnan | 9pm pour Femme | EDP
+Afnan | 9pm Night Out | EXTRAIT
+Afnan | Supremacy Silver | EDP
+Afnan | Supremacy Noir | EDP
+Afnan | Supremacy Incense | EDP
+Afnan | Supremacy in Oud | EXTRAIT
+Afnan | Supremacy in Heaven | EDP
+Afnan | Turathi Electric | EDP
+Afnan | Turathi Brown | EDP
+Afnan | Historic Olmeda | EDP
+Afnan | Modest Une | EDP
+Afnan | Inara Black | EDP
+Zimaya | Sharaf Blend | EDP
+Zimaya | Sharaf The Club | EDP
+Zimaya | Khafooq | EDP
+Zimaya | Hawwa Pink | EDP
+Rasasi | Hawas Elixir | EDP
+Rasasi | Hawas Black | EDP
+Rasasi | Hawas Tropical | EDP
+Rasasi | Hawas Fire | EDP
+Rasasi | Hawas Malibu | EDP
+Rasasi | Hawas for Her | EDP
+Rasasi | Dhan Al Oudh Al Nokhba | EDP
+Rasasi | La Yuqawam pour Femme | EDP
+Rasasi | Fattan pour Homme | EDP
+Armaf | Club de Nuit Intense Woman | EDP
+Armaf | Club de Nuit Lionheart Man | EDP
+Armaf | Club de Nuit Bling | EDP
+Armaf | Club de Nuit Imperiale | EDP
+Armaf | Club de Nuit Oud | EXTRAIT
+Armaf | Odyssey Mandarin Sky | EDP
+Armaf | Odyssey Mega | EDP
+Armaf | Odyssey Aqua | EDP
+Armaf | Odyssey Candee | EDP
+Armaf | Odyssey Homme White Edition | EDP
+Armaf | Ventana | EDP
+Armaf | Hunter Intense | EDP
+Armaf | Tres Nuit | EDP
+Armaf | Le Parfait pour Homme | EDP
+Armaf | Island Bliss | EDP
+Armaf | Yum Yum | EDP
+Al Haramain | Amber Oud Tobacco Edition | EDP
+Al Haramain | Amber Oud Carbon Edition | EDP
+Al Haramain | Amber Oud Aqua Dubai | EXTRAIT
+Al Haramain | Amber Oud Dubai Night | EXTRAIT
+Al Haramain | Amber Oud Ruby Edition | EDP
+Al Haramain | Amber Oud White Edition | EDP
+Al Haramain | Amber Oud Blue Edition | EDP
+Al Haramain | L'Aventure Femme | EDP
+Al Haramain | L'Aventure Intense | EDP
+Al Haramain | L'Aventure Blanche | EDP
+Al Haramain | Junoon | EDP
+Maison Alhambra | Jean Lowe Ombre | EDP
+Maison Alhambra | Jean Lowe Azure | EDP
+Maison Alhambra | Kismet for Men | EDP
+Maison Alhambra | Lovely Chèrie | EDP
+Maison Alhambra | Tobacco Touch | EDP
+Maison Alhambra | Woody Oud | EDP
+Maison Alhambra | Yeah! Man | EDP
+Maison Alhambra | The Tux | EDP
+Maison Alhambra | Dark Door Intense | EDP
+Maison Alhambra | Delilah | EDP
+Maison Alhambra | Encode | EDP
+Maison Alhambra | Exclusif Rose | EDP
+Maison Alhambra | Amberley Ombre Blue | EDP
+Maison Alhambra | Toro pour Homme | EDP
+Maison Alhambra | Pink Shimmer Secret | EDP
+Maison Alhambra | Victorioso | EDP
+French Avenue | Spectre Ghost | EXTRAIT
+French Avenue | Spectre Wraith | EXTRAIT
+French Avenue | Royal Blend | EXTRAIT
+French Avenue | Vulcan Feu | EXTRAIT
+French Avenue | Vulcan Sable | EXTRAIT
+French Avenue | Vulcan Baie | EXTRAIT
+French Avenue | Azure Oasis | EXTRAIT
+French Avenue | Aether | EXTRAIT
+French Avenue | Frostbite | EXTRAIT
+French Avenue | Liquid Brun Limited Edition | EXTRAIT
+Fragrance World | Suits | EDP
+Fragrance World | Proud of You Absolute | EDP
+Fragrance World | Imperium | EDP
+Fragrance World | After Effect | EDP
+Fragrance World | Barakkat Satin Oud | EDP
+Paris Corner | Khair Pistachio | EDP
+Paris Corner | Khair Fusion | EDP
+Paris Corner | Killer Oud | EDP
+Paris Corner | North Stag Expressions Onze XI | EXTRAIT
+Paris Corner | Rifaaqat | EXTRAIT
+Paris Corner | Taskeen Caramel Cascade | EXTRAIT
+Paris Corner | Marshmallow Blush | EXTRAIT
+Khadlaj | Island | EDP
+Khadlaj | Island Vanilla Dunes | EDP
+Khadlaj | Hareem Al Sultan Gold | ACEITE
+Khadlaj | Shiyaaka | EDP
+Gulf Orchid | Pistachio Kunafa | EDP
+Ard Al Zaafaran | Oud 24 Hours | EDP
+Ard Al Zaafaran | Mousuf | EDP
+Ard Al Zaafaran | Midnight Oud | EDP
+Ard Al Zaafaran | Al Dirgham Limited Edition | EDP
+Ard Al Zaafaran | Bint Hooran | EDP
+Swiss Arabian | Shaghaf Oud Aswad | EDP
+Swiss Arabian | Shaghaf Oud Abyad | EDP
+Swiss Arabian | Shaghaf Oud Ahmar | EDP
+Swiss Arabian | Casablanca | EDP
+Swiss Arabian | Layali | ACEITE
+Ajmal | Aristocrat | EDP
+Ajmal | Aurum | EDP
+Ajmal | Amber Wood Noir | EDP
+Ajmal | Wisal Dhahab | EDP
+Ajmal | Wisal | EDP
+Ajmal | Dahn Al Oudh Moattaq | EDP
+Ajmal | Evoke Gold Edition | EDP
+Ajmal | Blu | EDP
+Arabian Oud | Madawi | EDP
+Arabian Oud | Resala | EDP
+Arabian Oud | Kalemat Black | EDP
+Arabian Oud | Rosewood | EDP
+Al Rehab | Silver | ACEITE
+Al Rehab | Soft | ACEITE
+Al Rehab | Sultan Al Oud | ACEITE
+Abdul Samad Al Qurashi | Safari Extreme | EDP
+Ibraheem Al Qurashi | Musk Al Tahara | EDP
+Ahmed Al Maghribi | Kaaf | EDP
+Ahmed Al Maghribi | Marj | EDP
+Ahmed Al Maghribi | Bidun Esam | EDP
+Anfar | Oud Bouquet | EDP
+Nusuk | Ana Al Awwal Red | EDP
+Emper | Stallion 53 | EDP
+Emper | Epic Adventure | EDP
+Rayhaan | Tropical Vibe | EDP
+Asdaaf | Ameerat Al Arab | EDP
+Asdaaf | Ameerat Al Arab Prive Rose | EDP
+Asdaaf | Shaghaf Oud | EDP

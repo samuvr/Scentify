@@ -1,0 +1,2155 @@
+[
+  {
+    "nombre": "Fougère Royale",
+    "marca": "Houbigant",
+    "concentracion": "EDP",
+    "anio": 2010,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Notas verdes",
+        "Manzanilla",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Geranio",
+        "Clavel",
+        "Canela",
+        "Rosa",
+        "Lila"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Salvia esclarea",
+        "Pachulí",
+        "Haba tonka",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "verde",
+      "especiado"
+    ],
+    "familias": [
+      "fougere",
+      "aromatico",
+      "verde",
+      "especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Recreación moderna del perfume que dio nombre a la familia fougère. Lavanda y hierbas con un punto amargo dan paso a geranio y clavel especiado, sobre musgo, tonka y pachulí. Clásico, elegante y de barbería cara.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Houbigant/Fougere-Royale-2010-10891.html",
+      "https://www.parfumo.com/Perfumes/Houbigant/Fougere_Royale_2010"
+    ]
+  },
+  {
+    "nombre": "Green Water",
+    "marca": "Jacques Fath",
+    "concentracion": "EDT",
+    "anio": 2016,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Neroli",
+        "Limón",
+        "Naranja",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Menta",
+        "Albahaca",
+        "Estragón",
+        "Clavo",
+        "Alcaravea"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Vetiver",
+        "Almizcle",
+        "Ámbar gris"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "aromático",
+      "verde"
+    ],
+    "familias": [
+      "citrico",
+      "aromatico",
+      "verde",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Reinterpretación de Cécile Zarokian de un clásico de la casa de los años cuarenta. El neroli y los cítricos chispean junto a menta, albahaca y estragón, con un fondo discreto de musgo y vetiver. Una colonia verde de mucho carácter para el calor.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Jacques-Fath/Green-Water-32569.html",
+      "https://www.parfumo.com/Perfumes/Jacques_Fath/green-water-2016",
+      "https://basenotes.com/fragrances/faths-essentials-green-water-by-jacques-fath.26148306",
+      "https://nstperfume.com/2016/05/14/faths-essentials-by-jacques-fath-new-fragrances/"
+    ]
+  },
+  {
+    "nombre": "White Linen",
+    "marca": "Estée Lauder",
+    "concentracion": "EDP",
+    "anio": 1978,
+    "notas": {
+      "salida": [
+        "Aldehídos",
+        "Limón",
+        "Melocotón"
+      ],
+      "corazon": [
+        "Jacinto",
+        "Lirio de los valles",
+        "Clavel",
+        "Rosa",
+        "Lila",
+        "Iris",
+        "Jazmín",
+        "Violeta",
+        "Ylang-ylang",
+        "Orquídea"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Vetiver",
+        "Cedro",
+        "Sándalo",
+        "Benjuí",
+        "Miel",
+        "Ámbar",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "aldehídico",
+      "floral",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "atalcado",
+      "chipre",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Aldehídos luminosos y flores blancas que evocan la ropa recién planchada. La rosa y la violeta dan un tacto jabonoso y el musgo con vetiver lo mantiene seco. Limpio, pulcro y muy formal.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Estee-Lauder/White-Linen-542.html",
+      "https://basenotes.com/fragrances/white-linen-by-estee-lauder.10211306",
+      "https://www.parfumo.com/Perfumes/Estee_Lauder/White_Linen"
+    ]
+  },
+  {
+    "nombre": "Knowing",
+    "marca": "Estée Lauder",
+    "concentracion": "EDP",
+    "anio": 1988,
+    "notas": {
+      "salida": [
+        "Rosa",
+        "Tuberosa",
+        "Mimosa",
+        "Ciruela",
+        "Pitosporo"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Pachulí",
+        "Azahar"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Vetiver",
+        "Sándalo",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "chipre",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Chipre floral de los ochenta, denso y seguro de sí mismo. Rosa, mimosa y ciruela se hunden en un fondo oscuro de musgo, pachulí y vetiver. Tiene mucha presencia y pide ropa de abrigo.",
+    "fuentes": [
+      "https://www.theperfumeshop.com/estee-lauder/knowing/eau-de-parfum-spray/p/26800EDPJU",
+      "https://www.parfumo.com/Perfumes/Estee_Lauder/Knowing_Eau_de_Parfum",
+      "https://www.fragrantica.com/perfume/Estee-Lauder/Knowing-548.html"
+    ]
+  },
+  {
+    "nombre": "Paloma Picasso",
+    "marca": "Paloma Picasso",
+    "concentracion": "EDP",
+    "anio": 1984,
+    "notas": {
+      "salida": [
+        "Clavel",
+        "Cilantro",
+        "Rosa",
+        "Angélica",
+        "Neroli",
+        "Bergamota",
+        "Limón"
+      ],
+      "corazon": [
+        "Pachulí",
+        "Jacinto",
+        "Jazmín",
+        "Ylang-ylang",
+        "Mimosa"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Civeta",
+        "Castóreo",
+        "Vetiver",
+        "Sándalo",
+        "Almizcle",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "chipre",
+      "animal",
+      "floral especiado"
+    ],
+    "familias": [
+      "chipre",
+      "floral",
+      "especiado",
+      "cuero"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Chipre rotundo, conocido también como Mon Parfum. Clavel, cilantro y rosa abren con fuerza y el fondo de musgo, castóreo y civeta le da un lado animal inconfundible. Teatral, de labios rojos y noche larga.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Paloma-Picasso/Paloma-Picasso-1009.html",
+      "https://www.parfumo.com/Perfumes/Paloma_Picasso/Paloma_Picasso_Mon_Parfum_Eau_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "Escape",
+    "marca": "Calvin Klein",
+    "concentracion": "EDP",
+    "anio": 1991,
+    "notas": {
+      "salida": [
+        "Melón",
+        "Manzanilla",
+        "Tagete",
+        "Albaricoque",
+        "Jacinto",
+        "Manzana",
+        "Cilantro",
+        "Mandarina",
+        "Grosella negra",
+        "Lichi"
+      ],
+      "corazon": [
+        "Melocotón",
+        "Lirio de los valles",
+        "Clavel",
+        "Rosa",
+        "Jazmín",
+        "Clavo"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Almizcle",
+        "Sándalo",
+        "Ámbar",
+        "Vetiver",
+        "Cedro",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "acuático"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "marino",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Frutal acuático muy de principios de los noventa. Melón, manzana y manzanilla flotan sobre un ramo de rosa y jazmín, con un final suave de sándalo y almizcle. Evoca aire libre y vacaciones.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Calvin-Klein/Escape-271.html",
+      "https://basenotes.com/fragrances/escape-by-calvin-klein.10210512",
+      "https://www.parfumo.com/Perfumes/Calvin_Klein/Escape_Eau_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "Contradiction",
+    "marca": "Calvin Klein",
+    "concentracion": "EDP",
+    "anio": 1997,
+    "notas": {
+      "salida": [
+        "Azucena",
+        "Peonía",
+        "Lirio de los valles",
+        "Seringa",
+        "Orquídea",
+        "Rosa"
+      ],
+      "corazon": [
+        "Eucalipto",
+        "Lila",
+        "Jazmín",
+        "Mora"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "aromático",
+      "almizclado"
+    ],
+    "familias": [
+      "floral",
+      "almizclado",
+      "amaderado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Ramo de flores claras atravesado por una nota de eucalipto que sorprende. El contraste entre lo fresco y lo cremoso se resuelve en un fondo de sándalo, tonka y almizcle. Pulido y poco dulce.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Calvin-Klein/Contradiction-255.html",
+      "https://basenotes.com/fragrances/contradiction-by-calvin-klein.10210515",
+      "https://www.parfumo.com/Perfumes/Calvin_Klein/Contradiction_Eau_de_Parfum"
+    ]
+  },
+  {
+    "nombre": "Truth",
+    "marca": "Calvin Klein",
+    "concentracion": "EDP",
+    "anio": 2000,
+    "notas": {
+      "salida": [
+        "Bambú",
+        "Trébol",
+        "Bergamota",
+        "Vetiver",
+        "Limón",
+        "Pachulí"
+      ],
+      "corazon": [
+        "Azucena",
+        "Peonía",
+        "Sándalo",
+        "Mimosa",
+        "Mora"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Vainilla",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "verde",
+      "floral",
+      "almizclado"
+    ],
+    "familias": [
+      "verde",
+      "floral",
+      "almizclado",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Floral verde de aire natural, con bambú y trébol recién cortados. La peonía y la mimosa lo suavizan antes de un fondo de almizcle y vainilla pegado a la piel. Sereno y discreto.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Calvin-Klein/Truth-267.html",
+      "https://basenotes.com/fragrances/truth-calvin-klein-by-calvin-klein.10210516",
+      "https://www.notino.co.uk/calvin-klein/truth-eau-de-parfum-for-women/"
+    ]
+  },
+  {
+    "nombre": "Giorgio",
+    "marca": "Giorgio Beverly Hills",
+    "concentracion": "EDT",
+    "anio": 1981,
+    "notas": {
+      "salida": [
+        "Azahar",
+        "Albaricoque",
+        "Melocotón",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Tuberosa",
+        "Gardenia",
+        "Ylang-ylang",
+        "Jazmín",
+        "Orquídea",
+        "Rosa"
+      ],
+      "fondo": [
+        "Manzanilla",
+        "Musgo de roble",
+        "Vainilla",
+        "Almizcle",
+        "Ámbar",
+        "Sándalo",
+        "Pachulí",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "floral blanco",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "floral",
+      "afrutado",
+      "dulce",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Floral blanco enorme, símbolo del exceso californiano de los ochenta. Tuberosa y gardenia se mezclan con melocotón y azahar sobre un fondo cálido de maderas y vainilla. Con una pulsación basta: se nota desde lejos.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Giorgio-Beverly-Hills/Giorgio-1889.html",
+      "https://www.parfumo.com/Parfums/Giorgio_Beverly_Hills/Giorgio_Eau_de_Toilette",
+      "https://basenotes.com/fragrances/giorgio-by-giorgio-beverly-hills.10211524"
+    ]
+  },
+  {
+    "nombre": "Charlie",
+    "marca": "Revlon",
+    "concentracion": "EDT",
+    "anio": 1973,
+    "notas": {
+      "salida": [
+        "Aldehídos",
+        "Jacinto",
+        "Gálbano",
+        "Jazmín",
+        "Gardenia"
+      ],
+      "corazon": [
+        "Lirio de los valles",
+        "Geranio",
+        "Jazmín",
+        "Cilantro",
+        "Azucena",
+        "Violeta"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Sándalo",
+        "Vetiver",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "aldehídico",
+      "floral",
+      "verde"
+    ],
+    "familias": [
+      "floral",
+      "verde",
+      "chipre",
+      "atalcado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Floral aldehídico y verde que acercó el perfume a la vida diaria en los setenta. Jacinto y gálbano le dan un arranque vivo, y el musgo con sándalo deja una estela limpia y algo atalcada. Desenfadado y con encanto retro.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Revlon/Charlie-3141.html",
+      "https://www.parfumo.com/Perfumes/Revlon/charlie-eau-de-toilette",
+      "https://basenotes.com/fragrances/charlie-charlie-blue-by-revlon.10212797"
+    ]
+  },
+  {
+    "nombre": "Roma",
+    "marca": "Laura Biagiotti",
+    "concentracion": "EDT",
+    "anio": 1988,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Menta",
+        "Bergamota",
+        "Grosella negra",
+        "Jacinto"
+      ],
+      "corazon": [
+        "Clavel",
+        "Jazmín",
+        "Rosa",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Mirra",
+        "Ámbar",
+        "Vainilla",
+        "Sándalo",
+        "Musgo de roble",
+        "Pachulí",
+        "Civeta",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "ambarado",
+      "balsámico",
+      "floral"
+    ],
+    "familias": [
+      "oriental",
+      "ambar",
+      "floral",
+      "resinoso"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Oriental italiano con una salida sorprendentemente fresca de menta y grosella. Las flores especiadas llevan a un fondo de mirra, ámbar y vainilla, cálido y algo polvoriento. Acogedor y con sabor clásico.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Laura-Biagiotti/Roma-628.html",
+      "https://www.parfumo.com/Perfumes/Laura_Biagiotti/Roma",
+      "https://basenotes.com/fragrances/roma-by-laura-biagiotti.10212092"
+    ]
+  },
+  {
+    "nombre": "Roma Uomo",
+    "marca": "Laura Biagiotti",
+    "concentracion": "EDT",
+    "anio": 1992,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Bergamota",
+        "Albahaca",
+        "Laurel"
+      ],
+      "corazon": [
+        "Heliotropo",
+        "Jazmín",
+        "Geranio",
+        "Abeto balsámico",
+        "Bayas de enebro"
+      ],
+      "fondo": [
+        "Benjuí",
+        "Sándalo",
+        "Cedro",
+        "Pachulí",
+        "Ámbar",
+        "Almizcle",
+        "Massoia",
+        "Musgo de roble"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "aromático",
+      "cremoso"
+    ],
+    "familias": [
+      "amaderado",
+      "aromatico",
+      "ambar",
+      "dulce"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Masculino de Annick Menardo que une hierbas mediterráneas y maderas cremosas. El laurel y la albahaca refrescan la salida, y el benjuí con la massoia deja un fondo suave, casi lechoso. Cálido sin resultar pesado.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Laura-Biagiotti/Roma-Uomo-629.html",
+      "https://www.parfumo.com/Perfumes/Laura_Biagiotti/Roma_Uomo_Eau_de_Toilette",
+      "https://basenotes.com/fragrances/roma-uomo-by-laura-biagiotti.26121377"
+    ]
+  },
+  {
+    "nombre": "Cheap & Chic",
+    "marca": "Moschino",
+    "concentracion": "EDT",
+    "anio": 1995,
+    "notas": {
+      "salida": [
+        "Yuzu",
+        "Bergamota",
+        "Petit grain",
+        "Palo de rosa"
+      ],
+      "corazon": [
+        "Ciclamen",
+        "Rosa",
+        "Violeta",
+        "Peonía",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ámbar gris",
+        "Vetiver",
+        "Sándalo",
+        "Haba tonka",
+        "Vainilla",
+        "Iris",
+        "Orquídea"
+      ]
+    },
+    "acordes": [
+      "floral",
+      "cítrico",
+      "atalcado"
+    ],
+    "familias": [
+      "floral",
+      "citrico",
+      "almizclado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Floral risueño con salida de yuzu y petit grain. La peonía, la violeta y la rosa forman un ramo ligero que se apoya en sándalo, vainilla y almizcle. Alegre y fácil de llevar, como su frasco de dibujos animados.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Moschino/Cheap-Chic-727.html",
+      "https://www.parfumo.com/Perfumes/Moschino/Cheap_and_Chic",
+      "https://basenotes.com/fragrances/cheap-and-chic-by-moschino.10212484"
+    ]
+  },
+  {
+    "nombre": "Pour Homme",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDT",
+    "anio": 1994,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Limón",
+        "Bergamota",
+        "Salvia esclarea",
+        "Estragón",
+        "Neroli",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Pimienta",
+        "Canela",
+        "Cilantro",
+        "Geranio",
+        "Violeta",
+        "Jazmín",
+        "Rosa"
+      ],
+      "fondo": [
+        "Tabaco",
+        "Haba tonka",
+        "Sándalo",
+        "Almizcle",
+        "Cedro",
+        "Ámbar",
+        "Cumarina",
+        "Iris"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "cítrico",
+      "tabaco"
+    ],
+    "familias": [
+      "aromatico",
+      "fougere",
+      "tabaco",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Aromático italiano de lavanda, salvia y cítricos con un corazón especiado. El tabaco y la tonka del fondo lo vuelven seco y cálido a la vez. Un clásico de los noventa, elegante en cualquier contexto.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Dolce-Gabbana/Dolce-Gabbana-pour-Homme-1994-483.html",
+      "https://basenotes.com/fragrances/dolce-gabbana-pour-homme-by-dolce-gabbana.26120463",
+      "https://www.parfumo.com/Perfumes/Dolce_Gabbana/Dolce__Gabbana_pour_Homme_1994_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Velvet Desert Oud",
+    "marca": "Dolce&Gabbana",
+    "concentracion": "EDP",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Tabaco",
+        "Incienso"
+      ],
+      "corazon": [
+        "Azafrán",
+        "Ámbar",
+        "Cuero"
+      ],
+      "fondo": [
+        "Oud",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "oud",
+      "ahumado",
+      "cuero"
+    ],
+    "familias": [
+      "amaderado",
+      "cuero",
+      "tabaco",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Oud ahumado y seco de la colección Velvet, inspirado en Oriente Medio. El incienso y el tabaco envuelven un corazón de azafrán y cuero, con el oud sostenido por almizcle. Intenso y ceremonial.",
+    "fuentes": [
+      "https://www.lookfantastic.com/p/dolce-gabbana-velvet-desert-oud-eau-de-parfum-100ml/15271494",
+      "https://www.sephora.com/product/velvet-desert-oud-edp-P517238",
+      "https://www.fragrantica.com/perfume/Dolce-Gabbana/Velvet-Desert-Oud-18165.html"
+    ]
+  },
+  {
+    "nombre": "1881 pour Homme",
+    "marca": "Cerruti",
+    "concentracion": "EDT",
+    "anio": 1990,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón",
+        "Clavo",
+        "Albahaca",
+        "Estragón",
+        "Ciprés",
+        "Romero",
+        "Lavanda",
+        "Bayas de enebro"
+      ],
+      "corazon": [
+        "Ylang-ylang",
+        "Rosa",
+        "Grosella negra"
+      ],
+      "fondo": [
+        "Sándalo",
+        "Almizcle",
+        "Abeto balsámico",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "amaderado",
+      "verde"
+    ],
+    "familias": [
+      "aromatico",
+      "amaderado",
+      "verde",
+      "fougere"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Aromático de hierbas y coníferas que recuerda a un paseo entre cipreses. La lavanda y el enebro abren limpios, un toque floral los redondea y el fondo queda en sándalo y abeto. Correcto, sobrio y muy de camisa blanca.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/1881-pour-homme-by-cerruti.26120019",
+      "https://www.fragrantica.com/perfume/Cerruti/1881-Men-329.html",
+      "https://www.parfumo.com/Perfumes/Cerruti/1881_pour_Homme_1990_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Pour Homme",
+    "marca": "Lapidus",
+    "concentracion": "EDT",
+    "anio": 1987,
+    "notas": {
+      "salida": [
+        "Piña",
+        "Lavanda",
+        "Artemisa",
+        "Enebro",
+        "Albahaca",
+        "Limón",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Miel",
+        "Incienso",
+        "Pino",
+        "Rosa",
+        "Palo de rosa",
+        "Jazmín",
+        "Alcaravea",
+        "Iris",
+        "Lirio de los valles",
+        "Petit grain"
+      ],
+      "fondo": [
+        "Tabaco",
+        "Pachulí",
+        "Musgo de roble",
+        "Almizcle",
+        "Ámbar",
+        "Sándalo",
+        "Haba tonka",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "miel",
+      "afrutado",
+      "amaderado"
+    ],
+    "familias": [
+      "especiado",
+      "amaderado",
+      "tabaco",
+      "afrutado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Potencia ochentera de piña y miel sobre tabaco, incienso y musgo. Mezcla lo dulce y lo resinoso sin ninguna timidez y dura muchísimo. Para quien disfruta de los masculinos de la vieja escuela.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Ted-Lapidus/Lapidus-Pour-Homme-5943.html",
+      "https://basenotes.com/fragrances/lapidus-pour-homme-by-ted-lapidus.26120959",
+      "https://www.parfumo.com/Perfumes/Ted_Lapidus/Lapidus_pour_Homme_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Visit",
+    "marca": "Azzaro",
+    "concentracion": "EDT",
+    "anio": 2003,
+    "notas": {
+      "salida": [
+        "Nuez moscada",
+        "Pimienta rosa",
+        "Cardamomo",
+        "Jengibre",
+        "Bergamota"
+      ],
+      "corazon": [
+        "Incienso",
+        "Cedro",
+        "Madera de gaiac",
+        "Labdanum"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Ámbar gris"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "amaderado",
+      "incienso"
+    ],
+    "familias": [
+      "amaderado",
+      "especiado",
+      "resinoso",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Amaderado especiado de Annick Menardo, seco y moderno. Cardamomo y nuez moscada dan entrada a un corazón de cedro, gaiac e incienso, con un final de almizcle limpio. Sobrio y muy cómodo en otoño.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Azzaro/Visit-For-Men-598.html",
+      "https://basenotes.com/fragrances/visit-by-azzaro.26121334",
+      "https://www.parfumo.com/Perfumes/Azzaro/Visit_for_Men_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Zino",
+    "marca": "Davidoff",
+    "concentracion": "EDT",
+    "anio": 1986,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Salvia esclarea",
+        "Lavanda",
+        "Palo de rosa"
+      ],
+      "corazon": [
+        "Rosa",
+        "Geranio",
+        "Jazmín",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Sándalo",
+        "Cedro",
+        "Vainilla",
+        "Ámbar",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "aromático",
+      "pachulí"
+    ],
+    "familias": [
+      "amaderado",
+      "oriental",
+      "aromatico",
+      "calido-especiado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Lavanda y palo de rosa sobre un pachulí oscuro y aterciopelado. Las rosas del corazón lo vuelven sensual y el sándalo con vainilla lo redondea. Un masculino de club de fumadores, reposado y nocturno.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Davidoff/Zino-Davidoff-590.html",
+      "https://basenotes.com/fragrances/zino-davidoff-by-davidoff.26121734",
+      "https://www.parfumo.com/Perfumes/Davidoff/Zino_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Wish",
+    "marca": "Chopard",
+    "concentracion": "EDP",
+    "anio": 1997,
+    "notas": {
+      "salida": [
+        "Grosella negra",
+        "Yuzu",
+        "Kiwi",
+        "Pera"
+      ],
+      "corazon": [
+        "Pachulí",
+        "Magnolia",
+        "Jazmín",
+        "Osmanthus"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Caramelo",
+        "Haba tonka",
+        "Ámbar",
+        "Incienso"
+      ]
+    },
+    "acordes": [
+      "dulce",
+      "afrutado",
+      "ambarado"
+    ],
+    "familias": [
+      "gourmand",
+      "dulce",
+      "oriental",
+      "afrutado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Goloso oriental en un frasco con forma de diamante. Las frutas de la salida se funden con flores suaves y acaban en caramelo, vainilla y tonka, con un hilo de incienso. Dulce, envolvente y con vocación de noche.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chopard/Wish_Eau_de_Parfum",
+      "https://basenotes.com/fragrances/wish-by-chopard.10210697",
+      "https://www.fragrantica.com/perfume/Chopard/Wish-353.html"
+    ]
+  },
+  {
+    "nombre": "Casmir",
+    "marca": "Chopard",
+    "concentracion": "EDP",
+    "anio": 1991,
+    "notas": {
+      "salida": [
+        "Coco",
+        "Melocotón",
+        "Bergamota",
+        "Mango"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Geranio",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Sándalo",
+        "Almizcle",
+        "Pachulí",
+        "Castóreo"
+      ]
+    },
+    "acordes": [
+      "vainilla",
+      "afrutado",
+      "ambarado"
+    ],
+    "familias": [
+      "oriental",
+      "dulce",
+      "afrutado",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Oriental de fruta madura y vainilla, con mango, melocotón y coco en la salida. El jazmín pasa rápido y el protagonismo es de un fondo ambarado y cremoso. Muy cálido, ideal para el frío.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Chopard/Camir_Eau_de_Parfum",
+      "https://basenotes.com/fragrances/casmir-by-chopard.10210696",
+      "https://www.fragrantica.com/perfume/Chopard/Casmir-348.html"
+    ]
+  },
+  {
+    "nombre": "Hypnôse",
+    "marca": "Lancôme",
+    "concentracion": "EDP",
+    "anio": 2005,
+    "notas": {
+      "salida": [
+        "Pasiflora"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Gardenia"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "vainilla",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "oriental",
+      "dulce",
+      "floral",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Vainilla elegante contrastada con la sequedad del vetiver. La pasiflora y las flores blancas aportan luz a una composición corta y muy reconocible. Dulce sin empalagar, buena para el día y para salir.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Lancome/Hypnose-170.html",
+      "https://www.parfumo.com/Perfumes/Lancome/Hypnse",
+      "https://basenotes.com/fragrances/hypnose-by-lancome.26125293"
+    ]
+  },
+  {
+    "nombre": "Cologne",
+    "marca": "Mugler",
+    "concentracion": "EDT",
+    "anio": 2001,
+    "notas": {
+      "salida": [
+        "Neroli",
+        "Bergamota",
+        "Petit grain"
+      ],
+      "corazon": [
+        "Azahar"
+      ],
+      "fondo": [
+        "Almizcle blanco"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "jabonoso",
+      "almizclado"
+    ],
+    "familias": [
+      "citrico",
+      "fresco",
+      "almizclado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "La colonia de toda la vida llevada a clave futurista. Neroli, petit grain y azahar huelen a jabón recién abierto, con un almizcle blanco que alarga la sensación de limpio. Sencilla y muy refrescante.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Mugler/Mugler-Cologne-708.html",
+      "https://www.parfumo.com/Perfumes/mugler/Mugler_Cologne",
+      "https://basenotes.com/fragrances/mugler-cologne-by-thierry-mugler.26120382",
+      "https://inter.mugler.com/fr_BE/parfum/exclusivites/mugler-cologne/mugler-cologne-eau-de-toilette/M020604028.html"
+    ]
+  },
+  {
+    "nombre": "Fusion d'Issey",
+    "marca": "Issey Miyake",
+    "concentracion": "EDT",
+    "anio": 2020,
+    "notas": {
+      "salida": [
+        "Agua de coco",
+        "Higo",
+        "Limón"
+      ],
+      "corazon": [
+        "Romero",
+        "Cardamomo",
+        "Geranio",
+        "Sándalo"
+      ],
+      "fondo": [
+        "Ambroxán",
+        "Pachulí",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "fresco",
+      "lácteo",
+      "aromático"
+    ],
+    "familias": [
+      "fresco",
+      "aromatico",
+      "amaderado",
+      "mineral"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Fresco poco habitual de Nathalie Lorson, con coco e higo en lugar de los cítricos de siempre. Romero y cardamomo le dan nervio y el ambroxán deja una estela mineral. Veraniego y desenfadado.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Issey-Miyake/Fusion-d-Issey-61866.html",
+      "https://www.fragrantica.com/news/Issey-Miyake-Fusion-d-Issey-13809.html",
+      "https://www.parfumo.com/Perfumes/Issey_Miyake/fusion-d-issey"
+    ]
+  },
+  {
+    "nombre": "Jungle L'Éléphant",
+    "marca": "Kenzo",
+    "concentracion": "EDP",
+    "anio": 1996,
+    "notas": {
+      "salida": [
+        "Clavo",
+        "Comino",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Cardamomo",
+        "Alcaravea",
+        "Regaliz",
+        "Mango",
+        "Ylang-ylang",
+        "Heliotropo",
+        "Gardenia"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Ámbar",
+        "Pachulí"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "dulce",
+      "ambarado"
+    ],
+    "familias": [
+      "calido-especiado",
+      "oriental",
+      "dulce",
+      "ambar"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "NOCHE"
+    ],
+    "resumen": "Bazar de especias en toda regla: clavo, comino y cardamomo con regaliz y mango maduro. La vainilla y el pachulí le dan un fondo espeso y adictivo. Excesivo en el mejor sentido, para días de frío.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Kenzo/Kenzo-Jungle-L-Elephant-70.html",
+      "https://basenotes.com/fragrances/jungle-lelephant-by-kenzo.10211953",
+      "https://www.parfumo.com/Perfumes/Kenzo/Kenzo_Jungle_Jungle_L_Elephant"
+    ]
+  },
+  {
+    "nombre": "Boss Number One",
+    "marca": "Hugo Boss",
+    "concentracion": "EDT",
+    "anio": 1985,
+    "notas": {
+      "salida": [
+        "Artemisa",
+        "Enebro",
+        "Alcaravea",
+        "Bergamota",
+        "Limón",
+        "Albahaca",
+        "Manzana",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Miel",
+        "Lavanda",
+        "Rosa",
+        "Salvia",
+        "Jazmín",
+        "Geranio",
+        "Iris",
+        "Lirio de los valles"
+      ],
+      "fondo": [
+        "Tabaco",
+        "Musgo de roble",
+        "Pachulí",
+        "Sándalo",
+        "Almizcle",
+        "Ámbar",
+        "Canela",
+        "Cedro"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "miel",
+      "tabaco"
+    ],
+    "familias": [
+      "aromatico",
+      "tabaco",
+      "fougere",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "El primer perfume de la casa, un aromático de traje y corbata. Hierbas y manzana abren sobre un corazón de miel y lavanda, con tabaco y musgo al fondo. Maduro, cálido y muy de los ochenta.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Hugo-Boss/Boss-Number-One-6278.html",
+      "https://www.parfumo.com/Perfumes/Hugo_Boss/Boss_Number_One_Eau_de_Toilette",
+      "https://basenotes.com/fragrances/boss-number-one-by-hugo-boss.26120241"
+    ]
+  },
+  {
+    "nombre": "Hugo Red",
+    "marca": "Hugo Boss",
+    "concentracion": "EDT",
+    "anio": 2013,
+    "notas": {
+      "salida": [
+        "Notas metálicas",
+        "Pomelo",
+        "Pimienta rosa",
+        "Gálbano"
+      ],
+      "corazon": [
+        "Ruibarbo",
+        "Piña",
+        "Cedro"
+      ],
+      "fondo": [
+        "Haba tonka",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "metálico",
+      "afrutado",
+      "cálido"
+    ],
+    "familias": [
+      "afrutado",
+      "fresco-especiado",
+      "ambar",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Juego de frío y calor: pomelo metálico contra ámbar y tonka. El ruibarbo y la piña le dan un punto ácido y sintético muy llamativo. Juvenil y pensado para salir.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Hugo-Boss/Hugo-Red-17157.html",
+      "https://basenotes.com/fragrances/hugo-red-by-hugo-boss.26137765",
+      "https://www.parfumo.com/Perfumes/Hugo_Boss/Hugo_Red_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Boss Orange Man",
+    "marca": "Hugo Boss",
+    "concentracion": "EDT",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Manzana",
+        "Cilantro"
+      ],
+      "corazon": [
+        "Incienso",
+        "Pimienta de Sichuan"
+      ],
+      "fondo": [
+        "Vainilla",
+        "Notas amaderadas"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "vainilla",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "dulce",
+      "amaderado",
+      "calido-especiado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Manzana roja y vainilla en un registro informal y simpático. Un toque de incienso y pimienta evita que se quede en golosina, y la madera del fondo lo asienta. Cómodo para el día a día.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Hugo-Boss/Boss-Orange-for-Men-11070.html",
+      "https://www.parfumo.com/Perfumes/Hugo_Boss/boss-man-boss-orange-man-eau-de-toilette",
+      "https://basenotes.com/fragrances/boss-orange-man-by-hugo-boss.26132187"
+    ]
+  },
+  {
+    "nombre": "Touch for Men",
+    "marca": "Burberry",
+    "concentracion": "EDT",
+    "anio": 2000,
+    "notas": {
+      "salida": [
+        "Hoja de violeta",
+        "Artemisa",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Pimienta blanca",
+        "Cedro",
+        "Nuez moscada"
+      ],
+      "fondo": [
+        "Almizcle blanco",
+        "Haba tonka",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "violeta",
+      "almizclado",
+      "amaderado"
+    ],
+    "familias": [
+      "amaderado",
+      "almizclado",
+      "especiado",
+      "atalcado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Violeta y pimienta blanca sobre un almizcle suave como un jersey de lana fina. El cedro y la nuez moscada le dan estructura sin endurecerlo. Tranquilo, limpio y muy ponible en la oficina.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Burberry/Touch-for-Men-815.html",
+      "https://www.parfumo.com/Perfumes/Burberry/Touch_for_Men_Eau_de_Toilette",
+      "https://basenotes.com/fragrances/touch-for-men-by-burberry.26121597"
+    ]
+  },
+  {
+    "nombre": "Brit for Him",
+    "marca": "Burberry",
+    "concentracion": "EDT",
+    "anio": 2004,
+    "notas": {
+      "salida": [
+        "Mandarina",
+        "Jengibre",
+        "Bergamota",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Rosa",
+        "Cedro",
+        "Nuez moscada"
+      ],
+      "fondo": [
+        "Maderas",
+        "Almizcle",
+        "Haba tonka"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "atalcado",
+      "amaderado"
+    ],
+    "familias": [
+      "especiado",
+      "amaderado",
+      "atalcado",
+      "oriental"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Jengibre y cardamomo con una rosa silvestre poco común en un masculino. El secado es atalcado y dulce por la tonka y las maderas. Abrigado y clásico, funciona mejor con fresco.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/burberry-brit-for-men-by-burberry.26121947",
+      "https://www.parfumo.com/Perfumes/Burberry/brit-for-him-eau-de-toilette",
+      "https://www.fragrantica.com/perfume/Burberry/Burberry-Brit-for-Men-1115.html"
+    ]
+  },
+  {
+    "nombre": "Wood for Him",
+    "marca": "Dsquared2",
+    "concentracion": "EDT",
+    "anio": 2018,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón",
+        "Mandarina"
+      ],
+      "corazon": [
+        "Hoja de violeta",
+        "Jengibre",
+        "Cardamomo"
+      ],
+      "fondo": [
+        "Maderas blancas",
+        "Vetiver",
+        "Ambroxán"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "cítrico",
+      "especiado"
+    ],
+    "familias": [
+      "amaderado",
+      "citrico",
+      "fresco-especiado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Madera clara y cítricos en una fórmula moderna y directa. La hoja de violeta y el jengibre refrescan el corazón, y el ambroxán le da duración. Versátil y sin complicaciones.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/DSQUARED2/Wood-for-Him-51413.html",
+      "https://www.parfumo.com/Perfumes/Dsquared/Wood_for_Him",
+      "https://basenotes.com/fragrances/wood-pour-homme-by-dsquared2.26157360"
+    ]
+  },
+  {
+    "nombre": "Red Wood",
+    "marca": "Dsquared2",
+    "concentracion": "EDT",
+    "anio": 2019,
+    "notas": {
+      "salida": [
+        "Arándano rojo",
+        "Pimienta rosa"
+      ],
+      "corazon": [
+        "Lichi",
+        "Rosa",
+        "Magnolia"
+      ],
+      "fondo": [
+        "Amberwood",
+        "Cedro",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "floral",
+      "amaderado"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "amaderado",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Frutos rojos y pimienta rosa con una rosa jugosa de lichi. La madera aparece solo como un fondo ligero de cedro y almizcle. Femenino, alegre y fácil para el buen tiempo.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/DSQUARED2/Red-Wood-58067.html",
+      "https://basenotes.com/fragrances/red-wood-by-dsquared2.26160001",
+      "https://www.parfumo.com/Perfumes/Dsquared/red-wood"
+    ]
+  },
+  {
+    "nombre": "He Wood",
+    "marca": "Dsquared2",
+    "concentracion": "EDT",
+    "anio": 2007,
+    "notas": {
+      "salida": [
+        "Violeta",
+        "Hoja de violeta"
+      ],
+      "corazon": [
+        "Cedro",
+        "Vetiver"
+      ],
+      "fondo": [
+        "Abeto",
+        "Almizcle",
+        "Ámbar"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "violeta",
+      "verde"
+    ],
+    "familias": [
+      "amaderado",
+      "verde",
+      "aromatico",
+      "almizclado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Bosque húmedo visto a través de la violeta. El cedro y el vetiver quedan suaves y transparentes, con abeto y almizcle al final. Una madera delicada, distinta de los masculinos más secos.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/DSQUARED2/He-Wood-1936.html",
+      "https://www.parfumo.com/Perfumes/Dsquared/He_Wood",
+      "https://basenotes.com/fragrances/he-wood-by-dsquared2.26128553"
+    ]
+  },
+  {
+    "nombre": "Emporio Armani Diamonds for Men",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDT",
+    "anio": 2008,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Limón",
+        "Pimienta de Sichuan"
+      ],
+      "corazon": [
+        "Cacao",
+        "Cedro"
+      ],
+      "fondo": [
+        "Madera de gaiac",
+        "Ambroxán",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "amaderado",
+      "cacao",
+      "especiado"
+    ],
+    "familias": [
+      "amaderado",
+      "fresco-especiado",
+      "gourmand",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Bergamota y pimienta de Sichuan con un corazón de cacao seco. El gaiac y el vetiver evitan el exceso de dulce y le dan un cierre limpio. Urbano y equilibrado.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani/Diamonds_for_Men_Eau_de_Toilette",
+      "https://basenotes.com/fragrances/emporio-armani-diamonds-for-men-by-giorgio-armani.26129210",
+      "https://www.fragrantica.com/perfume/Giorgio-Armani/Emporio-Armani-Diamonds-for-Men-3793.html"
+    ]
+  },
+  {
+    "nombre": "Emporio Armani He",
+    "marca": "Giorgio Armani",
+    "concentracion": "EDT",
+    "anio": 1998,
+    "notas": {
+      "salida": [
+        "Yuzu",
+        "Salvia",
+        "Cardamomo"
+      ],
+      "corazon": [
+        "Vetiver"
+      ],
+      "fondo": [
+        "Cedro",
+        "Madera de gaiac",
+        "Sándalo",
+        "Almizcle"
+      ]
+    },
+    "acordes": [
+      "almizclado",
+      "amaderado",
+      "fresco"
+    ],
+    "familias": [
+      "almizclado",
+      "amaderado",
+      "fresco-especiado",
+      "aromatico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Minimalista de los noventa, también conocido como Lui o Il. El yuzu y la salvia abren frescos y enseguida queda un almizcle suave con maderas claras. Discreto, pegado a la piel y muy cómodo.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/emporio-armani-he-by-giorgio-armani.26120560",
+      "https://www.parfumo.com/Perfumes/Giorgio_Armani/Emporio_Armani__luiilheel__",
+      "https://harrods.com/en-gb/p/armani-he-eau-de-toilette-100ml-000000000006745330"
+    ]
+  },
+  {
+    "nombre": "Red",
+    "marca": "Lacoste",
+    "concentracion": "EDT",
+    "anio": 2004,
+    "notas": {
+      "salida": [
+        "Manzana",
+        "Cedro"
+      ],
+      "corazon": [
+        "Pino",
+        "Jazmín"
+      ],
+      "fondo": [
+        "Pachulí",
+        "Vetiver"
+      ]
+    },
+    "acordes": [
+      "afrutado",
+      "amaderado",
+      "aromático"
+    ],
+    "familias": [
+      "afrutado",
+      "amaderado",
+      "aromatico",
+      "fougere"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Manzana verde crujiente con un corazón de pino y madera. El pachulí y el vetiver dejan un fondo seco que le da más empaque del que parece. Deportivo e informal.",
+    "fuentes": [
+      "https://www.theperfumeshop.com/lacoste/red/eau-de-toilette-spray/p/75400EDTJU",
+      "https://www.fragrantica.com/perfume/Lacoste-Fragrances/Red-3189.html",
+      "https://www.parfumo.com/Parfums/Lacoste/Lacoste_Red_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Booster",
+    "marca": "Lacoste",
+    "concentracion": "EDT",
+    "anio": 1996,
+    "notas": {
+      "salida": [
+        "Menta",
+        "Eucalipto",
+        "Pomelo",
+        "Naranja"
+      ],
+      "corazon": [
+        "Albahaca",
+        "Lavanda",
+        "Gálbano",
+        "Chile",
+        "Nuez moscada"
+      ],
+      "fondo": [
+        "Vetiver",
+        "Cedro",
+        "Sándalo"
+      ]
+    },
+    "acordes": [
+      "mentolado",
+      "aromático",
+      "especiado"
+    ],
+    "familias": [
+      "aromatico",
+      "fresco-especiado",
+      "amaderado",
+      "fresco"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Golpe de menta y eucalipto que recuerda a un linimento deportivo. La lavanda y las especias sostienen el frescor y el vetiver lo seca. Vigorizante, perfecto después de la ducha.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Lacoste-Fragrances/Booster-676.html",
+      "https://www.parfumo.com/Perfumes/Lacoste/Booster_Eau_de_Toilette",
+      "https://basenotes.com/fragrances/booster-by-lacoste.26120238"
+    ]
+  },
+  {
+    "nombre": "L.12.12 Rouge",
+    "marca": "Lacoste",
+    "concentracion": "EDT",
+    "anio": 2012,
+    "notas": {
+      "salida": [
+        "Cardamomo",
+        "Pimienta negra",
+        "Jengibre"
+      ],
+      "corazon": [
+        "Mango",
+        "Rooibos"
+      ],
+      "fondo": [
+        "Acacia",
+        "Benjuí"
+      ]
+    },
+    "acordes": [
+      "especiado",
+      "afrutado",
+      "cálido"
+    ],
+    "familias": [
+      "calido-especiado",
+      "afrutado",
+      "amaderado",
+      "dulce"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "El polo rojo de la serie, con jengibre y cardamomo por delante. El té rooibos y el mango le dan un calor afrutado que termina en benjuí. Enérgico y algo más cálido que sus hermanos.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Lacoste/L_12_12_Rouge",
+      "https://www.fragrantica.com/perfume/Lacoste-Fragrances/Eau-de-Lacoste-L-12-12-Rouge-14183.html",
+      "https://www.fragrantica.com/news/Lacoste-L-12-12-Red-Rouge-2784.html",
+      "https://basenotes.com/fragrances/l-12-12-rouge-red-by-lacoste.26133544"
+    ]
+  },
+  {
+    "nombre": "Touch of Pink",
+    "marca": "Lacoste",
+    "concentracion": "EDT",
+    "anio": 2004,
+    "notas": {
+      "salida": [
+        "Naranja sanguina",
+        "Cardamomo",
+        "Cilantro"
+      ],
+      "corazon": [
+        "Jazmín",
+        "Hoja de violeta",
+        "Semilla de zanahoria"
+      ],
+      "fondo": [
+        "Almizcle",
+        "Sándalo",
+        "Vainilla"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "afrutado",
+      "dulce"
+    ],
+    "familias": [
+      "afrutado",
+      "floral",
+      "dulce",
+      "citrico"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Naranja sanguina chispeante con un corazón de jazmín y violeta. El fondo de vainilla y almizcle lo deja dulce y ligero, sin complicaciones. Juvenil, optimista y muy de los dos mil.",
+    "fuentes": [
+      "https://www.parfumo.com/Perfumes/Lacoste/touch-of-pink-eau-de-toilette",
+      "https://www.fragrantica.com/perfume/Lacoste-Fragrances/Touch-of-Pink-673.html",
+      "https://basenotes.com/fragrances/touch-of-pink-by-lacoste.26123530"
+    ]
+  },
+  {
+    "nombre": "To Be",
+    "marca": "Police",
+    "concentracion": "EDT",
+    "anio": 2011,
+    "notas": {
+      "salida": [
+        "Pomelo",
+        "Pimienta negra"
+      ],
+      "corazon": [
+        "Hoja de violeta"
+      ],
+      "fondo": [
+        "Cedro",
+        "Pachulí",
+        "Ámbar blanco"
+      ]
+    },
+    "acordes": [
+      "cítrico",
+      "especiado",
+      "amaderado"
+    ],
+    "familias": [
+      "fresco-especiado",
+      "citrico",
+      "amaderado",
+      "ambar"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "OTONO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Pomelo y pimienta en el conocido frasco de calavera. La hoja de violeta le da un matiz verde y el fondo de cedro y ámbar lo calienta. Directo, juvenil y asequible.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Police/To-Be-12657.html",
+      "https://www.fragrantica.com/news/Police-To-Be-2301.html",
+      "https://www.parfumo.com/Perfumes/Police/To_Be_Eau_de_Toilette"
+    ]
+  },
+  {
+    "nombre": "Agua Brava",
+    "marca": "Puig",
+    "concentracion": "EDC",
+    "anio": 1968,
+    "notas": {
+      "salida": [
+        "Lavanda",
+        "Salvia",
+        "Limón",
+        "Bergamota",
+        "Enebro"
+      ],
+      "corazon": [
+        "Laurel",
+        "Pino",
+        "Clavel"
+      ],
+      "fondo": [
+        "Musgo de roble",
+        "Sándalo",
+        "Almizcle",
+        "Pachulí",
+        "Vetiver",
+        "Cuero"
+      ]
+    },
+    "acordes": [
+      "aromático",
+      "pino",
+      "musgo"
+    ],
+    "familias": [
+      "aromatico",
+      "chipre",
+      "verde",
+      "amaderado"
+    ],
+    "estaciones": [
+      "PRIMAVERA",
+      "VERANO"
+    ],
+    "momentos": [
+      "DIA"
+    ],
+    "resumen": "Colonia masculina española de siempre, con pino y laurel mediterráneos. La lavanda y el limón refrescan la salida y el musgo con cuero le da un final seco. Huele a monte junto al mar y a barbería.",
+    "fuentes": [
+      "https://www.fragrantica.com/perfume/Antonio-Puig/Agua-Brava-12673.html",
+      "https://www.parfumo.com/Perfumes/Puig/agua-brava-1968-eau-de-cologne",
+      "https://basenotes.com/fragrances/agua-brava-by-antonio-puig.26120066"
+    ]
+  },
+  {
+    "nombre": "Quorum",
+    "marca": "Puig",
+    "concentracion": "EDT",
+    "anio": 1982,
+    "notas": {
+      "salida": [
+        "Bergamota",
+        "Artemisa",
+        "Comino",
+        "Limón",
+        "Pomelo"
+      ],
+      "corazon": [
+        "Pachulí",
+        "Jazmín",
+        "Pino",
+        "Sándalo",
+        "Ciclamen",
+        "Clavel"
+      ],
+      "fondo": [
+        "Cuero",
+        "Tabaco",
+        "Musgo",
+        "Ámbar",
+        "Olíbano"
+      ]
+    },
+    "acordes": [
+      "cuero",
+      "tabaco",
+      "aromático"
+    ],
+    "familias": [
+      "cuero",
+      "aromatico",
+      "tabaco",
+      "amaderado"
+    ],
+    "estaciones": [
+      "OTONO",
+      "INVIERNO"
+    ],
+    "momentos": [
+      "DIA",
+      "NOCHE"
+    ],
+    "resumen": "Cuero y tabaco con hierbas amargas, un icono de los ochenta españoles. El pino y el pachulí oscurecen el corazón y el musgo remata un fondo terroso. Recio, seco y con mucha personalidad.",
+    "fuentes": [
+      "https://basenotes.com/fragrances/quorum-by-antonio-puig.26121340",
+      "https://www.parfumo.com/Perfumes/Puig/Quorum_Eau_de_Toilette",
+      "https://www.fragrantica.com/perfume/Antonio-Puig/Quorum-3825.html"
+    ]
+  }
+]

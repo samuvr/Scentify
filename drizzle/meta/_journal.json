@@ -316,6 +316,41 @@
       "when": 1798121189482,
       "tag": "0044_canal_push_app",
       "breakpoints": true
+    },
+    {
+      "idx": 45,
+      "version": "7",
+      "when": 1798122636653,
+      "tag": "0045_catalogo_lote_021",
+      "breakpoints": true
+    },
+    {
+      "idx": 46,
+      "version": "7",
+      "when": 1798122637874,
+      "tag": "0046_catalogo_lote_022",
+      "breakpoints": true
+    },
+    {
+      "idx": 47,
+      "version": "7",
+      "when": 1798122639027,
+      "tag": "0047_catalogo_lote_023",
+      "breakpoints": true
+    },
+    {
+      "idx": 48,
+      "version": "7",
+      "when": 1798122640193,
+      "tag": "0048_catalogo_lote_024",
+      "breakpoints": true
+    },
+    {
+      "idx": 49,
+      "version": "7",
+      "when": 1798122641412,
+      "tag": "0049_catalogo_lote_025",
+      "breakpoints": true
     }
   ]
 }
