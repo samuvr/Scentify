@@ -1,4 +1,4 @@
--- Catalogo precargado: lote-025 (43 fichas).
+-- Catalogo precargado: lote-025 (42 fichas).
 -- Generado con `npm run catalogo -- lote-025` a partir de datos/catalogo/lote-025.json.
 -- No editar a mano: se corrige el JSON y se vuelve a generar.
 DO $catalogo$
@@ -925,80 +925,6 @@ BEGIN
   "fuentes": [
    "https://www.fragrantica.com/perfume/Dolce-Gabbana/The-One-Gold-69001.html",
    "https://dolcegabbana.com/en-gb/beauty/perfumes-for-her/the-one/the-one-gold-eau-de-parfum-intense---VT00LWVT0009V000.htm"
-  ]
- },
- {
-  "nombre": "Polo 67",
-  "marca": "Ralph Lauren",
-  "clave": "polo 67 ralph lauren",
-  "concentracion": "EDT",
-  "anio": 2024,
-  "notas": [
-   {
-    "nombre": "Bergamota",
-    "normalizado": "bergamota",
-    "nivel": "SALIDA",
-    "orden": 0
-   },
-   {
-    "nombre": "Piña",
-    "normalizado": "pina",
-    "nivel": "SALIDA",
-    "orden": 1
-   },
-   {
-    "nombre": "Lavanda",
-    "normalizado": "lavanda",
-    "nivel": "SALIDA",
-    "orden": 2
-   },
-   {
-    "nombre": "Geranio",
-    "normalizado": "geranio",
-    "nivel": "CORAZON",
-    "orden": 3
-   },
-   {
-    "nombre": "Salvia esclarea",
-    "normalizado": "salvia esclarea",
-    "nivel": "CORAZON",
-    "orden": 4
-   },
-   {
-    "nombre": "Vetiver",
-    "normalizado": "vetiver",
-    "nivel": "FONDO",
-    "orden": 5
-   },
-   {
-    "nombre": "Sándalo",
-    "normalizado": "sandalo",
-    "nivel": "FONDO",
-    "orden": 6
-   },
-   {
-    "nombre": "Pachulí",
-    "normalizado": "pachuli",
-    "nivel": "FONDO",
-    "orden": 7
-   }
-  ],
-  "familias": [
-   "aromatico",
-   "fresco",
-   "amaderado"
-  ],
-  "estaciones": [
-   "PRIMAVERA",
-   "VERANO"
-  ],
-  "momentos": [
-   "DIA"
-  ],
-  "resumen": "Un Polo deportivo y actual, con piña y bergamota en la salida. La lavanda, el geranio y la salvia le dan un corazón aromático clásico y el vetiver lo mantiene seco. Muy fácil para el día a día.",
-  "fuentes": [
-   "https://corporate.ralphlauren.com/pr_240314_Polo67.html",
-   "https://www.ralphlauren.com/men-accessories-fragrance/polo-67-eau-de-toilette/100037847.html"
   ]
  },
  {

@@ -1,4 +1,4 @@
--- Catalogo precargado: lote-024 (41 fichas).
+-- Catalogo precargado: lote-024 (40 fichas).
 -- Generado con `npm run catalogo -- lote-024` a partir de datos/catalogo/lote-024.json.
 -- No editar a mano: se corrige el JSON y se vuelve a generar.
 DO $catalogo$
@@ -1133,70 +1133,6 @@ BEGIN
    "https://www.carolinaherrera.com/fr/en/p-fragrance/badboy-extreme",
    "https://johnlewis.com/carolina-herrera-bad-boy-eau-de-parfum-extreme/p110879269",
    "https://www.lookfantastic.com/p/carolina-herrera-bad-boy-extreme-eau-de-parfum-100ml/14887098"
-  ]
- },
- {
-  "nombre": "Very Good Girl Glam",
-  "marca": "Carolina Herrera",
-  "clave": "very good girl glam carolina herrera",
-  "concentracion": "EDP",
-  "anio": 2022,
-  "notas": [
-   {
-    "nombre": "Cereza negra",
-    "normalizado": "cereza negra",
-    "nivel": "SALIDA",
-    "orden": 0
-   },
-   {
-    "nombre": "Almendra amarga",
-    "normalizado": "almendra amarga",
-    "nivel": "SALIDA",
-    "orden": 1
-   },
-   {
-    "nombre": "Rosa",
-    "normalizado": "rosa",
-    "nivel": "CORAZON",
-    "orden": 2
-   },
-   {
-    "nombre": "Lirio",
-    "normalizado": "lirio",
-    "nivel": "CORAZON",
-    "orden": 3
-   },
-   {
-    "nombre": "Vainilla",
-    "normalizado": "vainilla",
-    "nivel": "FONDO",
-    "orden": 4
-   },
-   {
-    "nombre": "Vetiver",
-    "normalizado": "vetiver",
-    "nivel": "FONDO",
-    "orden": 5
-   }
-  ],
-  "familias": [
-   "afrutado",
-   "dulce",
-   "floral",
-   "gourmand"
-  ],
-  "estaciones": [
-   "OTONO",
-   "INVIERNO"
-  ],
-  "momentos": [
-   "NOCHE"
-  ],
-  "resumen": "Cereza negra y almendra amarga dan una salida licorosa y muy llamativa. La rosa la mantiene en terreno floral, y la vainilla se equilibra con un vetiver que le quita empalago. Sensual y pensada para arreglarse.",
-  "fuentes": [
-   "https://www.lookfantastic.com/p/carolina-herrera-very-good-girl-glam-eau-de-parfum-80ml/14242501",
-   "https://www.johnlewis.com/carolina-herrera-very-good-girl-glam-eau-de-parfum/p109248780",
-   "https://www.carolinaherrera.com/de/en/p-fragrance/very-good-girl-glam"
   ]
  },
  {

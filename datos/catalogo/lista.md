@@ -16,7 +16,9 @@ Tom Ford Ombré Leather EXTRAIT, Gianfranco Ferré Ferré, Benetton United Color
 of Benetton, Massimo Dutti Eau Fraîche, Carolina Herrera Good Girl EDT y
 Herrera Confidential Sublime Vanilla, Bvlgari Allegra Magnifying Vanilla,
 Victoria's Secret Bare Vanilla, y los de una sola molécula (Juliette Has a Gun
-Not a Perfume, Escentric Molecules Molecule 01 y 02).
+Not a Perfume, Escentric Molecules Molecule 01 y 02). Tampoco se cargan, porque
+ya están dados de alta a mano: Lacoste Touch of Pink, Carolina Herrera Very Good
+Girl Glam y Ralph Lauren Polo 67.
 
 ## Diseñador · masculino
 
@@ -1024,14 +1026,9 @@ Kilian | Vodka on the Rocks | EDP
 
 ## Segunda lista de árabes (sin investigar)
 
-Escrita de memoria: hay que comprobar que cada perfume existe, su concentración
-y que no esté ya dado de alta a mano en producción (a veces con otra marca,
-como «Lattafa Perfumes») antes de buscarlo.
+Escrita de memoria: hay que comprobar que cada perfume existe y su
+concentración. Ya está cruzada con las fichas dadas de alta a mano (24-12-2026).
 
-Lattafa | Yara Candy | EDP
-Lattafa | Yara Elixir | EDP
-Lattafa | Asad Bourbon | EDP
-Lattafa | Asad Elixir | EDP
 Lattafa | Badee Al Oud Honor & Glory | EDP
 Lattafa | Badee Al Oud Noble Blush | EDP
 Lattafa | Fakhar Platin | EDP
@@ -1064,13 +1061,11 @@ Lattafa | Eclaire Pistache | EDP
 Lattafa | Eclaire Banoffi | EDP
 Lattafa Pride | Shaheen Gold | EDP
 Lattafa Pride | Al Qiam Gold | EDP
-Lattafa Pride | Vintage Radio | EDP
 Lattafa Pride | Tharwah Gold | EDP
 Lattafa Pride | La Collection D'Antiquités 1910 | EDP
 Afnan | 9am | EDP
 Afnan | 9am pour Femme | EDP
 Afnan | 9pm pour Femme | EDP
-Afnan | 9pm Night Out | EXTRAIT
 Afnan | Supremacy Silver | EDP
 Afnan | Supremacy Noir | EDP
 Afnan | Supremacy Incense | EDP
@@ -1086,8 +1081,6 @@ Zimaya | Sharaf The Club | EDP
 Zimaya | Khafooq | EDP
 Zimaya | Hawwa Pink | EDP
 Rasasi | Hawas Elixir | EDP
-Rasasi | Hawas Black | EDP
-Rasasi | Hawas Tropical | EDP
 Rasasi | Hawas Fire | EDP
 Rasasi | Hawas Malibu | EDP
 Rasasi | Hawas for Her | EDP
@@ -1099,11 +1092,8 @@ Armaf | Club de Nuit Lionheart Man | EDP
 Armaf | Club de Nuit Bling | EDP
 Armaf | Club de Nuit Imperiale | EDP
 Armaf | Club de Nuit Oud | EXTRAIT
-Armaf | Odyssey Mandarin Sky | EDP
 Armaf | Odyssey Mega | EDP
-Armaf | Odyssey Aqua | EDP
 Armaf | Odyssey Candee | EDP
-Armaf | Odyssey Homme White Edition | EDP
 Armaf | Ventana | EDP
 Armaf | Hunter Intense | EDP
 Armaf | Tres Nuit | EDP
@@ -1130,23 +1120,19 @@ Maison Alhambra | Woody Oud | EDP
 Maison Alhambra | Yeah! Man | EDP
 Maison Alhambra | The Tux | EDP
 Maison Alhambra | Dark Door Intense | EDP
-Maison Alhambra | Delilah | EDP
 Maison Alhambra | Encode | EDP
 Maison Alhambra | Exclusif Rose | EDP
 Maison Alhambra | Amberley Ombre Blue | EDP
 Maison Alhambra | Toro pour Homme | EDP
 Maison Alhambra | Pink Shimmer Secret | EDP
 Maison Alhambra | Victorioso | EDP
-French Avenue | Spectre Ghost | EXTRAIT
 French Avenue | Spectre Wraith | EXTRAIT
 French Avenue | Royal Blend | EXTRAIT
-French Avenue | Vulcan Feu | EXTRAIT
 French Avenue | Vulcan Sable | EXTRAIT
 French Avenue | Vulcan Baie | EXTRAIT
 French Avenue | Azure Oasis | EXTRAIT
 French Avenue | Aether | EXTRAIT
 French Avenue | Frostbite | EXTRAIT
-French Avenue | Liquid Brun Limited Edition | EXTRAIT
 Fragrance World | Suits | EDP
 Fragrance World | Proud of You Absolute | EDP
 Fragrance World | Imperium | EDP
@@ -1175,7 +1161,6 @@ Swiss Arabian | Shaghaf Oud Ahmar | EDP
 Swiss Arabian | Casablanca | EDP
 Swiss Arabian | Layali | ACEITE
 Ajmal | Aristocrat | EDP
-Ajmal | Aurum | EDP
 Ajmal | Amber Wood Noir | EDP
 Ajmal | Wisal Dhahab | EDP
 Ajmal | Wisal | EDP
@@ -1198,7 +1183,5 @@ Anfar | Oud Bouquet | EDP
 Nusuk | Ana Al Awwal Red | EDP
 Emper | Stallion 53 | EDP
 Emper | Epic Adventure | EDP
-Rayhaan | Tropical Vibe | EDP
-Asdaaf | Ameerat Al Arab | EDP
 Asdaaf | Ameerat Al Arab Prive Rose | EDP
 Asdaaf | Shaghaf Oud | EDP

@@ -1,4 +1,4 @@
--- Catalogo precargado: lote-023 (42 fichas).
+-- Catalogo precargado: lote-023 (41 fichas).
 -- Generado con `npm run catalogo -- lote-023` a partir de datos/catalogo/lote-023.json.
 -- No editar a mano: se corrige el JSON y se vuelve a generar.
 DO $catalogo$
@@ -4035,88 +4035,6 @@ BEGIN
    "https://www.fragrantica.com/perfume/Lacoste-Fragrances/Eau-de-Lacoste-L-12-12-Rouge-14183.html",
    "https://www.fragrantica.com/news/Lacoste-L-12-12-Red-Rouge-2784.html",
    "https://basenotes.com/fragrances/l-12-12-rouge-red-by-lacoste.26133544"
-  ]
- },
- {
-  "nombre": "Touch of Pink",
-  "marca": "Lacoste",
-  "clave": "touch of pink lacoste",
-  "concentracion": "EDT",
-  "anio": 2004,
-  "notas": [
-   {
-    "nombre": "Naranja sanguina",
-    "normalizado": "naranja sanguina",
-    "nivel": "SALIDA",
-    "orden": 0
-   },
-   {
-    "nombre": "Cardamomo",
-    "normalizado": "cardamomo",
-    "nivel": "SALIDA",
-    "orden": 1
-   },
-   {
-    "nombre": "Cilantro",
-    "normalizado": "cilantro",
-    "nivel": "SALIDA",
-    "orden": 2
-   },
-   {
-    "nombre": "Jazmín",
-    "normalizado": "jazmin",
-    "nivel": "CORAZON",
-    "orden": 3
-   },
-   {
-    "nombre": "Hoja de violeta",
-    "normalizado": "hoja de violeta",
-    "nivel": "CORAZON",
-    "orden": 4
-   },
-   {
-    "nombre": "Semilla de zanahoria",
-    "normalizado": "semilla de zanahoria",
-    "nivel": "CORAZON",
-    "orden": 5
-   },
-   {
-    "nombre": "Almizcle",
-    "normalizado": "almizcle",
-    "nivel": "FONDO",
-    "orden": 6
-   },
-   {
-    "nombre": "Sándalo",
-    "normalizado": "sandalo",
-    "nivel": "FONDO",
-    "orden": 7
-   },
-   {
-    "nombre": "Vainilla",
-    "normalizado": "vainilla",
-    "nivel": "FONDO",
-    "orden": 8
-   }
-  ],
-  "familias": [
-   "afrutado",
-   "floral",
-   "dulce",
-   "citrico"
-  ],
-  "estaciones": [
-   "PRIMAVERA",
-   "VERANO"
-  ],
-  "momentos": [
-   "DIA"
-  ],
-  "resumen": "Naranja sanguina chispeante con un corazón de jazmín y violeta. El fondo de vainilla y almizcle lo deja dulce y ligero, sin complicaciones. Juvenil, optimista y muy de los dos mil.",
-  "fuentes": [
-   "https://www.parfumo.com/Perfumes/Lacoste/touch-of-pink-eau-de-toilette",
-   "https://www.fragrantica.com/perfume/Lacoste-Fragrances/Touch-of-Pink-673.html",
-   "https://basenotes.com/fragrances/touch-of-pink-by-lacoste.26123530"
   ]
  },
  {
