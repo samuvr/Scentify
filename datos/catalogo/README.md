@@ -16,6 +16,20 @@ corrección necesita un lote nuevo con esa ficha (al recargarla se reescribe
 entera) o se mueve la ficha a otro lote. Las fichas dadas de alta a mano
 nunca se tocan: solo se les rellenan las sugerencias que les falten.
 
+### Antes de cargar un lote: cruzarlo con lo dado de alta a mano
+
+La carga solo reconoce una ficha si nombre, marca y concentración coinciden
+letra a letra. Para no duplicar las que alguien escribió de otra forma, se saca
+la lista en Neon:
+
+```sql
+SELECT marca || ' | ' || nombre || ' | ' || coalesce(concentracion::text, '-')
+FROM ficha WHERE NOT de_catalogo ORDER BY 1;
+```
+
+se guarda en un fichero y se cruza con `npm run catalogo:cruzar -- lista.txt lote-NNN`.
+Las que de verdad coincidan se quitan del lote.
+
 ## De dónde salen los datos
 
 - **Notas, año y concentración**: lo que publican la marca y las tiendas
