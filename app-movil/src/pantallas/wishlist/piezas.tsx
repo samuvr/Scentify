@@ -7,9 +7,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { memo, useMemo, useRef, useState, type ComponentProps } from 'react';
 import { Platform, Pressable, StyleSheet, Text, TextInput, View, type TextInputInstance } from 'react-native';
-import ReanimatedSwipeable, { type SwipeableMethods } from 'react-native-gesture-handler/ReanimatedSwipeable';
 import { normalizar } from '@/dominio/texto';
 import { enumerar } from '@/dominio/resumen-evaluacion';
+import { Deslizable } from '~/componentes/Deslizable';
 import { haptico } from '~/componentes/hapticos';
 import { FotoPerfume } from '~/componentes/ui';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
@@ -393,7 +393,6 @@ export const FilaDeseo = memo(function FilaDeseo({
   alQuitar: (d: Deseo) => void;
   alEvaluar: (d: Deseo) => void;
 }) {
-  const deslizable = useRef<SwipeableMethods>(null);
   const meses = mesesDesde(deseo.creadoEn);
   const detalle = [
     deseo.precioObjetivo ? `Hasta ${formatearPrecio(deseo.precioObjetivo)}` : null,
@@ -461,19 +460,15 @@ export const FilaDeseo = memo(function FilaDeseo({
   );
 
   return (
-    <ReanimatedSwipeable
-      ref={deslizable}
-      friction={2}
-      rightThreshold={40}
-      overshootRight={false}
-      renderRightActions={() => (
-        <View style={{ flexDirection: 'row' }}>
+    <Deslizable
+      acciones={(cerrar) => (
+        <>
           <AccionDeslizable
             icono="create-outline"
             titulo="Editar"
             fondo={color.superficieAlta}
             alPulsar={() => {
-              deslizable.current?.close();
+              cerrar();
               alEditar(deseo);
             }}
           />
@@ -482,15 +477,15 @@ export const FilaDeseo = memo(function FilaDeseo({
             titulo="Quitar"
             fondo="#8a3a2e"
             alPulsar={() => {
-              deslizable.current?.close();
+              cerrar();
               alQuitar(deseo);
             }}
           />
-        </View>
+        </>
       )}
     >
       {contenido}
-    </ReanimatedSwipeable>
+    </Deslizable>
   );
 });
 

@@ -11,7 +11,7 @@ import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { useAvisos } from '~/avisos/avisos';
 import { usePermisosAlEntrar } from '~/avisos/PermisosAlEntrar';
@@ -63,7 +63,7 @@ export default function Raiz() {
   // de inicio no se ocultaria nunca.
   if (!fuentes && !errorFuentes) return null;
   return (
-    <GestureHandlerRootView style={{ flex: 1, backgroundColor: color.fondo }}>
+    <View style={{ flex: 1, backgroundColor: color.fondo }}>
       <SafeAreaProvider>
         <PersistQueryClientProvider client={clienteConsultas} persistOptions={OPCIONES_PERSISTENCIA}>
           <ProveedorSesion>
@@ -72,6 +72,6 @@ export default function Raiz() {
           </ProveedorSesion>
         </PersistQueryClientProvider>
       </SafeAreaProvider>
-    </GestureHandlerRootView>
+    </View>
   );
 }
