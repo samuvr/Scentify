@@ -300,6 +300,7 @@ export async function enviarRecordatoriosPendientes(
         url: aviso.url,
         urlSinAcciones: aviso.urlSinAcciones,
         acciones: aviso.acciones,
+        usuarioId: userId,
       });
       for (const s of suscripciones) {
         enviosWeb.push({

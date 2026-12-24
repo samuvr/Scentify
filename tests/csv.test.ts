@@ -61,6 +61,12 @@ describe('serialización', () => {
     );
   });
 
+  it('lo que Excel ejecutaría como fórmula va con apóstrofo; los números negativos, no', () => {
+    expect(serializarCsv([['=HYPERLINK("x")', '+1', '@a', '-5', '-3.5', '-a', 'a=b']])).toBe(
+      `"'=HYPERLINK(""x"")",'+1,'@a,-5,-3.5,'-a,a=b`,
+    );
+  });
+
   it('ida y vuelta sin pérdida', () => {
     const original = [
       ['nombre', 'notas'],

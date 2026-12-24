@@ -2,12 +2,13 @@
 import { NextResponse } from 'next/server';
 import type { z } from 'zod';
 import { usuarioActual } from '@/servicios/auth';
+import { ipDe } from '@/servicios/intentos';
 import { ErrorIa, mensajeDeErrorIa, puedeUsarIa } from '@/servicios/ia/config';
 
 export async function atender<E extends z.ZodTypeAny>(
   peticion: Request,
   esquema: E,
-  hacer: (userId: string, datos: z.output<E>) => Promise<unknown>,
+  hacer: (userId: string, datos: z.output<E>, ip: string | null) => Promise<unknown>,
 ): Promise<Response> {
   const userId = await usuarioActual();
   if (!userId) return NextResponse.json({ error: 'No autenticado' }, { status: 401 });
@@ -23,7 +24,7 @@ export async function atender<E extends z.ZodTypeAny>(
     );
   }
   try {
-    return NextResponse.json(await hacer(userId, analisis.data));
+    return NextResponse.json(await hacer(userId, analisis.data, ipDe((n) => peticion.headers.get(n))));
   } catch (error) {
     if (!(error instanceof ErrorIa)) throw error;
     const mensaje = await mensajeDeErrorIa(error, userId);

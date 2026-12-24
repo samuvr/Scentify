@@ -106,6 +106,24 @@ cuando('IA del alta en la app', () => {
     expect((await pedir('foto', { foto: FOTO })).datos.error.codigo).toBe('TOPE_IA');
   });
 
+  it('desde un mismo sitio hay un tope al día, aunque sean cuentas distintas', async () => {
+    const { reservarLlamada } = await import('@/servicios/ia/registro');
+    const { claves, LIMITES, olvidarFallos } = await import('@/servicios/intentos');
+    const { crearDb, schema } = await import('@/db');
+    const ip = `10.7.${Math.floor(Math.random() * 250)}.${Math.floor(Math.random() * 250)}`;
+    const clave = claves.iaIp(ip, 'FICHA');
+    await crearDb()
+      .insert(schema.intentoFallido)
+      .values(Array.from({ length: LIMITES.iaIpFicha.maximo - 1 }, () => ({ clave: clave[0] })));
+    const pedirla = (desde: string | null) =>
+      reservarLlamada(normal, { tipo: 'FICHA', origen: 'FORMULARIO', modelo: 'x' }, desde);
+    await pedirla(ip);
+    await expect(pedirla(ip)).rejects.toMatchObject({ codigo: 'TOPE' });
+    // Desde otro sitio, la misma cuenta sigue.
+    await pedirla(null);
+    await olvidarFallos([clave]);
+  });
+
   it('mientras trabaja manda espacios, y el resultado sigue siendo JSON', async () => {
     const { conLatido } = await import('@/servicios/ia/para-app');
     const r = conLatido(normal, () => new Promise((si) => setTimeout(() => si({ bien: true }), 60)), 10);

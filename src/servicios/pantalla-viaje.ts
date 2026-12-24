@@ -19,7 +19,7 @@ import type { Estacion, Momento } from '@/dominio/tipos';
 import { redondearCoordenada } from '@/dominio/ubicacion';
 import { diasDeViaje, estacionesDistintas, resolverViaje } from '@/dominio/viaje';
 import { leerConfiguracion } from './ajustes';
-import { obtenerClima } from './clima';
+import { obtenerClimas } from './clima';
 import { candidatosParaRecomendar, listarContextos } from './consultas';
 import { hoyIso } from './usos';
 
@@ -120,8 +120,9 @@ export async function planDeViaje(
   const fechas = Array.from({ length: diasCalculados }, (_, i) => sumarDias(desde, i));
   const limitePrevision = sumarDias(hoy, DIAS_CON_PREVISION - 1);
   const climas = hayContextos
-    ? await Promise.all(
-        fechas.map((f) => (f <= limitePrevision ? obtenerClima(destino, f) : Promise.resolve(null))),
+    ? await obtenerClimas(
+        destino,
+        fechas.filter((f) => f <= limitePrevision),
       )
     : [];
   const estacionesDe = (momento: Momento): ResultadoEstacionEfectiva[] =>

@@ -8,6 +8,7 @@
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
+import { esquemaFecha } from '@/dominio/esquemas';
 import { usuarioActual } from '@/servicios/auth';
 import { ErrorValidacion } from '@/servicios/perfumes';
 import { registrarUso } from '@/servicios/usos';
@@ -16,8 +17,14 @@ import { esFechaIso, esUuid } from '@/dominio/navegacion';
 
 const esquema = z.object({
   id: z.string().uuid(),
+  /**
+   * De que cuenta es, si lo sabe quien lo manda: en un navegador compartido la
+   * cola de una persona no puede salir con la sesion de otra. Lo encolado antes
+   * no lo trae.
+   */
+  usuarioId: z.string().uuid().optional(),
   perfumeId: z.string().uuid(),
-  fecha: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  fecha: esquemaFecha,
   momento: z.enum(['DIA', 'NOCHE']),
   contextoId: z.string().uuid(),
   sprays: z.number().int().min(0).max(100).nullish(),
@@ -36,9 +43,18 @@ export async function POST(peticion: Request) {
     return NextResponse.json({ error: 'Datos no válidos' }, { status: 400 });
   }
 
+  const { usuarioId, ...datos } = analisis.data;
+  if (usuarioId && usuarioId !== userId) {
+    // Las dos colas (la pagina y el service worker) lo conservan con este codigo.
+    return NextResponse.json(
+      { error: 'Ese registro es de otra cuenta.', codigo: 'OTRA_CUENTA' },
+      { status: 409 },
+    );
+  }
+
   let resultado;
   try {
-    resultado = await registrarUso(userId, analisis.data);
+    resultado = await registrarUso(userId, datos);
   } catch (error) {
     // Un perfume que no es de esta cuenta. Es un 4xx a proposito: el service
     // worker saca de la cola lo que no se arregla reintentando.

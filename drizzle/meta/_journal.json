@@ -470,6 +470,13 @@
       "when": 1798131893596,
       "tag": "0066_marca_mercadona",
       "breakpoints": true
+    },
+    {
+      "idx": 67,
+      "version": "7",
+      "when": 1798132536584,
+      "tag": "0067_fotos_e_indices",
+      "breakpoints": true
     }
   ]
 }

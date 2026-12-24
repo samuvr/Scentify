@@ -49,6 +49,7 @@ export async function generarFicha(
     concentracion?: Concentracion | null;
     origen: 'FOTO' | 'FORMULARIO' | 'COMPARACION';
   },
+  ip: string | null = null,
 ): Promise<FichaGenerada> {
   await exigirIa(userId, 'ficha');
   const modelo = configIa().modeloFicha;
@@ -60,7 +61,7 @@ export async function generarFicha(
     nombre,
     marca,
     concentracion,
-  });
+  }, ip);
   const inicio = performance.now();
   const gasto = { consumo: SIN_CONSUMO };
   try {

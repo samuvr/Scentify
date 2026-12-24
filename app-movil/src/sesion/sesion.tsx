@@ -10,9 +10,12 @@ import { Alert, AppState } from 'react-native';
 import { api, cuandoSePierdaLaSesion } from '~/api/cliente';
 import { olvidarCache } from '~/datos/consultas';
 import { asignarCola, olvidarCola, vaciarCola } from '~/datos/cola';
+import { olvidarFicheros } from '~/datos/ficheros';
+import { olvidarDecants } from '~/pantallas/hoy/decants';
 import { olvidarSiguiente } from '~/avisos/siguiente';
 import { olvidarUbicacion } from '~/ubicacion/ubicacion';
 import { pedirCodigoDeGoogle } from './google';
+import { cerrarOApartar, cerrarPendientes } from './por-cerrar';
 import { borrarToken, guardarToken, leerToken } from './token';
 
 export interface Usuario {
@@ -59,6 +62,8 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     await olvidarCola().catch(() => undefined);
     await olvidarUbicacion().catch(() => undefined);
     await olvidarSiguiente().catch(() => undefined);
+    await olvidarDecants().catch(() => undefined);
+    await olvidarFicheros().catch(() => undefined);
     reiniciarFiltros();
     olvidarRecordados();
     setEstado({ fase: 'fuera' });
@@ -114,8 +119,23 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
     };
   }, [perderSesion]);
 
+  // Las sesiones de las que se salio sin red, al arrancar y al volver a la app.
+  useEffect(() => {
+    void cerrarPendientes();
+    const sub = AppState.addEventListener('change', (e) => {
+      if (e === 'active') void cerrarPendientes();
+    });
+    return () => sub.remove();
+  }, []);
+
   const abrir = useCallback(async (r: RespuestaSesion) => {
-    await asignarCola(r.usuario.id).catch(() => undefined);
+    const habiaOtra = await asignarCola(r.usuario.id).catch(() => false);
+    if (habiaOtra) {
+      // La sesion de la otra cuenta caduco sin salir: su ciudad y su aviso
+      // diario seguian en el movil.
+      await olvidarUbicacion().catch(() => undefined);
+      await olvidarSiguiente().catch(() => undefined);
+    }
     await guardarToken(r.token);
     // `=== false`: un servidor anterior no lo dice.
     setEstado({ fase: 'dentro', tutorial: r.usuario.tutorialVisto === false });
@@ -146,9 +166,10 @@ export function ProveedorSesion({ children }: { children: ReactNode }) {
         return true;
       },
       salir: async () => {
-        // Sin red (o si no contesta pronto) tambien se sale: el token
-        // caducara solo.
-        await api('DELETE', '/sesion', undefined, 4_000).catch(() => undefined);
+        // Sin red (o si no contesta pronto) tambien se sale: el token se
+        // aparta y la sesion se cierra en el servidor al volver la red.
+        const token = await leerToken().catch(() => null);
+        if (token) await cerrarOApartar(token, 4_000).catch(() => undefined);
         await olvidarTodo();
       },
       olvidarTodo,

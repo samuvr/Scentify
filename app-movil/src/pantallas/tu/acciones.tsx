@@ -14,7 +14,7 @@ import { color, espacio, TACTIL, texto } from '~/tema';
 
 /**
  * El mensaje de una escritura que NO pasa por la cola: sin red no se guarda ni
- * se reintenta, así que no vale el «Se intentará de nuevo» del cliente.
+ * se reintenta, así que no vale el mensaje general del cliente.
  */
 export function mensajeDeEscritura(e: unknown, porDefecto: string): string {
   if (esSinConexion(e)) return 'Sin conexión: no se ha guardado. Inténtalo cuando vuelva la red.';

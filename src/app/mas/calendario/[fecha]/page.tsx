@@ -106,6 +106,7 @@ export default async function PaginaDiaCalendario({
             {registrados.length > 0 ? 'Añadir otro' : 'Registrar este día'}
           </h2>
           <FormularioRegistro
+            usuarioId={userId}
             // Una instancia por fecha: al cambiar de dia no se arrastra lo a medias.
             key={fecha}
             contextos={contextos.map((c) => ({

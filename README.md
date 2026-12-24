@@ -228,9 +228,9 @@ Neon (base) → variables en Vercel → importar el repo → sembrar el usuario
    no hay que tocar el framework ni el directorio de salida.
 3. **Variables de entorno**, antes del primer despliegue. `DATABASE_URL` y `AUTH_SECRET`
    son las únicas imprescindibles. Si se añaden después, hay que volver a desplegar.
-4. **Desplegar.** El `buildCommand` de `vercel.json` aplica las migraciones antes de
-   compilar, así que cada despliegue de producción deja la base al día. Un fallo de
-   conexión rompe el build en vez de publicar una app sin tablas, que es lo que se quiere.
+4. **Desplegar.** El `buildCommand` de `vercel.json` compila y después aplica las
+   migraciones, así que cada despliegue de producción deja la base al día antes de
+   publicarse, y un código que no compila no la toca. Un fallo de conexión rompe el build en vez de publicar una app sin tablas, que es lo que se quiere.
 
    **Copia antes de migrar.** Si el despliegue trae migraciones nuevas y están
    `NEON_API_KEY` y `NEON_PROJECT_ID`, `src/db/migrate.ts` crea antes una rama de Neon

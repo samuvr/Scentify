@@ -13,7 +13,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { EVENTO_COLA, usosPendientes, vaciarCola } from '@/cliente/cola-offline';
+import { EVENTO_COLA, usosPendientes, vaciarCola, type UsoDescartado } from '@/cliente/cola-offline';
 import { COOKIE_ZONA, zonaValida } from '@/dominio/zona';
 
 /** Pantallas sin sesion: no hay que pedir que se entre, ya se esta en ello. */
@@ -25,6 +25,8 @@ export function SincronizadorOffline() {
   const [pendientes, setPendientes] = useState(0);
   const [sinConexion, setSinConexion] = useState(false);
   const [sinSesion, setSinSesion] = useState(false);
+  const [deOtraCuenta, setDeOtraCuenta] = useState(0);
+  const [descartados, setDescartados] = useState<UsoDescartado[]>([]);
   const enPantallaDeAcceso = SIN_SESION.includes(ruta);
 
   /**
@@ -89,6 +91,8 @@ export function SincronizadorOffline() {
       setSinConexion(false);
       const resultado = await vaciarCola();
       setSinSesion(resultado.sinSesion);
+      setDeOtraCuenta(resultado.deOtraCuenta);
+      if (resultado.descartados.length > 0) setDescartados((d) => [...d, ...resultado.descartados]);
       if (resultado.enviados > 0) router.refresh();
       contar();
     };
@@ -99,6 +103,8 @@ export function SincronizadorOffline() {
     const desdeWorker = (evento: MessageEvent) => {
       if (evento.data?.tipo === 'usos-sincronizados') {
         contar();
+        const suyos = evento.data.descartados as UsoDescartado[] | undefined;
+        if (suyos?.length) setDescartados((d) => [...d, ...suyos]);
         router.refresh();
       }
       if (evento.data?.tipo === 'sesion-caducada') setSinSesion(true);
@@ -127,35 +133,53 @@ export function SincronizadorOffline() {
     };
   }, [router, enPantallaDeAcceso]);
 
-  if (pendientes === 0 && !sinConexion) return null;
+  const rechazados =
+    descartados.length > 0 ? (
+      <p role="alert" className="franja-estado">
+        No se ha podido guardar{' '}
+        {descartados.map((d) => `${diaCorto(d.fecha)} · ${d.momento === 'DIA' ? 'Día' : 'Noche'} (${d.motivo.replace(/\.$/, '')})`).join(', ')}.{' '}
+        <button type="button" className="text-texto underline" onClick={() => setDescartados([])}>
+          Entendido
+        </button>
+      </p>
+    ) : null;
+  // Lo de otra cuenta solo se sabe con sesion y tras intentar enviarlo.
+  const ajenos = enPantallaDeAcceso || sinSesion ? 0 : Math.min(deOtraCuenta, pendientes);
+  const propios = pendientes - ajenos;
+  if (pendientes === 0 && !sinConexion) return rechazados;
 
   const uno = pendientes === 1;
 
   return (
-    <p
-      role="status"
-      className="franja-estado"
-    >
-      {pendientes > 0 && (sinSesion || enPantallaDeAcceso) ? (
-        <>
-          {pendientes} {uno ? 'registro guardado' : 'registros guardados'} en este móvil.{' '}
-          {enPantallaDeAcceso ? (
-            uno ? 'Se enviará al entrar.' : 'Se enviarán al entrar.'
-          ) : (
-            <>
-              Tu sesión ha caducado:{' '}
-              <Link href={`/login?siguiente=${encodeURIComponent(ruta)}`} className="text-texto underline">
-                entra
-              </Link>
-              {uno ? ' y se enviará solo.' : ' y se enviarán solos.'}
-            </>
-          )}
-        </>
-      ) : pendientes > 0 ? (
-        `${pendientes} ${uno ? 'registro pendiente' : 'registros pendientes'} de enviar. Se sincronizan solos al volver la cobertura.`
-      ) : (
-        'Sin conexión. Puedes registrar igual: se enviará al volver la cobertura.'
-      )}
-    </p>
+    <>
+      {rechazados}
+      <p role="status" className="franja-estado">
+        {pendientes > 0 && (sinSesion || enPantallaDeAcceso) ? (
+          <>
+            {pendientes} {uno ? 'registro guardado' : 'registros guardados'} en este móvil.{' '}
+            {enPantallaDeAcceso ? (
+              uno ? 'Se enviará al entrar.' : 'Se enviarán al entrar.'
+            ) : (
+              <>
+                Tu sesión ha caducado:{' '}
+                <Link href={`/login?siguiente=${encodeURIComponent(ruta)}`} className="text-texto underline">
+                  entra
+                </Link>
+                {uno ? ' y se enviará solo.' : ' y se enviarán solos.'}
+              </>
+            )}
+          </>
+        ) : propios > 0 ? (
+          `${propios} ${propios === 1 ? 'registro pendiente' : 'registros pendientes'} de enviar. Se sincronizan solos al volver la cobertura.`
+        ) : ajenos > 0 ? (
+          `${ajenos} ${ajenos === 1 ? 'registro' : 'registros'} de otra cuenta en este navegador. Se enviará${ajenos === 1 ? '' : 'n'} cuando entre esa cuenta.`
+        ) : (
+          'Sin conexión. Puedes registrar igual: se enviará al volver la cobertura.'
+        )}
+      </p>
+    </>
   );
 }
+
+/** «2026-12-24» → «24/12». */
+const diaCorto = (iso: string) => iso.slice(5).split('-').reverse().join('/');

@@ -24,6 +24,7 @@ const NOMBRE_EJE: Record<string, string> = {
 };
 
 interface Peticion {
+  usuarioId: string;
   momento: Momento;
   contextoId: string;
   fecha: string;

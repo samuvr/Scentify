@@ -7,6 +7,7 @@ import { File, Paths } from 'expo-file-system';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 import { pedirTexto } from '~/api/cliente';
+import { borrarExportaciones } from '~/datos/ficheros';
 import { hoyMovil } from './fechas';
 
 export type QueExportar = 'coleccion' | 'usos' | 'ia';
@@ -44,6 +45,8 @@ export async function exportar(que: QueExportar, titulo: string): Promise<string
     return nombre;
   }
 
+  // La anterior ya se compartio: no hace falta que se quede en el movil.
+  await borrarExportaciones();
   const archivo = new File(Paths.cache, nombre);
   if (archivo.exists) archivo.delete();
   archivo.create();

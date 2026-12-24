@@ -50,6 +50,8 @@ export const LIMITES = {
    * sirva para llenarle el buzon a nadie) y algo mas por IP.
    */
   recuperarCorreo: { maximo: 3, ventanaMs: 60 * MINUTO },
+  /** Y al dia: con solo el de una hora cabian 72 correos a la misma persona. */
+  recuperarCorreoDia: { maximo: 10, ventanaMs: 24 * 60 * MINUTO },
   recuperarIp: { maximo: 10, ventanaMs: 60 * MINUTO },
   /** Los enlaces son de 32 bytes: esto es solo para no dejar probar sin fin. */
   restablecerIp: { maximo: 20, ventanaMs: 15 * MINUTO },
@@ -59,6 +61,13 @@ export const LIMITES = {
    */
   notasNuevas: { maximo: 300, ventanaMs: 24 * 60 * MINUTO },
   fichasNuevas: { maximo: 200, ventanaMs: 24 * 60 * MINUTO },
+  /**
+   * La IA tiene su tope por cuenta y otro de gasto entre todos: sin este, unas
+   * cuantas cuentas creadas desde el mismo sitio se comian el gasto del dia y
+   * la apagaban para los demas. Da para varias personas en la misma wifi.
+   */
+  iaIpFoto: { maximo: 120, ventanaMs: 24 * 60 * MINUTO },
+  iaIpFicha: { maximo: 40, ventanaMs: 24 * 60 * MINUTO },
 } satisfies Record<string, Limite>;
 
 /** Las filas se guardan como mucho esto; el cron borra lo anterior. */
@@ -113,10 +122,18 @@ export const claves = {
     `recuperar:correo:${correoNormal(email)}`,
     LIMITES.recuperarCorreo,
   ],
+  recuperarCorreoDia: (email: string): ClaveLimitada => [
+    `recuperar:correo-dia:${correoNormal(email)}`,
+    LIMITES.recuperarCorreoDia,
+  ],
   recuperarIp: (ip: string | null): ClaveLimitada[] =>
     ip ? [[`recuperar:ip:${claveDeIp(ip)}`, LIMITES.recuperarIp]] : [],
   restablecerIp: (ip: string | null): ClaveLimitada[] =>
     ip ? [[`restablecer:ip:${claveDeIp(ip)}`, LIMITES.restablecerIp]] : [],
+  iaIp: (ip: string, tipo: 'FOTO' | 'FICHA'): ClaveLimitada => [
+    `ia:${tipo}:${claveDeIp(ip)}`,
+    tipo === 'FOTO' ? LIMITES.iaIpFoto : LIMITES.iaIpFicha,
+  ],
   notasNuevas: (userId: string): ClaveLimitada => [`notas:${userId}`, LIMITES.notasNuevas],
   fichasNuevas: (userId: string): ClaveLimitada => [`fichas:${userId}`, LIMITES.fichasNuevas],
 };

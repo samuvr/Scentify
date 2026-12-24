@@ -11,7 +11,10 @@
  *      navegador del sistema) recibe por `scentify://google` un codigo de dos
  *      minutos y lo cambia por su token en `POST /api/v1/sesion/google`. Ese
  *      codigo no vale sin el secreto que genero la app al empezar (`reto`): si
- *      otra app se queda con la direccion `scentify://`, no puede usarlo.
+ *      otra app se queda con la vuelta de una entrada que empezo la nuestra, no
+ *      puede usarlo. Lo que NO evita es que esa otra app empiece ella la
+ *      entrada con su propio `reto` y registre `scentify://`: eso solo se
+ *      cierra volviendo por un enlace https verificado (App Links).
  *
  * Sin `GOOGLE_CLIENT_ID` y `GOOGLE_CLIENT_SECRET` no hay boton y todo lo demas
  * funciona igual.

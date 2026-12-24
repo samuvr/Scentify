@@ -20,7 +20,7 @@ import { detectarSolapamiento, explicarSolapamiento, type Solapamiento } from '@
 import { claveBusqueda } from '@/dominio/texto';
 import { fichaPorUrl } from './consultas';
 import { resolverNotas } from './notas';
-import { esLaFichaElegida, resolverFicha } from './perfumes';
+import { bloquearCuenta, esLaFichaElegida, noCabe, resolverFicha, siNoHay } from './perfumes';
 import { valorarFicha, valorarFichas, type ValoracionFicha } from './valorar-ficha';
 
 export type DatosDeseo = z.input<typeof esquemaDeseo>;
@@ -121,6 +121,25 @@ async function deseoDeFicha(userId: string, fichaId: string, salvo?: string): Pr
   return fila?.id ?? null;
 }
 
+const mismoDeseo = (userId: string, fichaId: string, salvo?: string) =>
+  sql`select 1 from ${schema.wishlist} d where d.user_id = ${userId} and d.ficha_id = ${fichaId}
+      and d.convertido_a_perfume_id is null ${salvo ? sql`and d.id <> ${salvo}` : sql``}`;
+
+/** Lo que dice `siNoHay` cuando otro guardado igual ha entrado a la vez. */
+async function guardarSinRepetir(
+  userId: string,
+  fichaId: string | null,
+  salvo: string | undefined,
+  escribir: () => Promise<void>,
+): Promise<void> {
+  try {
+    await escribir();
+  } catch (error) {
+    const repetido = fichaId && noCabe(error) ? await deseoDeFicha(userId, fichaId, salvo) : null;
+    throw repetido ? new ErrorDeseoRepetido(repetido) : error;
+  }
+}
+
 const loDelUsuario = (datos: DatosDeseo) => ({
   prioridad: datos.prioridad,
   precioObjetivo: datos.precioObjetivo == null ? null : Number(datos.precioObjetivo).toFixed(2),
@@ -138,10 +157,14 @@ export async function crearDeseo(userId: string, datos: DatosDeseo): Promise<str
   }
   const notas = await resolverNotas(userId, perfume.fichaId ? [] : (datos.notasFondo ?? []));
   const id = crypto.randomUUID();
-  await enUnaTransaccion((tx) => [
-    tx.insert(schema.wishlist).values({ id, userId, ...perfume, ...loDelUsuario(datos) }),
-    ...altaDeNotasFondo(tx, id, notas),
-  ]);
+  const dueno = perfume.fichaId ? siNoHay(userId, mismoDeseo(userId, perfume.fichaId)) : userId;
+  await guardarSinRepetir(userId, perfume.fichaId, undefined, () =>
+    enUnaTransaccion((tx) => [
+      bloquearCuenta(tx, userId),
+      tx.insert(schema.wishlist).values({ id, userId: dueno, ...perfume, ...loDelUsuario(datos) }),
+      ...altaDeNotasFondo(tx, id, notas),
+    ]),
+  );
   return id;
 }
 
@@ -180,12 +203,16 @@ export async function actualizarDeseo(
     if (repetido) throw new ErrorDeseoRepetido(repetido);
   }
   const notas = await resolverNotas(userId, perfume.fichaId ? [] : (datos.notasFondo ?? []));
-  // El UPDATE primero: bloquea la fila y dos guardados a la vez no chocan.
-  await enUnaTransaccion((tx) => [
-    tx.update(w).set({ ...perfume, ...loDelUsuario(datos) }).where(eq(w.id, id)),
-    tx.delete(schema.wishlistNota).where(eq(schema.wishlistNota.wishlistId, id)),
-    ...altaDeNotasFondo(tx, id, notas),
-  ]);
+  const dueno = perfume.fichaId ? siNoHay(userId, mismoDeseo(userId, perfume.fichaId, id)) : userId;
+  // La cuenta primero: dos guardados a la vez van uno detras de otro.
+  await guardarSinRepetir(userId, perfume.fichaId, id, () =>
+    enUnaTransaccion((tx) => [
+      bloquearCuenta(tx, userId),
+      tx.update(w).set({ userId: dueno, ...perfume, ...loDelUsuario(datos) }).where(eq(w.id, id)),
+      tx.delete(schema.wishlistNota).where(eq(schema.wishlistNota.wishlistId, id)),
+      ...altaDeNotasFondo(tx, id, notas),
+    ]),
+  );
   return true;
 }
 
@@ -212,7 +239,14 @@ async function enlazarConFichas(userId: string): Promise<void> {
   for (const [i, deseo] of sueltos.entries()) {
     const suyas = fichas.filter((f) => f.clave === claves[i]);
     if (suyas.length !== 1 || (await deseoDeFicha(userId, suyas[0]!.id))) continue;
-    await db.update(w).set({ fichaId: suyas[0]!.id }).where(and(eq(w.id, deseo.id), isNull(w.fichaId)));
+    const fichaId = suyas[0]!.id;
+    await enUnaTransaccion((tx) => [
+      bloquearCuenta(tx, userId),
+      tx
+        .update(w)
+        .set({ fichaId })
+        .where(and(eq(w.id, deseo.id), isNull(w.fichaId), sql`not exists (${mismoDeseo(userId, fichaId)})`)),
+    ]);
   }
 }
 
