@@ -43,7 +43,7 @@ La lógica de dominio pura se comparte con la web desde `../src/dominio`
 | Perfil | Para qué |
 |---|---|
 | `development` | Build con `expo-dev-client` para desarrollar en un móvil de verdad (hace falta por los módulos nativos: no vale Expo Go). |
-| `preview` | La beta de amigos y familia: distribución interna (APK en Android, ad hoc en iOS). |
+| `preview` | La beta de amigos y familia: distribución interna (APK en Android, ad hoc en iOS). El APK lleva solo los procesadores de los móviles (ARM): no vale para un emulador x86. |
 | `production` | Tiendas (TestFlight / Google Play), con el número de build gestionado por EAS. |
 
 Pendiente de la fase 0 (cuentas de Apple y Google):

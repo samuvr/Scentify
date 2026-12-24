@@ -4,7 +4,7 @@
  * atemporal (el gimnasio) el momento y la estacion no cuentan, y no se
  * enseñan.
  */
-import { Ionicons } from '@expo/vector-icons';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { LayoutAnimation, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Chip, Etiqueta, FilaChips } from '~/componentes/ui';
