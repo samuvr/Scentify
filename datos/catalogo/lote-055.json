@@ -1,0 +1,871 @@
+[
+ {
+  "nombre": "Brit Sheer",
+  "marca": "Burberry",
+  "concentracion": "EDT",
+  "anio": 2007,
+  "notas": {
+   "salida": [
+    "Lichi",
+    "Yuzu",
+    "Mandarina",
+    "Hoja de piña"
+   ],
+   "corazon": [
+    "Flor de melocotón",
+    "Pera nashi",
+    "Peonía"
+   ],
+   "fondo": [
+    "Almizcle blanco"
+   ]
+  },
+  "acordes": [
+   "afrutado",
+   "floral",
+   "almizclado"
+  ],
+  "familias": [
+   "afrutado",
+   "floral",
+   "citrico",
+   "fresco"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "La Brit más ligera cambia la almendra por lichi, yuzu y piña verde. La flor de melocotón y la peonía la mantienen delicada, con un almizcle blanco casi transparente. Fruta fresca para el calor.",
+  "fuentes": [
+   "https://www.fragrancenet.com/perfume/burberry/burberry-brit-sheer/edt",
+   "https://www.lookfantastic.com/p/burberry-brit-sheer-eau-de-toilette-50ml/12586207",
+   "https://www.qvc.com/p/burberry-brit-sheer-eau-de-toilette-spray-for-women-33-fl-o/A435769"
+  ]
+ },
+ {
+  "nombre": "Mr. Burberry",
+  "marca": "Burberry",
+  "concentracion": "EDP",
+  "anio": 2017,
+  "notas": {
+   "salida": [
+    "Estragón",
+    "Canela"
+   ],
+   "corazon": [
+    "Pachulí"
+   ],
+   "fondo": [
+    "Ámbar",
+    "Vetiver"
+   ]
+  },
+  "acordes": [
+   "especiado",
+   "amaderado",
+   "ambarado"
+  ],
+  "familias": [
+   "calido-especiado",
+   "amaderado",
+   "ambar",
+   "aromatico"
+  ],
+  "estaciones": [
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "NOCHE"
+  ],
+  "resumen": "Mr. Burberry sin pomelo: la canela y el estragón ocupan la salida y el pachulí llena el centro. El ámbar y el vetiver lo cierran cálido y seco. Más formal y nocturno que el agua de tocador.",
+  "fuentes": [
+   "https://escentual.com/products/burberry-mr-burberry-eau-de-parfum-spray",
+   "https://johnlewis.com/burberry-mr-burberry-eau-de-parfum/p3206280",
+   "https://www.parfumo.com/Perfumes/Burberry/Mr_Burberry_Eau_de_Parfum"
+  ]
+ },
+ {
+  "nombre": "Bvlgari Man Terrae Essence",
+  "marca": "Bvlgari",
+  "concentracion": "EDP",
+  "anio": 2021,
+  "notas": {
+   "salida": [
+    "Cidra",
+    "Kalamansi"
+   ],
+   "corazon": [
+    "Vetiver",
+    "Iris"
+   ],
+   "fondo": [
+    "Notas terrosas",
+    "Estoraque"
+   ]
+  },
+  "acordes": [
+   "amaderado",
+   "terroso",
+   "cítrico"
+  ],
+  "familias": [
+   "amaderado",
+   "citrico",
+   "resinoso",
+   "mineral"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Homenaje a la tierra con el vetiver como protagonista. La cidra y el kalamansi iluminan el arranque, el iris lo empolva y el estoraque deja un rastro resinoso. Sobrio y elegante.",
+  "fuentes": [
+   "https://www.bulgari.com/en-au/product/41610",
+   "https://www.scento.com/perfumes/bvlgari-man-terrae-essence-bvlgari.md",
+   "https://www.woolworths.co.za/prod/_/A-505851506"
+  ]
+ },
+ {
+  "nombre": "Omnia Golden Citrine",
+  "marca": "Bvlgari",
+  "concentracion": "EDT",
+  "anio": 2020,
+  "notas": {
+   "salida": [
+    "Mandarina",
+    "Melocotón"
+   ],
+   "corazon": [
+    "Ylang-ylang",
+    "Jazmín"
+   ],
+   "fondo": [
+    "Benjuí",
+    "Cedro"
+   ]
+  },
+  "acordes": [
+   "floral",
+   "cítrico",
+   "ambarado"
+  ],
+  "familias": [
+   "floral",
+   "citrico",
+   "afrutado",
+   "ambar"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "La Omnia más soleada: mandarina y melocotón blanco sobre ylang-ylang y jazmín. El benjuí le da un brillo dorado sin volverla pesada. Alegre y fácil para el día.",
+  "fuentes": [
+   "https://theperfumegirl.com/perfumes/fragrances/bulgari/omnia-golden-citrine/",
+   "https://nstperfume.com/2020/02/10/bvlgari-omnia-golden-citrine-new-perfume",
+   "https://en.parfumdreams.de/Bvlgari/Womens-fragrances/Omnia/Eau-de-Toilette-Spray/index_90002.aspx"
+  ]
+ },
+ {
+  "nombre": "BLV pour Homme",
+  "marca": "Bvlgari",
+  "concentracion": "EDT",
+  "anio": 2001,
+  "notas": {
+   "salida": [
+    "Cardamomo",
+    "Sándalo"
+   ],
+   "corazon": [
+    "Jengibre",
+    "Enebro",
+    "Galanga"
+   ],
+   "fondo": [
+    "Tabaco",
+    "Madera de teca",
+    "Ginkgo"
+   ]
+  },
+  "acordes": [
+   "especiado",
+   "amaderado",
+   "tabaco"
+  ],
+  "familias": [
+   "especiado",
+   "amaderado",
+   "tabaco",
+   "aromatico"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Cardamomo y jengibre en primer plano, con el picor limpio de la galanga y el enebro. La flor de tabaco y la teca lo asientan en una madera seca y tranquila. Un especiado fresco de los dos mil.",
+  "fuentes": [
+   "https://sephora.in/product/bvlgari-blv-pour-homme-eau-de-toilette-v-100ml",
+   "https://www.maxaroma.com/fragrance/men-fragrances/bvlgari-blv-pour-homme-edt/pid/7717/3",
+   "https://www.osmoz.com/perfumes/bulgari/429/blv-pour-homme"
+  ]
+ },
+ {
+  "nombre": "Spirit of the Brave",
+  "marca": "Diesel",
+  "concentracion": "EDT",
+  "anio": 2019,
+  "notas": {
+   "salida": [
+    "Bergamota",
+    "Gálbano",
+    "Artemisa"
+   ],
+   "corazon": [
+    "Salvia esclarea",
+    "Elemí",
+    "Ciprés"
+   ],
+   "fondo": [
+    "Bálsamo de abeto",
+    "Haba tonka",
+    "Labdanum"
+   ]
+  },
+  "acordes": [
+   "aromático",
+   "verde",
+   "amaderado"
+  ],
+  "familias": [
+   "fougere",
+   "verde",
+   "aromatico",
+   "resinoso"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "El puño verde huele a bosque: gálbano y artemisa al abrir, ciprés y salvia en el centro. El bálsamo de abeto y el haba tonka lo endulzan lo justo. Fresco, pero con raíces.",
+  "fuentes": [
+   "https://eu.lookfantastic.com/p/diesel-spirit-of-the-brave-coffret/12650697/",
+   "https://www.escentual.com/spiritofthebrave001",
+   "https://theperfumeshop.com/diesel/spirit-of-the-brave/eau-de-toilette-spray/p/67550EDTJU"
+  ]
+ },
+ {
+  "nombre": "D Red",
+  "marca": "Diesel",
+  "concentracion": "EDP",
+  "anio": 2024,
+  "notas": {
+   "salida": [
+    "Pomelo",
+    "Geranio"
+   ],
+   "corazon": [
+    "Lavanda",
+    "Aldehídos"
+   ],
+   "fondo": [
+    "Sándalo"
+   ]
+  },
+  "acordes": [
+   "aromático",
+   "cítrico",
+   "amaderado"
+  ],
+  "familias": [
+   "aromatico",
+   "amaderado",
+   "citrico",
+   "fresco"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Pomelo rojo y lavanda con el efecto de ropa recién lavada que dan los aldehídos. El sándalo aporta calor y suavidad al final. Unisex, sencillo y con más empuje que D by Diesel.",
+  "fuentes": [
+   "https://global.diesel.com/PL068900PRO01.html",
+   "https://escentual.com/products/diesel-d-red-eau-de-parfum-spray",
+   "https://www.ferwer.com/product/13033"
+  ]
+ },
+ {
+  "nombre": "Wood for Her",
+  "marca": "Dsquared2",
+  "concentracion": "EDT",
+  "anio": 2018,
+  "notas": {
+   "salida": [
+    "Mandarina",
+    "Lirio de los valles",
+    "Osmanthus"
+   ],
+   "corazon": [
+    "Jazmín",
+    "Magnolia",
+    "Hoja de frambuesa"
+   ],
+   "fondo": [
+    "Maderas blancas",
+    "Cedro",
+    "Ambroxán"
+   ]
+  },
+  "acordes": [
+   "floral",
+   "amaderado",
+   "afrutado"
+  ],
+  "familias": [
+   "floral",
+   "amaderado",
+   "afrutado"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "Flores claras de magnolia y jazmín con un matiz de albaricoque que pone el osmanthus. Las maderas blancas y el ambroxán la secan y le dan duración. Moderna, limpia y nada cursi.",
+  "fuentes": [
+   "https://escentual.com/products/dsquared2-wood-pour-femme-eau-de-toilette",
+   "https://en.parfumdreams.de/Dsquared2/Womens-fragrances/Wood-Pour-Femme/Eau-de-Toilette-Spray/index_83098.aspx",
+   "https://nstperfume.com/2018/09/18/dsquared2-wood-new-fragrances/"
+  ]
+ },
+ {
+  "nombre": "Icon pour Femme",
+  "marca": "Dsquared2",
+  "concentracion": "EDP",
+  "anio": 2024,
+  "notas": {
+   "salida": [
+    "Grosella negra",
+    "Limón",
+    "Mandarina",
+    "Pera",
+    "Pimienta"
+   ],
+   "corazon": [
+    "Jazmín",
+    "Praliné"
+   ],
+   "fondo": [
+    "Almizcle",
+    "Sándalo",
+    "Vainilla",
+    "Maderas"
+   ]
+  },
+  "acordes": [
+   "gourmand",
+   "floral",
+   "afrutado"
+  ],
+  "familias": [
+   "gourmand",
+   "floral",
+   "afrutado",
+   "ambar"
+  ],
+  "estaciones": [
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Grosella y pera con un toque de pimienta que evita lo infantil. El praliné acompaña al jazmín y la vainilla con sándalo deja una estela cremosa. Golosa y nocturna.",
+  "fuentes": [
+   "https://www.parfumdreams.ie/Dsquared2/Womens-fragrances/ICON-Pour-Femme/Eau-de-Parfum-Spray/index_133151.aspx",
+   "https://www.theperfumeshop.com/dsquared/icon-pour-femme/eau-de-parfum-spray/p/51680EDPJU",
+   "https://www.notino.fr/dsquared2/icon-pour-femme-eau-de-parfum-pour-femme/"
+  ]
+ },
+ {
+  "nombre": "Kenzo Homme Marine",
+  "marca": "Kenzo",
+  "concentracion": "EDT",
+  "anio": 2023,
+  "notas": {
+   "salida": [
+    "Notas marinas"
+   ],
+   "corazon": [
+    "Ylang-ylang"
+   ],
+   "fondo": [
+    "Sándalo",
+    "Almizcle"
+   ]
+  },
+  "acordes": [
+   "marino",
+   "solar",
+   "amaderado"
+  ],
+  "familias": [
+   "marino",
+   "fresco",
+   "amaderado",
+   "floral"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "El Kenzo Homme más soleado: mar con un ylang-ylang que recuerda a la piel tostada. El sándalo y el almizcle lo dejan suave y limpio. Para el verano y el día.",
+  "fuentes": [
+   "https://nstperfume.com/2023/03/16/kenzo-homme-marine-new-fragrance/",
+   "https://www.fragrancex.com/products/kenzo/kenzo-homme-marine-cologne",
+   "https://www.tendance-parfums.com/en/kenzo-homme-eau-de-toilette-marine.html"
+  ]
+ },
+ {
+  "nombre": "Flower by Kenzo L'Absolue",
+  "marca": "Kenzo",
+  "concentracion": "EDP",
+  "anio": 2022,
+  "notas": {
+   "salida": [
+    "Azafrán"
+   ],
+   "corazon": [
+    "Rosa",
+    "Azahar"
+   ],
+   "fondo": [
+    "Vainilla",
+    "Almizcle blanco"
+   ]
+  },
+  "acordes": [
+   "floral",
+   "especiado",
+   "atalcado"
+  ],
+  "familias": [
+   "floral",
+   "atalcado",
+   "especiado",
+   "ambar"
+  ],
+  "estaciones": [
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "La amapola se vuelve más intensa con azafrán y rosa damascena. El azahar ilumina el centro y la vainilla con almizcle blanco guarda el tacto empolvado de siempre. Cálida y elegante.",
+  "fuentes": [
+   "https://theperfumeshop.com/kenzo/flower-by-kenzo-labsolue/eau-de-parfum-spray/p/23760EDPJU",
+   "https://www.dillards.com/p/kenzo-flower-by-kenzo-labsolue-eau-de-parfum-spray/515320717",
+   "https://nstperfume.com/2022/06/14/flower-by-kenzo-labsolue-new-fragrance"
+  ]
+ },
+ {
+  "nombre": "Angel",
+  "marca": "Mugler",
+  "concentracion": "EDT",
+  "anio": 2019,
+  "notas": {
+   "salida": [
+    "Mandarina",
+    "Peonía"
+   ],
+   "corazon": [
+    "Praliné",
+    "Frutos rojos",
+    "Manzana"
+   ],
+   "fondo": [
+    "Pachulí",
+    "Maderas claras"
+   ]
+  },
+  "acordes": [
+   "gourmand",
+   "afrutado",
+   "amaderado"
+  ],
+  "familias": [
+   "gourmand",
+   "afrutado",
+   "amaderado",
+   "floral"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Un Angel con más aire: peonía y mandarina delante, manzana y frutos rojos junto al praliné. El pachulí sigue ahí, pero pesa menos. Buena puerta de entrada para quien teme al original.",
+  "fuentes": [
+   "https://www.mugler.com/fragrance/womens-fragrances/angel/angel-eau-de-toilette-perfume/M020604097.html",
+   "https://escentual.com/products/mugler-angel-eau-de-toilette-spray",
+   "https://theperfumeshop.com/mugler/angel/eau-de-toilette-spray/p/15800EDTJU"
+  ]
+ },
+ {
+  "nombre": "Alien",
+  "marca": "Mugler",
+  "concentracion": "EDT",
+  "anio": 2009,
+  "notas": {
+   "salida": [
+    "Mandarina"
+   ],
+   "corazon": [
+    "Jazmín",
+    "Flores blancas"
+   ],
+   "fondo": [
+    "Ámbar blanco",
+    "Cashmeran"
+   ]
+  },
+  "acordes": [
+   "floral",
+   "ambarado",
+   "cítrico"
+  ],
+  "familias": [
+   "floral",
+   "ambar",
+   "amaderado",
+   "citrico"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "El jazmín de Alien con una mandarina que lo aclara. El ámbar blanco y el cashmeran conservan la huella del original en un tono más suave. Para llevarlo de día o con calor.",
+  "fuentes": [
+   "https://www.parfumo.com/Perfumes/mugler/Alien_Eau_de_Toilette",
+   "https://www.johnlewis.com/mugler-alien-eau-de-toilette/p334298",
+   "https://www.fragrancenet.com/perfume/thierry-mugler/alien/edt"
+  ]
+ },
+ {
+  "nombre": "Narciso Cristal",
+  "marca": "Narciso Rodriguez",
+  "concentracion": "EDP",
+  "anio": 2022,
+  "notas": {
+   "salida": [
+    "Bergamota",
+    "Fresia",
+    "Azahar"
+   ],
+   "corazon": [
+    "Rosa",
+    "Jazmín",
+    "Almizcle"
+   ],
+   "fondo": [
+    "Cedro",
+    "Cashmeran",
+    "Benjuí"
+   ]
+  },
+  "acordes": [
+   "floral",
+   "almizclado",
+   "amaderado"
+  ],
+  "familias": [
+   "floral",
+   "almizclado",
+   "amaderado",
+   "fresco"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "Flores blancas recién lavadas: fresia y azahar con un golpe de bergamota. El almizcle de la casa ocupa el centro y el cedro lo deja nítido. Pulcra y luminosa, de blusa blanca.",
+  "fuentes": [
+   "https://www.theperfumeshop.com/narciso-rodriguez/cristal/eau-de-parfum-spray/p/12140EDPJU",
+   "https://asos.com/narciso-rodriguez/narciso-cristal-eau-de-parfum-50ml/prd/204036487",
+   "https://narcisorodriguezparfums.com/en/narciso-rodriguez-narciso/Narciso-Cristal.html"
+  ]
+ },
+ {
+  "nombre": "Narciso Ambrée",
+  "marca": "Narciso Rodriguez",
+  "concentracion": "EDP",
+  "anio": 2020,
+  "notas": {
+   "salida": [
+    "Ylang-ylang",
+    "Frangipani"
+   ],
+   "corazon": [
+    "Almizcle",
+    "Ámbar"
+   ],
+   "fondo": [
+    "Cedro"
+   ]
+  },
+  "acordes": [
+   "floral",
+   "ambarado",
+   "almizclado"
+  ],
+  "familias": [
+   "ambar",
+   "floral",
+   "almizclado",
+   "amaderado"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Ylang-ylang y frangipani dan calor tropical al almizcle de Narciso. El ámbar lo envuelve y el cedro pone orden al final. Solar y sensual, sin exceso de azúcar.",
+  "fuentes": [
+   "https://www.theperfumeshop.com/narciso-rodriguez/narciso-ambree/eau-de-parfum-spray/p/12760EDPJU",
+   "https://www.notino.fr/narciso-rodriguez/narciso-ambree-eau-de-parfum-pour-femme/",
+   "https://www.tendance-parfums.com/en/narciso-ambree.html"
+  ]
+ },
+ {
+  "nombre": "For Her Musc Noir",
+  "marca": "Narciso Rodriguez",
+  "concentracion": "EDP",
+  "anio": 2021,
+  "notas": {
+   "salida": [
+    "Ciruela"
+   ],
+   "corazon": [
+    "Almizcle",
+    "Heliotropo"
+   ],
+   "fondo": [
+    "Cuero de gamuza"
+   ]
+  },
+  "acordes": [
+   "almizclado",
+   "atalcado",
+   "ante"
+  ],
+  "familias": [
+   "almizclado",
+   "atalcado",
+   "cuero",
+   "afrutado"
+  ],
+  "estaciones": [
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Ciruela oscura y heliotropo empolvado alrededor del almizcle de For Her. El ante del fondo le da un tacto mate y carnal. Íntima, envolvente y muy de otoño.",
+  "fuentes": [
+   "https://www.lookfantastic.com/p/narciso-rodriguez-for-her-musc-noir-eau-de-parfum-50ml/12876142",
+   "https://Dillards.com/p/narciso-rodriguez-for-her-musc-noir-eau-de-parfum/512685773",
+   "https://www.theperfumeshop.com/narciso-rodriguez/for-her-musc-noir/eau-de-parfum-spray/p/23740EDPJU"
+  ]
+ },
+ {
+  "nombre": "Luna Blossom",
+  "marca": "Nina Ricci",
+  "concentracion": "EDT",
+  "anio": 2016,
+  "notas": {
+   "salida": [
+    "Pera nashi",
+    "Bergamota"
+   ],
+   "corazon": [
+    "Peonía",
+    "Magnolia",
+    "Jazmín"
+   ],
+   "fondo": [
+    "Cedro",
+    "Almizcle"
+   ]
+  },
+  "acordes": [
+   "floral",
+   "afrutado",
+   "fresco"
+  ],
+  "familias": [
+   "floral",
+   "afrutado",
+   "fresco",
+   "almizclado"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "Luna pierde el caramelo y florece con peonía y magnolia. La pera la hace jugosa y el almizcle con cedro la deja ligera. Dulzura mínima, muy de primavera.",
+  "fuentes": [
+   "https://nstperfume.com/2016/12/19/nina-ricci-luna-blossom-new-perfume/",
+   "https://sephora.in/product/nina-ricci-luna-blossom-les-belles-de-nina-eau-de-toilette-v-os",
+   "https://www.tirabeauty.com/product/nina-ricci-luna-blossom-edt-80ml-uwerl5mt1o"
+  ]
+ },
+ {
+  "nombre": "Moustache",
+  "marca": "Rochas",
+  "concentracion": "EDP",
+  "anio": 2018,
+  "notas": {
+   "salida": [
+    "Mandarina",
+    "Pimienta rosa"
+   ],
+   "corazon": [
+    "Rosa",
+    "Cedro"
+   ],
+   "fondo": [
+    "Benjuí",
+    "Vainilla",
+    "Pachulí"
+   ]
+  },
+  "acordes": [
+   "amaderado",
+   "avainillado",
+   "especiado"
+  ],
+  "familias": [
+   "amaderado",
+   "oriental",
+   "ambar",
+   "especiado"
+  ],
+  "estaciones": [
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Recupera el nombre del clásico de Rochas, pero huele a hoy: mandarina con pimienta rosa y una rosa seca entre cedros. El benjuí y la vainilla lo redondean. Cálido y con clase.",
+  "fuentes": [
+   "https://www.scento.com/perfumes/moustache-rochas",
+   "https://www.ferwer.com/product/14834",
+   "https://www.rochas.com/en?p=5762"
+  ]
+ },
+ {
+  "nombre": "Pour L'Homme",
+  "marca": "Cacharel",
+  "concentracion": "EDT",
+  "anio": 1981,
+  "notas": {
+   "salida": [
+    "Salvia esclarea",
+    "Lavanda",
+    "Nuez moscada",
+    "Bergamota"
+   ],
+   "corazon": [
+    "Geranio",
+    "Clavel",
+    "Ylang-ylang",
+    "Lirio de los valles"
+   ],
+   "fondo": [
+    "Cedro",
+    "Bálsamo de abeto",
+    "Vetiver",
+    "Ámbar"
+   ]
+  },
+  "acordes": [
+   "especiado",
+   "aromático",
+   "amaderado"
+  ],
+  "familias": [
+   "especiado",
+   "aromatico",
+   "amaderado",
+   "fougere"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "La nuez moscada manda en este clásico de 1981, junto a la lavanda y la bergamota. El clavel y el geranio le dan aire de barbería y el cedro lo remata seco. Retro, pulcro y con mucho carácter.",
+  "fuentes": [
+   "https://www.osmoz.com/perfumes/cacharel/1512/cacharel-pour-homme",
+   "https://www.lookfantastic.com/p/cacharel-pour-homme-eau-de-toilette/11210539/",
+   "https://en.parfumdreams.de/Cacharel/Mens-fragrances/Pour-LHomme/Eau-de-Toilette-Spray/index_18486.aspx"
+  ]
+ }
+]
