@@ -1,0 +1,447 @@
+[
+ {
+  "nombre": "Boss Bottled Tonic",
+  "marca": "Hugo Boss",
+  "concentracion": "EDT",
+  "anio": 2017,
+  "notas": {
+   "salida": [
+    "Pomelo",
+    "Naranja amarga",
+    "Limón",
+    "Manzana"
+   ],
+   "corazon": [
+    "Jengibre",
+    "Canela",
+    "Clavo",
+    "Geranio"
+   ],
+   "fondo": [
+    "Vetiver"
+   ]
+  },
+  "acordes": [
+   "cítrico",
+   "especiado",
+   "amaderado"
+  ],
+  "familias": [
+   "citrico",
+   "fresco-especiado",
+   "amaderado",
+   "aromatico"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "El Bottled de los días de calor: la manzana y la canela siguen, pero mandan el pomelo y la naranja amarga. El jengibre le da un aire efervescente y el vetiver lo deja seco. Fresco, correcto y muy de oficina.",
+  "fuentes": [
+   "https://theperfumeshop.com/hugo-boss/boss-bottled-tonic/eau-de-toilette-spray/p/75240EDTJU",
+   "https://www.parfumo.com/Perfumes/Hugo_Boss/Boss_Bottled_Tonic",
+   "https://well.co.uk/hugo-boss-bottle-tonic-eau-de-toilette-30ml/",
+   "https://www.lookfantastic.com/p/hugo-boss-boss-bottled-tonic-eau-de-toilette-50ml/11858162"
+  ]
+ },
+ {
+  "nombre": "Boss in Motion",
+  "marca": "Hugo Boss",
+  "concentracion": "EDT",
+  "anio": 2002,
+  "notas": {
+   "salida": [
+    "Bergamota",
+    "Naranja",
+    "Hoja de violeta",
+    "Albahaca"
+   ],
+   "corazon": [
+    "Cardamomo",
+    "Nuez moscada",
+    "Canela",
+    "Pimienta rosa"
+   ],
+   "fondo": [
+    "Almizcle",
+    "Sándalo",
+    "Vetiver"
+   ]
+  },
+  "acordes": [
+   "especiado",
+   "cítrico",
+   "amaderado"
+  ],
+  "familias": [
+   "especiado",
+   "citrico",
+   "amaderado",
+   "almizclado"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "Naranja burbujeante con hojas verdes que enseguida se llena de canela, cardamomo y nuez moscada. El almizcle y el sándalo suavizan un final limpio. Un especiado ligero y animado de los primeros dos mil.",
+  "fuentes": [
+   "https://www.notino.fr/hugo-boss/boss-in-motion-eau-de-toilette-pour-homme/",
+   "https://www.mightyape.co.nz/product/hugo-boss-boss-in-motion-edt-100ml/35641894",
+   "https://scentverdict.com/perfume/hugo-boss-boss-in-motion-eau-de-toilette",
+   "https://www.parfumo.com/Perfumes/Hugo_Boss/Boss_in_Motion_Eau_de_Toilette"
+  ]
+ },
+ {
+  "nombre": "Hugo Woman",
+  "marca": "Hugo Boss",
+  "concentracion": "EDP",
+  "anio": 2015,
+  "notas": {
+   "salida": [
+    "Mora de Boysen",
+    "Mandarina",
+    "Hierba"
+   ],
+   "corazon": [
+    "Jazmín",
+    "Ciruela",
+    "Iris",
+    "Té negro"
+   ],
+   "fondo": [
+    "Sándalo",
+    "Cedro",
+    "Ámbar"
+   ]
+  },
+  "acordes": [
+   "afrutado",
+   "floral",
+   "amaderado"
+  ],
+  "familias": [
+   "afrutado",
+   "floral",
+   "amaderado",
+   "verde"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "Frutos oscuros y hierba fresca en un femenino con maneras de masculino. El té negro y el iris le quitan dulzor, y el cedro con sándalo lo asienta. Práctico, moderno y poco cursi.",
+  "fuentes": [
+   "https://www.parfumo.com/Perfumes/Hugo_Boss/Hugo_Woman_Eau_de_Parfum",
+   "https://johnlewis.com/hugo-boss-hugo-woman-eau-de-parfum/p3118024",
+   "https://www.lookfantastic.com/p/hugo-boss-hugo-woman-eau-de-parfum-spray-50ml/11858221"
+  ]
+ },
+ {
+  "nombre": "Hugo Deep Red",
+  "marca": "Hugo Boss",
+  "concentracion": "EDP",
+  "anio": 2001,
+  "notas": {
+   "salida": [
+    "Clementina",
+    "Grosella negra",
+    "Naranja sanguina",
+    "Mandarina"
+   ],
+   "corazon": [
+    "Tuberosa",
+    "Fresia",
+    "Jengibre",
+    "Hibisco"
+   ],
+   "fondo": [
+    "Sándalo",
+    "Cedro",
+    "Almizcle",
+    "Vainilla"
+   ]
+  },
+  "acordes": [
+   "afrutado",
+   "floral",
+   "amaderado"
+  ],
+  "familias": [
+   "afrutado",
+   "floral",
+   "dulce",
+   "amaderado"
+  ],
+  "estaciones": [
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Grosella y naranja sanguina jugosas sobre un ramo de tuberosa y fresia. El jengibre le pone algo de picante y la vainilla con sándalo lo vuelve cálido. Un afrutado con cuerpo que sigue encajando en las noches de frío.",
+  "fuentes": [
+   "https://escentual.com/products/hugo-boss-hugo-deep-red-eau-de-parfum-spray",
+   "https://www.notino.co.uk/hugo-boss/deep-red-eau-de-parfum-for-women/",
+   "https://www.parfumo.com/Parfums/Hugo_Boss/Hugo_Deep_Red"
+  ]
+ },
+ {
+  "nombre": "CK Free",
+  "marca": "Calvin Klein",
+  "concentracion": "EDT",
+  "anio": 2009,
+  "notas": {
+   "salida": [
+    "Absenta",
+    "Enebro",
+    "Anís estrellado",
+    "Yaca"
+   ],
+   "corazon": [
+    "Café",
+    "Tabaco",
+    "Cuero de gamuza",
+    "Buchú"
+   ],
+   "fondo": [
+    "Roble",
+    "Pachulí",
+    "Cedro",
+    "Palo de hierro"
+   ]
+  },
+  "acordes": [
+   "aromático",
+   "amaderado",
+   "especiado"
+  ],
+  "familias": [
+   "amaderado",
+   "aromatico",
+   "especiado",
+   "tabaco"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Absenta y enebro con un fondo de café y tabaco muy suavizados por el ante. Las maderas secas dominan el final y le dan un aire relajado, de camisa por fuera. Más aromático que dulce.",
+  "fuentes": [
+   "https://www.parfumo.com/Perfumes/Calvin_Klein/CK_Free_Eau_de_Toilette",
+   "https://www.theperfumeshop.com/calvin-klein/ck-free/eau-de-toilette-spray/p/72000EDTJU",
+   "https://www.notino.co.uk/calvin-klein/ck-free-eau-de-toilette-for-men/"
+  ]
+ },
+ {
+  "nombre": "CK IN2U Him",
+  "marca": "Calvin Klein",
+  "concentracion": "EDT",
+  "anio": 2007,
+  "notas": {
+   "salida": [
+    "Limón",
+    "Tangelo",
+    "Hoja de tomate"
+   ],
+   "corazon": [
+    "Pimienta de Jamaica",
+    "Shiso",
+    "Cacao"
+   ],
+   "fondo": [
+    "Vetiver",
+    "Cedro",
+    "Almizcle blanco"
+   ]
+  },
+  "acordes": [
+   "cítrico",
+   "especiado",
+   "almizclado"
+  ],
+  "familias": [
+   "fresco",
+   "citrico",
+   "especiado",
+   "almizclado"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO",
+   "OTONO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "Cítrico con hoja de tomate, un verde ácido poco visto en un masculino juvenil. El cacao asoma seco, sin llegar a goloso, y el almizcle blanco deja olor a limpio. Informal y fácil.",
+  "fuentes": [
+   "https://nstperfume.com/2007/03/06/calvin-klein-ck-in2u-new-fragrances/",
+   "https://escentual.com/products/calvin-klein-ckin2u-him-eau-de-toilette-spray",
+   "https://scentverdict.com/perfume/calvin-klein-ck-in2u-for-him-eau-de-toilette"
+  ]
+ },
+ {
+  "nombre": "The Only One",
+  "marca": "Dolce&Gabbana",
+  "concentracion": "EDP",
+  "anio": 2018,
+  "notas": {
+   "salida": [
+    "Violeta",
+    "Bergamota"
+   ],
+   "corazon": [
+    "Café",
+    "Iris"
+   ],
+   "fondo": [
+    "Vainilla",
+    "Pachulí"
+   ]
+  },
+  "acordes": [
+   "floral",
+   "café",
+   "avainillado"
+  ],
+  "familias": [
+   "floral",
+   "gourmand",
+   "atalcado",
+   "dulce"
+  ],
+  "estaciones": [
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Violeta empolvada con un café suave, una pareja que la separa del resto de la línea The One. El iris la hace elegante y la vainilla la endulza sin exagerar. Femenina, cremosa y con aire de tarde de otoño.",
+  "fuentes": [
+   "https://nstperfume.com/2018/08/24/dolce-gabbana-the-only-one-new-perfume",
+   "https://johnlewis.com/dolce-gabbana-the-only-one-eau-de-parfum/p3593616",
+   "https://www.lookfantastic.com/p/dolce-gabbana-the-only-one-eau-de-parfum-50ml/11883163",
+   "https://dolcegabbana.com/en-my/beauty/perfumes-for-her/the-only-one-eau-de-parfum---VP000BVP0009V000.html"
+  ]
+ },
+ {
+  "nombre": "L'Homme Intense",
+  "marca": "Lacoste",
+  "concentracion": "EDT",
+  "anio": 2018,
+  "notas": {
+   "salida": [
+    "Naranja",
+    "Membrillo",
+    "Ruibarbo"
+   ],
+   "corazon": [
+    "Jengibre",
+    "Pimienta negra",
+    "Jazmín",
+    "Almendra"
+   ],
+   "fondo": [
+    "Vainilla",
+    "Cedro",
+    "Akigalawood",
+    "Ámbar",
+    "Almizcle",
+    "Vetiver",
+    "Cipriol"
+   ]
+  },
+  "acordes": [
+   "amaderado",
+   "especiado",
+   "ambarado"
+  ],
+  "familias": [
+   "amaderado",
+   "especiado",
+   "ambar",
+   "afrutado"
+  ],
+  "estaciones": [
+   "OTONO",
+   "INVIERNO"
+  ],
+  "momentos": [
+   "DIA",
+   "NOCHE"
+  ],
+  "resumen": "Parte de la misma idea que L'Homme, con membrillo y ruibarbo especiados, y le añade peso en el fondo. El vetiver y el cipriol lo vuelven más oscuro y terroso. La opción de la pareja para el frío y la noche.",
+  "fuentes": [
+   "https://nstperfume.com/2018/09/25/lhomme-lacoste-intense-new-fragrance/",
+   "https://www.lookfantastic.com/p/lacoste-l-homme-intense-eau-de-toilette-100ml/11903257",
+   "https://www.notino.co.uk/lacoste/lhomme-lacoste-intense-eau-de-toilette-for-men/",
+   "https://scentverdict.com/perfume/lacoste-lhomme-lacoste-intense-eau-de-toilette"
+  ]
+ },
+ {
+  "nombre": "Challenge",
+  "marca": "Lacoste",
+  "concentracion": "EDT",
+  "anio": 2009,
+  "notas": {
+   "salida": [
+    "Mandarina",
+    "Limón",
+    "Bergamota"
+   ],
+   "corazon": [
+    "Jengibre",
+    "Lavanda",
+    "Hoja de violeta"
+   ],
+   "fondo": [
+    "Madera de teca",
+    "Ébano"
+   ]
+  },
+  "acordes": [
+   "cítrico",
+   "aromático",
+   "amaderado"
+  ],
+  "familias": [
+   "citrico",
+   "aromatico",
+   "amaderado",
+   "fresco-especiado"
+  ],
+  "estaciones": [
+   "PRIMAVERA",
+   "VERANO"
+  ],
+  "momentos": [
+   "DIA"
+  ],
+  "resumen": "Cítricos vivos con jengibre, pensados para después del deporte. La lavanda y la hoja de violeta lo mantienen verde y limpio, y las maderas de teca y ébano dan un cierre seco. Sencillo, fresco y de diario.",
+  "fuentes": [
+   "https://nstperfume.com/2009/04/01/lacoste-challenge-new-fragrance/",
+   "https://www.parfumo.com/Perfumes/Lacoste/Challenge_Eau_de_Toilette",
+   "https://gush.com/f/challenge",
+   "https://www.mightyape.co.nz/product/lacoste-challenge-fragrance-edt-90ml/31125363"
+  ]
+ }
+]

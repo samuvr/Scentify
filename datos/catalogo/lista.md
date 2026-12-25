@@ -2158,3 +2158,88 @@ Eau Jeune | Démon | EDT
 Axe | Dark Temptation | EDT
 Mustela | Musti | EDC
 Puig | Brummel | EDT
+
+## Diseñador en reserva
+
+Lotes 052 a 055: lo que quedó anotado con fuentes en la cuarta tirada. Descartes y dudas, en el PR.
+
+Rabanne | Olympéa Legend | EDP
+Rabanne | Olympéa Blossom | EDP
+Rabanne | Invictus Legend | EDP
+Rabanne | Invictus Aqua | EDT
+Rabanne | 1 Million Privé | EDP
+Rabanne | Lady Million Privé | EDP
+Rabanne | Ultraviolet Man | EDT
+Jean Paul Gaultier | Scandal à Paris | EDT
+Jean Paul Gaultier | Scandal by Night | EDP
+Yves Saint Laurent | Black Opium Extreme | EDP
+Yves Saint Laurent | Black Opium Illicit Green | EDP
+Yves Saint Laurent | Black Opium Neon | EDP
+Yves Saint Laurent | Mon Paris Intensément | EDP
+Yves Saint Laurent | Libre Vanille Couture | EDP
+Yves Saint Laurent | L'Homme Ultime | EDP
+Yves Saint Laurent | Parisienne | EDP
+Yves Saint Laurent | Elle | EDP
+Yves Saint Laurent | Body Kouros | EDT
+Valentino | Voce Viva Intensa | EDP
+Prada | Candy Kiss | EDP
+Prada | Amber | EDP
+Prada | Infusion de Vanille | EDP
+Prada | Luna Rossa Extreme | EDP
+Miu Miu | Fleur d'Argent | EDP
+Carolina Herrera | CH Privée | EDP
+Dior | Dior Addict Eau Fraîche | EDT
+Dior | Poison Girl | EDT
+Lancôme | Idôle L'Intense | EDP
+Lancôme | Trésor in Love | EDP
+Lancôme | Magnifique | EDP
+Givenchy | Irresistible Fraîche | EDT
+Givenchy | Gentleman Intense | EDT
+Guerlain | Aqua Allegoria Oud Yuzu Forte | EDP
+Guerlain | Aqua Allegoria Florabloom | EDT
+Guerlain | Aqua Allegoria Bergamote Calabria | EDT
+Guerlain | L'Homme Idéal Cool | EDT
+Guerlain | L'Instant de Guerlain | EDP
+Guerlain | Champs-Élysées | EDT
+Hermès | 24 Faubourg | EDP
+Hermès | Calèche | EDT
+Hermès | Elixir des Merveilles | EDP
+Hermès | Eau de Citron Noir | EDC
+Hermès | Terre d'Hermès Eau Très Fraîche | EDT
+Chanel | Cristalle | EDT
+Chanel | N°5 | EDT
+Chanel | N°19 Poudré | EDP
+Gucci | Bloom Nettare di Fiori | EDP
+Gucci | Bloom Acqua di Fiori | EDT
+Gucci | Mémoire d'une Odeur | EDP
+Chloé | Nomade Jasmin Naturel Intense | EDP
+Chloé | Chloé L'Eau | EDT
+Chloé | Chloé Rose Tangerine | EDT
+Hugo Boss | Boss Bottled Tonic | EDT
+Hugo Boss | Boss in Motion | EDT
+Hugo Boss | Hugo Woman | EDP
+Hugo Boss | Hugo Deep Red | EDP
+Calvin Klein | CK Free | EDT
+Calvin Klein | CK IN2U Him | EDT
+Dolce&Gabbana | The Only One | EDP
+Lacoste | L'Homme Intense | EDT
+Lacoste | Challenge | EDT
+Burberry | Brit Sheer | EDT
+Burberry | Mr. Burberry | EDP
+Bvlgari | Bvlgari Man Terrae Essence | EDP
+Bvlgari | Omnia Golden Citrine | EDT
+Bvlgari | BLV pour Homme | EDT
+Diesel | Spirit of the Brave | EDT
+Diesel | D Red | EDP
+Dsquared2 | Wood for Her | EDT
+Dsquared2 | Icon pour Femme | EDP
+Kenzo | Kenzo Homme Marine | EDT
+Kenzo | Flower by Kenzo L'Absolue | EDP
+Mugler | Angel | EDT
+Mugler | Alien | EDT
+Narciso Rodriguez | Narciso Cristal | EDP
+Narciso Rodriguez | Narciso Ambrée | EDP
+Narciso Rodriguez | For Her Musc Noir | EDP
+Nina Ricci | Luna Blossom | EDT
+Rochas | Moustache | EDP
+Cacharel | Pour L'Homme | EDT
