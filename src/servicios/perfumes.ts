@@ -679,8 +679,9 @@ export async function actualizarPerfume(
 }
 
 /**
- * Regla dura: un perfume nunca se borra, se archiva. No hay funcion de borrado
- * en todo el servicio, y la clave ajena de `uso` lo respalda en la base de datos.
+ * Regla dura: un perfume nunca se borra, se archiva. Su dueño no tiene forma de
+ * borrarlo, y la clave ajena de `uso` lo respalda en la base de datos. La
+ * excepcion es quien administra: `borrarFicha`, en `admin.ts`.
  */
 export async function archivarPerfume(
   userId: string,

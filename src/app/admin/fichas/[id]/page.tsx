@@ -1,7 +1,6 @@
 /**
  * Revisar una ficha: ver y corregir lo que se dio de alta, ponerle o quitarle la foto,
- * marcarla como revisada (y pasar a la siguiente) o, si nadie la tiene,
- * borrarla.
+ * marcarla como revisada (y pasar a la siguiente) o borrarla para todos.
  */
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
@@ -9,6 +8,7 @@ import { esUuid } from '@/dominio/navegacion';
 import { urlDeFotoDeFicha } from '@/dominio/foto';
 import { fotoDelFrasco } from '@/dominio/fragrantica';
 import {
+  alcanceDeBorrar,
   exigirAdmin,
   fichaParaRevisar,
   fichasNuevas,
@@ -39,10 +39,11 @@ export default async function PaginaFichaAdmin({
   if (!esUuid(id)) notFound();
   const lista = p.lista === 'sin-foto' ? 'sin-foto' : 'nuevas';
 
-  const [ficha, familias, enLista] = await Promise.all([
+  const [ficha, familias, enLista, alcance] = await Promise.all([
     fichaParaRevisar(id),
     listarFamilias(),
     lista === 'nuevas' ? fichasNuevas() : fichasSinFoto(),
+    alcanceDeBorrar(id),
   ]);
   if (!ficha) notFound();
 
@@ -78,9 +79,10 @@ export default async function PaginaFichaAdmin({
         </div>
       </header>
 
-      {p.error === 'con-frascos' ? (
+      {p.error === 'sin-confirmar' ? (
         <p className="aviso-error" role="alert">
-          No se puede borrar: alguien tiene ya un frasco de esta ficha.
+          No se ha borrado nada: faltaba confirmarlo, o ha cambiado quién lo tiene. Revisa abajo
+          a cuánta gente afecta.
         </p>
       ) : null}
 
@@ -155,14 +157,36 @@ export default async function PaginaFichaAdmin({
         </Link>
       ) : null}
 
-      {ficha.frascos === 0 ? (
-        <form action={accionBorrarFicha}>
+      <section className="tarjeta space-y-3 text-sm">
+        <h2 className="font-semibold">Borrar el perfume</h2>
+        <form action={accionBorrarFicha} className="space-y-3">
           <input type="hidden" name="fichaId" value={ficha.id} />
-          <button type="submit" className="boton-fantasma w-full text-sm">
-            Borrar la ficha (nadie la tiene)
+          <input type="hidden" name="frascos" value={alcance.frascos} />
+          {alcance.frascos > 0 ? (
+            <>
+              <p>
+                Se borra para todos: {contar(alcance.frascos, 'frasco')} de{' '}
+                {contar(alcance.cuentas, 'cuenta')} y {contar(alcance.usos, 'uso')} de su historial.
+              </p>
+              <label className="flex items-start gap-3">
+                <input type="checkbox" name="confirmo" value="si" required />
+                <span>Entiendo que se borra todo eso y que no se puede deshacer.</span>
+              </label>
+            </>
+          ) : (
+            <p className="text-texto-tenue">
+              Nadie lo tiene en su colección. No se puede deshacer.
+            </p>
+          )}
+          <button type="submit" className="boton-secundario w-full text-red-300">
+            {alcance.frascos > 0 ? 'Borrar para todos' : 'Borrar el perfume'}
           </button>
         </form>
-      ) : null}
+      </section>
     </div>
   );
+}
+
+function contar(n: number, singular: string): string {
+  return `${n} ${singular}${n === 1 ? '' : 's'}`;
 }

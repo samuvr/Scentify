@@ -10,7 +10,7 @@ import { z } from 'zod';
 import { esUuid } from '@/dominio/navegacion';
 import { esquemaFoto, esquemaPerfume } from '@/dominio/esquemas';
 import {
-  borrarFichaSinFrascos,
+  borrarFicha,
   exigirAdmin,
   marcarRevisada,
   ponerFotoDeFicha,
@@ -106,10 +106,15 @@ export async function accionBorrarFicha(formData: FormData): Promise<void> {
   await exigirAdmin();
   const fichaId = String(formData.get('fichaId') ?? '');
   if (!esUuid(fichaId)) redirect('/admin/fichas');
-  const resultado = await borrarFichaSinFrascos(fichaId);
-  if (resultado === 'con-frascos') redirect(`/admin/fichas/${fichaId}?error=con-frascos`);
-  revalidatePath('/admin');
-  revalidatePath('/admin/fichas');
+  // Con frascos hay que marcar la casilla; el numero es el que se enseño al lado.
+  const frascos = Number(formData.get('frascos') ?? 0);
+  if (frascos > 0 && formData.get('confirmo') !== 'si') {
+    redirect(`/admin/fichas/${fichaId}?error=sin-confirmar`);
+  }
+  const resultado = await borrarFicha(fichaId, frascos);
+  if (resultado === 'sin-confirmar') redirect(`/admin/fichas/${fichaId}?error=sin-confirmar`);
+  // Desaparece tambien de las colecciones de quien lo tuviera.
+  revalidatePath('/', 'layout');
   redirect('/admin/fichas?borrada=1');
 }
 

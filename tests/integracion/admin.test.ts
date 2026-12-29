@@ -221,12 +221,72 @@ cuando('Portal de administración', () => {
     delete process.env.SCENTIFY_ADMINS;
   });
 
-  it('solo se borran fichas sin frascos', async () => {
-    const { borrarFichaSinFrascos, fichaParaRevisar } = await import('@/servicios/admin');
-    expect(await borrarFichaSinFrascos(fichaId)).toBe('con-frascos');
-    expect(await fichaParaRevisar(fichaId)).not.toBeNull();
-    expect(await borrarFichaSinFrascos(huerfana)).toBe('borrada');
+  it('una ficha sin frascos se borra tal cual', async () => {
+    const { borrarFicha, fichaParaRevisar } = await import('@/servicios/admin');
+    expect(await borrarFicha(huerfana, 0)).toBe('borrada');
     expect(await fichaParaRevisar(huerfana)).toBeNull();
-    expect(await borrarFichaSinFrascos(huerfana)).toBe('no-existe');
+    expect(await borrarFicha(huerfana, 0)).toBe('no-existe');
+  });
+
+  it('con frascos se borra para todos, con usos y deseos conseguidos', async () => {
+    const { crearDb, schema } = await import('@/db');
+    const { alcanceDeBorrar, borrarFicha, fichaParaRevisar } = await import('@/servicios/admin');
+    const { listarContextos } = await import('@/servicios/consultas');
+    const db = crearDb();
+    const otra = await crearUsuarioDePruebas('admin-otra');
+    try {
+      const [suyo] = await db
+        .insert(schema.perfume)
+        .values({ userId: otra, fichaId })
+        .returning({ id: schema.perfume.id });
+      const [ajeno] = await db
+        .insert(schema.ficha)
+        .values({ nombre: `Ajena ${RONDA}`, marca: 'Casa Portal', busquedaNormalizada: `ajena ${RONDA}`, creadaPor: otra })
+        .returning({ id: schema.ficha.id });
+      const [queSeQueda] = await db
+        .insert(schema.perfume)
+        .values({ userId: otra, fichaId: ajeno!.id })
+        .returning({ id: schema.perfume.id });
+      const [contexto] = await listarContextos(otra);
+      const uso = {
+        userId: otra,
+        momento: 'DIA' as const,
+        contextoId: contexto!.id,
+        idoneidadPct: 100,
+        idoneidadDetalle: { momento: true, contexto: true, estacion: true },
+        estacionEfectiva: 'VERANO' as const,
+        estacionesEfectivas: ['VERANO' as const],
+      };
+      await db.insert(schema.uso).values([
+        { ...uso, perfumeId: suyo!.id },
+        { ...uso, perfumeId: suyo!.id },
+        { ...uso, perfumeId: queSeQueda!.id },
+      ]);
+      const deseo = { nombre: `Revisable ${RONDA}`, marca: 'Casa Portal', fichaId };
+      const [pendiente] = await db
+        .insert(schema.wishlist)
+        .values([
+          { ...deseo, userId },
+          { ...deseo, userId: otra, convertidoAPerfumeId: suyo!.id },
+        ])
+        .returning({ id: schema.wishlist.id });
+
+      expect(await alcanceDeBorrar(fichaId)).toEqual({ frascos: 2, cuentas: 2, usos: 2 });
+      // Se confirmo con un frasco y ahora hay dos: no se toca nada.
+      expect(await borrarFicha(fichaId, 1)).toBe('sin-confirmar');
+      expect(await alcanceDeBorrar(fichaId)).toEqual({ frascos: 2, cuentas: 2, usos: 2 });
+
+      expect(await borrarFicha(fichaId, 2)).toBe('borrada');
+      expect(await fichaParaRevisar(fichaId)).toBeNull();
+      const usos = await db.select().from(schema.uso).where(eq(schema.uso.userId, otra));
+      expect(usos.map((u) => u.perfumeId)).toEqual([queSeQueda!.id]);
+      const frascos = await db.select().from(schema.perfume).where(eq(schema.perfume.userId, otra));
+      expect(frascos.map((p) => p.id)).toEqual([queSeQueda!.id]);
+      expect(await db.select().from(schema.wishlist).where(eq(schema.wishlist.userId, otra))).toEqual([]);
+      const [queda] = await db.select().from(schema.wishlist).where(eq(schema.wishlist.id, pendiente!.id));
+      expect(queda).toMatchObject({ fichaId: null, nombre: `Revisable ${RONDA}` });
+    } finally {
+      await borrarUsuarioDePruebas(otra);
+    }
   });
 });

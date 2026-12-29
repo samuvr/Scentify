@@ -438,8 +438,9 @@ como mucho una vez por hora; no hay analítica de terceros.
 Un buscador encuentra cualquier otra ficha, revisada o no. En cada una se corrigen el
 nombre, la marca, la concentración, el año, las notas y las familias, y se le pone, cambia o quita la **foto del catálogo**, que ven todos los
 que tengan ese perfume. Se reduce en el navegador igual que la foto propia (JPEG de
-600 px) y se guarda en `ficha.foto`; se sirve pública en `/api/fichas/:id/foto`. Una
-ficha que nadie tiene (una prueba, un duplicado mal escrito) se puede borrar.
+600 px) y se guarda en `ficha.foto`; se sirve pública en `/api/fichas/:id/foto`. También se puede
+**borrar para todos**: si alguien la tiene se avisa de cuántos frascos, cuentas y usos se
+van con ella y hay que confirmarlo. Los deseos pendientes se quedan con su nombre y marca.
 
 La foto que se enseña de un frasco va por este orden: **la propia → la de la ficha →
 la de Fragrantica** (solo durante la beta; antes de publicar se quitan) → el hueco.

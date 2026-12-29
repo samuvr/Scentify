@@ -3,7 +3,8 @@
  *
  * Reglas duras que el esquema hace cumplir a nivel de base de datos:
  *  - Un perfume nunca se borra, se archiva: `uso.perfume_id` es ON DELETE RESTRICT,
- *    de modo que un DELETE sobre un perfume con historial falla.
+ *    de modo que un DELETE sobre un perfume con historial falla. Solo se salta al
+ *    borrar la cuenta y al borrar una ficha para todos desde `/admin`.
  *  - Los votos de Fragrantica no se persisten: no hay ninguna columna de votos en
  *    `perfume_estacion` ni en `perfume_momento`. Solo se conserva `fragrantica_url`
  *    y, para enseñarlo en la ficha, el bloque «Esta fragancia me recuerda a».
