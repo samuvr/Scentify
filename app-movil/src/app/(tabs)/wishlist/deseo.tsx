@@ -4,10 +4,13 @@
  * Primero se elige el perfume del catálogo; si no está, se crea su ficha en
  * `/wishlist/ficha`. Elegido, se ve si se parece a algo que ya tengo y si
  * aporta algo, y solo queda la prioridad, el precio y las notas personales.
+ *
+ * Android no pinta la cabecera nativa de una hoja (`formSheet`): allí
+ * «Cancelar» y «Guardar» van en una fila propia, fija encima del contenido.
  */
 import { router, Stack, useFocusEffect, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Cargando, Etiqueta, FotoPerfume } from '~/componentes/ui';
 import { confirmar } from '~/pantallas/wishlist/acciones';
@@ -163,24 +166,43 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
     }
   }
 
+  const titulo = deseo ? 'Editar deseo' : 'Añadir deseo';
+  const botonCancelar = <TextoCabecera titulo="Cancelar" alPulsar={cancelar} />;
+  const botonGuardar = (
+    <TextoCabecera
+      titulo={guardando ? 'Guardando…' : 'Guardar'}
+      principal
+      desactivado={guardando || !elegida}
+      alPulsar={() => void guardar()}
+    />
+  );
+
   return (
     <View style={estilos.pantalla}>
       <Stack.Screen
         options={{
-          title: deseo ? 'Editar deseo' : 'Añadir deseo',
+          title: titulo,
           // Con cambios, no se cierra al deslizar: hay que pasar por «Cancelar».
           gestureEnabled: !cambiado || saliendo,
-          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => cancelar()} />,
-          headerRight: () => (
-            <TextoCabecera
-              titulo={guardando ? 'Guardando…' : 'Guardar'}
-              principal
-              desactivado={guardando || !elegida}
-              alPulsar={() => void guardar()}
-            />
-          ),
+          headerLeft: () => botonCancelar,
+          headerRight: () => botonGuardar,
         }}
       />
+      {Platform.OS === 'android' ? (
+        <View style={estilos.cabecera}>
+          {botonCancelar}
+          <Text accessibilityRole="header" style={estilos.tituloCabecera} numberOfLines={1}>
+            {titulo}
+          </Text>
+          {botonGuardar}
+        </View>
+      ) : null}
+      {/* Fuera del scroll: se ve se guarde desde arriba o desde abajo. */}
+      {error ? (
+        <View style={estilos.error}>
+          <Aviso tipo="error">{error}</Aviso>
+        </View>
+      ) : null}
       <ScrollView
         contentContainerStyle={estilos.contenido}
         keyboardShouldPersistTaps="handled"
@@ -260,7 +282,13 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
           </>
         ) : null}
 
-        {error ? <Aviso tipo="error">{error}</Aviso> : null}
+        {elegida ? (
+          <Boton
+            titulo={deseo ? 'Guardar cambios' : 'Añadir a la wishlist'}
+            cargando={guardando}
+            alPulsar={() => void guardar()}
+          />
+        ) : null}
 
         {deseo ? <Boton titulo="Quitar de la wishlist" variante="peligro" alPulsar={() => void quitar()} /> : null}
       </ScrollView>
@@ -270,6 +298,18 @@ function Formulario({ deseo, hueco }: { deseo: Deseo | null; hueco?: string }) {
 
 const estilos = StyleSheet.create({
   pantalla: { flex: 1, backgroundColor: color.fondo },
+  cabecera: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: espacio.m,
+    paddingHorizontal: espacio.l,
+    paddingVertical: espacio.s,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: color.borde,
+  },
+  tituloCabecera: { flexShrink: 1, fontFamily: fuente.display, fontSize: 18, color: color.texto },
+  error: { paddingHorizontal: espacio.l, paddingTop: espacio.l },
   perfume: { flexDirection: 'row', alignItems: 'center', gap: espacio.m },
   nombre: { fontFamily: fuente.display, fontSize: 20, lineHeight: 26, color: color.texto },
   contenido: { padding: espacio.l, gap: espacio.l, paddingBottom: espacio.xxl * 2 },
