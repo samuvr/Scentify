@@ -46,7 +46,7 @@ Nombres en español para las entidades de dominio. Esquema orientativo: ajústal
 | `archivado` | bool | por defecto false |
 | `creado_en` / `actualizado_en` | timestamp | |
 
-**Regla dura: un perfume nunca se borra, se archiva.** Hay registros de uso que dependen de él.
+**Regla dura: un perfume nunca se borra, se archiva.** Hay registros de uso que dependen de él. La excepción es quien administra, que desde `/admin` puede borrar una ficha para todos, con sus frascos y usos.
 
 ### `nota` y `perfume_nota`
 - `nota`: `id`, `nombre` (único, normalizado en minúsculas y sin acentos para deduplicar).

@@ -12,9 +12,9 @@
  * cualquiera que tenga ese perfume. Por eso solo las edita quien administra.
  */
 import 'server-only';
-import { and, asc, desc, eq, isNull, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNull, sql } from 'drizzle-orm';
 import { notFound, redirect } from 'next/navigation';
-import { crearDb, schema } from '@/db';
+import { crearDb, enUnaTransaccion, schema } from '@/db';
 import { decodificarFoto } from '@/dominio/foto';
 import { normalizar } from '@/dominio/texto';
 import { usuarioActual } from './auth';
@@ -191,32 +191,61 @@ export async function marcarRevisada(fichaId: string, revisada = true): Promise<
   return filas.length > 0;
 }
 
-/**
- * Borra una ficha que no tiene ningun frasco (una prueba, un duplicado mal
- * escrito). Con frascos no se puede: la clave ajena es RESTRICT y, ademas,
- * se comprueba antes para dar un motivo claro.
- */
-export async function borrarFichaSinFrascos(
+/** A cuanta gente y a cuanto historial afecta borrar la ficha. */
+export async function alcanceDeBorrar(
   fichaId: string,
-): Promise<'borrada' | 'con-frascos' | 'no-existe'> {
-  const db = crearDb();
-  const [ficha] = await db
-    .select({ id: f.id, frascos })
+): Promise<{ frascos: number; cuentas: number; usos: number }> {
+  const [fila] = await crearDb()
+    .select({
+      frascos: sql<number>`count(distinct ${schema.perfume.id})::int`,
+      cuentas: sql<number>`count(distinct ${schema.perfume.userId})::int`,
+      usos: sql<number>`count(${schema.uso.id})::int`,
+    })
+    .from(schema.perfume)
+    .leftJoin(schema.uso, eq(schema.uso.perfumeId, schema.perfume.id))
+    .where(eq(schema.perfume.fichaId, fichaId));
+  return fila ?? { frascos: 0, cuentas: 0, usos: 0 };
+}
+
+/**
+ * Borra una ficha para todos: con ella se van los frascos y decants de todas
+ * las cuentas y sus usos. Es la unica excepcion a «un perfume nunca se borra»,
+ * y no se puede deshacer.
+ *
+ * `confirmados` son los frascos que se enseñaron al pedir la confirmacion. Si
+ * ya no son esos, no se borra nada: se estaria borrando algo no avisado.
+ *
+ * Los deseos pendientes se quedan con su nombre y marca, sin ficha. Los ya
+ * conseguidos con uno de esos frascos se borran: sin el frasco volverian a
+ * salir como pendientes.
+ */
+export async function borrarFicha(
+  fichaId: string,
+  confirmados: number,
+): Promise<'borrada' | 'sin-confirmar' | 'no-existe'> {
+  const [ficha] = await crearDb()
+    .select({ frascos })
     .from(f)
     .where(eq(f.id, fichaId))
     .limit(1);
   if (!ficha) return 'no-existe';
-  if (ficha.frascos > 0) return 'con-frascos';
-  const filas = await db
-    .delete(f)
-    .where(
-      and(
-        eq(f.id, fichaId),
-        sql`not exists (select 1 from ${schema.perfume} p where p.ficha_id = ${f}.id)`,
-      ),
-    )
-    .returning({ id: f.id });
-  return filas.length > 0 ? 'borrada' : 'con-frascos';
+  if (ficha.frascos !== confirmados) return 'sin-confirmar';
+
+  // El orden importa: usos y frascos cuelgan con RESTRICT. Si entra uno nuevo a
+  // mitad, la base rechaza el borrado y se deshace entero.
+  await enUnaTransaccion((db) => {
+    const suyos = db
+      .select({ id: schema.perfume.id })
+      .from(schema.perfume)
+      .where(eq(schema.perfume.fichaId, fichaId));
+    return [
+      db.delete(schema.uso).where(inArray(schema.uso.perfumeId, suyos)),
+      db.delete(schema.wishlist).where(inArray(schema.wishlist.convertidoAPerfumeId, suyos)),
+      db.delete(schema.perfume).where(eq(schema.perfume.fichaId, fichaId)),
+      db.delete(f).where(eq(f.id, fichaId)),
+    ];
+  });
+  return 'borrada';
 }
 
 /** La foto de la ficha, para servirla, o null. */
