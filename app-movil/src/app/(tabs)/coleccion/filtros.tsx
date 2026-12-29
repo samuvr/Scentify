@@ -2,11 +2,12 @@
  * Hoja de filtros y orden. Cada cambio se aplica al momento (la lista de
  * detras ya se ve filtrada); «Ver resultados» solo cierra la hoja.
  */
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { admiteMomento, momentosDe } from '@/dominio/contextos';
 import { sentidoPorDefecto, type OrdenColeccion } from '@/dominio/orden-coleccion';
+import { CabeceraHoja } from '~/componentes/CabeceraHoja';
 import { Boton, Chip, FilaChips, Parrafo } from '~/componentes/ui';
 import { useColeccion, useVocabulario } from '~/pantallas/coleccion/datos';
 import {
@@ -60,12 +61,10 @@ export default function HojaFiltros() {
 
   return (
     <View style={{ flex: 1, backgroundColor: color.fondo }}>
-      <Stack.Screen
-        options={{
-          headerRight: () => <TextoCabecera titulo="Listo" fuerte alPulsar={() => router.back()} />,
-          headerLeft: () =>
-            cuantosFiltros(filtros) > 0 ? <TextoCabecera titulo="Limpiar" alPulsar={limpiarFiltros} /> : null,
-        }}
+      <CabeceraHoja
+        titulo="Filtros y orden"
+        izquierda={cuantosFiltros(filtros) > 0 ? <TextoCabecera titulo="Limpiar" alPulsar={limpiarFiltros} /> : null}
+        derecha={<TextoCabecera titulo="Listo" fuerte alPulsar={() => router.back()} />}
       />
       <ScrollView contentContainerStyle={estilos.contenido} contentInsetAdjustmentBehavior="automatic">
         <Seccion titulo="Ordenar por">

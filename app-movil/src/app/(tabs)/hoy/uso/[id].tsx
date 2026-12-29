@@ -4,12 +4,13 @@
  * el perfume, el momento o el contexto es otro registro: abre la hoja de
  * registrar en modo «Ajustar», que lo sustituye de una vez.
  */
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 import { esFechaIso } from '@/dominio/navegacion';
 import { useQueryClient } from '@tanstack/react-query';
 import { Boton, Campo, Cargando, Pantalla, Vacio } from '~/componentes/ui';
+import { CabeceraHoja } from '~/componentes/CabeceraHoja';
 import { haptico } from '~/componentes/hapticos';
 import { claves } from '~/datos/consultas';
 import { color, espacio, fuente, texto } from '~/tema';
@@ -103,19 +104,18 @@ function Formulario({ uso, fecha }: { uso: UsoRegistrado; fecha: string }) {
 
   return (
     <EvitarTeclado>
-      <Stack.Screen
-        options={{
-          headerLeft: () => (
-            <Pressable
-              accessibilityRole="button"
-              onPress={() => cerrarHoja()}
-              hitSlop={6}
-              style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: espacio.xs }}
-            >
-              <Text style={{ color: color.acento, fontSize: 17 }}>Cancelar</Text>
-            </Pressable>
-          ),
-        }}
+      <CabeceraHoja
+        titulo="Editar registro"
+        izquierda={
+          <Pressable
+            accessibilityRole="button"
+            onPress={() => cerrarHoja()}
+            hitSlop={6}
+            style={{ minHeight: 44, justifyContent: 'center', paddingHorizontal: espacio.xs }}
+          >
+            <Text style={{ color: color.acento, fontSize: 17 }}>Cancelar</Text>
+          </Pressable>
+        }
       />
       <Pantalla
         bordes={[]}

@@ -4,10 +4,11 @@
  * dice en el campo; tras muchos fallos (429) se dice cuánto esperar. Al
  * terminar no queda nada de la cuenta en el móvil.
  */
-import { router, Stack } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { api, ErrorApi } from '~/api/cliente';
+import { CabeceraHoja } from '~/componentes/CabeceraHoja';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Campo, Parrafo } from '~/componentes/ui';
 import { useSesion } from '~/sesion/sesion';
@@ -65,8 +66,9 @@ export default function BorrarCuenta() {
 
   return (
     <>
-      <Stack.Screen
-        options={{ headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={() => router.back()} /> }}
+      <CabeceraHoja
+        titulo="Borrar la cuenta"
+        izquierda={<TextoCabecera titulo="Cancelar" alPulsar={() => router.back()} />}
       />
       <Lienzo>
         <Parrafo tenue>
