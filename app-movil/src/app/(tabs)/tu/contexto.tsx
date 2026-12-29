@@ -3,11 +3,12 @@
  * veces a la semana se usa y qué parte es de noche. Al lado, lo real de los
  * últimos 90 días (del análisis), para ver si te desvías.
  */
-import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
+import { router, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 import { formatearFrecuencia, MAXIMO_USOS_SEMANA } from '@/dominio/contextos';
 import type { Momento } from '@/dominio/tipos';
+import { CabeceraHoja } from '~/componentes/CabeceraHoja';
 import { haptico } from '~/componentes/hapticos';
 import { Aviso, Boton, Cargando } from '~/componentes/ui';
 import { confirmar, mensajeDeEscritura } from '~/pantallas/tu/acciones';
@@ -96,22 +97,20 @@ function Formulario({ contexto }: { contexto: ContextoAjustes }) {
 
   return (
     <>
-      <Stack.Screen
-        options={{
-          // Con cambios sin guardar, la hoja no se cierra deslizando: hay que
-          // pulsar Cancelar (que pregunta) o Guardar.
-          gestureEnabled: (!cambiado || saliendo) && !guardando,
-          title: contexto.nombre,
-          headerLeft: () => <TextoCabecera titulo="Cancelar" alPulsar={cancelar} />,
-          headerRight: () => (
-            <TextoCabecera
-              titulo={guardando ? 'Guardando…' : 'Guardar'}
-              principal
-              desactivado={guardando || !cambiado}
-              alPulsar={() => void guardar()}
-            />
-          ),
-        }}
+      <CabeceraHoja
+        titulo={contexto.nombre}
+        // Con cambios sin guardar, la hoja no se cierra deslizando: hay que
+        // pulsar Cancelar (que pregunta) o Guardar.
+        sePuedeDeslizar={(!cambiado || saliendo) && !guardando}
+        izquierda={<TextoCabecera titulo="Cancelar" alPulsar={cancelar} />}
+        derecha={
+          <TextoCabecera
+            titulo={guardando ? 'Guardando…' : 'Guardar'}
+            principal
+            desactivado={guardando || !cambiado}
+            alPulsar={() => void guardar()}
+          />
+        }
       />
       <Lienzo>
         {error ? <Aviso tipo="error">{error}</Aviso> : null}

@@ -13,7 +13,7 @@
 import { CampoFecha } from '~/componentes/CampoFecha';
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useQuery } from '@tanstack/react-query';
-import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   FlatList,
@@ -31,6 +31,7 @@ import { coincideBusqueda } from '@/dominio/texto';
 import { consulta as conConsulta, get } from '~/api/cliente';
 import { claves } from '~/datos/consultas';
 import { Aviso, Boton, Cargando, Chip, ErrorConReintento, Etiqueta, FilaChips, Vacio } from '~/componentes/ui';
+import { CabeceraHoja } from '~/componentes/CabeceraHoja';
 import { haptico } from '~/componentes/hapticos';
 import { color, espacio, fuente, TACTIL, texto } from '~/tema';
 import { cerrarHoja } from '~/pantallas/hoy/cerrar';
@@ -91,15 +92,13 @@ export default function NuevoUso() {
 
   const titulo = reemplazar ? 'Ajustar registro' : 'Registrar';
   const cabecera = (
-    <Stack.Screen
-      options={{
-        title: titulo,
-        headerLeft: () => (
-          <Pressable accessibilityRole="button" onPress={() => cerrarHoja()} style={estilos.botonCabecera} hitSlop={6}>
-            <Text style={{ color: color.acento, fontSize: 17 }}>Cancelar</Text>
-          </Pressable>
-        ),
-      }}
+    <CabeceraHoja
+      titulo={titulo}
+      izquierda={
+        <Pressable accessibilityRole="button" onPress={() => cerrarHoja()} style={estilos.botonCabecera} hitSlop={6}>
+          <Text style={{ color: color.acento, fontSize: 17 }}>Cancelar</Text>
+        </Pressable>
+      }
     />
   );
 
@@ -120,9 +119,11 @@ export default function NuevoUso() {
 
   if (datos.contextos.length === 0) {
     return (
-      <View style={[estilos.raiz, { padding: espacio.l }]}>
+      <View style={estilos.raiz}>
         {cabecera}
-        <Vacio titulo="No hay contextos" texto="Sin contextos no se puede registrar. Créalos en Tú › Contextos." />
+        <View style={{ padding: espacio.l }}>
+          <Vacio titulo="No hay contextos" texto="Sin contextos no se puede registrar. Créalos en Tú › Contextos." />
+        </View>
       </View>
     );
   }
