@@ -93,7 +93,7 @@ Y dos más, menores, que aparecieron al implementar:
 5. **Qué estación usa el fallback sin conexión.** La estación real del mes
    (diciembre-febrero invierno, marzo-mayo primavera, junio-agosto verano,
    septiembre-noviembre otoño), no la regla de `entretiempo` de la sección 7.1: esa
-   regla manda a otoño cualquier mes de julio a diciembre, y caer a «otoño» un 15 de
+   regla manda a otoño cualquier mes de julio a febrero, y caer a «otoño» un 15 de
    julio sería absurdo. Hay un test que fija justo ese caso.
 6. **«Los cinco umbrales» de la sección 7.1.** El algoritmo tiene cuatro cortes de
    temperatura (28, 24, 18, 13) que definen cinco bandas, más tres valores del ajuste
