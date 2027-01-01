@@ -1,7 +1,7 @@
 /**
  * Seccion 7.1 — Estacion efectiva por temperatura.
  *
- *   entretiempo = PRIMAVERA si mes 1..6, OTONO si mes 7..12
+ *   entretiempo = PRIMAVERA si mes 3..6, OTONO si mes 7..12 o 1..2
  *   t = maxima                si momento = DIA
  *   t = (maxima + minima) / 2 si momento = NOCHE
  *   si humedad > 70% y t >= 24: t = t + 2
@@ -41,9 +41,10 @@ function deDia(temperaturaMax: number, fecha = NOVIEMBRE, humedadMedia: number |
   });
 }
 
-describe('entretiempo: primavera de enero a junio, otoño de julio a diciembre', () => {
+describe('entretiempo: primavera de marzo a junio, otoño de julio a febrero', () => {
   it.each([
-    [1, 'PRIMAVERA'],
+    [1, 'OTONO'],
+    [2, 'OTONO'],
     [3, 'PRIMAVERA'],
     [6, 'PRIMAVERA'],
     [7, 'OTONO'],
@@ -52,6 +53,18 @@ describe('entretiempo: primavera de enero a junio, otoño de julio a diciembre',
   ])('mes %i -> %s', (mes, esperado) => {
     const fecha = new Date(Date.UTC(2026, mes - 1, 15, 9));
     expect(entretiempoDeFecha(fecha)).toBe(esperado);
+  });
+
+  it('el cambio de año no cambia la estacion con la misma temperatura', () => {
+    const nochevieja = deDia(20, new Date('2026-12-31T09:00:00Z'));
+    const añoNuevo = deDia(20, new Date('2027-01-01T09:00:00Z'));
+    expect(nochevieja.estaciones).toEqual(['OTONO']);
+    expect(añoNuevo.estaciones).toEqual(nochevieja.estaciones);
+  });
+
+  it('el corte cae entre el ultimo dia de febrero y el 1 de marzo', () => {
+    expect(entretiempoDeFecha('2027-02-28')).toBe('OTONO');
+    expect(entretiempoDeFecha('2027-03-01')).toBe('PRIMAVERA');
   });
 });
 

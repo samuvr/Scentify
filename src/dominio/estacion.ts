@@ -155,11 +155,14 @@ function mesDe(fecha: Date | string): number {
 }
 
 /**
- * La estacion de entretiempo que toca segun la mitad del año: de enero a junio
- * se va hacia primavera, de julio a diciembre hacia otoño.
+ * La estacion de entretiempo que toca segun el mes: de marzo a junio primavera,
+ * de julio a febrero otoño. El corte no va en enero porque partiria el invierno
+ * por la mitad: con el mismo tiempo, el 31 de diciembre seria otoño y el 1 de
+ * enero primavera. En marzo coincide con la primavera de `estacionPorCalendario`.
  */
 export function entretiempoDeFecha(fecha: Date | string): Estacion {
-  return mesDe(fecha) <= 6 ? 'PRIMAVERA' : 'OTONO';
+  const mes = mesDe(fecha);
+  return mes >= 3 && mes <= 6 ? 'PRIMAVERA' : 'OTONO';
 }
 
 /**
